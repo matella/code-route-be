@@ -396,6 +396,11 @@ class AppStrings {
   String get overallStatsTitle =>
       _isNl ? 'Algemene statistieken' : 'Statistiques globales';
 
+  String get rankLadderTitle =>
+      _isNl ? 'Rangenladder (6 niveaus)' : 'Échelle des rangs (6 niveaux)';
+
+  String get currentRankBadge => _isNl ? 'Huidige rang' : 'Rang actuel';
+
   String get topicMasteryTitle =>
       _isNl ? 'Beheersing per thema' : 'Maîtrise par thème';
 

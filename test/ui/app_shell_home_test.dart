@@ -1,0 +1,632 @@
+import 'package:code_route_be/data/models/exam_models.dart';
+import 'package:code_route_be/data/models/question.dart';
+import 'package:code_route_be/data/models/user_progress.dart';
+import 'package:code_route_be/data/progress_repository.dart';
+import 'package:code_route_be/data/question_repository.dart';
+import 'package:code_route_be/l10n/app_strings.dart';
+import 'package:code_route_be/main.dart';
+import 'package:code_route_be/state/app_state.dart';
+import 'package:code_route_be/ui/screens/app_shell.dart';
+import 'package:code_route_be/ui/screens/home_screen.dart';
+import 'package:code_route_be/ui/screens/progress_screen.dart';
+import 'package:code_route_be/ui/theme/app_theme.dart';
+import 'package:code_route_be/ui/widgets/choice_tile.dart';
+import 'package:code_route_be/ui/widgets/rank_progress_card.dart';
+import 'package:code_route_be/ui/widgets/region_badge.dart';
+import 'package:code_route_be/ui/widgets/timer_bar.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _FakeQuestionRepository extends QuestionRepository {
+  _FakeQuestionRepository(this._questions);
+
+  final List<Question> _questions;
+
+  @override
+  Future<List<Question>> loadAll() async => _questions;
+}
+
+List<Question> _buildSampleQuestions() {
+  final questions = <Question>[];
+  var index = 1;
+  for (final topic in TopicId.values) {
+    for (var i = 1; i <= 2; i++) {
+      final id = '${topic.jsonKey}_00$i';
+      final region = RegionCode.values[(index - 1) % RegionCode.values.length];
+      questions.add(
+        Question(
+          id: id,
+          topic: topic,
+          region: region,
+          isMajorInfraction: i == 2,
+          prompt: LocalizedText(
+            fr: 'Question $id en français ?',
+            nl: 'Vraag $id in het Nederlands?',
+          ),
+          choices: const <Choice>[
+            Choice(
+              id: 'a',
+              text: LocalizedText(fr: 'Réponse A', nl: 'Antwoord A'),
+            ),
+            Choice(
+              id: 'b',
+              text: LocalizedText(fr: 'Réponse B', nl: 'Antwoord B'),
+            ),
+            Choice(
+              id: 'c',
+              text: LocalizedText(fr: 'Réponse C', nl: 'Antwoord C'),
+            ),
+            Choice(
+              id: 'd',
+              text: LocalizedText(fr: 'Réponse D', nl: 'Antwoord D'),
+            ),
+          ],
+          correctChoiceId: 'a',
+          explanation: LocalizedText(fr: 'Explication $id', nl: 'Uitleg $id'),
+        ),
+      );
+      index++;
+    }
+  }
+  return questions;
+}
+
+Future<AppState> _createInitializedAppState({
+  UserProgress? progress,
+  AppLocale locale = AppLocale.fr,
+  bool soundEnabled = true,
+  List<Question>? questions,
+}) async {
+  SharedPreferences.setMockInitialValues(<String, Object>{});
+  final progressRepo = ProgressRepository();
+  await progressRepo.saveLocale(locale);
+  await progressRepo.saveSoundEnabled(soundEnabled);
+  if (progress != null) {
+    await progressRepo.saveProgress(progress);
+  }
+
+  final appState = AppState(
+    questionRepository: _FakeQuestionRepository(
+      questions ?? _buildSampleQuestions(),
+    ),
+    progressRepository: progressRepo,
+  );
+  await appState.init();
+  return appState;
+}
+
+Widget _wrapWithApp(Widget home) {
+  return MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.light(),
+    home: home,
+  );
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('Shared Widgets', () {
+    testWidgets(
+      'ChoiceTile enforces minimum 56dp height and renders idle/selected/correct/wrong states',
+      (tester) async {
+        var tapCount = 0;
+
+        for (final state in ChoiceTileState.values) {
+          await tester.pumpWidget(
+            _wrapWithApp(
+              Scaffold(
+                body: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: ChoiceTile(
+                    letter: 'A',
+                    text:
+                        'Je cède le passage aux conducteurs venant de droite.',
+                    state: state,
+                    onTap: () => tapCount++,
+                  ),
+                ),
+              ),
+            ),
+          );
+
+          expect(tester.takeException(), isNull);
+          final size = tester.getSize(find.byType(ChoiceTile));
+          expect(
+            size.height,
+            greaterThanOrEqualTo(56.0),
+            reason: 'ChoiceTile must be at least 56dp tall in state $state',
+          );
+          expect(find.text('A'), findsOneWidget);
+          expect(
+            find.text('Je cède le passage aux conducteurs venant de droite.'),
+            findsOneWidget,
+          );
+
+          if (state == ChoiceTileState.correct) {
+            expect(find.byIcon(Icons.check_circle), findsOneWidget);
+            expect(find.byIcon(Icons.cancel), findsNothing);
+          } else if (state == ChoiceTileState.wrong) {
+            expect(find.byIcon(Icons.cancel), findsOneWidget);
+            expect(find.byIcon(Icons.check_circle), findsNothing);
+          } else {
+            expect(find.byIcon(Icons.check_circle), findsNothing);
+            expect(find.byIcon(Icons.cancel), findsNothing);
+          }
+        }
+
+        await tester.tap(find.byType(ChoiceTile));
+        await tester.pump();
+        expect(tapCount, 1);
+      },
+    );
+
+    testWidgets('TimerBar switches color thresholds at >5s, <=5s, <=3s', (
+      tester,
+    ) async {
+      // > 5s -> AppTheme.belgianBlue
+      await tester.pumpWidget(
+        _wrapWithApp(
+          const Scaffold(
+            body: TimerBar(remainingSeconds: 11, totalSeconds: 15),
+          ),
+        ),
+      );
+      expect(find.text('11s'), findsOneWidget);
+      var indicator = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(indicator.color, AppTheme.belgianBlue);
+
+      // <= 5s && > 3s -> AppTheme.signalAmber
+      await tester.pumpWidget(
+        _wrapWithApp(
+          const Scaffold(body: TimerBar(remainingSeconds: 5, totalSeconds: 15)),
+        ),
+      );
+      expect(find.text('5s'), findsOneWidget);
+      indicator = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(indicator.color, AppTheme.signalAmber);
+
+      await tester.pumpWidget(
+        _wrapWithApp(
+          const Scaffold(body: TimerBar(remainingSeconds: 4, totalSeconds: 15)),
+        ),
+      );
+      expect(find.text('4s'), findsOneWidget);
+      indicator = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(indicator.color, AppTheme.signalAmber);
+
+      // <= 3s -> AppTheme.dangerRed
+      await tester.pumpWidget(
+        _wrapWithApp(
+          const Scaffold(body: TimerBar(remainingSeconds: 3, totalSeconds: 15)),
+        ),
+      );
+      expect(find.text('3s'), findsOneWidget);
+      indicator = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(indicator.color, AppTheme.dangerRed);
+    });
+
+    testWidgets(
+      'RegionBadge and RankProgressCard render localized region pills and max-rank states',
+      (tester) async {
+        final frStrings = AppStrings.of(AppLocale.fr);
+        final nlStrings = AppStrings.of(AppLocale.nl);
+        final maxRankProgress = UserProgress.initial().copyWith(
+          xp: 5400,
+          dailyStreak: 7,
+          bestStreak: 12,
+          masteredQuestionIds: const <String>{'q1', 'q2', 'q3'},
+        );
+
+        await tester.pumpWidget(
+          _wrapWithApp(
+            Scaffold(
+              body: SingleChildScrollView(
+                child: Column(
+                  children: <Widget>[
+                    for (final region in RegionCode.values)
+                      RegionBadge(region: region, strings: frStrings),
+                    RankProgressCard(
+                      progress: maxRankProgress,
+                      strings: nlStrings,
+                      totalQuestions: 6,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('Belgique'), findsOneWidget);
+        expect(find.text('Bruxelles'), findsOneWidget);
+        expect(find.text('Wallonie'), findsOneWidget);
+        expect(find.text('Flandre'), findsOneWidget);
+        expect(find.text('Rijbewijs op Zak'), findsOneWidget);
+        expect(find.text('5400 XP'), findsOneWidget);
+        expect(find.text('Maximale rang bereikt!'), findsOneWidget);
+        expect(find.textContaining('50%'), findsOneWidget);
+      },
+    );
+  });
+
+  group('AppShell, HomeScreen & ProgressScreen', () {
+    testWidgets(
+      'HomeScreen renders in French by default and switches live to Dutch on FR|NL tap',
+      (tester) async {
+        final appState = await _createInitializedAppState(
+          progress: UserProgress.initial().copyWith(
+            xp: 300,
+            dailyStreak: 3,
+            bestStreak: 5,
+            masteredQuestionIds: const <String>{'speed_regions_001'},
+          ),
+        );
+
+        await tester.pumpWidget(CodeRouteApp(appState: appState));
+        await tester.pumpAndSettle();
+
+        // French defaults
+        expect(find.text('CodeRoute BE'), findsOneWidget);
+        expect(find.text('Apprenti Conducteur'), findsOneWidget);
+        expect(find.text('Flashcards Mini-Jeu'), findsOneWidget);
+        expect(find.text('Sprint Mix (10)'), findsOneWidget);
+        expect(find.text('Choisir un thème'), findsOneWidget);
+        expect(find.text('Examen Blanc (50 questions)'), findsOneWidget);
+        expect(find.text('Lancer l’examen'), findsOneWidget);
+        expect(find.text('Accueil'), findsOneWidget);
+        expect(find.text('Progrès'), findsOneWidget);
+        expect(find.byIcon(Icons.volume_up), findsOneWidget);
+
+        // Tap NL in top-bar FR | NL segmented toggle pill
+        await tester.tap(find.text('NL'));
+        await tester.pumpAndSettle();
+
+        expect(appState.locale, AppLocale.nl);
+        expect(appState.progress.xp, 300);
+        expect(find.text('Leerling-Bestuurder'), findsOneWidget);
+        expect(find.text('Flashcards Minigame'), findsOneWidget);
+        expect(find.text('Snelle Mix (10)'), findsOneWidget);
+        expect(find.text('Kies een thema'), findsOneWidget);
+        expect(find.text('Proefexamen (50 vragen)'), findsOneWidget);
+        expect(find.text('Start examen'), findsOneWidget);
+        expect(find.text('Home'), findsOneWidget);
+        expect(find.text('Voortgang'), findsOneWidget);
+
+        // Toggle sound button
+        await tester.tap(find.byIcon(Icons.volume_up));
+        await tester.pumpAndSettle();
+        expect(appState.soundEnabled, isFalse);
+        expect(find.byIcon(Icons.volume_off), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'HomeScreen displays Review Missed Cards banner only when missedQueue is non-empty',
+      (tester) async {
+        final appState = await _createInitializedAppState();
+        var reviewMissedTapped = 0;
+
+        await tester.pumpWidget(
+          _wrapWithApp(
+            AppShell(
+              appState: appState,
+              onReviewMissedTap: () => reviewMissedTapped++,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Empty missedQueue -> banner is NOT rendered
+        expect(find.textContaining('Réviser mes erreurs'), findsNothing);
+
+        // Record a wrong answer so missedQueue becomes non-empty
+        await appState.recordFlashcardAnswer(
+          questionId: 'speed_regions_001',
+          isCorrect: false,
+          xpEarned: 0,
+        );
+        await tester.pumpAndSettle();
+
+        final bannerFinder = find.text('Réviser mes erreurs (1 à revoir)');
+        await tester.scrollUntilVisible(
+          bannerFinder,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.ensureVisible(bannerFinder);
+        await tester.pumpAndSettle();
+        expect(bannerFinder, findsOneWidget);
+
+        await tester.tap(bannerFinder);
+        await tester.pumpAndSettle();
+        expect(reviewMissedTapped, 1);
+      },
+    );
+
+    testWidgets(
+      'AppShell renders cleanly with zero overflow at 360x640 mobile and 1280x800 desktop web',
+      (tester) async {
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final richProgress = UserProgress.initial().copyWith(
+          xp: 1650,
+          dailyStreak: 4,
+          bestStreak: 9,
+          masteredQuestionIds: const <String>{
+            'speed_regions_001',
+            'road_signs_001',
+            'priority_001',
+          },
+          missedQueue: const <String, int>{
+            'parking_001': 0,
+            'vehicle_docs_002': 1,
+          },
+          examHistory: <ExamSummary>[
+            ExamSummary(
+              completedAt: DateTime(2026, 12, 22, 16, 15),
+              score: 44,
+              passed: true,
+              majorInfractionCount: 0,
+              standardMistakeCount: 6,
+            ),
+          ],
+        );
+        final appState = await _createInitializedAppState(
+          progress: richProgress,
+        );
+
+        // 1. Mobile portrait 360x640
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(360, 640);
+
+        await tester.pumpWidget(_wrapWithApp(AppShell(appState: appState)));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // Navigate across all 4 bottom tabs on 360x640
+        await tester.tap(find.text('Flashcards'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.text('Examen'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.text('Progrès'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // Switch to Dutch on narrow 360x640 and scroll through ProgressScreen
+        await tester.tap(find.text('NL'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // Return to Home tab
+        await tester.tap(find.text('Home'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // 2. Desktop web 1280x800 centered with maxWidth <= 560
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(1280, 800);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        final homeRect = tester.getRect(find.byType(HomeScreen));
+        expect(homeRect.width, lessThanOrEqualTo(AppTheme.maxContentWidth));
+        expect(homeRect.center.dx, closeTo(640.0, 2.0));
+      },
+    );
+
+    testWidgets(
+      'ProgressScreen renders per-topic mastery, exam history, be-1975-2026 ruleset badge, triggers Buy Me a Coffee callback, and requires double confirmation to reset progress',
+      (tester) async {
+        final appState = await _createInitializedAppState(
+          progress: UserProgress.initial().copyWith(
+            xp: 820,
+            dailyStreak: 5,
+            bestStreak: 8,
+            masteredQuestionIds: const <String>{
+              'speed_regions_001',
+              'road_signs_001',
+            },
+            examHistory: <ExamSummary>[
+              ExamSummary(
+                completedAt: DateTime(2026, 12, 22, 14, 30),
+                score: 46,
+                passed: true,
+                majorInfractionCount: 0,
+                standardMistakeCount: 4,
+              ),
+              ExamSummary(
+                completedAt: DateTime(2026, 12, 20, 10, 0),
+                score: 38,
+                passed: false,
+                majorInfractionCount: 2,
+                standardMistakeCount: 2,
+              ),
+            ],
+          ),
+        );
+
+        var supportUrlLaunched = 0;
+
+        await tester.pumpWidget(
+          _wrapWithApp(
+            Scaffold(
+              body: ProgressScreen(
+                appState: appState,
+                onLaunchSupportUrl: () {
+                  supportUrlLaunched++;
+                },
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final scrollable = find.descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        );
+
+        Future<void> scrollTo(Finder target) async {
+          await tester.scrollUntilVisible(target, 200, scrollable: scrollable);
+          await tester.pumpAndSettle();
+        }
+
+        // 1. RankProgressCard + 6-tier Rank Ladder
+        expect(find.text('820 XP'), findsOneWidget);
+        expect(find.text('Pilote Urbain'), findsWidgets);
+
+        await scrollTo(find.text('Permis en Poche'));
+        expect(find.text('Permis en Poche'), findsOneWidget);
+
+        // 2. Per-topic mastery across topics
+        await scrollTo(find.text('Vitesses & Régions'));
+        expect(find.text('Vitesses & Régions'), findsOneWidget);
+
+        await scrollTo(find.text('Véhicule, Documents & Éco-conduite'));
+        expect(find.text('Véhicule, Documents & Éco-conduite'), findsOneWidget);
+
+        // 3. Past 50-question Exam History (most recent first)
+        await scrollTo(find.text('46/50'));
+        expect(find.text('46/50'), findsOneWidget);
+        expect(find.text('Réussi'), findsOneWidget);
+        expect(find.text('Fautes graves : 0 • Erreurs : 4'), findsOneWidget);
+
+        await scrollTo(find.text('38/50'));
+        expect(find.text('38/50'), findsOneWidget);
+        expect(find.text('Échoué'), findsOneWidget);
+        expect(find.text('Fautes graves : 2 • Erreurs : 2'), findsOneWidget);
+
+        // 4. Ruleset version badge (be-1975-2026) & Buy Me a Coffee callback
+        await scrollTo(find.textContaining('be-1975-2026'));
+        expect(find.textContaining('be-1975-2026'), findsOneWidget);
+
+        final coffeeButton = find.text('Offrir un café');
+        await scrollTo(coffeeButton);
+        await tester.tap(coffeeButton);
+        await tester.pumpAndSettle();
+        expect(supportUrlLaunched, 1);
+
+        // 5. Double-confirmed Reset Progress
+        final resetButton = find.text('Réinitialiser la progression');
+        await scrollTo(resetButton);
+
+        // Cancel on 1st dialog -> progress preserved
+        await tester.tap(resetButton);
+        await tester.pumpAndSettle();
+        expect(find.text('Réinitialiser vos statistiques ?'), findsOneWidget);
+        await tester.tap(find.text('Annuler'));
+        await tester.pumpAndSettle();
+        expect(appState.progress.xp, 820);
+
+        // Confirm 1st dialog, cancel on 2nd dialog -> progress STILL preserved
+        await tester.tap(resetButton);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continuer'));
+        await tester.pumpAndSettle();
+        expect(find.text('Confirmation définitive'), findsOneWidget);
+        await tester.tap(find.text('Annuler'));
+        await tester.pumpAndSettle();
+        expect(appState.progress.xp, 820);
+
+        // Confirm 1st dialog AND confirm 2nd dialog -> progress wiped!
+        await tester.tap(resetButton);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continuer'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Tout effacer'));
+        await tester.pumpAndSettle();
+
+        expect(appState.progress.xp, 0);
+        expect(appState.progress.examHistory, isEmpty);
+
+        await tester.drag(scrollable, const Offset(0, 400));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            'Passez votre premier examen blanc de 50 questions pour suivre vos scores ici.',
+          ),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      'CodeRouteApp renders loading screen before AppState.init finishes and AppShell supports custom tab builders and callbacks',
+      (tester) async {
+        SharedPreferences.setMockInitialValues(<String, Object>{});
+        final uninitializedState = AppState(
+          questionRepository: _FakeQuestionRepository(_buildSampleQuestions()),
+          progressRepository: ProgressRepository(),
+        );
+        expect(uninitializedState.isLoaded, isFalse);
+
+        await tester.pumpWidget(CodeRouteApp(appState: uninitializedState));
+        // First frame before async init completes shows loading view
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+        await tester.pumpAndSettle();
+        expect(uninitializedState.isLoaded, isTrue);
+        expect(find.byType(AppShell), findsOneWidget);
+
+        // Verify AppShell extension hooks for Tasks 7 & 8
+        var quickMixCount = 0;
+        var startExamCount = 0;
+        await tester.pumpWidget(
+          _wrapWithApp(
+            AppShell(
+              appState: uninitializedState,
+              onQuickMixTap: () => quickMixCount++,
+              onStartExamTap: () => startExamCount++,
+              flashcardsTabBuilder: (_) =>
+                  const Center(child: Text('Custom Flashcards Hook')),
+              examTabBuilder: (_) =>
+                  const Center(child: Text('Custom Exam Hook')),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Sprint Mix (10)'));
+        await tester.pump();
+        expect(quickMixCount, 1);
+
+        final startExamBtn = find.text('Lancer l’examen');
+        await tester.ensureVisible(startExamBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(startExamBtn);
+        await tester.pump();
+        expect(startExamCount, 1);
+
+        await tester.tap(find.text('Flashcards'));
+        await tester.pumpAndSettle();
+        expect(find.text('Custom Flashcards Hook'), findsOneWidget);
+
+        await tester.tap(find.text('Examen'));
+        await tester.pumpAndSettle();
+        expect(find.text('Custom Exam Hook'), findsOneWidget);
+      },
+    );
+  });
+}
