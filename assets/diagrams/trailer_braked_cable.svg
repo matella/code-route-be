@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Background -->
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <rect x="0" y="0" width="320" height="148" fill="#F1F5F9"/>
+
+  <!-- Asphalt road -->
+  <rect x="0" y="148" width="320" height="52" fill="#374151"/>
+  <line x1="0" y1="174" x2="320" y2="174" stroke="#F9FAFB" stroke-width="2.5" stroke-dasharray="18,14"/>
+  <line x1="0" y1="148" x2="320" y2="148" stroke="#9CA3AF" stroke-width="2"/>
+
+  <!-- Top speed pill (? km/h) -->
+  <rect x="114" y="14" width="92" height="24" rx="12" fill="#111827"/>
+  <text x="160" y="30" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#FACC15">? km/h</text>
+
+  <!-- Zoomed reproduction license plate callout card (top-right) -->
+  <line x1="258" y1="122" x2="262" y2="74" stroke="#D92B2B" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <g transform="translate(216,44)">
+    <rect x="0" y="0" width="88" height="28" rx="4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+    <!-- EU blue band on left -->
+    <rect x="1" y="1" width="14" height="26" rx="2.5" fill="#0055A4"/>
+    <circle cx="8" cy="10" r="3.6" fill="none" stroke="#FACC15" stroke-width="1" stroke-dasharray="1,1.3"/>
+    <!-- Neutral placeholder blocks (no numbers/text) -->
+    <rect x="21" y="11" width="12" height="6" rx="1.5" fill="#B91C1C" fill-opacity="0.75"/>
+    <rect x="37" y="13" width="6" height="2.4" rx="1" fill="#B91C1C"/>
+    <rect x="47" y="11" width="14" height="6" rx="1.5" fill="#B91C1C" fill-opacity="0.75"/>
+    <rect x="65" y="11" width="16" height="6" rx="1.5" fill="#B91C1C" fill-opacity="0.75"/>
+  </g>
+  <!-- Small ? badge on callout -->
+  <circle cx="298" cy="44" r="9" fill="#F59E0B" stroke="#111827" stroke-width="1.4"/>
+  <text x="298" y="48" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+
+  <!-- Trailer weight pill (? kg) -->
+  <rect x="174" y="64" width="46" height="20" rx="10" fill="#0055A4"/>
+  <text x="197" y="78" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">? kg</text>
+
+  <!-- Towing car (facing LEFT) -->
+  <g>
+    <path d="M 22 134 L 22 118 Q 24 110 34 108 L 56 105 L 70 88 Q 74 85 80 85 L 116 85 Q 122 85 125 91 L 132 107 L 132 134 Q 132 138 126 138 L 28 138 Q 22 138 22 134 Z" fill="#0055A4" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Windows -->
+    <path d="M 61 105 L 73 90 L 92 90 L 92 105 Z" fill="#E0F2FE" stroke="#111827" stroke-width="1.2"/>
+    <path d="M 96 90 L 116 90 L 122 105 L 96 105 Z" fill="#E0F2FE" stroke="#111827" stroke-width="1.2"/>
+    <!-- Headlight & tail light -->
+    <rect x="22" y="116" width="6" height="6" rx="1.5" fill="#FACC15" stroke="#111827" stroke-width="0.9"/>
+    <rect x="127" y="116" width="5" height="8" rx="1" fill="#D92B2B" stroke="#111827" stroke-width="0.9"/>
+    <!-- Wheels -->
+    <circle cx="46" cy="138" r="11" fill="#111827"/>
+    <circle cx="46" cy="138" r="5" fill="#CBD5E1"/>
+    <circle cx="108" cy="138" r="11" fill="#111827"/>
+    <circle cx="108" cy="138" r="5" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Hitch coupling bar -->
+  <path d="M 132 128 L 184 128" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="141" cy="128" r="3.4" fill="#9CA3AF" stroke="#111827" stroke-width="1.2"/>
+  <!-- Hitch highlight halo -->
+  <circle cx="158" cy="131" r="22" fill="#FACC15" fill-opacity="0.18" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <!-- Safety breakaway cable (prominent red looped cable underneath coupling) -->
+  <path d="M 136 132 C 142 146 168 147 179 131" fill="none" stroke="#D92B2B" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Carabiner / clip loop on car eye -->
+  <circle cx="136" cy="132" r="2.8" fill="#FFFFFF" stroke="#D92B2B" stroke-width="1.5"/>
+  <!-- Clip on trailer brake lever -->
+  <rect x="176" y="121" width="5" height="10" rx="1.5" fill="#D92B2B" stroke="#111827" stroke-width="1"/>
+  <!-- Small amber ? arrow pointing to breakaway cable -->
+  <line x1="158" y1="110" x2="158" y2="122" stroke="#D92B2B" stroke-width="1.4"/>
+  <circle cx="158" cy="100" r="9" fill="#111827"/>
+  <text x="158" y="104" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FACC15">?</text>
+
+  <!-- Trailer -->
+  <g>
+    <rect x="184" y="96" width="84" height="38" rx="3" fill="#CBD5E1" stroke="#111827" stroke-width="1.8"/>
+    <line x1="184" y1="115" x2="268" y2="115" stroke="#64748B" stroke-width="1.2"/>
+    <rect x="184" y="90" width="84" height="6" rx="2" fill="#4B5563" stroke="#111827" stroke-width="1.4"/>
+    <!-- Side amber reflectors -->
+    <rect x="192" y="124" width="6" height="4" rx="1" fill="#F59E0B" stroke="#111827" stroke-width="0.6"/>
+    <rect x="254" y="124" width="6" height="4" rx="1" fill="#F59E0B" stroke="#111827" stroke-width="0.6"/>
+    <!-- Rear red light & triangular reflector hint -->
+    <rect x="265" y="122" width="4" height="8" rx="1" fill="#D92B2B"/>
+    <!-- Small reproduction plate strip on trailer rear edge -->
+    <rect x="261" y="114" width="7" height="5" rx="0.8" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.1"/>
+    <!-- Wheel fender & wheel -->
+    <path d="M 210 134 A 15 15 0 0 1 240 134" fill="#374151" stroke="#111827" stroke-width="1.2"/>
+    <circle cx="225" cy="138" r="10.5" fill="#111827"/>
+    <circle cx="225" cy="138" r="4.8" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Leftward direction indicator on road -->
+  <line x1="194" y1="174" x2="136" y2="174" stroke="#FACC15" stroke-width="2.5"/>
+  <polygon points="126,174 138,168 138,180" fill="#FACC15"/>
+</svg>

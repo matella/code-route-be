@@ -1,4 +1,4 @@
-# CodeRoute BE — Store Listings & Release Checklist (`v1.0.0`)
+# CodeRoute BE — Store Listings & Release Checklist (`v1.0.1`)
 
 Ready-to-paste trilingual (**FR / NL / DE**) storefront metadata for **Google Play Store** and **Apple App Store**, plus compliance answers and step-by-step release checklists.
 
@@ -8,8 +8,9 @@ Ready-to-paste trilingual (**FR / NL / DE**) storefront metadata for **Google Pl
 
 | Field | Value |
 | --- | --- |
-| **App Name** | `CodeRoute BE` |
-| **Version** | `1.0.0+1` (`pubspec.yaml`) |
+| **App Name (Play Store, localized)** | FR: `Code de la route - Belgique` · NL: `Belgische Wegcode - Rijbewijs` · DE: `Führerschein B - Belgien` |
+| **App Brand / Short Name** | `CodeRoute BE` |
+| **Version** | `1.0.1+2` (`pubspec.yaml`) |
 | **Android Package Name** | `be.coderoute.quiz` |
 | **iOS Bundle Identifier** | `be.coderoute.codeRouteBe` |
 | **Category** | `Education` (Optional App Store secondary: `Reference`) |
@@ -25,26 +26,29 @@ Ready-to-paste trilingual (**FR / NL / DE**) storefront metadata for **Google Pl
 
 ## Français (`FR`)
 
-- **App Name:** `CodeRoute BE`
+- **Google Play App Name:** `Code de la route - Belgique`
 - **Google Play Short Description (`78 / 80` chars):**
-  `Code de la route belge (B) : 372 QCM, 3 régions, examen 50Q. 100 % hors-ligne.`
+  `Code de la route belge (B) : 436 QCM, 3 régions, examen 50Q. 100 % hors-ligne.`
 - **Apple App Store Subtitle (`27 / 30` chars):**
   `Code de la route belge 2026`
 - **Apple App Store Promotional Text (`154 / 170` chars):**
-  `Préparez votre permis théorique B belge hors-ligne : 372 questions, 3 régions, 58 panneaux vectoriels, flashcards arcade et examen blanc officiel de 50 Q.`
+  `Préparez votre permis théorique B belge hors-ligne : 436 questions, 3 régions, 68 panneaux vectoriels, flashcards arcade et examen blanc réaliste de 50 Q.`
 - **Apple App Store Keywords (`97 / 100` chars):**
   `code,route,belgique,permis,b,examen,théorique,panneaux,bruxelles,wallonie,flandre,flashcards,quiz`
 
 ### Full Description (`FR` — Google Play & App Store)
 
 ```text
+AVERTISSEMENT (APPLICATION INDÉPENDANTE)
+CodeRoute BE est une application pédagogique indépendante et ne représente aucune entité gouvernementale. Elle n'est affiliée ni au SPF Mobilité et Transports, ni à Bruxelles Mobilité, ni à la Vlaamse overheid, ni au SPW Mobilité, ni à GOCA Vlaanderen, ni à AUTOSÉCURITÉ, ni à aucun centre d'examen.
+
 Réussissez votre permis théorique B en Belgique avec CodeRoute BE — l'application de révision gratuite, sans publicité et 100 % hors-ligne, disponible instantanément en français, néerlandais et allemand (FR / NL / DE).
 
-Conçue spécifiquement pour le Code de la route belge, l'application couvre les 8 thèmes officiels ainsi que les particularités de chaque région.
+Conçue spécifiquement pour le Code de la route belge, l'application couvre les 8 thèmes du programme ainsi que les particularités de chaque région.
 
 CE QUE VOUS TROUVEREZ DANS CODEROUTE BE
 
-• 372 questions multi-variantes (anti-mémorisation)
+• 436 questions multi-variantes (anti-mémorisation)
 Plusieurs formulations pour chaque règle clé, réponses équilibrées et ordre des propositions mélangé à chaque session pour tester votre vraie compréhension.
 
 • Les 3 régions belges + Code fédéral
@@ -53,7 +57,7 @@ Badges régionaux clairs et règles de vitesse par défaut :
   - Flandre : 50 km/h en agglomération / 70 km/h hors agglomération
   - Wallonie : 50 km/h en agglomération / 90 km/h hors agglomération
 
-• 58 panneaux vectoriels & 28 schémas de circulation
+• 68 panneaux vectoriels & 84 schémas de circulation
 Signaux belges nets (séries A à F et panonceaux) et situations d'intersections / priorités détaillées, accessibles aussi dans un Guide visuel dédié.
 
 • Flashcards Arcade, Favoris & Répétition Espacée
@@ -63,10 +67,10 @@ Signaux belges nets (séries A à F et panonceaux) et situations d'intersections
   - Algorithme de répétition espacée pour ancrer les règles difficiles
   - Séries (combos x1,5 / x2 / x3 XP) et progression en 6 grades
 
-• Examen blanc officiel de 50 questions
+• Examen blanc réaliste de 50 questions
   - Tirage équilibré sur les 8 thèmes, les 3 régions et les fautes graves
-  - Chronomètre authentique de 15 secondes par question
-  - Notation officielle belge : départ à 50/50, -1 pt par erreur ordinaire, -5 pts par faute grave, 41/50 requis pour réussir
+  - Chronomètre réaliste de 15 secondes par question
+  - Barème de l'examen belge : départ à 50/50, -1 pt par erreur ordinaire, -5 pts par faute grave, 41/50 requis pour réussir
   - Correction détaillée filtrable (erreurs, fautes graves, tout) avec article légal (ruleRef)
 
 • Lecture audio (TTS) intégrée
@@ -78,18 +82,22 @@ Changez de langue à tout moment sans perdre votre progression.
 • 100 % hors-ligne & respectueux de la vie privée
 Aucun compte, aucune publicité, aucun traceur, aucune donnée collectée. Toute votre progression reste stockée localement sur votre appareil.
 
-Avertissement : CodeRoute BE est un outil pédagogique indépendant et n'est affilié ni à GOCA Vlaanderen, ni à AUTOSÉCURITÉ, ni au SPW Mobilité, ni à Bruxelles Mobilité, ni au SPF Mobilité. Les textes officiels publiés au Moniteur belge font toujours foi.
+SOURCES GOUVERNEMENTALES OFFICIELLES
+Les textes publiés par les autorités belges compétentes font toujours foi :
+• Moniteur belge / Justel (AR 01/12/1975) : https://www.ejustice.just.fgov.be/eli/arrete/1975/12/01/1975120109/justel
+• SPF Mobilité et Transports : https://mobilit.belgium.be/
+• Bruxelles Mobilité : https://mobilite-mobiliteit.brussels/
+• Vlaamse overheid (Rijbewijs B) : https://www.vlaanderen.be/rijbewijs-b
+• SPW Mobilité (Wallonie) : https://mobilite.wallonie.be/
 ```
 
-### What's New (`v1.0.0` — `FR`)
+### What's New (`v1.0.1` — `FR`)
 
 ```text
-Première version publique de CodeRoute BE !
-• 372 questions multi-variantes conformes au Code de la route belge (be-1975-2026)
+Mise à jour v1.0.1 de CodeRoute BE !
+• Banque enrichie : 436 questions multi-variantes, 68 panneaux vectoriels et 84 schémas de circulation
+• Ajout des liens directs vers les 5 sources gouvernementales officielles belges et mention explicite d'indépendance dans l'application
 • Couverture des 3 régions : Bruxelles (30/70), Flandre (50/70), Wallonie (50/90)
-• 58 panneaux vectoriels, 28 schémas de circulation et Guide visuel
-• Mode Flashcards Arcade, Favoris, Répétition Espacée et Examen blanc 50Q (15 s)
-• Lecture vocale (TTS) et bascule instantanée FR / NL / DE
 • 100 % hors-ligne, sans compte, sans pub et zéro donnée collectée
 ```
 
@@ -97,26 +105,29 @@ Première version publique de CodeRoute BE !
 
 ## Nederlands (`NL`)
 
-- **App Name:** `CodeRoute BE`
+- **Google Play App Name:** `Belgische Wegcode - Rijbewijs`
 - **Google Play Short Description (`72 / 80` chars):**
-  `Belgische wegcode (B): 372 vragen, 3 gewesten, 50V-examen. 100% offline.`
+  `Belgische wegcode (B): 436 vragen, 3 gewesten, 50V-examen. 100% offline.`
 - **Apple App Store Subtitle (`29 / 30` chars):**
   `Belgische wegcode — Rijbewijs`
-- **Apple App Store Promotional Text (`153 / 170` chars):**
-  `Bereid uw Belgisch theoretisch rijbewijs B offline voor: 372 vragen, 3 gewesten, 58 verkeersborden, arcade-flashcards en officieel 50-vragen proefexamen.`
+- **Apple App Store Promotional Text (`155 / 170` chars):**
+  `Bereid uw Belgisch theoretisch rijbewijs B offline voor: 436 vragen, 3 gewesten, 68 verkeersborden, arcade-flashcards en realistisch 50-vragen proefexamen.`
 - **Apple App Store Keywords (`94 / 100` chars):**
   `wegcode,belgië,rijbewijs,b,examen,theorie,verkeersborden,brussel,vlaanderen,wallonië,quiz,goca`
 
 ### Full Description (`NL` — Google Play & App Store)
 
 ```text
+DISCLAIMER (ONAFHANKELIJKE APP)
+CodeRoute BE is een onafhankelijke educatieve app en vertegenwoordigt geen enkele overheidsinstantie. De app is niet verbonden aan FOD Mobiliteit en Vervoer, Brussel Mobiliteit, de Vlaamse overheid, SPW Mobilité, GOCA Vlaanderen, AUTOSÉCURITÉ of enig examencentrum.
+
 Slaag voor uw theoretisch rijbewijs B in België met CodeRoute BE — de gratis, reclamevrije en 100% offline oefenapp, direct beschikbaar in het Nederlands, Frans en Duits (NL / FR / DE).
 
-Speciaal ontwikkeld voor de Belgische wegcode, met volledige dekking van de 8 officiële thema's en alle gewestelijke snelheidsregels.
+Speciaal ontwikkeld voor de Belgische wegcode, met volledige dekking van de 8 thema's van het leerplan en alle gewestelijke snelheidsregels.
 
 WAT U VINDT IN CODEROUTE BE
 
-• 372 meerkeuzevragen met varianten (tegen uit het hoofd leren)
+• 436 meerkeuzevragen met varianten (tegen uit het hoofd leren)
 Meerdere formuleringen voor belangrijke regels, evenwichtige antwoorden en geschudde antwoordopties bij elke sessie.
 
 • Alle 3 Belgische gewesten + federale wegcode
@@ -125,7 +136,7 @@ Duidelijke gewestbadges en standaardsnelheden:
   - Vlaanderen: 50 km/u binnen / 70 km/u buiten bebouwde kom
   - Wallonië: 50 km/u binnen / 90 km/u buiten bebouwde kom
 
-• 58 vectoriële verkeersborden & 28 verkeersschema's
+• 68 vectoriële verkeersborden & 84 verkeersschema's
 Haarscherpe Belgische borden (series A–F en onderborden) en kruispunt-/voorrangssituaties, ook gebundeld in de overzichtelijke Visuele Gids.
 
 • Arcade-flashcards, Bladwijzers & Gespreide Herhaling
@@ -135,10 +146,10 @@ Haarscherpe Belgische borden (series A–F en onderborden) en kruispunt-/voorran
   - Gespreide herhaling (Spaced Repetition) om moeilijke regels blijvend te onthouden
   - Comboreeksen (x1,5 / x2 / x3 XP) en 6 Belgische rangen
 
-• Officieel proefexamen van 50 vragen
+• Realistisch proefexamen van 50 vragen
   - Evenwichtige selectie uit alle 8 thema's, 3 gewesten en zware overtredingen
   - Timer van 15 seconden per vraag
-  - Authentieke Belgische puntentelling: start op 50/50, -1 pt per gewone fout, -5 pt per zware overtreding, 41/50 om te slagen
+  - Puntentelling volgens het Belgisch examenbarema: start op 50/50, -1 pt per gewone fout, -5 pt per zware overtreding, 41/50 om te slagen
   - Uitgebreide nabespreking met filter (fouten, zware overtredingen, alle) en wettekstverwijzing (ruleRef)
 
 • Ingebouwde voorleesfunctie (TTS)
@@ -150,18 +161,22 @@ Schakel op elk moment tussen de drie landstalen zonder uw voortgang te verliezen
 • 100% offline & privacyvriendelijk
 Geen account, geen advertenties, geen trackers, geen gegevensverzameling. Alle voortgang blijft lokaal op uw eigen toestel bewaard.
 
-Disclaimer: CodeRoute BE is een onafhankelijk educatief hulpmiddel en is niet gelieerd aan GOCA Vlaanderen, AUTOSÉCURITÉ, SPW Mobilité, Brussel Mobiliteit of FOD Mobiliteit. De officiële teksten in het Belgisch Staatsblad zijn steeds leidend.
+OFFICIËLE OVERHEIDSBRONNEN
+De teksten gepubliceerd door de bevoegde Belgische overheden zijn steeds leidend:
+• Belgisch Staatsblad / Justel (KB 01/12/1975): https://www.ejustice.just.fgov.be/eli/arrete/1975/12/01/1975120109/justel
+• FOD Mobiliteit en Vervoer: https://mobilit.belgium.be/
+• Brussel Mobiliteit: https://mobilite-mobiliteit.brussels/
+• Vlaamse overheid (Rijbewijs B): https://www.vlaanderen.be/rijbewijs-b
+• SPW Mobilité (Wallonië): https://mobilite.wallonie.be/
 ```
 
-### What's New (`v1.0.0` — `NL`)
+### What's New (`v1.0.1` — `NL`)
 
 ```text
-Eerste officiële release van CodeRoute BE!
-• 372 vragen met varianten volgens de Belgische wegcode (be-1975-2026)
+Update v1.0.1 van CodeRoute BE!
+• Uitgebreide vragenbank: 436 vragen met varianten, 68 vectoriële verkeersborden en 84 verkeersschema's
+• Directe links naar de 5 officiële Belgische overheidsbronnen en duidelijke onafhankelijkheidsverklaring in de app
 • Alle 3 gewesten: Brussel (30/70), Vlaanderen (50/70), Wallonië (50/90)
-• 58 vectoriële verkeersborden, 28 verkeersschema's en Visuele Gids
-• Arcade-flashcards, Bladwijzers, Gespreide Herhaling en 50-vragen examen (15 s)
-• Voorleesfunctie (TTS) en directe taalschakelaar NL / FR / DE
 • 100% offline, geen account, geen reclame en geen gegevens verzameld
 ```
 
@@ -169,26 +184,29 @@ Eerste officiële release van CodeRoute BE!
 
 ## Deutsch (`DE`)
 
-- **App Name:** `CodeRoute BE`
+- **Google Play App Name:** `Führerschein B - Belgien`
 - **Google Play Short Description (`78 / 80` chars):**
-  `Belgische Verkehrsregeln (B): 372 Fragen, 3 Regionen, 50F-Test. 100 % offline.`
+  `Belgische Verkehrsregeln (B): 436 Fragen, 3 Regionen, 50F-Test. 100 % offline.`
 - **Apple App Store Subtitle (`24 / 30` chars):**
   `Führerschein B · Belgien`
 - **Apple App Store Promotional Text (`153 / 170` chars):**
-  `Belgische Theorieprüfung B offline üben: 372 Fragen, 3 Regionen, 58 Verkehrszeichen, Arcade-Karteikarten, Vorlesefunktion und echte 50-Fragen-Simulation.`
+  `Belgische Theorieprüfung B offline üben: 436 Fragen, 3 Regionen, 68 Verkehrszeichen, Arcade-Karteikarten, Vorlesefunktion und echte 50-Fragen-Simulation.`
 - **Apple App Store Keywords (`92 / 100` chars):**
   `führerschein,b,belgien,theorie,prüfung,verkehrszeichen,stvo,lernen,quiz,offline,karteikarten`
 
 ### Full Description (`DE` — Google Play & App Store)
 
 ```text
+HINWEIS (UNABHÄNGIGE APP)
+CodeRoute BE ist eine unabhängige Lern-App und vertritt keine staatliche Stelle oder Behörde. Die App steht in keiner Verbindung zum FÖD Mobilität und Transportwesen, zu Brüssel Mobilität, zur Flämischen Regierung, zu SPW Mobilité, zu GOCA Vlaanderen, zu AUTOSÉCURITÉ oder zu einem Prüfungszentrum.
+
 Bestehen Sie Ihre theoretische Führerscheinprüfung der Klasse B in Belgien mit CodeRoute BE — der kostenlosen, werbefreien und 100 % offline nutzbaren Lern-App in Deutsch, Französisch und Niederländisch (DE / FR / NL).
 
-Speziell für die belgischen Verkehrsregeln entwickelt, deckt die App alle 8 offiziellen Themenbereiche sowie die regionalen Besonderheiten ab.
+Speziell für die belgischen Verkehrsregeln entwickelt, deckt die App alle 8 Themenbereiche des Lehrplans sowie die regionalen Besonderheiten ab.
 
 DAS BIETET CODEROUTE BE
 
-• 372 Multi-Varianten-Fragen (gegen Auswendiglernen)
+• 436 Multi-Varianten-Fragen (gegen Auswendiglernen)
 Mehrere Formulierungen pro Kernregel, ausgewogene Antwortverteilung und zufällige Reihenfolge der Antwortoptionen in jeder Sitzung.
 
 • Alle 3 belgischen Regionen + föderale Regeln
@@ -197,7 +215,7 @@ Klare Regionsabzeichen und Standard-Höchstgeschwindigkeiten:
   - Flandern: 50 km/h innerorts / 70 km/h außerorts
   - Wallonie: 50 km/h innerorts / 90 km/h außerorts
 
-• 58 Vektor-Verkehrszeichen & 28 Verkehrsskizzen
+• 68 Vektor-Verkehrszeichen & 84 Verkehrsskizzen
 Gestochen scharfe belgische Verkehrszeichen (Reihen A–F & Zusatztafeln) sowie Kreuzungs- und Vorfahrtsszenarien — auch übersichtlich im Visuellen Guide.
 
 • Arcade-Karteikarten, Lesezeichen & Spaced Repetition
@@ -207,10 +225,10 @@ Gestochen scharfe belgische Verkehrszeichen (Reihen A–F & Zusatztafeln) sowie 
   - Intelligente Wiederholungsintervalle (Spaced Repetition)
   - Serien-Boni (x1,5 / x2 / x3 XP) und 6 belgische Ränge
 
-• Offizielle 50-Fragen-Prüfungssimulation
+• Realistische 50-Fragen-Prüfungssimulation
   - Ausgewogener Generator über alle 8 Themen, 3 Regionen und schweren Verstöße
   - 15-Sekunden-Timer pro Frage
-  - Belgische Originalwertung: Start bei 50/50, -1 Punkt pro einfachem Fehler, -5 Punkte pro schwerem Verstoß, 41/50 zum Bestehen erforderlich
+  - Wertung nach dem belgischen Prüfungsschema: Start bei 50/50, -1 Punkt pro einfachem Fehler, -5 Punkte pro schwerem Verstoß, 41/50 zum Bestehen erforderlich
   - Filterbare Auswertung (Fehler, schwere Verstöße, alle) mit Rechtsverweis (ruleRef)
 
 • Vorlesefunktion (TTS) integriert
@@ -222,18 +240,22 @@ Wechseln Sie jederzeit die Sprache, ohne Ihren Lernfortschritt zu verlieren.
 • 100 % offline & datenschutzfreundlich
 Kein Konto, keine Werbung, keine Tracker, keine Datenerhebung. Alle Fortschritte bleiben ausschließlich lokal auf Ihrem Gerät gespeichert.
 
-Hinweis: CodeRoute BE ist ein unabhängiges Lernangebot und steht in keiner Verbindung zu GOCA Vlaanderen, AUTOSÉCURITÉ, SPW Mobilité, Brüssel Mobilität oder dem FÖD Mobilität. Maßgeblich sind stets die offiziellen Gesetzestexte im Belgischen Staatsblatt.
+OFFIZIELLE BEHÖRDLICHE QUELLEN
+Maßgeblich sind stets die von den zuständigen belgischen Behörden veröffentlichten Texte:
+• Belgisches Staatsblatt / Justel (KE 01.12.1975): https://www.ejustice.just.fgov.be/eli/arrete/1975/12/01/1975120109/justel
+• FÖD Mobilität und Transportwesen: https://mobilit.belgium.be/
+• Brüssel Mobilität: https://mobilite-mobiliteit.brussels/
+• Flämische Regierung (Führerschein B): https://www.vlaanderen.be/rijbewijs-b
+• SPW Mobilité (Wallonien): https://mobilite.wallonie.be/
 ```
 
-### What's New (`v1.0.0` — `DE`)
+### What's New (`v1.0.1` — `DE`)
 
 ```text
-Erste offizielle Version von CodeRoute BE!
-• 372 Multi-Varianten-Fragen nach belgischem Verkehrsrecht (be-1975-2026)
+Update v1.0.1 von CodeRoute BE!
+• Erweiterter Fragenkatalog: 436 Multi-Varianten-Fragen, 68 Vektor-Verkehrszeichen und 84 Verkehrsskizzen
+• Direkte Links zu den 5 offiziellen belgischen Behördenquellen sowie klarer Unabhängigkeitshinweis in der App
 • Alle 3 Regionen: Brüssel (30/70), Flandern (50/70), Wallonie (50/90)
-• 58 Vektor-Verkehrszeichen, 28 Verkehrsskizzen und Visueller Guide
-• Arcade-Karteikarten, Lesezeichen, Spaced Repetition & 50-Fragen-Prüfung (15 s)
-• Vorlesefunktion (TTS) und sofortiger Sprachwechsel DE / FR / NL
 • 100 % offline, kein Konto, keine Werbung und keine Datenerhebung
 ```
 
@@ -268,7 +290,7 @@ Erste offizielle Version von CodeRoute BE!
 ### 1. Google Play Store Release Checklist
 
 - [ ] Confirm `web/privacy/index.html` is live at `https://matella.github.io/code-route-be/privacy/` (deployed automatically via `.github/workflows/deploy-pages.yml`).
-- [ ] Verify `pubspec.yaml` version (`version: 1.0.0+1`) — increment `+BUILD` for every new upload.
+- [ ] Verify `pubspec.yaml` version (`version: 1.0.1+2`) — increment `+BUILD` for every new upload.
 - [ ] Generate upload keystore once (`android/app/upload-keystore.jks`) and keep an offline backup.
 - [ ] Configure GitHub Actions secrets under **Settings → Secrets and variables → Actions**:
   - `ANDROID_KEYSTORE_BASE64`
@@ -293,7 +315,7 @@ Erste offizielle Version von CodeRoute BE!
   - Feature graphic (`1024×500` PNG)
   - Phone screenshots (min. 2, recommended 4–6 per language: Home, Flashcards, Exam 50Q, Visual Guide, Progress)
 - [ ] Paste trilingual (`FR`, `NL`, `DE`) titles, short descriptions, and full descriptions from above.
-- [ ] Tag release (`git tag v1.0.0 && git push origin v1.0.0`) to trigger `.github/workflows/release-android.yml` → Internal track draft → test on device → promote to Closed/Production.
+- [ ] Tag release (`git tag v1.0.1 && git push origin v1.0.1`) to trigger `.github/workflows/release-android.yml` → Internal track draft → test on device → promote to Closed/Production.
 
 ### 2. Apple App Store & TestFlight Release Checklist
 
@@ -310,7 +332,7 @@ Erste offizielle Version von CodeRoute BE!
   - `APP_STORE_CONNECT_ISSUER_ID` (UUID from App Store Connect)
   - `APP_STORE_CONNECT_API_KEY_BASE64` (base64 of `AuthKey_<KEY_ID>.p8`)
 - [ ] Run a dry-run unsigned iOS build check via **Actions → Release iOS (Build & TestFlight) → Run workflow** with `upload_testflight: false` (runs `flutter build ios --release --no-codesign --dart-define=STORE_RELEASE=true`).
-- [ ] Run a signed TestFlight upload by pushing a tag (`git tag v1.0.0 && git push origin v1.0.0`) or running `workflow_dispatch` with `upload_testflight: true`.
+- [ ] Run a signed TestFlight upload by pushing a tag (`git tag v1.0.1 && git push origin v1.0.1`) or running `workflow_dispatch` with `upload_testflight: true`.
 - [ ] Complete App Store Connect declarations:
   - App Privacy: **Data Not Collected**
   - Age Rating: **4+**

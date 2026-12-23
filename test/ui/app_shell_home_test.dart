@@ -1089,7 +1089,7 @@ void main() {
     );
 
     testWidgets(
-      'GuideScreen (5th tab) searches/filters 58 signs, switches sub-tabs cleanly, and store gate hides Buy Me a Coffee',
+      'GuideScreen (5th tab) searches/filters 68 signs, switches sub-tabs cleanly, and store gate hides Buy Me a Coffee',
       (tester) async {
         addTearDown(() {
           tester.view.resetPhysicalSize();
@@ -1134,8 +1134,9 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.text('Memo'), findsOneWidget);
 
-        // Verify STORE_RELEASE gate hides Buy Me a Coffee & keeps Privacy Policy visible
+        // Verify STORE_RELEASE gate hides Buy Me a Coffee & keeps Official Sources + Privacy Policy visible
         var privacyLaunched = 0;
+        final launchedSources = <Uri>[];
         await tester.pumpWidget(
           _wrapWithApp(
             Scaffold(
@@ -1143,6 +1144,7 @@ void main() {
                 appState: appState,
                 showExternalSupport: false,
                 onLaunchPrivacyUrl: () => privacyLaunched++,
+                onLaunchSourceUrl: launchedSources.add,
               ),
             ),
           ),
@@ -1150,6 +1152,23 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Offrir un café'), findsNothing);
         expect(find.text('Koop een koffie'), findsNothing);
+        final justelLink = find.text('www.ejustice.just.fgov.be');
+        await tester.scrollUntilVisible(
+          justelLink,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('mobilit.belgium.be'), findsOneWidget);
+        expect(find.text('mobilite-mobiliteit.brussels'), findsOneWidget);
+        expect(find.text('www.vlaanderen.be'), findsOneWidget);
+        expect(find.text('mobilite.wallonie.be'), findsOneWidget);
+        await tester.tap(justelLink);
+        expect(launchedSources, hasLength(1));
+        expect(
+          launchedSources.single.toString(),
+          AppStrings.officialSourceJustelUrl,
+        );
         final privacyBtn = find.text('Datenschutzerklärung');
         await tester.scrollUntilVisible(
           privacyBtn,

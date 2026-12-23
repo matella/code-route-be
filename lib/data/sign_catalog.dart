@@ -137,7 +137,7 @@ class InfractionGuideEntry {
 class SignCatalog {
   const SignCatalog._();
 
-  /// Complete catalog of all 58 SVG signs bundled under `assets/signs/`.
+  /// Complete catalog of all 68 SVG signs bundled under `assets/signs/`.
   static const List<SignCatalogEntry> entries = <SignCatalogEntry>[
     // ── Danger signs (A) — 10 ──────────────────────────────────────────────
     SignCatalogEntry(
@@ -416,7 +416,7 @@ class SignCatalog {
       ruleRef: 'Art. 67.3 — B21',
     ),
 
-    // ── Prohibition signs (C) — 14 ─────────────────────────────────────────
+    // ── Prohibition signs (C) — 20 ─────────────────────────────────────────
     SignCatalogEntry(
       code: 'C1',
       category: SignCategory.prohibition,
@@ -480,6 +480,81 @@ class SignCatalog {
       ruleRef: 'Art. 68.3 — C11',
     ),
     SignCatalogEntry(
+      code: 'C21',
+      category: SignCategory.prohibition,
+      title: LocalizedText(
+        fr: 'Accès interdit aux véhicules dépassant la masse en charge indiquée (3,5 t)',
+        nl: 'Verboden toegang voor voertuigen waarvan de massa in beladen toestand hoger is dan 3,5 t',
+        de: 'Verbot für Fahrzeuge mit einer tatsächlichen Gesamtmasse über 3,5 t',
+      ),
+      rule: LocalizedText(
+        fr: 'S’applique à la masse en charge réelle (poids effectif au moment du passage) et NON à la MMA inscrite sur les papiers.',
+        nl: 'Geldt voor de werkelijke massa in beladen toestand (effectief gewicht op dat moment) en NIET voor de MTM.',
+        de: 'Gilt für die tatsächliche Masse im beladenen Zustand (aktuelles Gewicht) und NICHT für die höchstzulässige Gesamtmasse (zGG).',
+      ),
+      ruleRef: 'Art. 68.3 — C21',
+    ),
+    SignCatalogEntry(
+      code: 'C23',
+      category: SignCategory.prohibition,
+      title: LocalizedText(
+        fr: 'Accès interdit aux véhicules affectés au transport de choses',
+        nl: 'Verboden toegang voor voertuigen bestemd voor goederenvervoer',
+        de: 'Verbot für Fahrzeuge zur Güterbeförderung',
+      ),
+      rule: LocalizedText(
+        fr: 'Interdit les camions et camionnettes de transport de marchandises. Complété par un panneau de tonnage, il vise la MMA (contrairement à C21).',
+        nl: 'Verbiedt voertuigen bestemd voor het vervoer van zaken. Met een onderbord van tonnage geldt de MTM (in tegenstelling tot C21).',
+        de: 'Verbietet Fahrzeuge zur Güterbeförderung. Mit einer Gewichtszusatztafel gilt die höchstzulässige Gesamtmasse (im Gegensatz zu C21).',
+      ),
+      ruleRef: 'Art. 68.3 — C23',
+    ),
+    SignCatalogEntry(
+      code: 'C25',
+      category: SignCategory.prohibition,
+      title: LocalizedText(
+        fr: 'Accès interdit aux véhicules d’une largeur supérieure à 2,0 m',
+        nl: 'Verboden toegang voor voertuigen breder dan 2,0 m',
+        de: 'Verbot für Fahrzeuge mit einer Breite über 2,0 m',
+      ),
+      rule: LocalizedText(
+        fr: 'Largeur maximale autorisée chargement compris (y compris les éléments saillants / rétroviseurs).',
+        nl: 'Maximale toegelaten breedte, lading inbegrepen (inclusief uitstekende delen / spiegels).',
+        de: 'Maximal zulässige Breite einschließlich Ladung (sowie überstehender Teile / Außenspiegel).',
+      ),
+      ruleRef: 'Art. 68.3 — C25',
+    ),
+    SignCatalogEntry(
+      code: 'C27',
+      category: SignCategory.prohibition,
+      title: LocalizedText(
+        fr: 'Accès interdit aux véhicules d’une hauteur supérieure à 3,5 m',
+        nl: 'Verboden toegang voor voertuigen hoger dan 3,5 m',
+        de: 'Verbot für Fahrzeuge mit einer Höhe über 3,5 m',
+      ),
+      rule: LocalizedText(
+        fr: 'Hauteur totale maximale chargement compris (coffre de toit, vélos sur le toit, cargaison).',
+        nl: 'Maximale totale hoogte, lading inbegrepen (dakkoffer, fietsen op het dak, vracht).',
+        de: 'Maximale Gesamthöhe einschließlich Ladung (Dachbox, Fahrräder auf dem Dach, Fracht).',
+      ),
+      ruleRef: 'Art. 68.3 — C27',
+    ),
+    SignCatalogEntry(
+      code: 'C29',
+      category: SignCategory.prohibition,
+      title: LocalizedText(
+        fr: 'Accès interdit aux véhicules ou trains de véhicules de plus de 10 m de long',
+        nl: 'Verboden toegang voor voertuigen of slepen langer dan 10 m',
+        de: 'Verbot für Fahrzeuge oder Fahrzeugzüge über 10 m Länge',
+      ),
+      rule: LocalizedText(
+        fr: 'Longueur totale maximale chargement compris, remorque ou caravane incluse.',
+        nl: 'Maximale totale lengte, lading inbegrepen, inclusief aanhangwagen of caravan.',
+        de: 'Maximale Gesamtlänge einschließlich Ladung, Anhänger oder Wohnwagen.',
+      ),
+      ruleRef: 'Art. 68.3 — C29',
+    ),
+    SignCatalogEntry(
       code: 'C31a',
       category: SignCategory.prohibition,
       title: LocalizedText(
@@ -539,6 +614,21 @@ class SignCatalog {
       ),
       ruleRef: 'Art. 68.3 — C35 & AR 30/09/2005 (3e degré)',
       isMajorRisk: true,
+    ),
+    SignCatalogEntry(
+      code: 'C39',
+      category: SignCategory.prohibition,
+      title: LocalizedText(
+        fr: 'Interdiction de dépasser pour les véhicules de transport de choses (> 3,5 t MMA)',
+        nl: 'Inhaalverbod voor voertuigen bestemd voor goederenvervoer (> 3,5 t MTM)',
+        de: 'Überholverbot für Güterkraftfahrzeuge (> 3,5 t zGG)',
+      ),
+      rule: LocalizedText(
+        fr: 'Interdit uniquement aux véhicules ou trains de transport de choses dont la MMA dépasse 3,5 t. Une voiture particulière (cat. B) peut donc dépasser.',
+        nl: 'Geldt enkel voor goederenvervoer waarvan de MTM hoger is dan 3,5 t. Een personenwagen (cat. B) mag dus wel inhalen.',
+        de: 'Gilt nur für Fahrzeuge/Züge zur Güterbeförderung mit über 3,5 t zGG. Ein Pkw (Kl. B) darf daher überholen.',
+      ),
+      ruleRef: 'Art. 68.3 — C39',
     ),
     SignCatalogEntry(
       code: 'C43_30',
@@ -631,7 +721,7 @@ class SignCatalog {
       ruleRef: 'Art. 68.3 — C46',
     ),
 
-    // ── Mandatory signs (D) — 4 ────────────────────────────────────────────
+    // ── Mandatory signs (D) — 5 ────────────────────────────────────────────
     SignCatalogEntry(
       code: 'D1',
       category: SignCategory.mandatory,
@@ -691,6 +781,21 @@ class SignCatalog {
         de: 'Die senkrechte Linie trennt den Radweg (links) vom Fußweg (rechts).',
       ),
       ruleRef: 'Art. 69.3 — D9',
+    ),
+    SignCatalogEntry(
+      code: 'D10',
+      category: SignCategory.mandatory,
+      title: LocalizedText(
+        fr: 'Partie de la voie publique réservée aux piétons et aux cyclistes (sans séparation)',
+        nl: 'Deel van de openbare weg voorbehouden aan voetgangers en fietsers (zonder scheiding)',
+        de: 'Gemeinsamer Geh- und Radweg (ohne Trennlinie)',
+      ),
+      rule: LocalizedText(
+        fr: 'Sans ligne de séparation : espace obligatoire partagé entre piétons et cyclistes (contrairement au D9 où les deux parties sont juxtaposées).',
+        nl: 'Zonder scheidingslijn: verplichte gedeelde weg voor voetgangers en fietsers (in tegenstelling tot D9 met gescheiden delen).',
+        de: 'Ohne Trennlinie: verpflichtender gemeinsamer Weg für Fußgänger und Radfahrer (im Gegensatz zum getrennten D9).',
+      ),
+      ruleRef: 'Art. 69.3 — D10',
     ),
 
     // ── Parking & stopping signs (E) — 6 ───────────────────────────────────
@@ -785,7 +890,7 @@ class SignCatalog {
       ruleRef: 'Art. 27.1 & 70.2.1 — E9a + disque',
     ),
 
-    // ── Indication signs (F) — 12 ──────────────────────────────────────────
+    // ── Indication signs (F) — 14 ──────────────────────────────────────────
     SignCatalogEntry(
       code: 'F1a',
       category: SignCategory.indication,
@@ -922,6 +1027,21 @@ class SignCatalog {
       ruleRef: 'Art. 71.2 — F19',
     ),
     SignCatalogEntry(
+      code: 'F45',
+      category: SignCategory.indication,
+      title: LocalizedText(
+        fr: 'Voie sans issue (cul-de-sac)',
+        nl: 'Doodlopende weg',
+        de: 'Sackgasse',
+      ),
+      rule: LocalizedText(
+        fr: 'La rue se termine en impasse pour les véhicules. Si un passage subsiste pour piétons et cyclistes, on utilise le signal F45b.',
+        nl: 'De straat loopt dood voor voertuigen. Als er een doorgang is voor voetgangers en fietsers, wordt bord F45b gebruikt.',
+        de: 'Die Straße endet für Fahrzeuge als Sackgasse. Bei einem Durchgang für Fußgänger und Radfahrer wird Schild F45b verwendet.',
+      ),
+      ruleRef: 'Art. 71.2 — F45',
+    ),
+    SignCatalogEntry(
       code: 'F49',
       category: SignCategory.indication,
       title: LocalizedText(
@@ -936,6 +1056,21 @@ class SignCatalog {
       ),
       ruleRef: 'Art. 40.4.2, 17.2.5° & AR 30/09/2005 (3e degré)',
       isMajorRisk: true,
+    ),
+    SignCatalogEntry(
+      code: 'F99a',
+      category: SignCategory.indication,
+      title: LocalizedText(
+        fr: 'Chemin réservé aux piétons, cyclistes, cavaliers et véhicules agricoles',
+        nl: 'Weg voorbehouden aan voetgangers, fietsers, ruiters en landbouwvoertuigen',
+        de: 'Sonderweg für Fußgänger, Radfahrer, Reiter und landwirtschaftliche Fahrzeuge',
+      ),
+      rule: LocalizedText(
+        fr: 'Accès interdit aux voitures particulières. Réservé aux piétons, cyclistes, cavaliers, speed pedelecs et véhicules agricoles (30 km/h max).',
+        nl: 'Verboden voor personenwagens. Voorbehouden aan voetgangers, fietsers, ruiters, speed pedelecs en landbouwvoertuigen (max 30 km/u).',
+        de: 'Für Pkw gesperrt. Vorbehalten für Fußgänger, Radfahrer, Reiter, Speed-Pedelecs und landwirtschaftliche Fahrzeuge (max. 30 km/h).',
+      ),
+      ruleRef: 'Art. 22quinquies & 71.2 — F99a',
     ),
     SignCatalogEntry(
       code: 'F111',
@@ -968,7 +1103,23 @@ class SignCatalog {
       ruleRef: 'Art. 22decies & 71.2 — F117',
     ),
 
-    // ── Sub-panels (G, M, Xa) — 4 ──────────────────────────────────────────
+    // ── Sub-panels (B22, G, M, Xa) — 5 ─────────────────────────────────────
+    SignCatalogEntry(
+      code: 'B22',
+      category: SignCategory.subPanel,
+      title: LocalizedText(
+        fr: 'Tourner à droite autorisé pour les cyclistes au feu rouge/orange',
+        nl: 'Rechtsaf vrij voor fietsers bij rood of oranje licht',
+        de: 'Rechtsabbiegen für Radfahrer bei Rot oder Gelb erlaubt',
+      ),
+      rule: LocalizedText(
+        fr: 'Autorise uniquement les cyclistes à franchir le feu rouge/orange pour tourner à droite, en cédant le passage à tous les autres usagers. Une voiture qui brûle le feu commet une infraction du 3e degré (−5 pts).',
+        nl: 'Laat enkel fietsers toe het rode/oranje licht voorbij te rijden om rechts af te slaan, mits voorrang te verlenen aan alle andere weggebruikers. Een auto door rood is 3e graad (−5 ptn).',
+        de: 'Erlaubt nur Radfahrern, bei Rot/Gelb rechts abzubiegen, sofern sie allen anderen Vorrang gewähren. Ein Pkw bei Rot ist ein Verstoß 3. Grades (−5 Pkt.).',
+      ),
+      ruleRef: 'Art. 67.3 — B22 & AR 30/09/2005 (3e degré)',
+      isMajorRisk: true,
+    ),
     SignCatalogEntry(
       code: 'G_rain',
       category: SignCategory.subPanel,

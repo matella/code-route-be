@@ -3188,5 +3188,495 @@
       "de": "Eine Zusatztafel mit Entfernungsangabe ohne seitliche Pfeile nach oben (Typ Ia) zeigt die Entfernung bis zum Beginn der Gefahr an (150 m). Seitliche Pfeile nach oben würden hingegen die Länge der Gefahrenstrecke angeben."
     },
     "ruleRef": "Art. 65.2 & Art. 66.4 — A23 + panneau de distance"
+  },
+  {
+    "id": "sgn_065",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C21"
+    },
+    "question": {
+      "fr": "Votre camionnette a une MMA de 4,0 t, mais elle pèse actuellement 3,2 t (chargement compris). Pouvez-vous franchir ce panneau C21 (3,5 t) ?",
+      "nl": "Uw bestelwagen heeft een MTM van 4,0 t, maar weegt op dit moment 3,2 t (lading inbegrepen). Mag u dit bord C21 (3,5 t) voorbijrijden?",
+      "de": "Ihr Lieferwagen hat eine höchstzulässige Gesamtmasse (zGG) von 4,0 t, wiegt aber aktuell 3,2 t (einschließlich Ladung). Dürfen Sie an diesem Schild C21 (3,5 t) vorbeifahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, car C21 vise la masse en charge réelle (3,2 t) et non la MMA",
+        "nl": "Ja, want C21 geldt voor de werkelijke massa in beladen toestand (3,2 t) en niet voor de MTM",
+        "de": "Ja, denn C21 gilt für die tatsächliche Masse im beladenen Zustand (3,2 t) und nicht für die zGG"
+      },
+      {
+        "id": "b",
+        "fr": "Non, car la MMA inscrite sur les papiers du véhicule dépasse 3,5 t",
+        "nl": "Nee, want de MTM op de boorddocumenten is hoger dan 3,5 t",
+        "de": "Nein, da die zGG in den Fahrzeugpapieren 3,5 t überschreitet"
+      },
+      {
+        "id": "c",
+        "fr": "Non, car C21 interdit l'accès à tous les véhicules de transport de choses",
+        "nl": "Nee, want C21 verbiedt de toegang aan alle voertuigen voor goederenvervoer",
+        "de": "Nein, da C21 allen Güterkraftfahrzeugen die Einfahrt verbietet"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, mais uniquement à une vitesse maximale de 30 km/h",
+        "nl": "Ja, maar enkel aan een maximumsnelheid van 30 km/u",
+        "de": "Ja, jedoch nur mit einer Höchstgeschwindigkeit von 30 km/h"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le panneau C21 interdit l'accès aux conducteurs de véhicules dont la masse en charge (poids effectif réel au moment du passage) dépasse la masse indiquée. Il ne faut pas la confondre avec la MMA (masse maximale autorisée).",
+      "nl": "Het bord C21 verbiedt de toegang aan bestuurders van voertuigen waarvan de massa in beladen toestand (het werkelijke gewicht op dat moment) hoger is dan de aangeduide massa. Verwar dit niet met de MTM (maximaal toegelaten massa).",
+      "de": "Das Zeichen C21 verbietet die Einfahrt für Fahrzeuge, deren tatsächliche Masse (effektives Gewicht im Moment der Vorbeifahrt) den angegebenen Wert überschreitet. Verwechseln Sie dies nicht mit der zGG (höchstzulässigen Gesamtmasse)."
+    },
+    "ruleRef": "Art. 68.3 — C21"
+  },
+  {
+    "id": "sgn_066",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C23"
+    },
+    "question": {
+      "fr": "Que signifie ce panneau C23, et que change un panneau additionnel indiquant un tonnage (par ex. 3,5 t) placé en dessous ?",
+      "nl": "Wat betekent dit bord C23, en wat verandert een onderbord met een tonnage (bv. 3,5 t)?",
+      "de": "Was bedeutet dieses Schild C23 und was ändert eine darunter angebrachte Gewichtszusatztafel (z. B. 3,5 t)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Accès interdit aux autobus ; avec un sous-panneau, il vise la masse en charge réelle",
+        "nl": "Verboden toegang voor autobussen; met een onderbord geldt de werkelijke beladen massa",
+        "de": "Einfahrt verboten für Omnibusse; mit Zusatztafel gilt die tatsächliche Masse"
+      },
+      {
+        "id": "b",
+        "fr": "Accès interdit aux véhicules de transport de choses ; avec un sous-panneau de tonnage, il s'applique à la MMA (contrairement à C21)",
+        "nl": "Verboden toegang voor voertuigen voor goederenvervoer; met een onderbord van tonnage geldt de MTM (in tegenstelling tot C21)",
+        "de": "Einfahrt verboten für Fahrzeuge zur Güterbeförderung; mit Gewichtszusatztafel gilt die zGG (im Gegensatz zu C21)"
+      },
+      {
+        "id": "c",
+        "fr": "Interdiction de dépasser pour les camions ; autorisé pour les camionnettes à vide",
+        "nl": "Inhaalverbod voor vrachtwagens; toegelaten voor lege bestelwagens",
+        "de": "Überholverbot für Lkw; erlaubt für leere Lieferwagen"
+      },
+      {
+        "id": "d",
+        "fr": "Obligation d'emprunter cet itinéraire pour livrer des marchandises",
+        "nl": "Verplichting deze route te volgen voor leveringen",
+        "de": "Pflicht, diese Strecke für Lieferungen zu nutzen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le panneau C23 interdit l'accès aux conducteurs de véhicules affectés au transport de choses. Lorsqu'un panneau additionnel mentionne une masse (par ex. 3,5 t), cette limite concerne la MMA (masse maximale autorisée), et non la masse en charge réelle comme pour le C21.",
+      "nl": "Het bord C23 verbiedt de toegang voor voertuigen bestemd voor het vervoer van zaken. Wanneer een onderbord een massa vermeldt (bv. 3,5 t), slaat die grens op de MTM (maximaal toegelaten massa), in tegenstelling tot C21 dat op de werkelijke beladen massa slaat.",
+      "de": "Das Zeichen C23 verbietet die Einfahrt für Fahrzeuge zur Güterbeförderung. Enthält eine Zusatztafel eine Massenangabe (z. B. 3,5 t), bezieht sich diese auf die zGG (höchstzulässige Gesamtmasse) und nicht wie bei C21 auf die tatsächliche Masse."
+    },
+    "ruleRef": "Art. 68.3 — C23"
+  },
+  {
+    "id": "sgn_067",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C25"
+    },
+    "question": {
+      "fr": "Que limite exactement ce panneau d'interdiction C25 indiquant 2,0 m ?",
+      "nl": "Wat beperkt dit verbodsbord C25 met de vermelding 2,0 m precies?",
+      "de": "Was begrenzt dieses Verbotszeichen C25 mit der Angabe 2,0 m genau?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La hauteur maximale du véhicule, chargement compris",
+        "nl": "De maximale hoogte van het voertuig, lading inbegrepen",
+        "de": "Die maximale Höhe des Fahrzeugs einschließlich Ladung"
+      },
+      {
+        "id": "b",
+        "fr": "La distance minimale à garder par rapport au bord de la chaussée",
+        "nl": "De minimale afstand tot de rand van de rijbaan",
+        "de": "Den Mindestabstand zum Fahrbahnrand"
+      },
+      {
+        "id": "c",
+        "fr": "La largeur maximale du véhicule, chargement et rétroviseurs / éléments saillants compris",
+        "nl": "De maximale breedte van het voertuig, lading en spiegels / uitstekende delen inbegrepen",
+        "de": "Die maximale Breite des Fahrzeugs einschließlich Ladung und Außenspiegeln / überstehender Teile"
+      },
+      {
+        "id": "d",
+        "fr": "L'écartement latéral obligatoire pour dépasser un cycliste",
+        "nl": "De verplichte zijdelingse afstand bij het inhalen van een fietser",
+        "de": "Den vorgeschriebenen Seitenabstand beim Überholen eines Radfahrers"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Les deux flèches horizontales pointant vers l'intérieur indiquent une interdiction de largeur : le panneau C25 interdit l'accès aux véhicules dont la largeur totale dépasse 2,0 m, chargement compris (pensez aussi aux rétroviseurs et éléments saillants dans les passages étroits).",
+      "nl": "De twee horizontale pijlen naar binnen duiden op een breedtebeperking: bord C25 verbiedt de toegang aan voertuigen waarvan de totale breedte groter is dan 2,0 m, lading inbegrepen (reken ook op spiegels en uitstekende delen bij smalle doorgangen).",
+      "de": "Die beiden waagerecht nach innen zeigenden Pfeile zeigen eine Breitenbegrenzung an: Zeichen C25 verbietet die Einfahrt für Fahrzeuge über 2,0 m Gesamtbreite einschließlich Ladung (achten Sie in Engstellen auch auf Außenspiegel und überstehende Teile)."
+    },
+    "ruleRef": "Art. 68.3 — C25"
+  },
+  {
+    "id": "sgn_068",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C27"
+    },
+    "question": {
+      "fr": "Vous roulez avec un coffre de toit et un porte-vélos montés sur votre voiture. Quelle mesure devez-vous vérifier face à ce panneau C27 (3,5 m) ?",
+      "nl": "U rijdt met een dakkoffer en fietsen op het dak van uw auto. Welke maat moet u controleren bij dit bord C27 (3,5 m)?",
+      "de": "Sie fahren mit einer Dachbox und Fahrrädern auf dem Autodach. Welches Maß müssen Sie vor diesem Schild C27 (3,5 m) prüfen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La longueur totale de la voiture",
+        "nl": "De totale lengte van de auto",
+        "de": "Die Gesamtlänge des Fahrzeugs"
+      },
+      {
+        "id": "b",
+        "fr": "Uniquement la hauteur de la carrosserie à vide",
+        "nl": "Enkel de hoogte van de wagen zonder lading",
+        "de": "Nur die Höhe der Karosserie ohne Ladung"
+      },
+      {
+        "id": "c",
+        "fr": "La garde au sol minimale sous le châssis",
+        "nl": "De minimale bodemvrijheid onder het chassis",
+        "de": "Die minimale Bodenfreiheit unter dem Fahrgestell"
+      },
+      {
+        "id": "d",
+        "fr": "La hauteur totale du véhicule, chargement compris (coffre de toit, vélos, cargaison)",
+        "nl": "De totale hoogte van het voertuig, lading inbegrepen (dakkoffer, fietsen, vracht)",
+        "de": "Die Gesamthöhe des Fahrzeugs einschließlich Ladung (Dachbox, Fahrräder, Fracht)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Les deux flèches verticales pointant vers l'intérieur indiquent une limitation de hauteur. Le signal C27 interdit l'accès aux véhicules dont la hauteur totale dépasse 3,5 m, chargement compris (coffre de toit, vélos ou autre charge).",
+      "nl": "De twee verticale pijlen naar binnen duiden op een hoogtebeperking. Bord C27 verbiedt de toegang voor voertuigen waarvan de totale hoogte hoger is dan 3,5 m, lading inbegrepen (dakkoffer, fietsen of andere vracht).",
+      "de": "Die beiden senkrecht nach innen zeigenden Pfeile zeigen eine Höhenbegrenzung an. Zeichen C27 verbietet die Einfahrt für Fahrzeuge über 3,5 m Gesamthöhe einschließlich Ladung (Dachbox, Fahrräder oder sonstige Fracht)."
+    },
+    "ruleRef": "Art. 68.3 — C27"
+  },
+  {
+    "id": "sgn_069",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C29"
+    },
+    "question": {
+      "fr": "Votre camping-car mesure 8 m de long et vous tractez une remorque de 2,5 m (longueur totale : 10,5 m). Pouvez-vous passer ce panneau C29 (10 m) ?",
+      "nl": "Uw kampeerauto is 8 m lang en u trekt een aanhangwagen van 2,5 m (totale lengte: 10,5 m). Mag u dit bord C29 (10 m) voorbijrijden?",
+      "de": "Ihr Wohnmobil ist 8 m lang und Sie ziehen einen Anhänger von 2,5 m (Gesamtlänge: 10,5 m). Dürfen Sie an diesem Schild C29 (10 m) vorbeifahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, car C29 limite la longueur totale à 10 m, remorque et chargement compris",
+        "nl": "Nee, want C29 beperkt de totale lengte tot 10 m, aanhangwagen en lading inbegrepen",
+        "de": "Nein, denn C29 begrenzt die Gesamtlänge auf 10 m einschließlich Anhänger und Ladung"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, car seul le véhicule tracteur est mesuré (8 m)",
+        "nl": "Ja, want enkel het trekkende voertuig wordt gemeten (8 m)",
+        "de": "Ja, denn es wird nur das Zugfahrzeug gemessen (8 m)"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, car C29 concerne uniquement les semi-remorques",
+        "nl": "Ja, want C29 geldt alleen voor opleggers",
+        "de": "Ja, denn C29 gilt nur für Sattelzüge"
+      },
+      {
+        "id": "d",
+        "fr": "Non, sauf si vous roulez feux de détresse allumés",
+        "nl": "Nee, behalve als u met waarschuwingsknipperlichten rijdt",
+        "de": "Nein, außer Sie fahren mit eingeschalteter Warnblinkanlage"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le panneau C29 interdit l'accès aux conducteurs de véhicules ou de trains de véhicules dont la longueur totale dépasse la mesure indiquée (10 m), remorque et chargement compris. Un ensemble de 10,5 m ne peut donc pas s'y engager.",
+      "nl": "Het bord C29 verbiedt de toegang voor bestuurders van voertuigen of slepen waarvan de totale lengte de aangeduide maat (10 m) overschrijdt, aanhangwagen en lading inbegrepen. Een sleep van 10,5 m mag dus niet doorrijden.",
+      "de": "Das Zeichen C29 verbietet die Einfahrt für Fahrzeuge oder Fahrzeugzüge, deren Gesamtlänge das angegebene Maß (10 m) überschreitet, einschließlich Anhänger und Ladung. Ein Gespann von 10,5 m darf daher nicht einfahren."
+    },
+    "ruleRef": "Art. 68.3 — C29"
+  },
+  {
+    "id": "sgn_070",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C39"
+    },
+    "question": {
+      "fr": "Vous conduisez une voiture particulière (permis B, MMA < 3,5 t) et vous passez devant ce panneau C39. Pouvez-vous dépasser le camion lent qui vous précède ?",
+      "nl": "U rijdt met een personenwagen (rijbewijs B, MTM < 3,5 t) en rijdt voorbij dit bord C39. Mag u de trage vrachtwagen voor u inhalen?",
+      "de": "Sie fahren einen Pkw (Führerschein B, zGG < 3,5 t) und passieren dieses Schild C39. Dürfen Sie den langsamen Lkw vor Ihnen überholen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, C39 interdit tout dépassement à tous les véhicules",
+        "nl": "Nee, C39 verbiedt elk inhaalmanoeuvre voor alle voertuigen",
+        "de": "Nein, C39 verbietet jegliches Überholen für alle Fahrzeuge"
+      },
+      {
+        "id": "b",
+        "fr": "Non, c'est une infraction du 3e degré même en voiture particulière",
+        "nl": "Nee, dat is een overtreding van de 3e graad, ook met een personenwagen",
+        "de": "Nein, das ist auch mit einem Pkw ein Verstoß 3. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Oui (si la sécurité le permet), car C39 interdit le dépassement uniquement aux véhicules de transport de choses de plus de 3,5 t de MMA",
+        "nl": "Ja (als het veilig kan), want C39 verbiedt inhalen enkel voor voertuigen voor goederenvervoer met een MTM van meer dan 3,5 t",
+        "de": "Ja (sofern es sicher ist), denn C39 verbietet das Überholen nur für Güterkraftfahrzeuge über 3,5 t zGG"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, mais uniquement par la droite",
+        "nl": "Ja, maar enkel langs rechts",
+        "de": "Ja, jedoch nur rechts"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Contrairement au C35 (deux voitures), le panneau C39 (camion rouge à gauche) interdit le dépassement par la gauche UNIQUEMENT aux conducteurs de véhicules ou de trains de véhicules affectés au transport de choses dont la MMA dépasse 3,5 t. Une voiture particulière peut donc dépasser en toute sécurité.",
+      "nl": "In tegenstelling tot C35 (twee auto's) verbiedt bord C39 (rode vrachtwagen links) het links inhalen ENKEL aan bestuurders van voertuigen of slepen bestemd voor goederenvervoer met een MTM van meer dan 3,5 t. Een personenwagen mag dus veilig inhalen.",
+      "de": "Im Gegensatz zu C35 (zwei Pkw) verbietet Zeichen C39 (roter Lkw links) das Überholen links NUR für Fahrzeuge oder Fahrzeugzüge zur Güterbeförderung mit über 3,5 t zGG. Ein Pkw darf daher sicher überholen."
+    },
+    "ruleRef": "Art. 68.3 — C39"
+  },
+  {
+    "id": "sgn_071",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "D10"
+    },
+    "question": {
+      "fr": "Quelle est la différence entre ce signal bleu D10 et le signal D9 ?",
+      "nl": "Wat is het verschil tussen dit blauwe bord D10 en het bord D9?",
+      "de": "Was ist der Unterschied zwischen diesem blauen Schild D10 und dem Schild D9?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le D10 autorise aussi les voitures à 30 km/h",
+        "nl": "D10 laat ook auto's toe aan 30 km/u",
+        "de": "D10 erlaubt auch Pkw mit 30 km/h"
+      },
+      {
+        "id": "b",
+        "fr": "Sans ligne de séparation, le D10 désigne une partie obligatoire partagée entre piétons et cyclistes (alors que le D9 sépare leurs espaces par une ligne)",
+        "nl": "Zonder scheidingslijn duidt D10 op een verplicht gedeeld pad voor voetgangers en fietsers (terwijl D9 hun delen scheidt met een lijn)",
+        "de": "Ohne Trennlinie kennzeichnet D10 einen verpflichtenden gemeinsamen Weg für Fußgänger und Radfahrer (während D9 die Bereiche durch eine Linie trennt)"
+      },
+      {
+        "id": "c",
+        "fr": "Le D10 est une piste facultative et non obligatoire",
+        "nl": "D10 is een vrijblijvend en niet-verplicht pad",
+        "de": "D10 ist ein freiwilliger und nicht verpflichtender Weg"
+      },
+      {
+        "id": "d",
+        "fr": "Le D10 est réservé exclusivement aux piétons ; les vélos doivent rouler sur la chaussée",
+        "nl": "D10 is uitsluitend voor voetgangers; fietsers moeten op de rijbaan rijden",
+        "de": "D10 ist ausschließlich für Fußgänger; Radfahrer müssen auf der Fahrbahn fahren"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le panneau circulaire bleu D10 ne comporte aucune ligne de séparation : les piétons et les cyclistes partagent obligatoirement le même espace. À l'inverse, le panneau D9 présente une barre verticale (ou horizontale) séparant deux parties juxtaposées dédiées respectivement à chaque catégorie.",
+      "nl": "Het ronde blauwe bord D10 heeft geen scheidingslijn: voetgangers en fietsers delen verplicht hetzelfde pad. Het bord D9 heeft daarentegen een verticale (of horizontale) lijn die twee aangrenzende delen voor elke categorie scheidt.",
+      "de": "Das runde blaue Schild D10 hat keine Trennlinie: Fußgänger und Radfahrer teilen sich verpflichtend denselben Weg. Das Schild D9 weist hingegen eine senkrechte (oder waagerechte) Linie auf, die zwei getrennte Bereiche kennzeichnet."
+    },
+    "ruleRef": "Art. 69.3 — D10 (vs D9)"
+  },
+  {
+    "id": "sgn_072",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F45"
+    },
+    "question": {
+      "fr": "Que vous indique ce panneau bleu carré F45 à l'entrée d'une rue ?",
+      "nl": "Wat geeft dit blauwe vierkante bord F45 aan bij het begin van een straat?",
+      "de": "Was zeigt Ihnen dieses blaue quadratische Schild F45 am Eingang einer Straße an?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une route réservée aux véhicules prioritaires",
+        "nl": "Een weg voorbehouden aan prioritaire voertuigen",
+        "de": "Eine Straße für Einsatzfahrzeuge"
+      },
+      {
+        "id": "b",
+        "fr": "Une interdiction formelle d'entrer dans la rue (sens interdit)",
+        "nl": "Een absoluut inrijverbod (verboden richting)",
+        "de": "Ein absolutes Einfahrtsverbot"
+      },
+      {
+        "id": "c",
+        "fr": "Un carrefour en T où vous avez la priorité",
+        "nl": "Een T-kruispunt waar u voorrang hebt",
+        "de": "Eine T-Kreuzung, an der Sie Vorrang haben"
+      },
+      {
+        "id": "d",
+        "fr": "Une voie sans issue (cul-de-sac) pour les véhicules ; si un passage existe pour piétons et cyclistes, le panneau F45b est utilisé",
+        "nl": "Een doodlopende weg voor voertuigen; als er een doorgang is voor voetgangers en fietsers, wordt bord F45b gebruikt",
+        "de": "Eine Sackgasse für Fahrzeuge; wenn ein Durchgang für Fußgänger und Radfahrer besteht, wird Schild F45b verwendet"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le signal d'indication F45 annonce une voie sans issue (cul-de-sac). Il n'interdit pas d'entrer si vous devez vous y rendre (riverain, livraison, stationnement). Lorsqu'un passage subsiste au bout de la rue pour les piétons et les cyclistes, on place le panneau F45b.",
+      "nl": "Het aanwijzingsbord F45 duidt een doodlopende weg aan. Het verbiedt niet om de straat in te rijden (bv. bewoner, levering, parkeren). Als er aan het einde een doorgang bestaat voor voetgangers en fietsers, wordt bord F45b geplaatst.",
+      "de": "Das Hinweiszeichen F45 zeigt eine Sackgasse an. Es verbietet die Einfahrt nicht, wenn Sie dort ein Ziel haben (Anlieger, Lieferung, Parken). Gibt es am Ende einen Durchgang für Fußgänger und Radfahrer, wird das Zeichen F45b aufgestellt."
+    },
+    "ruleRef": "Art. 71.2 — F45 (et F45b)"
+  },
+  {
+    "id": "sgn_073",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F99a"
+    },
+    "question": {
+      "fr": "Pouvez-vous emprunter ce chemin signalé par le panneau F99a au volant de votre voiture particulière ?",
+      "nl": "Mag u met uw personenwagen deze weg oprijden die met bord F99a is aangeduid?",
+      "de": "Dürfen Sie diesen mit dem Schild F99a gekennzeichneten Weg mit Ihrem Pkw befahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non : ce chemin est réservé aux piétons, cyclistes, cavaliers, speed pedelecs et véhicules agricoles",
+        "nl": "Nee: deze weg is voorbehouden aan voetgangers, fietsers, ruiters, speed pedelecs en landbouwvoertuigen",
+        "de": "Nein: Dieser Weg ist Fußgängern, Radfahrern, Reitern, Speed-Pedelecs und landwirtschaftlichen Fahrzeugen vorbehalten"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, à condition de ne pas dépasser 50 km/h",
+        "nl": "Ja, op voorwaarde dat u niet sneller rijdt dan 50 km/u",
+        "de": "Ja, sofern Sie nicht schneller als 50 km/h fahren"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, si vous cédez le passage aux chevaux uniquement",
+        "nl": "Ja, als u enkel voorrang verleent aan ruiters",
+        "de": "Ja, wenn Sie nur Reitern Vorrang gewähren"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, car les panneaux rectangulaires bleus ne sont que de simples recommandations",
+        "nl": "Ja, want blauwe rechthoekige borden zijn slechts aanbevelingen",
+        "de": "Ja, denn blaue rechteckige Schilder sind nur Empfehlungen"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le signal F99a indique un chemin réservé aux piétons, cyclistes, cavaliers, conducteurs de speed pedelecs et véhicules agricoles (art. 22quinquies). L'accès y est interdit aux voitures particulières. Les usagers autorisés doivent y respecter une vitesse maximale de 30 km/h et se respecter mutuellement.",
+      "nl": "Het bord F99a duidt een weg aan die voorbehouden is aan voetgangers, fietsers, ruiters, speed pedelecs en landbouwvoertuigen (art. 22quinquies). Personenwagens mogen hier niet rijden. Toegelaten weggebruikers mogen maximaal 30 km/u rijden en moeten elkaar niet hinderen.",
+      "de": "Das Zeichen F99a kennzeichnet einen Sonderweg für Fußgänger, Radfahrer, Reiter, Speed-Pedelecs und landwirtschaftliche Fahrzeuge (Art. 22quinquies). Pkw dürfen dort nicht fahren. Zugelassene Verkehrsteilnehmer dürfen maximal 30 km/h fahren."
+    },
+    "ruleRef": "Art. 22quinquies & Art. 71.2 — F99a"
+  },
+  {
+    "id": "sgn_074",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "B22"
+    },
+    "question": {
+      "fr": "Le feu tricolore est rouge et ce panneau B22 y est fixé. Que vous autorise-t-il au volant d'une voiture particulière, et quelle infraction commettez-vous si vous passez au rouge ?",
+      "nl": "Het verkeerslicht staat op rood en dit bord B22 is erop aangebracht. Wat laat het u toe met een personenwagen, en welke overtreding begaat u als u door rood rijdt?",
+      "de": "Die Ampel ist rot und dieses Schild B22 ist daran angebracht. Was erlaubt es Ihnen am Steuer eines Pkw, und welchen Verstoß begehen Sie, wenn Sie bei Rot fahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous pouvez tourner à droite au rouge si vous cédez le passage à tous les usagers",
+        "nl": "U mag door rood rechts afslaan als u voorrang verleent aan alle weggebruikers",
+        "de": "Sie dürfen bei Rot rechts abbiegen, wenn Sie allen anderen Vorrang gewähren"
+      },
+      {
+        "id": "b",
+        "fr": "Vous devez vous arrêter, mais passer au rouge n'est qu'une infraction du 1er degré",
+        "nl": "U moet stoppen, maar door rood rijden is slechts een overtreding van de 1e graad",
+        "de": "Sie müssen halten, aber das Überfahren von Rot ist nur ein Verstoß 1. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Rien : B22 autorise uniquement les cyclistes à tourner à droite au feu rouge/orange en cédant le passage. Passer au rouge en voiture est une infraction du 3e degré (−5 pts)",
+        "nl": "Niets: B22 laat enkel fietsers toe bij rood/oranje rechts af te slaan mits voorrang te verlenen. Door rood rijden met een auto is een overtreding van de 3e graad (−5 ptn)",
+        "de": "Nichts: B22 erlaubt nur Radfahrern, bei Rot/Gelb rechts abzubiegen (mit Vorranggewährung). Bei Rot mit dem Pkw weiterzufahren ist ein Verstoß 3. Grades (−5 Pkt.)"
+      },
+      {
+        "id": "d",
+        "fr": "Tous les conducteurs peuvent franchir le feu orange fixe, mais pas le rouge",
+        "nl": "Alle bestuurders mogen het vaste oranje licht voorbijrijden, maar niet het rode",
+        "de": "Alle Fahrer dürfen eine gelbe Ampel überfahren, aber keine rote"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le panneau B22 autorise UNIQUEMENT les cyclistes à franchir le feu rouge ou orange fixe pour tourner à droite, à condition de céder le passage à tous les autres usagers circulant régulièrement. Pour une voiture particulière, franchir un feu rouge reste une infraction du 3e degré (−5 points à l'examen).",
+      "nl": "Het bord B22 laat ENKEL fietsers toe om een vast rood of oranje licht voorbij te rijden om rechts af te slaan, op voorwaarde dat zij voorrang verlenen aan alle andere weggebruikers. Voor een personenwagen blijft door rood rijden een overtreding van de 3e graad (−5 punten op het examen).",
+      "de": "Das Zeichen B22 erlaubt NUR Radfahrern, eine rote oder gelbe Ampel zum Rechtsabbiegen zu überfahren, sofern sie allen anderen Verkehrsteilnehmern Vorrang gewähren. Für einen Pkw bleibt das Überfahren einer roten Ampel ein Verstoß 3. Grades (−5 Punkte in der Prüfung)."
+    },
+    "ruleRef": "Art. 67.3 — B22 & AR 30/09/2005, Art. 3, 1° (3e degré)"
   }
 ]

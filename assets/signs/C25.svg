@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <circle cx="100" cy="100" r="86" fill="#FFFFFF"/>
+  <polygon points="28,86 49,100 28,114" fill="#111827"/>
+  <polygon points="172,86 151,100 172,114" fill="#111827"/>
+  <text x="100" y="113" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle" fill="#111827">2,0m</text>
+  <circle cx="100" cy="100" r="78" fill="none" stroke="#D92B2B" stroke-width="18"/>
+</svg>

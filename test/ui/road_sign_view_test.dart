@@ -72,6 +72,17 @@ const List<String> expectedSignIds = <String>[
   'M3',
   'Xa_150m',
   'G_rain',
+  // Expanded Belgian exam signs (10) -> 68 total
+  'C21',
+  'C23',
+  'C25',
+  'C27',
+  'C29',
+  'C39',
+  'D10',
+  'F45',
+  'F99a',
+  'B22',
 ];
 
 const List<String> expectedDiagramIds = <String>[
@@ -137,6 +148,15 @@ const List<String> expectedDiagramIds = <String>[
   'truck_blind_spot',
   'cyclist_group_captain',
   'horses_blind_corteges',
+  // Final syllabus scenario diagrams (8) -> 84 total
+  'narrow_obstacle_slope',
+  'moto_lane_splitting',
+  'ev_charging_delivery_bay',
+  'flashing_amber_yield',
+  'rail_lunar_white_light',
+  'winter_chains_wind',
+  'trailer_braked_cable',
+  'human_factor_fatigue_alcohol',
   'roundabout_two_lanes',
   'cyclist_crossing_b1',
   'cyclist_lateral_clearance',
@@ -157,14 +177,14 @@ const List<String> expectedDiagramIds = <String>[
 
 void main() {
   group('SVG Asset Inventory & flutter_svg Compatibility', () {
-    test('all 58 Belgian road signs exist, have clean inline SVG markup, and no .gitkeep remains', () async {
-      expect(expectedSignIds, hasLength(58));
+    test('all 68 Belgian road signs exist, have clean inline SVG markup, and no .gitkeep remains', () async {
+      expect(expectedSignIds, hasLength(68));
       expect(File('assets/signs/.gitkeep').existsSync(), isFalse);
       final actualSigns = Directory('assets/signs')
           .listSync()
           .whereType<File>()
           .toList();
-      expect(actualSigns, hasLength(58));
+      expect(actualSigns, hasLength(68));
 
       for (final id in expectedSignIds) {
         final file = File('assets/signs/$id.svg');
@@ -235,14 +255,14 @@ void main() {
       }
     });
 
-    test('all 76 traffic and agent diagrams exist, use 320x200 viewBox, and compile cleanly', () async {
-      expect(expectedDiagramIds, hasLength(76));
+    test('all 84 traffic and agent diagrams exist, use 320x200 viewBox, and compile cleanly', () async {
+      expect(expectedDiagramIds, hasLength(84));
       expect(File('assets/diagrams/.gitkeep').existsSync(), isFalse);
       final actualDiagrams = Directory('assets/diagrams')
           .listSync()
           .whereType<File>()
           .toList();
-      expect(actualDiagrams, hasLength(76));
+      expect(actualDiagrams, hasLength(84));
 
       for (final id in expectedDiagramIds) {
         final file = File('assets/diagrams/$id.svg');

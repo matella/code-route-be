@@ -17,6 +17,15 @@ class AppStrings {
   static const String supportUrl = 'https://buymeacoffee.com/matella';
   static const String privacyPolicyUrl =
       'https://matella.github.io/code-route-be/privacy/';
+  static const String officialSourceJustelUrl =
+      'https://www.ejustice.just.fgov.be/eli/arrete/1975/12/01/1975120109/justel';
+  static const String officialSourceSpfUrl = 'https://mobilit.belgium.be/';
+  static const String officialSourceBrusselsUrl =
+      'https://mobilite-mobiliteit.brussels/';
+  static const String officialSourceFlandersUrl =
+      'https://www.vlaanderen.be/rijbewijs-b';
+  static const String officialSourceWalloniaUrl =
+      'https://mobilite.wallonie.be/';
   static const String activeRulesetVersion = Question.defaultRulesetVersion;
 
   static const List<LocalizedText> bilingualRankTitles = <LocalizedText>[
@@ -748,9 +757,51 @@ class AppStrings {
   );
 
   String get legalBaselineNote => _t(
-    fr: 'Basé sur le Code de la route belge (AR 1 déc. 1975 consolidé 2023–2026) et les règles régionales actives à Bruxelles, en Wallonie et en Flandre.',
-    nl: 'Gebaseerd op de Belgische Wegcode (KB 1 dec. 1975 geconsolideerd 2023–2026) en de actieve gewestelijke regels in Brussel, Wallonië en Vlaanderen.',
-    de: 'Basierend auf der belgischen Straßenverkehrsordnung (KE 1. Dez. 1975, konsolidiert 2023–2026) und den regionalen Regeln in Brüssel, Wallonien und Flandern.',
+    fr: 'CodeRoute BE est une application pédagogique indépendante et ne représente aucune entité gouvernementale. Contenu basé sur le Code de la route belge (AR 1 déc. 1975 consolidé 2023–2026) et les règles régionales actives à Bruxelles, en Wallonie et en Flandre.',
+    nl: 'CodeRoute BE is een onafhankelijke educatieve app en vertegenwoordigt geen enkele overheidsinstantie. Inhoud gebaseerd op de Belgische Wegcode (KB 1 dec. 1975 geconsolideerd 2023–2026) en de actieve gewestelijke regels in Brussel, Wallonië en Vlaanderen.',
+    de: 'CodeRoute BE ist eine unabhängige Lern-App und vertritt keine staatliche Stelle oder Behörde. Inhalte basierend auf der belgischen Straßenverkehrsordnung (KE 1. Dez. 1975, konsolidiert 2023–2026) und den regionalen Regeln in Brüssel, Wallonien und Flandern.',
+  );
+
+  String get officialSourcesTitle => _t(
+    fr: 'Sources gouvernementales officielles',
+    nl: 'Officiële overheidsbronnen',
+    de: 'Offizielle behördliche Quellen',
+  );
+
+  String get officialSourcesDisclaimer => _t(
+    fr: 'Consultez les textes officiels directement auprès des autorités belges compétentes. CodeRoute BE n’est affilié à aucun organisme public.',
+    nl: 'Raadpleeg de officiële teksten rechtstreeks bij de bevoegde Belgische overheden. CodeRoute BE is niet verbonden aan enige overheidsinstantie.',
+    de: 'Prüfen Sie die offiziellen Texte direkt bei den zuständigen belgischen Behörden. CodeRoute BE ist mit keiner Behörde verbunden.',
+  );
+
+  String get officialSourceJustelTitle => _t(
+    fr: 'Moniteur belge / Justel (AR 01/12/1975)',
+    nl: 'Belgisch Staatsblad / Justel (KB 01/12/1975)',
+    de: 'Belgisches Staatsblatt / Justel (KE 01.12.1975)',
+  );
+
+  String get officialSourceSpfTitle => _t(
+    fr: 'SPF Mobilité et Transports',
+    nl: 'FOD Mobiliteit en Vervoer',
+    de: 'FÖD Mobilität und Transportwesen',
+  );
+
+  String get officialSourceBrusselsTitle => _t(
+    fr: 'Bruxelles Mobilité',
+    nl: 'Brussel Mobiliteit',
+    de: 'Brüssel Mobilität',
+  );
+
+  String get officialSourceFlandersTitle => _t(
+    fr: 'Vlaamse overheid (Rijbewijs B)',
+    nl: 'Vlaamse overheid (Rijbewijs B)',
+    de: 'Flämische Regierung (Führerschein B)',
+  );
+
+  String get officialSourceWalloniaTitle => _t(
+    fr: 'SPW Mobilité (Wallonie)',
+    nl: 'SPW Mobilité (Wallonië)',
+    de: 'SPW Mobilité (Wallonien)',
   );
 
   String get supportCardTitle =>

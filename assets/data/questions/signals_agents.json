@@ -2056,5 +2056,201 @@
       "de": "Artikel 4 des Königlichen Erlasses vom 30. September 2005 stuft das Linksüberholen eines mehr als zweirädrigen Fahrzeugs in einer Kurve oder vor einer Kuppe bei unzureichender Sicht, wenn dabei die durchgezogene weiße Linie überfahren wird, ausdrücklich als Verstoß 4. Grades ein."
     },
     "ruleRef": "Art. 17.2, 3° & AR 30/09/2005 Art. 4 (4e degré)"
+  },
+  {
+    "id": "sig_043",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "flashing_amber_yield"
+    },
+    "question": {
+      "fr": "À ce carrefour, le feu clignote à l'orange seul (ou est éteint), et un panneau B1 (cédez le passage) ou B5 (stop) est fixé sur le même support. Quelle règle de priorité appliquez-vous ?",
+      "nl": "Op dit kruispunt knippert het verkeerslicht enkel oranje (of is het uitgeschakeld) en op dezelfde paal staat een bord B1 (voorrang verlenen) of B5 (stop). Welke voorrangsregel geldt?",
+      "de": "An dieser Kreuzung blinkt die Ampel nur gelb (oder ist ausgeschaltet), und am selben Mast hängt ein Zeichen B1 (Vorrang gewähren) oder B5 (Stop). Welche Vorrangsregel gilt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La priorité de droite s'applique car les feux neutralisent toujours les panneaux B1 et B5",
+        "nl": "Voorrang van rechts geldt omdat verkeerslichten de borden B1 en B5 altijd uitschakelen",
+        "de": "Es gilt Vorrang von rechts, weil Ampeln die Zeichen B1 und B5 immer außer Kraft setzen"
+      },
+      {
+        "id": "b",
+        "fr": "Vous passez d'office en premier avec prudence",
+        "nl": "U rijdt automatisch voorzichtig als eerste door",
+        "de": "Sie fahren automatisch vorsichtig als Erster weiter"
+      },
+      {
+        "id": "c",
+        "fr": "Les panneaux de priorité (B1, B5, B9, B15…) s'appliquent normalement",
+        "nl": "De voorrangsborden (B1, B5, B9, B15…) zijn normaal van toepassing",
+        "de": "Die Vorrangszeichen (B1, B5, B9, B15…) gelten ganz normal"
+      },
+      {
+        "id": "d",
+        "fr": "Vous devez obligatoirement vous arrêter même si un panneau B1 est placé sous le feu",
+        "nl": "U moet verplicht stoppen zelfs als er een bord B1 onder het licht hangt",
+        "de": "Sie müssen zwingend anhalten, auch wenn unter der Ampel ein Zeichen B1 hängt"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Les panneaux de priorité ne sont effacés que lorsque les feux tricolores fonctionnent normalement (rouge/orange/vert). Lorsqu'un feu est éteint ou clignote à l'orange seul, la signalisation verticale de priorité (B1, B5, B9, B15…) reprend immédiatement plein effet.",
+      "nl": "Voorrangsborden worden enkel buiten werking gesteld wanneer de verkeerslichten normaal functioneren (rood/oranje/groen). Wanneer een licht uitgeschakeld is of enkel oranje knippert, gelden de voorrangsborden (B1, B5, B9, B15…) opnieuw volledig.",
+      "de": "Vorrangszeichen werden nur außer Kraft gesetzt, wenn die dreifarbigen Ampeln normal funktionieren (rot/gelb/grün). Ist eine Ampel ausgeschaltet oder blinkt sie nur gelb, gelten die Vorrangszeichen (B1, B5, B9, B15…) sofort wieder uneingeschränkt."
+    },
+    "ruleRef": "Art. 6.3 & Art. 64.2 (Feu jaune-orange clignotant + panneaux)"
+  },
+  {
+    "id": "sig_044",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "flashing_amber_yield"
+    },
+    "question": {
+      "fr": "Les feux d'un carrefour sont éteints ou clignotent à l'orange seul, et AUCUN panneau de priorité n'est présent. Quelle règle de priorité s'applique alors ?",
+      "nl": "De verkeerslichten op een kruispunt zijn uitgeschakeld of knipperen enkel oranje, en er staat GEEN enkel voorrangsbord. Welke voorrangsregel geldt dan?",
+      "de": "Die Ampeln an einer Kreuzung sind ausgeschaltet oder blinken nur gelb, und es ist KEIN Vorrangszeichen vorhanden. Welche Vorrangsregel gilt dann?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La règle générale de la priorité de droite (Art. 12.3.1), en redoublant de prudence",
+        "nl": "De algemene regel van de voorrang van rechts (Art. 12.3.1), met dubbele voorzichtigheid",
+        "de": "Die allgemeine Regel des Vorrangs von rechts (Art. 12.3.1), unter besonderer Vorsicht"
+      },
+      {
+        "id": "b",
+        "fr": "La route la plus large a automatiquement priorité sur la plus étroite",
+        "nl": "De breedste weg heeft automatisch voorrang op de smalste",
+        "de": "Die breitere Straße hat automatisch Vorrang vor der schmaleren"
+      },
+      {
+        "id": "c",
+        "fr": "Le premier véhicule arrivé à hauteur du feu éteint a toujours priorité absolue",
+        "nl": "Het voertuig dat als eerste bij het gedoofde licht aankomt heeft altijd absolute voorrang",
+        "de": "Das Fahrzeug, das als Erstes an der ausgeschalteten Ampel ankommt, hat immer absoluten Vorrang"
+      },
+      {
+        "id": "d",
+        "fr": "Les conducteurs circulant tout droit ont toujours priorité sur les véhicules venant de droite",
+        "nl": "Bestuurders die rechtdoor rijden hebben altijd voorrang op voertuigen van rechts",
+        "de": "Geradeaus fahrende Fahrer haben immer Vorrang vor Fahrzeugen von rechts"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En l'absence d'agent qualifié, de feux en fonctionnement normal et de signaux de priorité (B1, B5, B9, B15…), c'est la règle générale de la priorité de droite (Art. 12.3.1) qui s'applique. Approchez toujours à allure modérée.",
+      "nl": "Bij gebrek aan een bevoegd persoon, normaal werkende verkeerslichten en voorrangsborden (B1, B5, B9, B15…) geldt de algemene regel van de voorrang van rechts (Art. 12.3.1). Nader het kruispunt altijd met aangepaste snelheid.",
+      "de": "In Ermangelung einer befugten Person, normal funktionierender Ampeln und von Vorrangszeichen (B1, B5, B9, B15…) gilt die allgemeine Regel des Vorrangs von rechts (Art. 12.3.1). Nähern Sie sich stets mit mäßiger Geschwindigkeit."
+    },
+    "ruleRef": "Art. 6.3 & Art. 12.3.1 (Priorité de droite)"
+  },
+  {
+    "id": "sig_045",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "rail_lunar_white_light"
+    },
+    "question": {
+      "fr": "À ce passage à niveau belge muni d'une croix de Saint-André, les deux feux rouges sont éteints et seul le feu blanc lunaire clignote. Que signifie exactement ce signal ?",
+      "nl": "Aan deze Belgische overweg met andreaskruis zijn de twee rode lichten uit en knippert enkel het maanwit licht. Wat betekent dit signaal precies?",
+      "de": "An diesem belgischen Bahnübergang mit Andreaskreuz sind die beiden roten Lichter aus und nur das mondweiße Licht blinkt. Was bedeutet dieses Signal genau?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La voie est garantie 100 % libre : vous pouvez accélérer pour traverser rapidement",
+        "nl": "Het spoor is 100% gegarandeerd vrij: u mag versnellen om snel over te steken",
+        "de": "Das Gleis ist garantiert zu 100 % frei: Sie dürfen beschleunigen, um schnell zu überqueren"
+      },
+      {
+        "id": "b",
+        "fr": "Vous pouvez franchir le passage à niveau avec prudence, mais ce feu ne garantit pas l'absence totale de train",
+        "nl": "U mag de overweg voorzichtig oversteken, maar dit licht garandeert niet dat er geen trein aankomt",
+        "de": "Sie dürfen den Bahnübergang vorsichtig überqueren, aber dieses Licht garantiert nicht das völlige Ausbleiben eines Zuges"
+      },
+      {
+        "id": "c",
+        "fr": "Vous devez vous arrêter complètement pendant 3 secondes avant de franchir les rails",
+        "nl": "U moet 3 seconden volledig stoppen voordat u de sporen oversteekt",
+        "de": "Sie müssen 3 Sekunden lang vollständig anhalten, bevor Sie die Gleise überqueren"
+      },
+      {
+        "id": "d",
+        "fr": "L'installation est en panne et le passage à niveau est fermé à la circulation",
+        "nl": "De installatie is defect en de overweg is afgesloten voor het verkeer",
+        "de": "Die Anlage ist defekt und der Bahnübergang ist für den Verkehr gesperrt"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Selon l'article 64.1 du Code de la route, le feu blanc lunaire clignotant d'un passage à niveau signifie que vous pouvez franchir la voie ferrée en faisant preuve de prudence. Il indique le bon fonctionnement du dispositif mais ne dispense jamais de regarder et d'écouter : il ne garantit pas l'absence absolue de train.",
+      "nl": "Volgens artikel 64.1 van de wegcode betekent het knipperend maanwit licht aan een overweg dat u de sporen voorzichtig mag oversteken. Het geeft aan dat de signalisatie werkt, maar ontslaat u nooit van kijken en luisteren: het garandeert geen absolute afwezigheid van een trein.",
+      "de": "Gemäß Artikel 64.1 der Straßenverkehrsordnung bedeutet das mondweiße Blinklicht an einem Bahnübergang, dass Sie die Gleise vorsichtig überqueren dürfen. Es zeigt die Betriebsbereitschaft der Anlage an, entbindet aber niemals davon zu schauen und zu hören: Es garantiert nicht das völlige Fehlen eines Zuges."
+    },
+    "ruleRef": "Art. 64.1 (Feu blanc lunaire clignotant)"
+  },
+  {
+    "id": "sig_046",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "traffic_light_green_arrow"
+    },
+    "question": {
+      "fr": "Vous êtes encore arrêté derrière votre feu rouge. Tout à gauche de l'autre côté du carrefour, une flèche verte d'évacuation (Art. 61.1, 6°) s'allume seule. Pouvez-vous démarrer et franchir votre feu rouge ?",
+      "nl": "U staat nog stil achter uw rode licht. Helemaal links aan de overkant van het kruispunt gaat een groene ontruimingspijl (Art. 61.1, 6°) alleen branden. Mag u vertrekken en uw rode licht voorbijrijden?",
+      "de": "Sie stehen noch hinter Ihrer roten Ampel. Ganz links auf der anderen Seite der Kreuzung leuchtet allein ein grüner Räumungspfeil (Art. 61.1, 6°) auf. Dürfen Sie losfahren und Ihre rote Ampel überfahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, cette flèche autorise immédiatement tous les conducteurs à tourner à gauche",
+        "nl": "Ja, deze pijl geeft alle bestuurders onmiddellijk toelating om linksaf te slaan",
+        "de": "Ja, dieser Pfeil erlaubt sofort allen Fahrern das Linksabbiegen"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, mais seulement si aucune voiture ne vient en sens inverse",
+        "nl": "Ja, maar alleen als er geen auto uit de tegenovergestelde richting komt",
+        "de": "Ja, aber nur, wenn kein Auto entgegenkommt"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, après avoir marqué un arrêt complet à la ligne d'arrêt",
+        "nl": "Ja, na volledig te hebben gestopt aan de stopstreep",
+        "de": "Ja, nach vollständigem Anhalten an der Haltelinie"
+      },
+      {
+        "id": "d",
+        "fr": "Non : elle ne s'adresse qu'aux usagers déjà engagés dans le carrefour. Franchir votre feu rouge est une infraction du 3e degré (-5 points à l'examen)",
+        "nl": "Nee: die pijl is enkel bedoeld voor bestuurders die zich al op het kruispunt bevinden. Door rood rijden is een overtreding van de 3e graad (-5 punten op het examen)",
+        "de": "Nein: Er richtet sich nur an Verkehrsteilnehmer, die sich bereits in der Kreuzung befinden. Das Überfahren der roten Ampel ist ein Verstoß des 3. Grades (-5 Punkte in der Prüfung)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "La flèche verte isolée placée à gauche au-delà du carrefour (feu d'évacuation, Art. 61.1, 6°) sert uniquement à permettre aux conducteurs déjà engagés dans le carrefour pour tourner à gauche de l'évacuer en sécurité lorsque la circulation venant en face est arrêtée au rouge. Si vous êtes encore derrière votre propre ligne d'arrêt et votre feu rouge, vous devez absolument rester arrêté — le franchir constitue une infraction du 3e degré (-5 points à l'examen théorique).",
+      "nl": "De afzonderlijke groene pijl links aan de overzijde van het kruispunt (ontruimingspijl, Art. 61.1, 6°) dient enkel om bestuurders die zich al op het kruispunt bevinden om linksaf te slaan toe te laten het veilig te verlaten wanneer het tegenverkeer voor rood staat. Staat u nog achter uw eigen stopstreep en rode licht, dan moet u verplicht blijven staan — door rood rijden is een overtreding van de 3e graad (-5 punten op het theoretisch examen).",
+      "de": "Der allein stehende grüne Pfeil links hinter der Kreuzung (Räumungspfeil, Art. 61.1, 6°) dient ausschließlich dazu, bereits zum Linksabbiegen in der Kreuzung befindlichen Fahrern das sichere Räumen zu ermöglichen, während der Gegenverkehr bei Rot wartet. Stehen Sie noch hinter Ihrer eigenen Haltelinie und roten Ampel, müssen Sie zwingend stehen bleiben — das Überfahren ist ein Verstoß des 3. Grades (-5 Punkte in der theoretischen Prüfung)."
+    },
+    "ruleRef": "Art. 61.1, 6° & AR 30/09/2005 (3e degré)"
   }
 ]

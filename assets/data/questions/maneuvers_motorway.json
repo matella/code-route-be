@@ -2350,5 +2350,201 @@
       "de": "Gemäß Artikel 10.3 der Straßenverkehrsordnung muss jeder Fahrer beim Annähern an Zug-, Last- oder Reittiere langsamer fahren und anhalten, wenn sie Anzeichen von Scheu zeigen. Halten Sie stets einen großen seitlichen Abstand und vermeiden Sie plötzliche Geräusche (Hupen verboten, wenn es Tiere erschrecken kann, Art. 33.2, und kein Aufheulen des Motors)."
     },
     "ruleRef": "Art. 10.3 & Art. 33.2"
+  },
+  {
+    "id": "man_049",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "narrow_obstacle_slope"
+    },
+    "question": {
+      "fr": "Sur une chaussée étroite à double sens, un obstacle (travaux ou véhicule immobilisé) se trouve de votre côté et rend le croisement impossible. Quelle règle s'applique ?",
+      "nl": "Op een smalle rijbaan met tweerichtingsverkeer staat een hindernis (werken of stilstaand voertuig) aan uw kant waardoor kruisen onmogelijk is. Welke regel geldt?",
+      "de": "Auf einer schmalen Fahrbahn mit Gegenverkehr befindet sich ein Hindernis (Baustelle oder stehendes Fahrzeug) auf Ihrer Seite und macht das Kreuzen unmöglich. Welche Regel gilt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le véhicule venant en sens inverse doit toujours s'arrêter car vous êtes déjà proche de l'obstacle",
+        "nl": "Het voertuig uit de tegenovergestelde richting moet altijd stoppen omdat u al dicht bij de hindernis bent",
+        "de": "Das entgegenkommende Fahrzeug muss immer anhalten, da Sie dem Hindernis bereits nahe sind"
+      },
+      {
+        "id": "b",
+        "fr": "Vous devez céder le passage au conducteur venant en sens inverse, car l'obstacle se trouve de votre côté",
+        "nl": "U moet voorrang verlenen aan de tegenligger, omdat de hindernis zich aan uw kant bevindt",
+        "de": "Sie müssen dem entgegenkommenden Fahrer den Vorrang gewähren, da sich das Hindernis auf Ihrer Seite befindet"
+      },
+      {
+        "id": "c",
+        "fr": "C'est le véhicule le plus léger qui doit céder le passage et reculer",
+        "nl": "Het lichtste voertuig moet voorrang verlenen en achteruitrijden",
+        "de": "Das leichtere Fahrzeug muss den Vorrang gewähren und zurücksetzen"
+      },
+      {
+        "id": "d",
+        "fr": "La priorité appartient toujours au conducteur qui vient de droite par rapport à l'obstacle",
+        "nl": "De voorrang komt altijd toe aan de bestuurder die van rechts komt ten opzichte van de hindernis",
+        "de": "Der Vorrang steht immer dem Fahrer zu, der in Bezug auf das Hindernis von rechts kommt"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Selon l'article 15.2 du Code de la route, lorsque le croisement est rendu impossible par un obstacle sur la chaussée, le conducteur dont le côté est encombré doit ralentir et, au besoin, s'arrêter pour céder le passage aux usagers venant en sens inverse.",
+      "nl": "Volgens artikel 15.2 van de wegcode moet, wanneer het kruisen onmogelijk wordt gemaakt door een hindernis op de rijbaan, de bestuurder aan wiens kant de hindernis ligt vertragen en zo nodig stoppen om de tegenliggers voor te laten gaan.",
+      "de": "Gemäß Artikel 15.2 der Straßenverkehrsordnung muss, wenn das Kreuzen durch ein Hindernis auf der Fahrbahn unmöglich wird, der Fahrer, auf dessen Seite sich das Hindernis befindet, verlangsamen und nötigenfalls anhalten, um den entgegenkommenden Verkehrsteilnehmern den Vorrang zu gewähren."
+    },
+    "ruleRef": "Art. 15.2 (Croisement avec obstacle)"
+  },
+  {
+    "id": "man_050",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "narrow_obstacle_slope"
+    },
+    "question": {
+      "fr": "Sur une route étroite en forte pente où le croisement est impossible, un véhicule monte pendant qu'un autre descend. Qui doit céder le passage ?",
+      "nl": "Op een smalle, steile helling waar kruisen onmogelijk is, rijdt één voertuig bergop en een ander bergaf. Wie moet voorrang verlenen?",
+      "de": "Auf einer schmalen Straße mit starkem Gefälle, auf der das Kreuzen unmöglich ist, fährt ein Fahrzeug bergauf und ein anderes bergab. Wer muss den Vorrang gewähren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Toujours le véhicule qui monte, car il roule généralement moins vite",
+        "nl": "Altijd het voertuig dat bergop rijdt, omdat het meestal trager rijdt",
+        "de": "Immer das Fahrzeug, das bergauf fährt, da es meist langsamer ist"
+      },
+      {
+        "id": "b",
+        "fr": "Toujours le véhicule le plus petit, quel que soit le sens de circulation",
+        "nl": "Altijd het kleinste voertuig, ongeacht de rijrichting",
+        "de": "Immer das kleinere Fahrzeug, unabhängig von der Fahrtrichtung"
+      },
+      {
+        "id": "c",
+        "fr": "Le conducteur qui n'allume pas ses feux de croisement en premier",
+        "nl": "De bestuurder die zijn dimlichten niet als eerste aanzet",
+        "de": "Der Fahrer, der sein Abblendlicht nicht zuerst einschaltet"
+      },
+      {
+        "id": "d",
+        "fr": "Le véhicule qui descend doit céder le passage au véhicule qui monte, sauf si une zone d'évitement se trouve juste à côté de ce dernier",
+        "nl": "Het voertuig dat bergaf rijdt moet voorrang verlenen aan het voertuig dat bergop rijdt, tenzij er vlak naast het stijgende voertuig een uitwijkstrook ligt",
+        "de": "Das bergab fahrende Fahrzeug muss dem bergauf fahrenden Fahrzeug den Vorrang gewähren, außer wenn sich unmittelbar neben diesem eine Ausweichstelle befindet"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En cas de croisement difficile sur une route en pente, la règle veut que le conducteur qui descend s'arrête et cède le passage au véhicule qui monte (redémarrer en côte est plus difficile). Toutefois, si une zone d'évitement se trouve directement à hauteur du véhicule qui monte, c'est lui qui doit s'y ranger pour faciliter le croisement.",
+      "nl": "Bij moeilijk kruisen op een steile weg moet de bestuurder die bergaf rijdt stoppen en voorrang verlenen aan het voertuig dat bergop rijdt (vertrekken op een helling is lastiger). Ligt er echter vlak naast het stijgende voertuig een uitwijkstrook, dan moet dat voertuig daar even gaan staan om het kruisen te vergemakkelijken.",
+      "de": "Bei schwierigem Kreuzen auf einer abschüssigen Straße muss der bergab fahrende Fahrer anhalten und dem bergauf fahrenden Fahrzeug den Vorrang gewähren (Anfahren am Berg ist schwieriger). Befindet sich jedoch unmittelbar neben dem bergauf fahrenden Fahrzeug eine Ausweichstelle, muss dieses dort ausweichen, um das Kreuzen zu erleichtern."
+    },
+    "ruleRef": "Art. 15.2 (Croisement sur route en pente)"
+  },
+  {
+    "id": "man_051",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "moto_lane_splitting"
+    },
+    "question": {
+      "fr": "Sur une autoroute à trois bandes encombrée, à quelles conditions un motocycliste peut-il remonter la file entre les voitures (interfile) ?",
+      "nl": "Onder welke voorwaarden mag een motorrijder op een drukke autosnelweg met drie rijstroken tussen de stilstaande of trage voertuigen doorrijden (filefilteren)?",
+      "de": "Unter welchen Bedingungen darf ein Motorradfahrer auf einer überlasteten dreispurigen Autobahn zwischen den Fahrzeugkolonnen hindurchfahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Uniquement en trafic arrêté ou ralenti, à max 50 km/h, avec un écart de vitesse max de 20 km/h par rapport à la file, et entre les deux bandes les plus à gauche",
+        "nl": "Enkel bij stilstaand of vertraagd verkeer, tegen max. 50 km/u, met een snelheidsverschil van max. 20 km/u en tussen de twee meest linkse rijstroken",
+        "de": "Nur bei stehendem oder langsamem Verkehr, höchstens 50 km/h, maximal 20 km/h Geschwindigkeitsunterschied und zwischen den beiden linken Fahrstreifen"
+      },
+      {
+        "id": "b",
+        "fr": "À tout moment jusqu'à 70 km/h, entre n'importe quelles bandes ou sur la bande d'arrêt d'urgence",
+        "nl": "Altijd tot 70 km/u, tussen gelijk welke rijstroken of op de pechstrook",
+        "de": "Jederzeit bis 70 km/h, zwischen beliebigen Fahrstreifen oder auf dem Pannenstreifen"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement si le trafic est totalement à l'arrêt, à max 30 km/h et entre les deux bandes les plus à droite",
+        "nl": "Enkel als het verkeer volledig stilstaat, tegen max. 30 km/u en tussen de twee meest rechtse rijstroken",
+        "de": "Nur bei vollständigem Stillstand, höchstens 30 km/h und zwischen den beiden rechten Fahrstreifen"
+      },
+      {
+        "id": "d",
+        "fr": "La remontée de file à moto est totalement interdite en Belgique",
+        "nl": "Tussen de file doorrijden met de motor is volledig verboden in België",
+        "de": "Das Durchfahren zwischen Fahrzeugkolonnen mit dem Motorrad ist in Belgien völlig verboten"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Conformément à l'article 16.2bis du Code de la route, les motocyclistes peuvent circuler entre deux files de véhicules arrêtés ou lents sans dépasser 50 km/h et avec un écart de vitesse maximal de 20 km/h. Sur les autoroutes et routes pour automobiles (ou routes à plusieurs bandes dans le même sens), ils doivent obligatoirement passer entre les deux bandes les plus à gauche.",
+      "nl": "Overeenkomstig artikel 16.2bis van de wegcode mogen motorrijders tussen twee rijen stilstaande of traag rijdende voertuigen doorrijden zonder 50 km/u te overschrijden en met een snelheidsverschil van maximaal 20 km/u. Op autosnelwegen en autowegen (en wegen met meerdere rijstroken in dezelfde richting) moeten zij verplicht tussen de twee meest linkse rijstroken rijden.",
+      "de": "Gemäß Artikel 16.2bis der Straßenverkehrsordnung dürfen Motorradfahrer zwischen zwei Kolonnen stehender oder langsam fahrender Fahrzeuge hindurchfahren, sofern sie 50 km/h nicht überschreiten und der Geschwindigkeitsunterschied höchstens 20 km/h beträgt. Auf Autobahnen und Kraftfahrstraßen (sowie Straßen mit mehreren Fahrstreifen in derselben Richtung) müssen sie zwingend zwischen den beiden linken Fahrstreifen fahren."
+    },
+    "ruleRef": "Art. 16.2bis (Interfile moto / Filefilteren)"
+  },
+  {
+    "id": "man_052",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "overtake_right_turn_left"
+    },
+    "question": {
+      "fr": "En Belgique, dans quels trois cas est-il légalement admis de dépasser ou de passer à la droite d'un autre véhicule ?",
+      "nl": "In welke drie gevallen is het in België wettelijk toegelaten om een ander voertuig langs rechts in te halen of voorbij te rijden?",
+      "de": "In welchen drei Fällen ist es in Belgien gesetzlich zulässig, ein anderes Fahrzeug rechts zu überholen oder rechts daran vorbeizufahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Sur autoroute lorsque la bande de gauche est lente, devant un autobus à l'arrêt, ou dans un virage à gauche",
+        "nl": "Op de autosnelweg als de linkerstrook traag rijdt, bij een stilstaande bus, of in een bocht naar links",
+        "de": "Auf der Autobahn bei langsamem linkem Fahrstreifen, an einem haltenden Bus oder in einer Linkskurve"
+      },
+      {
+        "id": "b",
+        "fr": "Uniquement sur une route à sens unique, en agglomération, ou lorsque la voiture devant roule sous la limite de vitesse",
+        "nl": "Enkel op een eenrichtingsweg, binnen de bebouwde kom, of wanneer de auto voor u onder de maximumsnelheid rijdt",
+        "de": "Nur auf Einbahnstraßen, innerhalb geschlossener Ortschaften oder wenn das vorausfahrende Auto unter dem Tempolimit fährt"
+      },
+      {
+        "id": "c",
+        "fr": "Lorsqu'un conducteur a indiqué son intention de tourner à gauche et s'est déporté à gauche, lorsqu'il s'agit d'un tramway, ou lorsque les files parallèles avancent plus vite en circulation dense",
+        "nl": "Wanneer een bestuurder aangeeft linksaf te slaan en zich naar links heeft begeven, bij een tram, of wanneer de rechterfile sneller opschuift in druk verkeer",
+        "de": "Wenn ein Fahrer das Linksabbiegen angezeigt und sich links eingeordnet hat, bei einer Straßenbahn oder wenn parallele Kolonnen im dichten Verkehr schneller vorankommen"
+      },
+      {
+        "id": "d",
+        "fr": "Dans tous les cas où la bande de droite est libre sur au moins 100 mètres",
+        "nl": "In alle gevallen waarin de rechterrijstrook over minstens 100 meter vrij is",
+        "de": "In allen Fällen, in denen der rechte Fahrstreifen auf mindestens 100 Metern frei ist"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le dépassement s'effectue normalement par la gauche (Art. 16.3). En Belgique, passer par la droite n'est permis que dans trois situations classiques : (1) le conducteur devant a signalé qu'il va tourner à gauche et s'est porté vers la gauche ; (2) un véhicule sur rails / tramway (Art. 16.2) ; (3) en circulation en files parallèles (embouteillage), avancer plus vite dans la file de droite n'est pas considéré comme un dépassement (Art. 16.2).",
+      "nl": "Inhalen gebeurt normaal links (Art. 16.3). In België mag u slechts in drie klassieke gevallen langs rechts passeren: (1) de voorligger heeft aangegeven linksaf te willen slaan en heeft zich naar links verplaatst; (2) een spoorvoertuig / tram (Art. 16.2); (3) bij rijden in parallelle files (druk verkeer) wordt sneller rijden in de rechterfile niet als inhalen beschouwd (Art. 16.2).",
+      "de": "Überholt wird grundsätzlich links (Art. 16.3). In Belgien ist das Vorbeifahren rechts nur in drei klassischen Fällen erlaubt: (1) der Vordermann hat das Linksabbiegen angezeigt und sich links eingeordnet; (2) ein Schienenfahrzeug / eine Straßenbahn (Art. 16.2); (3) im Kolonnenverkehr (Stau) gilt schnelleres Vorankommen auf dem rechten Fahrstreifen nicht als Überholen (Art. 16.2)."
+    },
+    "ruleRef": "Art. 16.2 & 16.3 (Dépassement par la droite)"
   }
 ]

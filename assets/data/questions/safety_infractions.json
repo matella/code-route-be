@@ -2941,5 +2941,250 @@
       "de": "Nach Art. 28 („Dooring“) ist es verboten, eine Fahrzeugtür zu öffnen, offen zu lassen, ein- oder auszusteigen, ohne sich vorher zu vergewissern, dass andere Verkehrsteilnehmer – insbesondere Fußgänger und Radfahrer – weder gefährdet noch behindert werden. Der „holländische Griff“ (Öffnen mit der gegenüberliegenden Hand) erleichtert den Schulterblick."
     },
     "ruleRef": "Art. 28 — Ouverture des portières"
+  },
+  {
+    "id": "saf_061",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "winter_chains_wind"
+    },
+    "question": {
+      "fr": "Vous sortez d'un tunnel, traversez un viaduc ou dépassez un poids lourd par fort vent latéral. Quelle attitude de conduite est recommandée ?",
+      "nl": "U rijdt een tunnel uit, steekt een viaduct over of haalt een vrachtwagen in bij sterke zijwind. Welk rijgedrag is aanbevolen?",
+      "de": "Sie fahren aus einem Tunnel, überqueren ein Viadukt oder überholen einen Lkw bei starkem Seitenwind. Welches Fahrverhalten wird empfohlen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Accélérer franchement pour traverser plus vite la zone exposée au vent",
+        "nl": "Stevig versnellen om sneller door de winderige zone te rijden",
+        "de": "Kräftig beschleunigen, um den windausgesetzten Abschnitt schneller zu durchfahren"
+      },
+      {
+        "id": "b",
+        "fr": "Freiner brusquement dès la première rafale en lâchant une main du volant",
+        "nl": "Bruusk remmen bij de eerste windstoot en één hand van het stuur halen",
+        "de": "Bei der ersten Böe abrupt bremsen und eine Hand vom Lenkrad nehmen"
+      },
+      {
+        "id": "c",
+        "fr": "Se coller contre le bord droit de la chaussée sans tenir compte des usagers faibles",
+        "nl": "Helemaal rechts tegen de rand gaan rijden zonder rekening te houden met zwakke weggebruikers",
+        "de": "Dicht an den rechten Fahrbahnrand fahren, ohne schwächere Verkehrsteilnehmer zu beachten"
+      },
+      {
+        "id": "d",
+        "fr": "Ralentir, tenir fermement le volant à deux mains et anticiper la poussée latérale (surtout aux sorties de zones abritées)",
+        "nl": "Vertragen, het stuur stevig met twee handen vasthouden en anticiperen op de zijdelingse ruk (vooral bij het verlaten van beschutte zones)",
+        "de": "Das Tempo verringern, das Lenkrad fest mit beiden Händen halten und den seitlichen Windstoß voraussehen (besonders beim Verlassen geschützter Bereiche)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Lorsqu'on sort d'un tunnel, d'un sous-bois, d'un viaduc ou qu'on dépasse un véhicule long (effet d'écran puis de souffle), une rafale soudaine peut déporter le véhicule. Ralentissez, gardez les deux mains fermement sur le volant, augmentez la marge latérale avec les deux-roues/camions et soyez prêt à corriger doucement la trajectoire.",
+      "nl": "Bij het verlaten van een tunnel, bosrand, viaduct of bij het inhalen van een vrachtwagen (beschutting gevolgd door plotse windstoot) kan een rukwind uw voertuig opzij duwen. Vertraag, houd het stuur stevig met twee handen vast, vergroot de zijdelingse afstand tot tweewielers/vrachtwagens en stuur rustig bij.",
+      "de": "Beim Verlassen eines Tunnels, Waldstücks oder Viadukts sowie beim Überholen eines langen Fahrzeugs (Windschatten und anschließender Windstoß) kann eine Böe das Fahrzeug seitlich versetzen. Verringern Sie das Tempo, halten Sie das Lenkrad fest mit beiden Händen, vergrößern Sie den Seitenabstand zu Zweirädern/Lkw und lenken Sie ruhig gegen."
+    },
+    "ruleRef": "Art. 10.1 (Maîtrise du véhicule & conditions météo)"
+  },
+  {
+    "id": "saf_062",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "winter_chains_wind"
+    },
+    "question": {
+      "fr": "Par temps froid, vous soupçonnez du verglas (notamment sur un pont, un viaduc ou une route ombragée). Quelle est la bonne réaction ?",
+      "nl": "Bij koud weer vermoedt u ijzel (vooral op een brug, een viaduct of een beschaduwde weg). Wat is de juiste reactie?",
+      "de": "Bei kaltem Wetter vermuten Sie Glatteis (insbesondere auf einer Brücke, einem Viadukt oder einer schattigen Straße). Wie reagieren Sie richtig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Augmenter fortement la distance de sécurité, réduire sa vitesse et adopter des commandes très douces (éviter tout freinage ou braquage brusque)",
+        "nl": "De veiligheidsafstand sterk vergroten, vertragen en heel zachte bewegingen maken (vermijd bruusk remmen of sturen)",
+        "de": "Den Sicherheitsabstand deutlich vergrößern, die Geschwindigkeit reduzieren und sehr sanft lenken, bremsen und beschleunigen (abrupte Manöver vermeiden)"
+      },
+      {
+        "id": "b",
+        "fr": "Donner un bref coup de frein sec en ligne droite pour tester l'adhérence, même avec du trafic derrière vous",
+        "nl": "Een korte, harde remstoot geven om de grip te testen, ook als er verkeer achter u rijdt",
+        "de": "Kurz und kräftig bremsen, um die Bodenhaftung zu testen, auch bei nachfolgendem Verkehr"
+      },
+      {
+        "id": "c",
+        "fr": "Rouler avec les feux de route allumés en permanence pour faire fondre la glace devant vous",
+        "nl": "Constant met grootlichten rijden zodat u het ijs sneller ziet smelten",
+        "de": "Ständig mit Fernlicht fahren, um das Eis vor sich zum Schmelzen zu bringen"
+      },
+      {
+        "id": "d",
+        "fr": "Activer le régulateur de vitesse (cruise control) afin de maintenir une allure constante",
+        "nl": "De cruisecontrol inschakelen om een constante snelheid aan te houden",
+        "de": "Den Tempomat einschalten, um ein konstantes Tempo beizubehalten"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le verglas (« glace noire ») se forme en premier lieu sur les ponts, viaducs et tronçons ombragés où l'air refroidit le revêtement par le dessous et le dessus. Il multiplie drastiquement la distance de freinage : ralentissez progressivement, doublez voire triplez les distances, désactivez le régulateur de vitesse et évitez tout geste brusque.",
+      "nl": "Ijzel vormt zich het eerst op bruggen, viaducten en schaduwrijke stukken waar het wegdek langs onder en boven afkoelt. De remafstand wordt extreem lang: vertraag geleidelijk, verdubbel of verdrievoudig uw afstand, schakel de cruisecontrol uit en vermijd bruuske stuur- of rembewegingen.",
+      "de": "Blitzeis („schwarzes Eis“) bildet sich zuerst auf Brücken, Viadukten und schattigen Abschnitten, wo die Fahrbahn von oben und unten auskühlt. Es verlängert den Bremsweg drastisch: Verringern Sie langsam das Tempo, vervielfachen Sie den Abstand, schalten Sie den Tempomat aus und vermeiden Sie ruckartige Lenk- oder Bremsmanöver."
+    },
+    "ruleRef": "Art. 10.1, 1° (Adaptation de la vitesse à l'adhérence)"
+  },
+  {
+    "id": "saf_063",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "human_factor_fatigue_alcohol"
+    },
+    "question": {
+      "fr": "En moyenne, à quel rythme le foie élimine-t-il l'alcool du sang, et quel moyen permet réellement de faire baisser son alcoolémie ?",
+      "nl": "Aan welk tempo breekt de lever gemiddeld alcohol in het bloed af, en welk middel doet het alcoholgehalte werkelijk dalen?",
+      "de": "In welchem Tempo baut die Leber Alkohol im Blut durchschnittlich ab, und welches Mittel senkt den Blutalkoholwert tatsächlich?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "0,50 g/l par heure ; boire un café noir fort accélère fortement l'élimination",
+        "nl": "0,50 g/l per uur; sterke zwarte koffie drinken versnelt de afbraak aanzienlijk",
+        "de": "0,50 g/l pro Stunde; starker schwarzer Kaffee beschleunigt den Abbau erheblich"
+      },
+      {
+        "id": "b",
+        "fr": "0,30 g/l par heure ; une douche froide ou une boisson énergisante suffit pour reprendre le volant",
+        "nl": "0,30 g/l per uur; een koude douche of energiedrank volstaat om weer te mogen rijden",
+        "de": "0,30 g/l pro Stunde; eine kalte Dusche oder ein Energy-Drink genügt, um weiterzufahren"
+      },
+      {
+        "id": "c",
+        "fr": "Environ 0,10 à 0,15 g/l par heure ; SEUL le temps permet d'éliminer l'alcool (ni café, ni douche froide, ni boisson énergisante)",
+        "nl": "Ongeveer 0,10 tot 0,15 g/l per uur; ENKEL tijd doet het alcoholgehalte dalen (geen koffie, koude douche of energiedrank)",
+        "de": "Etwa 0,10 bis 0,15 g/l pro Stunde; NUR Zeit baut Alkohol ab (weder Kaffee noch kalte Dusche noch Energy-Drinks)"
+      },
+      {
+        "id": "d",
+        "fr": "L'alcool disparaît automatiquement après 1 heure de sommeil, quelle que soit la quantité consommée",
+        "nl": "Alcohol verdwijnt automatisch na 1 uur slaap, ongeacht de gedronken hoeveelheid",
+        "de": "Alkohol verschwindet automatisch nach 1 Stunde Schlaf, unabhängig von der konsumierten Menge"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'organisme élimine en moyenne entre 0,10 et 0,15 g/l d'alcool par heure (davantage ou moins selon le poids, le sexe et le métabolisme). Ni le café serré, ni l'air frais, ni les boissons énergisantes, ni la douche froide n'accélèrent ce processus : seul le temps réduit le taux d'alcoolémie. N'oubliez pas que l'alcoolémie peut encore être positive le lendemain matin.",
+      "nl": "Het lichaam breekt gemiddeld 0,10 tot 0,15 g/l alcohol per uur af (afhankelijk van gewicht, geslacht en metabolisme). Sterke koffie, frisse lucht, energiedranken noch een koude douche versnellen dat proces: alleen tijd verlaagt het alcoholgehalte. Vergeet niet dat u ook de volgende ochtend nog boven de limiet kunt zitten.",
+      "de": "Der Körper baut durchschnittlich zwischen 0,10 und 0,15 g/l Alkohol pro Stunde ab (je nach Gewicht, Geschlecht und Stoffwechsel). Weder starker Kaffee noch frische Luft, Energy-Drinks oder eine kalte Dusche beschleunigen diesen Vorgang: Nur Zeit senkt den Blutalkoholwert. Beachten Sie, dass der Restalkohol auch am nächsten Morgen noch über dem Grenzwert liegen kann."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 34 (Élimination de l'alcool)"
+  },
+  {
+    "id": "saf_064",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "human_factor_fatigue_alcohol"
+    },
+    "question": {
+      "fr": "Pour prévenir la somnolence et le risque de micro-sommeil sur un long trajet, quelle règle de prudence est recommandée ?",
+      "nl": "Welke voorzichtigheidsregel wordt aanbevolen om slaperigheid en micro-slaap op een lange rit te voorkomen?",
+      "de": "Welche Vorsichtsregel wird empfohlen, um Müdigkeit und Sekundenschlaf auf einer langen Fahrt vorzubeugen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Ouvrir la vitre et monter le volume de la radio afin de continuer sans s'arrêter jusqu'à destination",
+        "nl": "Het raam openzetten en de radio luider zetten om zonder stoppen tot de bestemming door te rijden",
+        "de": "Das Fenster öffnen und das Radio lauter stellen, um ohne Pause bis zum Ziel weiterzufahren"
+      },
+      {
+        "id": "b",
+        "fr": "Faire une pause de 15 à 20 minutes toutes les 2 heures et s'arrêter immédiatement dès les premiers signes de somnolence (bâillements, picotements des yeux, écarts)",
+        "nl": "Elke 2 uur een pauze van 15 tot 20 minuten nemen en onmiddellijk stoppen bij de eerste tekenen van vermoeidheid (geeuwen, prikkende ogen, slingeren)",
+        "de": "Alle 2 Stunden eine Pause von 15 bis 20 Minuten einlegen und bei den ersten Anzeichen von Müdigkeit (Gähnen, brennende Augen, Spurabweichungen) sofort anhalten"
+      },
+      {
+        "id": "c",
+        "fr": "Rouler plus vite pour raccourcir la durée totale du trajet",
+        "nl": "Sneller rijden om de totale reistijd te verkorten",
+        "de": "Schneller fahren, um die gesamte Fahrzeit zu verkürzen"
+      },
+      {
+        "id": "d",
+        "fr": "S'arrêter uniquement toutes les 5 heures si le conducteur se sent concentré",
+        "nl": "Enkel elke 5 uur stoppen zolang de bestuurder zich geconcentreerd voelt",
+        "de": "Nur alle 5 Stunden anhalten, solange sich der Fahrer konzentriert fühlt"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "En vertu de l'Art. 8.3, tout conducteur doit être en état de conduire et garder le contrôle de son véhicule. La fatigue est l'une des principales causes d'accidents graves : planifiez une pause de 15 à 20 minutes toutes les 2 heures et arrêtez-vous immédiatement en lieu sûr dès les premiers signes de somnolence (bâillements répétés, paupières lourdes, perte de mémoire des derniers kilomètres). Une courte sieste (power nap) de 15 à 20 minutes est le remède le plus efficace.",
+      "nl": "Volgens Art. 8.3 moet elke bestuurder in staat zijn te sturen en de controle over zijn voertuig te behouden. Vermoeidheid is een belangrijke oorzaak van zware ongevallen: plan elke 2 uur een pauze van 15 tot 20 minuten en stop onmiddellijk op een veilige plaats bij de eerste signalen van slaperigheid. Een korte powernap van 15 à 20 minuten is het doeltreffendst.",
+      "de": "Nach Art. 8.3 muss jeder Fahrer fahrtüchtig sein und die Kontrolle über sein Fahrzeug behalten. Müdigkeit zählt zu den Hauptursachen schwerer Unfälle: Planen Sie alle 2 Stunden eine Pause von 15 bis 20 Minuten ein und halten Sie bei den ersten Anzeichen von Schläfrigkeit sofort an einem sicheren Ort an. Ein kurzes Nickerchen (Powernap) von 15 bis 20 Minuten hilft am wirksamsten."
+    },
+    "ruleRef": "Art. 8.3 (État de conduire & fatigue)"
+  },
+  {
+    "id": "saf_065",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "car_lights_weather"
+    },
+    "question": {
+      "fr": "Vous avez allumé votre feu antibrouillard arrière en traversant un banc de brouillard épais (visibilité < 100 m), puis la visibilité redevient rapidement bonne. Qu'impose l'Art. 30.1 ?",
+      "nl": "U hebt uw achtermistlicht aangezet in een dichte mistbank (zicht < 100 m), maar daarna verbetert het zicht weer snel. Wat schrijft Art. 30.1 voor?",
+      "de": "Sie haben in einer dichten Nebelbank (Sichtweite < 100 m) Ihre Nebelschlussleuchte eingeschaltet, doch kurz darauf bessert sich die Sicht wieder deutlich. Was schreibt Art. 30.1 vor?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous pouvez le laisser allumé jusqu'à la fin de votre trajet par précaution",
+        "nl": "U mag het uit voorzorg laten branden tot het einde van uw rit",
+        "de": "Sie dürfen sie vorsorglich bis zum Ende Ihrer Fahrt eingeschaltet lassen"
+      },
+      {
+        "id": "b",
+        "fr": "Il doit rester allumé tant que la chaussée est légèrement humide ou qu'il pleut finement",
+        "nl": "Het moet blijven branden zolang het wegdek licht vochtig is of het zacht regent",
+        "de": "Sie muss eingeschaltet bleiben, solange die Fahrbahn leicht feucht ist oder es leicht regnet"
+      },
+      {
+        "id": "c",
+        "fr": "Le feu antibrouillard arrière est interdit en cas de forte pluie",
+        "nl": "Het achtermistlicht is verboden bij felle regen",
+        "de": "Die Nebelschlussleuchte ist bei starkem Regen verboten"
+      },
+      {
+        "id": "d",
+        "fr": "Obligatoire en cas de brouillard/neige (< 100 m) et de forte pluie, il doit être éteint dès que la visibilité redevient suffisante pour ne pas éblouir les usagers qui vous suivent",
+        "nl": "Verplicht bij mist/sneeuw (< 100 m) en felle regen, maar het moet uitgeschakeld worden zodra het zicht weer voldoende is om achterliggers niet te verblinden",
+        "de": "Verpflichtend bei Nebel/Schnee (< 100 m) und starkem Regen, muss aber wieder ausgeschaltet werden, sobald die Sicht ausreicht, um nachfolgende Fahrer nicht zu blenden"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Selon l'Art. 30.1, 2°, le feu antibrouillard arrière doit être utilisé en cas de brouillard ou de chute de neige réduisant la visibilité à moins de 100 m ainsi qu'en cas de forte pluie. Comme son faisceau très puissant peut éblouir les conducteurs derrière vous, il est obligatoire de l'éteindre dès que ces conditions cessent.",
+      "nl": "Volgens Art. 30.1, 2° moet het achtermistlicht branden bij mist of sneeuwval met minder dan 100 m zicht en bij felle regen. Omdat het felle rode licht achterliggers sterk kan verblinden, moet u het meteen uitschakelen zodra die omstandigheden voorbij zijn.",
+      "de": "Nach Art. 30.1, 2° muss die Nebelschlussleuchte bei Nebel oder Schneefall mit weniger als 100 m Sichtweite sowie bei starkem Regen verwendet werden. Da das sehr helle Licht nachfolgende Fahrer stark blenden kann, ist sie sofort auszuschalten, sobald sich die Sicht wieder bessert."
+    },
+    "ruleRef": "Art. 30.1, 2° (Feu antibrouillard arrière)"
   }
 ]

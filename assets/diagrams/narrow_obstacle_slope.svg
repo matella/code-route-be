@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Left panel: Narrow two-way street with obstacle on right lane -->
+  <rect x="26" y="0" width="136" height="200" fill="#374151"/>
+  <rect x="16" y="0" width="10" height="200" fill="#9CA3AF"/>
+  <rect x="162" y="0" width="10" height="200" fill="#9CA3AF"/>
+  <line x1="94" y1="0" x2="94" y2="200" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="10,8"/>
+  <!-- Obstacle on red car's side (roadwork barrier + parked work cone zone) -->
+  <g transform="translate(106,78)">
+    <rect x="0" y="0" width="52" height="36" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+    <rect x="4" y="6" width="44" height="10" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <rect x="8" y="6" width="9" height="10" fill="#D92B2B"/>
+    <rect x="26" y="6" width="9" height="10" fill="#D92B2B"/>
+    <rect x="4" y="20" width="44" height="10" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <rect x="17" y="20" width="9" height="10" fill="#D92B2B"/>
+    <rect x="35" y="20" width="9" height="10" fill="#D92B2B"/>
+  </g>
+  <!-- Warning cones around obstacle -->
+  <polygon points="103,72 98,82 108,82" fill="#F97316" stroke="#FFFFFF" stroke-width="1"/>
+  <polygon points="103,110 98,120 108,120" fill="#F97316" stroke="#FFFFFF" stroke-width="1"/>
+  <!-- Blue oncoming car (top, left side) -->
+  <g transform="translate(60,38) rotate(180) scale(0.95)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#2563EB" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <!-- Red car approaching obstacle (bottom, right side) -->
+  <g transform="translate(128,158) scale(0.95)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+    <rect x="-10" y="18" width="5" height="2.5" fill="#FF3B30"/>
+    <rect x="5" y="18" width="5" height="2.5" fill="#FF3B30"/>
+  </g>
+  <!-- Neutral conflict arrows -->
+  <line x1="60" y1="64" x2="60" y2="112" stroke="#FACC15" stroke-width="3" stroke-dasharray="5,4"/>
+  <polygon points="60,122 54,110 66,110" fill="#FACC15"/>
+  <path d="M 128 134 Q 128 118 82 106" fill="none" stroke="#FACC15" stroke-width="3" stroke-dasharray="5,4"/>
+  <polygon points="73,103 86,100 83,112" fill="#FACC15"/>
+  <!-- Question badge left panel -->
+  <circle cx="60" cy="144" r="14" fill="#111827" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="60" y="150" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#FACC15">?</text>
+
+  <!-- Right panel: Steep narrow slope side-profile inset -->
+  <rect x="184" y="18" width="124" height="164" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Hillside triangle -->
+  <polygon points="196,154 296,154 296,76" fill="#CBD5E1"/>
+  <!-- Steep road surface -->
+  <line x1="194" y1="154" x2="298" y2="73" stroke="#374151" stroke-width="8" stroke-linecap="round"/>
+  <line x1="196" y1="152" x2="296" y2="74" stroke="#F9FAFB" stroke-width="1.5" stroke-dasharray="6,5"/>
+  <!-- Red car going uphill -->
+  <g transform="translate(222,126) rotate(-38)">
+    <rect x="-14" y="-7" width="28" height="12" rx="4" fill="#D92B2B" stroke="#111827" stroke-width="1.2"/>
+    <rect x="-7" y="-11" width="14" height="6" rx="2" fill="#E0F2FE" stroke="#111827" stroke-width="1"/>
+    <circle cx="-8" cy="6" r="3" fill="#111827"/>
+    <circle cx="8" cy="6" r="3" fill="#111827"/>
+  </g>
+  <!-- Uphill arrow -->
+  <line x1="205" y1="117" x2="233" y2="95" stroke="#1E293B" stroke-width="2.5"/>
+  <polygon points="240,90 228,92 235,101" fill="#1E293B"/>
+  <!-- Blue car going downhill -->
+  <g transform="translate(273,86) rotate(-38)">
+    <rect x="-14" y="-7" width="28" height="12" rx="4" fill="#2563EB" stroke="#111827" stroke-width="1.2"/>
+    <rect x="-7" y="-11" width="14" height="6" rx="2" fill="#E0F2FE" stroke="#111827" stroke-width="1"/>
+    <circle cx="-8" cy="6" r="3" fill="#111827"/>
+    <circle cx="8" cy="6" r="3" fill="#111827"/>
+  </g>
+  <!-- Downhill arrow -->
+  <line x1="286" y1="101" x2="258" y2="123" stroke="#1E293B" stroke-width="2.5"/>
+  <polygon points="251,128 263,126 256,117" fill="#1E293B"/>
+  <!-- Question badge in slope panel -->
+  <circle cx="246" cy="48" r="14" fill="#111827" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="246" y="54" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#FACC15">?</text>
+</svg>

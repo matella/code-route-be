@@ -2157,5 +2157,201 @@
       "de": "Während bloßes Halten/Parken auf dem Pannenstreifen unter den 2. Grad fällt (Art. 21.4, 4°), sind Rückwärtsfahren, Wenden oder Geisterfahren auf einer Autobahn (Art. 21.4, 2° und 3°) Verstöße des 4. Grades (KE 30/09/2005, Art. 4) — fahren Sie stets bis zum nächsten Parkplatz oder zur nächsten Ausfahrt weiter!"
     },
     "ruleRef": "Art. 21.4, 3° & AR 30/09/2005, Art. 4 (4e degré)"
+  },
+  {
+    "id": "par_045",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "ev_charging_delivery_bay"
+    },
+    "question": {
+      "fr": "Un emplacement de stationnement est signalé par un panneau E9a complété d'un pictogramme de voiture électrique en recharge. Qui est autorisé à y stationner ?",
+      "nl": "Een parkeerplaats is aangeduid met een bord E9a met daaronder een pictogram van een opladend elektrisch voertuig. Wie mag daar parkeren?",
+      "de": "Ein Parkplatz ist mit dem Zeichen E9a und einem Zusatzsymbol für ein ladendes Elektrofahrzeug gekennzeichnet. Wer darf dort parken?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Uniquement les véhicules électriques effectivement en cours de recharge : interdit aux voitures thermiques ET aux véhicules électriques non branchés",
+        "nl": "Enkel elektrische voertuigen die effectief aan het opladen zijn: verboden voor brandstofwagens ÉN voor niet-aangesloten elektrische voertuigen",
+        "de": "Nur Elektrofahrzeuge, die tatsächlich geladen werden: verboten für Verbrenner UND für nicht angeschlossene Elektrofahrzeuge"
+      },
+      {
+        "id": "b",
+        "fr": "Tous les véhicules électriques et hybrides, même sans se brancher à la borne",
+        "nl": "Alle elektrische en hybride voertuigen, ook zonder aan te sluiten op de laadpaal",
+        "de": "Alle Elektro- und Hybridfahrzeuge, auch ohne Anschluss an die Ladestation"
+      },
+      {
+        "id": "c",
+        "fr": "Tout véhicule, y compris thermique, pour une durée maximale de 2 heures avec disque bleu",
+        "nl": "Elk voertuig, ook met verbrandingsmotor, voor maximaal 2 uur met een blauwe parkeerschijf",
+        "de": "Jedes Fahrzeug, auch mit Verbrennungsmotor, für höchstens 2 Stunden mit blauer Parkscheibe"
+      },
+      {
+        "id": "d",
+        "fr": "Les voitures thermiques peuvent y stationner librement le week-end et les jours fériés",
+        "nl": "Brandstofwagens mogen er vrij parkeren in het weekend en op feestdagen",
+        "de": "Verbrenner dürfen dort am Wochenende und an Feiertagen frei parken"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Un emplacement réservé à la recharge des véhicules électriques (E9a + panneau additionnel électrique) est strictement destiné au stationnement des véhicules raccordés pendant leur recharge. Il est donc interdit d'y stationner aussi bien avec un véhicule thermique qu'avec un véhicule électrique qui ne recharge pas.",
+      "nl": "Een parkeerplaats voorbehouden voor het opladen van elektrische voertuigen (E9a + onderbord elektrisch voertuig) is strikt bestemd voor voertuigen die daadwerkelijk aan het laden zijn. Parkeren is er dus verboden voor zowel brandstofwagens als elektrische voertuigen die niet opladen.",
+      "de": "Ein für das Laden von Elektrofahrzeugen reservierter Parkplatz (E9a + Zusatzschild Elektrofahrzeug) ist ausschließlich für Fahrzeuge während des Ladevorgangs bestimmt. Das Parken ist dort sowohl für Verbrenner als auch für nicht ladende Elektrofahrzeuge verboten."
+    },
+    "ruleRef": "Art. 70.2.1 (Panneau E9a — Recharge EV)"
+  },
+  {
+    "id": "par_046",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "ev_charging_delivery_bay"
+    },
+    "question": {
+      "fr": "Que pouvez-vous faire avec votre voiture particulière dans une zone réservée à la livraison (chargement/déchargement) ou un emplacement pour taxis, en l'absence de panneau E3 ?",
+      "nl": "Wat mag u met uw personenwagen doen in een laad- en loszone of op een taxistandplaats, als er geen bord E3 staat?",
+      "de": "Was dürfen Sie mit Ihrem Pkw in einer Ladezone oder an einem Taxistand tun, wenn kein Zeichen E3 aufgestellt ist?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Stationner jusqu'à 30 minutes si vous laissez vos feux de détresse allumés",
+        "nl": "Tot 30 minuten parkeren als u uw waarschuwingsknipperlichten aan laat staan",
+        "de": "Bis zu 30 Minuten parken, wenn Sie die Warnblinkanlage eingeschaltet lassen"
+      },
+      {
+        "id": "b",
+        "fr": "Ni vous arrêter ni stationner, même une seconde pour faire descendre un passager",
+        "nl": "Noch stilstaan, noch parkeren, zelfs geen seconde om een passagier te laten uitstappen",
+        "de": "Weder halten noch parken, nicht einmal eine Sekunde zum Aussteigenlassen eines Fahrgastes"
+      },
+      {
+        "id": "c",
+        "fr": "Effectuer un bref arrêt pour embarquer/débarquer un passager ou charger/décharger, mais le stationnement est interdit",
+        "nl": "Kort stilstaan om iemand te laten in-/uitstappen of om te laden/lossen, maar parkeren is verboden",
+        "de": "Kurz halten zum Ein-/Aussteigenlassen oder Be-/Entladen, das Parken ist jedoch verboten"
+      },
+      {
+        "id": "d",
+        "fr": "Y stationner librement après 18 h tant que vous restez à proximité du véhicule",
+        "nl": "Er vrij parkeren na 18 uur zolang u in de buurt van het voertuig blijft",
+        "de": "Dort nach 18 Uhr frei parken, solange Sie in der Nähe des Fahrzeugs bleiben"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Sauf signalisation contraire interdisant l'arrêt (panneau E3), les emplacements réservés aux livraisons ou aux taxis interdisent le stationnement mais autorisent l'arrêt bref — c'est-à-dire le temps strictement nécessaire à l'embarquement/débarquement de personnes ou au chargement/déchargement de marchandises. Les feux de détresse ne donnent jamais le droit de stationner.",
+      "nl": "Tenzij een bord E3 ook het stilstaan verbiedt, is op laad- en loszones en taxistandplaatsen enkel het parkeren verboden: kort stilstaan (de strikt noodzakelijke tijd om personen te laten in-/uitstappen of goederen te laden/lossen) blijft toegelaten. De vier knipperlichten geven nooit het recht om te parkeren.",
+      "de": "Sofern kein Zeichen E3 auch das Halten verbietet, ist in Ladezonen und an Taxiständen nur das Parken verboten: Kurzes Halten (die unbedingt erforderliche Zeit zum Ein-/Aussteigenlassen von Personen oder zum Be-/Entladen von Gütern) bleibt erlaubt. Die Warnblinkanlage berechtigt niemals zum Parken."
+    },
+    "ruleRef": "Art. 2.22, 2.23 & Art. 25.1 / 70.2.1"
+  },
+  {
+    "id": "par_047",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E9a_disc"
+    },
+    "question": {
+      "fr": "Vous arrivez à 14 h 10 un mardi dans une zone bleue à disque de stationnement sans indication horaire particulière. Comment régler le disque et quelle est la règle générale en Belgique ?",
+      "nl": "U komt op een dinsdag om 14.10 uur aan in een blauwe zone met parkeerschijf zonder verdere tijdsaanduiding. Hoe stelt u de schijf in en wat is de algemene regel in België?",
+      "de": "Sie kommen an einem Dienstag um 14:10 Uhr in eine blaue Zone mit Parkscheibe ohne besondere Zeitangabe. Wie stellen Sie die Scheibe ein und welche allgemeine Regel gilt in Belgien?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Flèche sur 14 h 00 ; valable 24 h/24, maximum 1 heure",
+        "nl": "Pijl op 14.00 uur; 24u/24 geldig, maximaal 1 uur",
+        "de": "Pfeil auf 14:00 Uhr; rund um die Uhr gültig, höchstens 1 Stunde"
+      },
+      {
+        "id": "b",
+        "fr": "Flèche sur 14 h 30 (trait de la demi-heure suivante) ; du lundi au samedi de 9 h à 18 h (sauf dimanches et jours fériés), max 2 heures",
+        "nl": "Pijl op 14.30 uur (streep van het eerstvolgende halfuur); van maandag t.e.m. zaterdag van 9 u tot 18 u (behalve zon- en feestdagen), max. 2 uur",
+        "de": "Pfeil auf 14:30 Uhr (Strich der nächsten halben Stunde); Montag bis Samstag von 9 bis 18 Uhr (außer Sonn- und Feiertage), max. 2 Stunden"
+      },
+      {
+        "id": "c",
+        "fr": "Flèche sur 14 h 10 exact ; du lundi au vendredi de 8 h à 19 h, max 3 heures",
+        "nl": "Pijl exact op 14.10 uur; van maandag t.e.m. vrijdag van 8 u tot 19 u, max. 3 uur",
+        "de": "Pfeil exakt auf 14:10 Uhr; Montag bis Freitag von 8 bis 19 Uhr, max. 3 Stunden"
+      },
+      {
+        "id": "d",
+        "fr": "Flèche sur 15 h 00 (heure ronde suivante) ; valable tous les jours y compris dimanche de 9 h à 20 h",
+        "nl": "Pijl op 15.00 uur (volgend rond uur); elke dag geldig, ook op zondag van 9 u tot 20 u",
+        "de": "Pfeil auf 15:00 Uhr (nächste volle Stunde); täglich gültig einschließlich Sonntag von 9 bis 20 Uhr"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Selon l'article 27.1 du Code de la route, en zone bleue (sauf indication contraire sur panneau additionnel), le disque s'applique du lundi au samedi de 9 h à 18 h (gratuit et sans disque les dimanches et jours fériés légaux), pour une durée maximale de 2 heures. Placez la flèche sur le trait qui suit immédiatement l'heure d'arrivée (à 14 h 10 -> 14 h 30).",
+      "nl": "Volgens artikel 27.1 van de wegcode geldt de parkeerschijf in een blauwe zone (tenzij anders aangegeven op een onderbord) van maandag tot en met zaterdag tussen 9 u en 18 u (niet op zon- en wettelijke feestdagen), voor maximaal 2 uur. U zet de pijl op het streepje dat volgt op het tijdstip van aankomst (om 14.10 u -> 14.30 u).",
+      "de": "Gemäß Artikel 27.1 der Straßenverkehrsordnung gilt die Parkscheibe in einer blauen Zone (sofern kein Zusatzschild etwas anderes angibt) von Montag bis Samstag zwischen 9 und 18 Uhr (nicht an Sonn- und gesetzlichen Feiertagen) für höchstens 2 Stunden. Stellen Sie den Pfeil auf den Strich, der unmittelbar auf die Ankunftszeit folgt (bei 14:10 Uhr -> 14:30 Uhr)."
+    },
+    "ruleRef": "Art. 27.1 (Zone bleue & disque de stationnement)"
+  },
+  {
+    "id": "par_048",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E9a_disc"
+    },
+    "question": {
+      "fr": "Les deux heures autorisées en zone bleue arrivent à expiration. Pouvez-vous simplement avancer la flèche de votre disque bleu sans déplacer votre voiture ?",
+      "nl": "De twee toegelaten uren in de blauwe zone zijn bijna voorbij. Mag u de pijl van uw blauwe parkeerschijf gewoon vooruitdraaien zonder uw auto te verplaatsen?",
+      "de": "Die zwei erlaubten Stunden in der blauen Zone laufen ab. Dürfen Sie den Pfeil Ihrer blauen Parkscheibe einfach weiterstellen, ohne Ihr Auto zu bewegen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, une seule fois si personne n'attend de place",
+        "nl": "Ja, één keer als niemand op een parkeerplaats wacht",
+        "de": "Ja, einmalig, wenn niemand auf einen Parkplatz wartet"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, tant que le véhicule reste garé à un endroit autorisé",
+        "nl": "Ja, zolang het voertuig op een toegelaten plaats geparkeerd staat",
+        "de": "Ja, solange das Fahrzeug an einer erlaubten Stelle geparkt ist"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, mais uniquement entre 12 h et 14 h",
+        "nl": "Ja, maar enkel tussen 12 u en 14 u",
+        "de": "Ja, aber nur zwischen 12 und 14 Uhr"
+      },
+      {
+        "id": "d",
+        "fr": "Non, c'est strictement interdit : le véhicule doit réellement quitter l'emplacement de stationnement",
+        "nl": "Nee, dat is strikt verboden: het voertuig moet de parkeerplaats daadwerkelijk verlaten",
+        "de": "Nein, das ist streng verboten: Das Fahrzeug muss den Parkplatz tatsächlich verlassen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "L'article 27.1.3 du Code de la route interdit formellement de faire figurer sur le disque des indications inexactes ou de modifier la position de la flèche sans que le véhicule ait effectivement quitté son emplacement. À l'échéance des 2 heures, vous devez partir.",
+      "nl": "Artikel 27.1.3 van de wegcode verbiedt uitdrukkelijk om onjuiste aanduidingen op de schijf te plaatsen of de pijl te verzetten zonder dat het voertuig de parkeerplaats effectief heeft verlaten. Na afloop van de 2 uur moet u vertrekken.",
+      "de": "Artikel 27.1.3 der Straßenverkehrsordnung verbietet ausdrücklich, unrichtige Angaben auf der Scheibe einzustellen oder den Pfeil zu verstellen, ohne dass das Fahrzeug den Parkplatz tatsächlich verlassen hat. Nach Ablauf der 2 Stunden müssen Sie wegfahren."
+    },
+    "ruleRef": "Art. 27.1.3 (Interdiction de tourner le disque)"
   }
 ]

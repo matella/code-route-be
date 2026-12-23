@@ -374,7 +374,7 @@ void main() {
       }
     });
 
-    test('all questions have a visual, all visual refs exist on disk, all 76 diagrams are used, and >= 3 sign_group visuals exist', () {
+    test('all questions have a visual, all visual refs exist on disk, all 84 diagrams are used, and >= 3 sign_group visuals exist', () {
       for (final q in questions) {
         expect(
           q.visual,
@@ -418,7 +418,7 @@ void main() {
           .map((f) => f.uri.pathSegments.last.replaceAll('.svg', ''))
           .toSet();
 
-      expect(diagramFiles, hasLength(76));
+      expect(diagramFiles, hasLength(84));
       for (final diagram in diagramFiles) {
         expect(
           referencedDiagrams.contains(diagram),
@@ -430,7 +430,7 @@ void main() {
       expect(signGroupCount, greaterThanOrEqualTo(3));
     });
 
-    test('SignCatalog covers all 58 SVG signs with non-empty FR, NL, and DE titles and rules', () {
+    test('SignCatalog covers all 68 SVG signs with non-empty FR, NL, and DE titles and rules', () {
       final signFiles = Directory('assets/signs')
           .listSync()
           .whereType<File>()
@@ -438,7 +438,7 @@ void main() {
           .map((f) => f.uri.pathSegments.last.replaceAll('.svg', ''))
           .toSet();
 
-      expect(signFiles, hasLength(58));
+      expect(signFiles, hasLength(68));
       final catalogCodes = SignCatalog.entries.map((e) => e.code).toSet();
       expect(catalogCodes, equals(signFiles));
 

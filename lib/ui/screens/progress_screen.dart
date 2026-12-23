@@ -30,12 +30,14 @@ class ProgressScreen extends StatelessWidget {
     this.onLaunchSupportUrl,
     this.showExternalSupport,
     this.onLaunchPrivacyUrl,
+    this.onLaunchSourceUrl,
   });
 
   final AppState appState;
   final VoidCallback? onLaunchSupportUrl;
   final bool? showExternalSupport;
   final VoidCallback? onLaunchPrivacyUrl;
+  final ValueChanged<Uri>? onLaunchSourceUrl;
 
   Future<void> _handleSupportTap() async {
     if (onLaunchSupportUrl != null) {
@@ -62,6 +64,18 @@ class ProgressScreen extends StatelessWidget {
         Uri.parse(AppStrings.privacyPolicyUrl),
         mode: LaunchMode.externalApplication,
       );
+    } catch (_) {
+      // Ignore platform or headless URL launcher errors.
+    }
+  }
+
+  Future<void> _handleSourceTap(Uri uri) async {
+    if (onLaunchSourceUrl != null) {
+      onLaunchSourceUrl!(uri);
+      return;
+    }
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (_) {
       // Ignore platform or headless URL launcher errors.
     }
@@ -380,6 +394,11 @@ class ProgressScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 12),
+            _OfficialSourcesSection(
+              strings: strings,
+              onLaunchSource: _handleSourceTap,
+            ),
+            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -533,6 +552,162 @@ class ProgressScreen extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+class _OfficialSourcesSection extends StatelessWidget {
+  const _OfficialSourcesSection({
+    required this.strings,
+    required this.onLaunchSource,
+  });
+
+  final AppStrings strings;
+  final ValueChanged<Uri> onLaunchSource;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final sources = <(String, String)>[
+      (strings.officialSourceJustelTitle, AppStrings.officialSourceJustelUrl),
+      (strings.officialSourceSpfTitle, AppStrings.officialSourceSpfUrl),
+      (
+        strings.officialSourceBrusselsTitle,
+        AppStrings.officialSourceBrusselsUrl,
+      ),
+      (
+        strings.officialSourceFlandersTitle,
+        AppStrings.officialSourceFlandersUrl,
+      ),
+      (
+        strings.officialSourceWalloniaTitle,
+        AppStrings.officialSourceWalloniaUrl,
+      ),
+    ];
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: colors.canvas,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Icon(
+                Icons.account_balance_outlined,
+                size: 17,
+                color: colors.primaryText,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  strings.officialSourcesTitle,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            strings.officialSourcesDisclaimer,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 10),
+          for (var i = 0; i < sources.length; i++) ...<Widget>[
+            if (i > 0) Divider(height: 1, color: colors.border),
+            _OfficialSourceTile(
+              title: sources[i].$1,
+              url: sources[i].$2,
+              onTap: onLaunchSource,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _OfficialSourceTile extends StatelessWidget {
+  const _OfficialSourceTile({
+    required this.title,
+    required this.url,
+    required this.onTap,
+  });
+
+  final String title;
+  final String url;
+  final ValueChanged<Uri> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final uri = Uri.parse(url);
+
+    return Semantics(
+      link: true,
+      button: true,
+      label: '$title (${uri.host})',
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(8),
+          onTap: () => onTap(uri),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+              child: Row(
+                children: <Widget>[
+                  Icon(
+                    Icons.public_rounded,
+                    size: 16,
+                    color: colors.primaryText,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          title,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: colors.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 1),
+                        Text(
+                          uri.host,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: colors.primaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Icon(
+                    Icons.open_in_new_rounded,
+                    size: 15,
+                    color: colors.inkMuted,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

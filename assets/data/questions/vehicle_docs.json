@@ -2252,5 +2252,250 @@
       "de": "Die TWI-Stege in den Hauptprofilrillen sind 1,6 mm hoch. Sobald die Lauffläche bündig mit ihnen abschließt, hat der Reifen in Belgien die gesetzliche Verschleißgrenze erreicht und muss umgehend ersetzt werden, um Aquaplaning zu vermeiden."
     },
     "ruleRef": "AR 15/03/1968 Art. 34 (Profondeur minimale 1,6 mm / TWI)"
+  },
+  {
+    "id": "veh_047",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "winter_chains_wind"
+    },
+    "question": {
+      "fr": "En Belgique, quelles règles s'appliquent aux chaînes à neige et aux pneus à clous sur une voiture particulière (catégorie B) ?",
+      "nl": "Welke regels gelden in België voor sneeuwkettingen en spijkerbanden op een personenwagen (categorie B)?",
+      "de": "Welche Regeln gelten in Belgien für Schneeketten und Spikereifen bei einem Pkw (Klasse B)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Les chaînes à neige ne sont autorisées que sur une chaussée enneigée ou verglacée, et les pneus à clous sont interdits sur les voitures particulières en Belgique",
+        "nl": "Sneeuwkettingen zijn enkel toegelaten op een besneeuwde of bevroren rijbaan, en spijkerbanden zijn verboden op personenwagens in België",
+        "de": "Schneeketten sind nur auf schnee- oder eisbedeckter Fahrbahn erlaubt, und Spikereifen sind in Belgien bei Pkw verboten"
+      },
+      {
+        "id": "b",
+        "fr": "Les chaînes à neige sont obligatoires dans toute la Belgique du 1er novembre au 31 mars, même sur route sèche",
+        "nl": "Sneeuwkettingen zijn in heel België verplicht van 1 november tot 31 maart, ook op droge wegen",
+        "de": "Schneeketten sind in ganz Belgien vom 1. November bis 31. März vorgeschrieben, auch auf trockener Straße"
+      },
+      {
+        "id": "c",
+        "fr": "Les pneus à clous sont autorisés toute l'année à condition de ne pas dépasser 90 km/h",
+        "nl": "Spijkerbanden zijn het hele jaar door toegelaten zolang u niet sneller dan 90 km/u rijdt",
+        "de": "Spikereifen sind das ganze Jahr über erlaubt, sofern man nicht schneller als 90 km/h fährt"
+      },
+      {
+        "id": "d",
+        "fr": "Les chaînes à neige ne doivent être montées que sur l'essieu arrière, même sur une voiture à traction avant",
+        "nl": "Sneeuwkettingen mogen enkel op de achteras worden gemonteerd, ook bij een voorwielaangedreven wagen",
+        "de": "Schneeketten dürfen nur auf der Hinterachse montiert werden, selbst bei einem Fronttriebler"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En vertu de l'Art. 81.4.4, les chaînes à neige ne peuvent être utilisées qu'en cas de neige ou de verglas afin d'éviter d'endommager le revêtement (et se montent au minimum sur les roues motrices). En Belgique, les pneus à clous sont en principe interdits pour les voitures particulières (hors anciennes dérogations techniques très strictes et rarissimes). Rappel : les pneus hiver classiques ne sont jamais obligatoires en Belgique.",
+      "nl": "Krachtens Art. 81.4.4 mogen sneeuwkettingen enkel bij sneeuw of ijzel worden gebruikt om het wegdek niet te beschadigen (en worden ze minstens op de aangedreven wielen gemonteerd). Spijkerbanden zijn in België in principe verboden voor personenwagens (behoudens zeer strikte, uiterst zeldzame technische uitzonderingen). Ter herinnering: gewone winterbanden zijn in België nooit verplicht.",
+      "de": "Gemäß Art. 81.4.4 dürfen Schneeketten nur bei Schnee oder Glatteis verwendet werden, um die Fahrbahn nicht zu beschädigen (mindestens auf den Antriebsrädern). Spikereifen sind in Belgien für Pkw grundsätzlich verboten (abgesehen von sehr strengen, äußerst seltenen technischen Ausnahmen). Hinweis: Normale Winterreifen sind in Belgien niemals vorgeschrieben."
+    },
+    "ruleRef": "Art. 81.4.4 (Chaînes à neige & pneus à clous)"
+  },
+  {
+    "id": "veh_048",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "trailer_braked_cable"
+    },
+    "question": {
+      "fr": "Quelle affirmation distingue correctement une remorque non freinée (MMA ≤ 750 kg) d'une remorque freinée (MMA > 750 kg) en Belgique ?",
+      "nl": "Welke stelling maakt het juiste onderscheid tussen een ongeremde aanhangwagen (MTM ≤ 750 kg) en een geremde aanhangwagen (MTM > 750 kg) in België?",
+      "de": "Welche Aussage unterscheidet einen ungebremsten Anhänger (hzM ≤ 750 kg) und einen gebremsten Anhänger (hzM > 750 kg) in Belgien korrekt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une remorque ≤ 750 kg doit recevoir sa propre plaque « Q » et passer au contrôle technique chaque année",
+        "nl": "Een aanhangwagen ≤ 750 kg moet een eigen Q-kentekenplaat krijgen en elk jaar naar de autokeuring",
+        "de": "Ein Anhänger ≤ 750 kg benötigt ein eigenes Q-Kennzeichen und muss jedes Jahr zur technischen Kontrolle"
+      },
+      {
+        "id": "b",
+        "fr": "Une remorque ≤ 750 kg porte une reproduction de la plaque du véhicule tracteur (sans immatriculation propre) et un câble/dispositif de sécurité ; au-delà de 750 kg, un freinage propre (avec câble de rupture), une immatriculation « Q » et le contrôle technique sont requis",
+        "nl": "Een aanhangwagen ≤ 750 kg draagt een reproductie van de plaat van het trekkend voertuig (zonder eigen inschrijving) en een veiligheids- of breekkabel; boven 750 kg zijn een eigen remsysteem (met breekkabel), een Q-plaat en een autokeuring verplicht",
+        "de": "Ein Anhänger ≤ 750 kg trägt eine Reproduktion des Kennzeichens des Zugfahrzeugs (ohne eigene Zulassung) und ein Sicherungsseil; über 750 kg sind eine eigene Bremse (mit Abreißseil), ein Q-Kennzeichen und die technische Kontrolle vorgeschrieben"
+      },
+      {
+        "id": "c",
+        "fr": "Le câble de rupture ou de sécurité est facultatif si l'on ne roule pas sur autoroute",
+        "nl": "De breek- of veiligheidskabel is facultatief als u niet op de autosnelweg rijdt",
+        "de": "Das Abreiß- bzw. Sicherungsseil ist freiwillig, wenn man nicht auf der Autobahn fährt"
+      },
+      {
+        "id": "d",
+        "fr": "Une remorque > 750 kg peut circuler avec une simple reproduction manuscrite de la plaque de la voiture",
+        "nl": "Een aanhangwagen > 750 kg mag rijden met een handgeschreven reproductie van de nummerplaat van de auto",
+        "de": "Ein Anhänger > 750 kg darf mit einer handgeschriebenen Kopie des Pkw-Kennzeichens fahren"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Une remorque légère (MMA ≤ 750 kg) peut être non freinée, ne possède pas de plaque « Q » propre ni de contrôle technique périodique, mais doit porter une reproduction conforme de la plaque arrière du véhicule tracteur. Dès que la MMA dépasse 750 kg, la remorque doit être freinée, immatriculée séparément (plaque « Q ») et soumise au contrôle technique. Dans tous les cas, un câble de rupture (remorque freinée) ou un câble/chaîne de sécurité (remorque non freinée) doit être fixé à un point d'ancrage prévu sur le véhicule tracteur.",
+      "nl": "Een lichte aanhangwagen (MTM ≤ 750 kg) mag ongeremd zijn, heeft geen eigen Q-plaat of periodieke keuring nodig, maar moet een conforme reproductie van de achterste nummerplaat van het trekkend voertuig dragen. Boven 750 kg MTM moet de aanhangwagen geremd zijn, apart ingeschreven worden (Q-plaat) en gekeurd worden. In alle gevallen moet een breekkabel (geremd) of veiligheidskabel/ketting (ongeremd) aan een vast bevestigingspunt van het trekkend voertuig worden gekoppeld.",
+      "de": "Ein leichter Anhänger (hzM ≤ 750 kg) darf ungebremst sein, benötigt weder ein eigenes Q-Kennzeichen noch eine regelmäßige technische Kontrolle, muss aber eine vorschriftsmäßige Reproduktion des hinteren Kennzeichens des Zugfahrzeugs tragen. Über 750 kg hzM muss der Anhänger gebremst, eigenständig zugelassen (Q-Kennzeichen) und technisch geprüft sein. In jedem Fall muss ein Abreißseil (gebremst) oder Sicherungsseil/-kette (ungebremst) an einem vorgesehenen Befestigungspunkt des Zugfahrzeugs angebracht werden."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 45-49 & AR 20/07/2001"
+  },
+  {
+    "id": "veh_049",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "trailer_braked_cable"
+    },
+    "question": {
+      "fr": "En Belgique, quelle est la vitesse maximale autorisée sur autoroute pour un ensemble voiture (catégorie B) + remorque dont la MMA cumulée ne dépasse pas 3,5 tonnes (en l'absence de limitation inférieure) ?",
+      "nl": "Wat is in België de maximaal toegelaten snelheid op de autosnelweg voor een samenstel auto (categorie B) + aanhangwagen waarvan de gezamenlijke MTM niet meer dan 3,5 ton bedraagt (zonder lagere beperking)?",
+      "de": "Wie hoch ist in Belgien die zulässige Höchstgeschwindigkeit auf Autobahnen für ein Gespann aus Pkw (Klasse B) + Anhänger mit einer zulässigen Gesamtmasse von höchstens 3,5 Tonnen (sofern nichts Niedrigeres beschildert ist)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "80 km/h",
+        "nl": "80 km/u",
+        "de": "80 km/h"
+      },
+      {
+        "id": "b",
+        "fr": "90 km/h",
+        "nl": "90 km/u",
+        "de": "90 km/h"
+      },
+      {
+        "id": "c",
+        "fr": "100 km/h",
+        "nl": "100 km/u",
+        "de": "100 km/h"
+      },
+      {
+        "id": "d",
+        "fr": "120 km/h (sauf signalisation inférieure ou limite technique propre à la remorque)",
+        "nl": "120 km/u (behoudens lagere signalisatie of technische limiet van de aanhangwagen)",
+        "de": "120 km/h (sofern keine niedrigere Beschilderung oder technische Grenze des Anhängers gilt)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En Belgique, tant que la MMA combinée du train (voiture + remorque) reste ≤ 3 500 kg, la limite générale sur autoroute est de 120 km/h (sauf indication contraire ou limite constructeur/homologation de la remorque). Si la MMA cumulée dépasse 3 500 kg, la vitesse maximale descend à 90 km/h. Attention : à l'étranger, des plafonds plus bas (80–100 km/h) s'appliquent souvent.",
+      "nl": "In België geldt op de autosnelweg een algemene limiet van 120 km/u zolang de gezamenlijke MTM van het samenstel (auto + aanhangwagen) ≤ 3.500 kg blijft (behoudens andere signalisatie of een lagere technische limiet van de aanhangwagen). Boven 3.500 kg daalt de maximumsnelheid naar 90 km/u. Opgelet: in het buitenland gelden vaak lagere limieten (80–100 km/u).",
+      "de": "In Belgien gilt auf Autobahnen eine allgemeine Höchstgeschwindigkeit von 120 km/h, solange die Gesamt-hzM des Gespanns (Pkw + Anhänger) ≤ 3.500 kg beträgt (sofern keine andere Beschilderung oder technische Begrenzung des Anhängers gilt). Über 3.500 kg sinkt das Tempolimit auf 90 km/h. Achtung: Im Ausland gelten häufig niedrigere Grenzen (80–100 km/h)."
+    },
+    "ruleRef": "Art. 11.2, 1° (Trains de véhicules ≤ 3,5 t)"
+  },
+  {
+    "id": "veh_050",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
+    "question": {
+      "fr": "En Belgique, combien de temps la réussite de l'examen théorique (catégorie B) est-elle valable, et quelle formation est obligatoire après deux échecs consécutifs ?",
+      "nl": "Hoe lang blijft een geslaagd theoretisch examen (categorie B) geldig in België, en welke opleiding is verplicht na twee opeenvolgende niet-geslaagde pogingen?",
+      "de": "Wie lange ist die bestandene Theorieprüfung (Klasse B) in Belgien gültig, und welche Schulung ist nach zwei aufeinanderfolgenden Fehlversuchen verpflichtend?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Valable 1 an ; 6 heures de théorie obligatoires après 2 échecs",
+        "nl": "1 jaar geldig; 6 uur verplichte theorieles na 2 mislukkingen",
+        "de": "1 Jahr gültig; 6 Stunden verpflichtender Theorieunterricht nach 2 Fehlversuchen"
+      },
+      {
+        "id": "b",
+        "fr": "Valable à vie ; aucune formation obligatoire après échec",
+        "nl": "Levenslang geldig; geen verplichte opleiding na een mislukking",
+        "de": "Lebenslang gültig; keine Pflichtschulung nach Fehlversuchen"
+      },
+      {
+        "id": "c",
+        "fr": "Valable 3 ans ; 12 heures de cours théoriques obligatoires après 2 échecs théoriques (et 6 heures pratiques après 2 échecs pratiques)",
+        "nl": "3 jaar geldig; 12 uur verplichte theorieles na 2 theoretische mislukkingen (en 6 uur praktijkles na 2 praktische mislukkingen)",
+        "de": "3 Jahre gültig; 12 Stunden verpflichtender Theorieunterricht nach 2 nicht bestandenen Theorieprüfungen (und 6 Praxisstunden nach 2 nicht bestandenen Praxisprüfungen)"
+      },
+      {
+        "id": "d",
+        "fr": "Valable 5 ans ; 20 heures de pratique obligatoires après 2 échecs théoriques",
+        "nl": "5 jaar geldig; 20 uur verplichte praktijkles na 2 theoretische mislukkingen",
+        "de": "5 Jahre gültig; 20 verpflichtende Praxisstunden nach 2 nicht bestandenen Theorieprüfungen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'attestation de réussite à l'examen théorique B reste valable 3 ans (36 mois) pour passer l'épreuve pratique. Après 2 échecs à l'examen théorique, vous devez suivre 12 heures de cours théoriques en auto-école agréée avant de pouvoir représenter l'examen (de même, 6 heures de cours pratiques sont obligatoires après 2 échecs à l'épreuve pratique).",
+      "nl": "Het attest van slagen voor het theoretisch examen B blijft 3 jaar (36 maanden) geldig om het praktijkexamen af te leggen. Na 2 niet-geslaagde pogingen voor de theorie moet u 12 uur theorieles volgen in een erkende rijschool vooraleer u opnieuw mag deelnemen (net zoals 6 uur praktijkles verplicht is na 2 mislukkingen op het praktijkexamen).",
+      "de": "Die Bescheinigung über die bestandene Theorieprüfung der Klasse B ist 3 Jahre (36 Monate) lang für die Ablegung der Praxisprüfung gültig. Nach 2 nicht bestandenen Theorieprüfungen müssen 12 Stunden Theorieunterricht in einer zugelassenen Fahrschule absolviert werden (ebenso sind nach 2 nicht bestandenen Praxisprüfungen 6 Praxisstunden vorgeschrieben)."
+    },
+    "ruleRef": "AR 23/03/1998 Art. 32 & Art. 38 (Validité & échecs)"
+  },
+  {
+    "id": "veh_051",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
+    "question": {
+      "fr": "Quelle est la durée de validité administrative du permis de conduire belge définitif au format carte bancaire (catégorie B) ?",
+      "nl": "Wat is de administratieve geldigheidsduur van het definitieve Belgische rijbewijs in bankkaartformaat (categorie B)?",
+      "de": "Wie lange ist der endgültige belgische Führerschein im Scheckkartenformat (Klasse B) administrativ gültig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "5 ans, avec repassage obligatoire de l'examen théorique",
+        "nl": "5 jaar, met verplicht herexamen van de theorie",
+        "de": "5 Jahre, mit verpflichtender Wiederholung der Theorieprüfung"
+      },
+      {
+        "id": "b",
+        "fr": "10 ans (simple renouvellement administratif de la carte, sans nouvel examen)",
+        "nl": "10 jaar (eenvoudige administratieve vernieuwing van de kaart, zonder nieuw examen)",
+        "de": "10 Jahre (reine administrative Verlängerung der Karte, ohne erneute Prüfung)"
+      },
+      {
+        "id": "c",
+        "fr": "Illimitée, sans aucune date d'expiration au recto",
+        "nl": "Onbeperkt, zonder vervaldatum op de voorzijde",
+        "de": "Unbegrenzt, ohne Ablaufdatum auf der Vorderseite"
+      },
+      {
+        "id": "d",
+        "fr": "3 ans, puis conversion obligatoire en permis papier",
+        "nl": "3 jaar, daarna verplichte omzetting naar een papieren rijbewijs",
+        "de": "3 Jahre, danach verpflichtender Umtausch in einen Papierführerschein"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le permis de conduire européen au format carte bancaire délivré en Belgique a une validité administrative de 10 ans (indiquée au point 4b du recto), notamment pour actualiser la photo et renforcer la sécurité contre la falsification. Son renouvellement auprès de la commune ou via BelDrive n'entraîne aucun nouvel examen pour la catégorie B.",
+      "nl": "Het Europese rijbewijs in bankkaartformaat dat in België wordt afgeleverd, heeft een administratieve geldigheid van 10 jaar (vermeld onder rubriek 4b op de voorzijde), onder meer om de foto te actualiseren en vervalsing tegen te gaan. De vernieuwing bij de gemeente of via BelDrive vereist voor categorie B geen nieuw examen.",
+      "de": "Der in Belgien ausgestellte EU-Führerschein im Scheckkartenformat ist administrativ 10 Jahre gültig (angegeben unter Feld 4b auf der Vorderseite), unter anderem zur Aktualisierung des Fotos und zum Schutz vor Fälschungen. Die Verlängerung bei der Gemeinde oder über BelDrive erfordert für die Klasse B keine erneute Prüfung."
+    },
+    "ruleRef": "AR 23/03/1998 Art. 44 (Validité administrative 10 ans)"
   }
 ]
