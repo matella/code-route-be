@@ -36,6 +36,12 @@ class WebUrlSync {
     return tabHashes[index];
   }
 
+  /// Returns the canonical route path (e.g. `/`, `/guide`) without leading `#`.
+  static String routePathForIndex(int index) {
+    final hash = hashForIndex(index);
+    return hash.startsWith('#') ? hash.substring(1) : hash;
+  }
+
   /// Reads the initial tab index from the current browser URL hash.
   ///
   /// Always returns `0` on non-web platforms.

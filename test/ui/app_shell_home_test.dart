@@ -9,6 +9,9 @@ import 'package:code_route_be/l10n/app_strings.dart';
 import 'package:code_route_be/main.dart';
 import 'package:code_route_be/state/app_state.dart';
 import 'package:code_route_be/ui/screens/app_shell.dart';
+import 'package:code_route_be/ui/screens/exam/exam_intro_screen.dart';
+import 'package:code_route_be/ui/screens/flashcards/flashcard_hub_screen.dart';
+import 'package:code_route_be/ui/screens/guide/guide_screen.dart';
 import 'package:code_route_be/ui/screens/home_screen.dart';
 import 'package:code_route_be/ui/screens/progress_screen.dart';
 import 'package:code_route_be/ui/theme/app_theme.dart';
@@ -1164,6 +1167,44 @@ void main() {
           isTrue,
         );
         expect(File('web/privacy/index.html').existsSync(), isTrue);
+      },
+    );
+
+    testWidgets(
+      'CodeRouteApp preserves initial /guide deep link across async init and handles tab & pushed routes cleanly',
+      (tester) async {
+        tester.platformDispatcher.defaultRouteNameTestValue = '/guide';
+        addTearDown(
+          tester.platformDispatcher.clearDefaultRouteNameTestValue,
+        );
+
+        SharedPreferences.setMockInitialValues(<String, Object>{});
+        final uninitializedState = AppState(
+          questionRepository: _FakeQuestionRepository(_buildSampleQuestions()),
+          progressRepository: ProgressRepository(),
+        );
+
+        await tester.pumpWidget(CodeRouteApp(appState: uninitializedState));
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byType(GuideScreen), findsOneWidget);
+
+        await tester.tap(find.text('Examen'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byType(ExamIntroScreen), findsOneWidget);
+
+        await tester.tap(find.text('Flashcards'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byType(FlashcardHubScreen), findsOneWidget);
+
+        await tester.binding.handlePushRoute('/progress');
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byType(ProgressScreen), findsOneWidget);
       },
     );
   });

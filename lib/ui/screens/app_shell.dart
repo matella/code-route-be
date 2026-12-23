@@ -40,7 +40,9 @@ class AppShell extends StatefulWidget {
     this.onStartExamTap,
     this.onDrillWeakestTopicTap,
     this.onReviewDueTap,
-    this.syncUrlHash = true,
+    this.selectedIndex,
+    this.onSelectedIndexChanged,
+    this.syncUrlHash = false,
   });
 
   final AppState appState;
@@ -52,6 +54,8 @@ class AppShell extends StatefulWidget {
   final VoidCallback? onStartExamTap;
   final VoidCallback? onDrillWeakestTopicTap;
   final VoidCallback? onReviewDueTap;
+  final int? selectedIndex;
+  final ValueChanged<int>? onSelectedIndexChanged;
   final bool syncUrlHash;
 
   @override
@@ -62,13 +66,15 @@ class AppShellState extends State<AppShell> {
   int _selectedIndex = 0;
   VoidCallback? _unsubscribeHashChanges;
 
+  int get _activeIndex => widget.selectedIndex ?? _selectedIndex;
+
   @override
   void initState() {
     super.initState();
     if (widget.syncUrlHash) {
       _selectedIndex = WebUrlSync.readInitialTabIndex();
       _unsubscribeHashChanges = WebUrlSync.listenToHashChanges((index) {
-        if (!mounted || index == _selectedIndex) {
+        if (!mounted || index == _activeIndex) {
           return;
         }
         setState(() {
@@ -85,7 +91,11 @@ class AppShellState extends State<AppShell> {
   }
 
   void selectTab(int index) {
-    if (index < 0 || index > 4 || index == _selectedIndex) {
+    if (index < 0 || index > 4 || index == _activeIndex) {
+      return;
+    }
+    if (widget.onSelectedIndexChanged != null) {
+      widget.onSelectedIndexChanged!(index);
       return;
     }
     setState(() {
@@ -210,7 +220,7 @@ class AppShellState extends State<AppShell> {
         final layoutClass = PlatformAdaptive.layoutClassOf(context);
         final isCupertino = PlatformAdaptive.isCupertino(context);
 
-        final Widget activeTab = switch (_selectedIndex) {
+        final Widget activeTab = switch (_activeIndex) {
           0 => HomeScreen(
             appState: widget.appState,
             onQuickMixTap: _handleQuickMix,
@@ -399,7 +409,7 @@ class AppShellState extends State<AppShell> {
                           if (i > 0) const SizedBox(height: 4),
                           _WebSidebarNavItem(
                             spec: destinations[i],
-                            selected: i == _selectedIndex,
+                            selected: i == _activeIndex,
                             onTap: () => selectTab(i),
                           ),
                         ],
@@ -591,7 +601,7 @@ class AppShellState extends State<AppShell> {
                   if (i > 0) const SizedBox(height: 6),
                   _CompactRailNavItem(
                     spec: destinations[i],
-                    selected: i == _selectedIndex,
+                    selected: i == _activeIndex,
                     onTap: () => selectTab(i),
                   ),
                 ],
@@ -710,7 +720,7 @@ class AppShellState extends State<AppShell> {
         ),
       ),
       bottomNavigationBar: CupertinoTabBar(
-        currentIndex: _selectedIndex,
+        currentIndex: _activeIndex,
         onTap: selectTab,
         backgroundColor: colors.card.withValues(alpha: 0.90),
         activeColor: colors.primaryAccent,
@@ -850,7 +860,7 @@ class AppShellState extends State<AppShell> {
             }),
           ),
           child: NavigationBar(
-            selectedIndex: _selectedIndex,
+            selectedIndex: _activeIndex,
             onDestinationSelected: selectTab,
             labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
             destinations: <NavigationDestination>[

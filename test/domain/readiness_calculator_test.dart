@@ -171,6 +171,13 @@ void main() {
       expect(WebUrlSync.hashForIndex(4), '#/progress');
       expect(WebUrlSync.hashForIndex(99), '#/');
 
+      expect(WebUrlSync.routePathForIndex(0), '/');
+      expect(WebUrlSync.routePathForIndex(1), '/flashcards');
+      expect(WebUrlSync.routePathForIndex(2), '/exam');
+      expect(WebUrlSync.routePathForIndex(3), '/guide');
+      expect(WebUrlSync.routePathForIndex(4), '/progress');
+      expect(WebUrlSync.routePathForIndex(99), '/');
+
       expect(WebUrlSync.indexFromHash(null), 0);
       expect(WebUrlSync.indexFromHash(''), 0);
       expect(WebUrlSync.indexFromHash('#'), 0);
