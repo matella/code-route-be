@@ -258,6 +258,61 @@ void main() {
         expect(find.textContaining('50%'), findsOneWidget);
       },
     );
+
+    testWidgets(
+      'RegionBadge renders cleanly inside unconstrained Row and horizontal ScrollView without RenderFlex error',
+      (tester) async {
+        final frStrings = AppStrings.of(AppLocale.fr);
+
+        await tester.pumpWidget(
+          _wrapWithApp(
+            Scaffold(
+              body: Column(
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      RegionBadge(
+                        region: RegionCode.brussels,
+                        strings: frStrings,
+                      ),
+                      const Spacer(),
+                      const Text('Topic'),
+                    ],
+                  ),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: <Widget>[
+                        for (final region in RegionCode.values)
+                          RegionBadge(region: region, strings: frStrings),
+                      ],
+                    ),
+                  ),
+                  IntrinsicWidth(
+                    child: RegionBadge(
+                      region: RegionCode.wallonia,
+                      strings: frStrings,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+
+        expect(tester.takeException(), isNull);
+        expect(
+          find.descendant(
+            of: find.byType(RegionBadge),
+            matching: find.byType(Flexible),
+          ),
+          findsNothing,
+        );
+        expect(find.text('Topic'), findsOneWidget);
+        expect(find.text('Bruxelles'), findsNWidgets(2));
+        expect(find.text('Wallonie'), findsNWidgets(2));
+      },
+    );
   });
 
   group('AppShell, HomeScreen & ProgressScreen', () {

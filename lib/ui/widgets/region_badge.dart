@@ -31,17 +31,15 @@ class RegionBadge extends StatelessWidget {
           children: <Widget>[
             Icon(style.icon, size: 15, color: style.iconColor),
             const SizedBox(width: 5),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: style.foreground,
-                  height: 1.1,
-                ),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: style.foreground,
+                height: 1.1,
               ),
             ),
           ],
