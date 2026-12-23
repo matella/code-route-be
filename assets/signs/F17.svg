@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+<rect x="10" y="10" width="180" height="220" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="16" y="16" width="168" height="208" rx="12" fill="#0055A4"/>
+  <line x1="94" y1="26" x2="94" y2="214" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="18,12"/>
+  <rect x="49" y="76" width="12" height="120" fill="#FFFFFF"/>
+  <polygon points="55,44 36,80 74,80" fill="#FFFFFF"/>
+  <rect x="116" y="54" width="48" height="58" rx="7" fill="#FFFFFF"/>
+  <rect x="122" y="62" width="36" height="20" rx="3" fill="#0055A4"/>
+  <circle cx="126" cy="98" r="4" fill="#0055A4"/>
+  <circle cx="154" cy="98" r="4" fill="#0055A4"/>
+  <rect x="120" y="112" width="8" height="8" rx="2" fill="#FFFFFF"/>
+  <rect x="152" y="112" width="8" height="8" rx="2" fill="#FFFFFF"/>
+  <text x="140" y="176" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#FFFFFF">BUS</text>
+</svg>

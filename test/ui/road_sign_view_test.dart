@@ -1,0 +1,413 @@
+import 'dart:io';
+
+import 'package:code_route_be/data/models/question.dart';
+import 'package:code_route_be/ui/widgets/road_sign_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const List<String> expectedSignIds = <String>[
+  // A — Danger (10)
+  'A1a',
+  'A7a',
+  'A14',
+  'A21',
+  'A23',
+  'A25',
+  'A31',
+  'A45',
+  'A47',
+  'A51',
+  // B — Priority (8)
+  'B1',
+  'B5',
+  'B9',
+  'B11',
+  'B15',
+  'B17',
+  'B19',
+  'B21',
+  // C — Prohibition (14)
+  'C1',
+  'C3',
+  'C5',
+  'C11',
+  'C31a',
+  'C31b',
+  'C33',
+  'C35',
+  'C43_30',
+  'C43_50',
+  'C43_70',
+  'C43_90',
+  'C45',
+  'C46',
+  // D — Obligation (4)
+  'D1',
+  'D5',
+  'D7',
+  'D9',
+  // E — Stopping & Parking (6)
+  'E1',
+  'E3',
+  'E5',
+  'E7',
+  'E9a',
+  'E9a_disc',
+  // F — Indication (12)
+  'F1a',
+  'F3a',
+  'F4a',
+  'F4b',
+  'F5',
+  'F9',
+  'F12a',
+  'F17',
+  'F19',
+  'F49',
+  'F111',
+  'F117',
+  // M / G / Xa — Supplementary sub-panels (4)
+  'M2',
+  'M3',
+  'Xa_150m',
+  'G_rain',
+];
+
+const List<String> expectedDiagramIds = <String>[
+  'agent_stop_front',
+  'agent_stop_all',
+  'agent_proceed',
+  'prio_right_equal',
+  'prio_tram_turns',
+  'prio_roundabout',
+  'prio_private_exit',
+  'zipper_merge',
+  'emergency_corridor',
+  'overtake_solid_line',
+  'parking_yellow_line',
+  'traffic_light_green_arrow',
+];
+
+void main() {
+  group('SVG Asset Inventory & flutter_svg Compatibility', () {
+    test('all 58 Belgian road signs exist, have clean inline SVG markup, and no .gitkeep remains', () async {
+      expect(expectedSignIds, hasLength(58));
+      expect(File('assets/signs/.gitkeep').existsSync(), isFalse);
+      final actualSigns = Directory('assets/signs')
+          .listSync()
+          .whereType<File>()
+          .toList();
+      expect(actualSigns, hasLength(58));
+
+      for (final id in expectedSignIds) {
+        final file = File('assets/signs/$id.svg');
+        expect(
+          file.existsSync(),
+          isTrue,
+          reason: 'Missing sign SVG: ${file.path}',
+        );
+        final content = file.readAsStringSync().trim();
+        expect(content, isNotEmpty, reason: 'Empty sign SVG: ${file.path}');
+        expect(
+          content,
+          contains('<svg'),
+          reason: 'Missing <svg> in ${file.path}',
+        );
+        expect(
+          content,
+          contains('xmlns="http://www.w3.org/2000/svg"'),
+          reason: 'Missing xmlns in ${file.path}',
+        );
+        expect(
+          content,
+          contains('viewBox="'),
+          reason: 'Missing viewBox in ${file.path}',
+        );
+        expect(
+          content,
+          contains('</svg>'),
+          reason: 'Missing </svg> in ${file.path}',
+        );
+        expect(
+          content.toLowerCase(),
+          isNot(contains('<style')),
+          reason: 'Forbidden <style> tag in ${file.path}',
+        );
+        expect(
+          content.toLowerCase(),
+          isNot(contains('<filter')),
+          reason: 'Forbidden <filter> tag in ${file.path}',
+        );
+        expect(
+          content.toLowerCase(),
+          isNot(contains('<foreignobject')),
+          reason: 'Forbidden <foreignObject> tag in ${file.path}',
+        );
+        expect(
+          content.toLowerCase(),
+          isNot(contains('<marker')),
+          reason: 'Forbidden <marker> tag in ${file.path}',
+        );
+
+        // Compile and decode via flutter_svg to ensure full cross-platform compatibility.
+        final pictureInfo = await vg.loadPicture(
+          SvgStringLoader(content),
+          null,
+        );
+        expect(
+          pictureInfo.size.width,
+          greaterThan(0),
+          reason: 'Invalid decoded width for ${file.path}',
+        );
+        expect(
+          pictureInfo.size.height,
+          greaterThan(0),
+          reason: 'Invalid decoded height for ${file.path}',
+        );
+        pictureInfo.picture.dispose();
+      }
+    });
+
+    test('all 12 traffic and agent diagrams exist, use 320x200 viewBox, and compile cleanly', () async {
+      expect(expectedDiagramIds, hasLength(12));
+      expect(File('assets/diagrams/.gitkeep').existsSync(), isFalse);
+      final actualDiagrams = Directory('assets/diagrams')
+          .listSync()
+          .whereType<File>()
+          .toList();
+      expect(actualDiagrams, hasLength(12));
+
+      for (final id in expectedDiagramIds) {
+        final file = File('assets/diagrams/$id.svg');
+        expect(
+          file.existsSync(),
+          isTrue,
+          reason: 'Missing diagram SVG: ${file.path}',
+        );
+        final content = file.readAsStringSync().trim();
+        expect(content, isNotEmpty, reason: 'Empty diagram SVG: ${file.path}');
+        expect(
+          content,
+          contains('<svg'),
+          reason: 'Missing <svg> in ${file.path}',
+        );
+        expect(
+          content,
+          contains('xmlns="http://www.w3.org/2000/svg"'),
+          reason: 'Missing xmlns in ${file.path}',
+        );
+        expect(
+          content,
+          contains('viewBox="0 0 320 200"'),
+          reason: 'Expected viewBox="0 0 320 200" in ${file.path}',
+        );
+        expect(
+          content,
+          contains('</svg>'),
+          reason: 'Missing </svg> in ${file.path}',
+        );
+        expect(
+          content.toLowerCase(),
+          isNot(contains('<style')),
+          reason: 'Forbidden <style> tag in ${file.path}',
+        );
+        expect(
+          content.toLowerCase(),
+          isNot(contains('<filter')),
+          reason: 'Forbidden <filter> tag in ${file.path}',
+        );
+        expect(
+          content.toLowerCase(),
+          isNot(contains('<foreignobject')),
+          reason: 'Forbidden <foreignObject> tag in ${file.path}',
+        );
+        expect(
+          content.toLowerCase(),
+          isNot(contains('<marker')),
+          reason: 'Forbidden <marker> tag in ${file.path}',
+        );
+
+        final pictureInfo = await vg.loadPicture(
+          SvgStringLoader(content),
+          null,
+        );
+        expect(
+          pictureInfo.size.width,
+          320,
+          reason: 'Invalid decoded width for ${file.path}',
+        );
+        expect(
+          pictureInfo.size.height,
+          200,
+          reason: 'Invalid decoded height for ${file.path}',
+        );
+        pictureInfo.picture.dispose();
+      }
+    });
+  });
+
+  group('RoadSignView Widget', () {
+    Widget wrap(Widget child) {
+      return MaterialApp(
+        home: Scaffold(body: Center(child: child)),
+      );
+    }
+
+    testWidgets(
+      'renders single Belgian sign (B5) via SvgPicture without error',
+      (tester) async {
+        await tester.pumpWidget(
+          wrap(
+            const RoadSignView(
+              visual: VisualRef(type: VisualType.sign, refs: <String>['B5']),
+              locale: AppLocale.fr,
+              height: 150,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(SvgPicture), findsOneWidget);
+        expect(find.byType(FittedBox), findsOneWidget);
+        expect(find.text('B5'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'renders signGroup (C1 + M2) with main sign stacked above smaller supplementary panel',
+      (tester) async {
+        await tester.pumpWidget(
+          wrap(
+            const RoadSignView(
+              visual: VisualRef(
+                type: VisualType.signGroup,
+                refs: <String>['C1', 'M2'],
+              ),
+              locale: AppLocale.fr,
+              height: 160,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        final svgFinder = find.byType(SvgPicture);
+        expect(svgFinder, findsNWidgets(2));
+        expect(find.byType(FittedBox), findsNWidgets(2));
+
+        final mainRect = tester.getRect(svgFinder.at(0));
+        final subPanelRect = tester.getRect(svgFinder.at(1));
+        expect(mainRect.top, lessThan(subPanelRect.top));
+        expect(mainRect.height, greaterThan(subPanelRect.height));
+      },
+    );
+
+    testWidgets(
+      'renders traffic diagram (prio_right_equal) via SvgPicture without error',
+      (tester) async {
+        await tester.pumpWidget(
+          wrap(
+            const RoadSignView(
+              visual: VisualRef(
+                type: VisualType.diagram,
+                refs: <String>['prio_right_equal'],
+              ),
+              locale: AppLocale.nl,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(SvgPicture), findsOneWidget);
+        expect(find.byType(FittedBox), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'renders localized caption underneath in FR and NL when provided',
+      (tester) async {
+        const visualWithCaption = VisualRef(
+          type: VisualType.signGroup,
+          refs: <String>['C1', 'M2'],
+          caption: LocalizedText(
+            fr: 'Sens interdit sauf cyclistes',
+            nl: 'Verboden richting uitgezonderd fietsers',
+          ),
+        );
+
+        await tester.pumpWidget(
+          wrap(
+            const RoadSignView(visual: visualWithCaption, locale: AppLocale.fr),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Sens interdit sauf cyclistes'), findsOneWidget);
+        expect(
+          find.text('Verboden richting uitgezonderd fietsers'),
+          findsNothing,
+        );
+
+        await tester.pumpWidget(
+          wrap(
+            const RoadSignView(visual: visualWithCaption, locale: AppLocale.nl),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('Verboden richting uitgezonderd fietsers'),
+          findsOneWidget,
+        );
+        expect(find.text('Sens interdit sauf cyclistes'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'renders safe fallback placeholder with ref code on invalid asset ref',
+      (tester) async {
+        await tester.pumpWidget(
+          wrap(
+            const RoadSignView(
+              visual: VisualRef(
+                type: VisualType.sign,
+                refs: <String>['INVALID_REF_999'],
+              ),
+              locale: AppLocale.fr,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('INVALID_REF_999'), findsOneWidget);
+        expect(find.byType(Icon), findsOneWidget);
+      },
+    );
+
+    testWidgets('exposes accessible localized Semantics label', (tester) async {
+      final semanticsHandle = tester.ensureSemantics();
+      try {
+        await tester.pumpWidget(
+          wrap(
+            const RoadSignView(
+              visual: VisualRef(type: VisualType.sign, refs: <String>['B1']),
+              locale: AppLocale.fr,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.bySemanticsLabel(RegExp(r'Illustration routière.*B1')),
+          findsOneWidget,
+        );
+      } finally {
+        semanticsHandle.dispose();
+      }
+    });
+  });
+}

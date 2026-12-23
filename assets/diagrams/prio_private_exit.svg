@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <rect x="0" y="34" width="320" height="72" fill="#374151"/>
+  <line x1="0" y1="70" x2="320" y2="70" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="12,8"/>
+  <rect x="0" y="106" width="320" height="18" fill="#991B1B"/>
+  <line x1="0" y1="106" x2="320" y2="106" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="6,6"/>
+  <rect x="0" y="124" width="320" height="18" fill="#D1D5DB"/>
+  <rect x="136" y="124" width="48" height="76" fill="#A8A29E"/>
+  <rect x="122" y="142" width="12" height="12" fill="#111827"/>
+  <rect x="186" y="142" width="12" height="12" fill="#111827"/>
+  
+  <g transform="translate(78,88) rotate(90) scale(1.0)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#2563EB" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <line x1="104" y1="88" x2="138" y2="88" stroke="#FACC15" stroke-width="3"/>
+  <polygon points="146,88 136,82 136,94" fill="#FACC15"/>
+  <g transform="translate(216,115)">
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="0" cy="0" r="5" fill="#FACC15" stroke="#111827" stroke-width="1.2"/>
+  </g>
+  <line x1="202" y1="115" x2="176" y2="115" stroke="#FACC15" stroke-width="2.5"/>
+  <polygon points="168,115 178,110 178,120" fill="#FACC15"/>
+  
+  <g transform="translate(160,168) rotate(0) scale(1.0)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+</svg>
