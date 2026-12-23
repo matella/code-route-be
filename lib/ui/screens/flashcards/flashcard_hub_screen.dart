@@ -1,0 +1,665 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import '../../../data/models/question.dart';
+import '../../../domain/exam_generator.dart';
+import '../../../domain/flashcard_engine.dart';
+import '../../../l10n/app_strings.dart';
+import '../../../state/app_state.dart';
+import '../../theme/app_theme.dart';
+import 'flashcard_play_screen.dart';
+
+/// Flashcards mini-game hub offering Quick Mix (10), Missed Cards Drill,
+/// Sprint (10) vs Full Deck mode selector, and all 8 official Category B topic decks.
+class FlashcardHubScreen extends StatefulWidget {
+  const FlashcardHubScreen({super.key, required this.appState, this.random});
+
+  static const int sprintCardLimit = 10;
+
+  final AppState appState;
+  final Random? random;
+
+  /// Launches a 10-card Quick Mix round weighted toward missed and unseen questions.
+  static void launchQuickMix(
+    BuildContext context, {
+    required AppState appState,
+    Random? random,
+  }) {
+    _pushPlaySession(
+      context,
+      appState: appState,
+      deckBuilder: () => FlashcardEngine.buildFlashcardDeck(
+        pool: appState.questions,
+        progress: appState.progress,
+        limit: sprintCardLimit,
+        random: random,
+      ),
+      titleBuilder: () => appState.strings.quickMixDeckTitle,
+    );
+  }
+
+  /// Launches a Missed Cards Drill round targeting `appState.progress.missedQueue`.
+  static void launchMissedDrill(
+    BuildContext context, {
+    required AppState appState,
+    Random? random,
+  }) {
+    final initialMissedIds = appState.progress.missedQueue.keys.toSet();
+    if (initialMissedIds.isEmpty) {
+      return;
+    }
+    _pushPlaySession(
+      context,
+      appState: appState,
+      deckBuilder: () {
+        final activeIds = appState.progress.missedQueue.isNotEmpty
+            ? appState.progress.missedQueue.keys.toSet()
+            : initialMissedIds;
+        return FlashcardEngine.buildFlashcardDeck(
+          pool: appState.questions,
+          progress: appState.progress,
+          onlyQuestionIds: activeIds,
+          random: random,
+        );
+      },
+      titleBuilder: () {
+        final count = appState.progress.missedQueue.isNotEmpty
+            ? appState.progress.missedQueue.length
+            : initialMissedIds.length;
+        return appState.strings.missedDeckTitle(count);
+      },
+    );
+  }
+
+  static void _pushPlaySession(
+    BuildContext context, {
+    required AppState appState,
+    required List<ExamQuestionItem> Function() deckBuilder,
+    required String Function() titleBuilder,
+  }) {
+    final navigator = Navigator.of(context);
+
+    void open({required bool replace}) {
+      if (!navigator.mounted) {
+        return;
+      }
+      final deck = deckBuilder();
+      if (deck.isEmpty) {
+        return;
+      }
+      final route = MaterialPageRoute<void>(
+        builder: (_) => FlashcardPlayScreen(
+          deck: deck,
+          deckTitle: titleBuilder(),
+          appState: appState,
+          onReplay: () => open(replace: true),
+        ),
+      );
+      if (replace) {
+        navigator.pushReplacement(route);
+      } else {
+        navigator.push(route);
+      }
+    }
+
+    open(replace: false);
+  }
+
+  @override
+  State<FlashcardHubScreen> createState() => _FlashcardHubScreenState();
+}
+
+class _FlashcardHubScreenState extends State<FlashcardHubScreen> {
+  bool _isSprintMode = true;
+
+  void _launchTopic(BuildContext context, TopicId topic) {
+    final limit = _isSprintMode ? FlashcardHubScreen.sprintCardLimit : null;
+    FlashcardHubScreen._pushPlaySession(
+      context,
+      appState: widget.appState,
+      deckBuilder: () => FlashcardEngine.buildFlashcardDeck(
+        pool: widget.appState.questions,
+        progress: widget.appState.progress,
+        topic: topic,
+        limit: limit,
+        random: widget.random,
+      ),
+      titleBuilder: () => widget.appState.strings.topicTitle(topic),
+    );
+  }
+
+  static IconData _iconForTopic(TopicId topic) {
+    return switch (topic) {
+      TopicId.speedRegions => Icons.speed_rounded,
+      TopicId.roadSigns => Icons.signpost_rounded,
+      TopicId.signalsAgents => Icons.traffic_rounded,
+      TopicId.priority => Icons.alt_route_rounded,
+      TopicId.parking => Icons.local_parking_rounded,
+      TopicId.maneuversMotorway => Icons.add_road_rounded,
+      TopicId.safetyInfractions => Icons.health_and_safety_rounded,
+      TopicId.vehicleDocs => Icons.directions_car_filled_rounded,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.appState,
+      builder: (context, _) {
+        final strings = widget.appState.strings;
+        final progress = widget.appState.progress;
+        final missedCount = progress.missedQueue.length;
+
+        final totalByTopic = <TopicId, int>{
+          for (final topic in TopicId.values) topic: 0,
+        };
+        final masteredByTopic = <TopicId, int>{
+          for (final topic in TopicId.values) topic: 0,
+        };
+        for (final question in widget.appState.questions) {
+          totalByTopic[question.topic] =
+              (totalByTopic[question.topic] ?? 0) + 1;
+          if (progress.masteredQuestionIds.contains(question.id)) {
+            masteredByTopic[question.topic] =
+                (masteredByTopic[question.topic] ?? 0) + 1;
+          }
+        }
+
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+          children: <Widget>[
+            Text(
+              strings.flashcardsHubTitle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 12),
+
+            // 1. Quick Mix (10 cards) Hero Card
+            _QuickMixHeroCard(
+              strings: strings,
+              onTap: () => FlashcardHubScreen.launchQuickMix(
+                context,
+                appState: widget.appState,
+                random: widget.random,
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // 2. Missed Cards Drill Card
+            _MissedCardsDrillCard(
+              missedCount: missedCount,
+              strings: strings,
+              onTap: missedCount > 0
+                  ? () => FlashcardHubScreen.launchMissedDrill(
+                      context,
+                      appState: widget.appState,
+                      random: widget.random,
+                    )
+                  : null,
+            ),
+            const SizedBox(height: 20),
+
+            // 3. Topics Section Header + Sprint (10) vs Full Deck Mode Selector Pill
+            Text(
+              strings.topicsSectionTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 10),
+            _DeckModeSelectorPill(
+              isSprintMode: _isSprintMode,
+              strings: strings,
+              onChanged: (isSprint) {
+                if (_isSprintMode != isSprint) {
+                  setState(() {
+                    _isSprintMode = isSprint;
+                  });
+                }
+              },
+            ),
+            const SizedBox(height: 12),
+
+            // 4. All 8 Official Category B Topic Decks
+            for (var i = 0; i < TopicId.values.length; i++) ...<Widget>[
+              if (i > 0) const SizedBox(height: 10),
+              _TopicDeckCard(
+                topic: TopicId.values[i],
+                icon: _iconForTopic(TopicId.values[i]),
+                mastered: masteredByTopic[TopicId.values[i]] ?? 0,
+                total: totalByTopic[TopicId.values[i]] ?? 0,
+                isSprintMode: _isSprintMode,
+                strings: strings,
+                onTap: () => _launchTopic(context, TopicId.values[i]),
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _QuickMixHeroCard extends StatelessWidget {
+  const _QuickMixHeroCard({required this.strings, required this.onTap});
+
+  final AppStrings strings;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppTheme.belgianBlue,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: AppTheme.belgianBlueDeep, width: 1.5),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: const Icon(
+                  Icons.flash_on_rounded,
+                  color: Colors.white,
+                  size: 26,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      strings.quickMixDeckTitle,
+                      style: const TextStyle(
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      strings.quickMixDeckSubtitle,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        height: 1.35,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white.withValues(alpha: 0.9),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.play_arrow_rounded,
+                  color: Colors.white,
+                  size: 22,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MissedCardsDrillCard extends StatelessWidget {
+  const _MissedCardsDrillCard({
+    required this.missedCount,
+    required this.strings,
+    required this.onTap,
+  });
+
+  final int missedCount;
+  final AppStrings strings;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasMissed = missedCount > 0;
+
+    return Material(
+      color: hasMissed ? AppTheme.signalAmberSoft : AppTheme.safeGreenSoft,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: hasMissed ? AppTheme.signalAmber : const Color(0xFFBBF7D0),
+          width: hasMissed ? 2.0 : 1.5,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: hasMissed
+                      ? AppTheme.signalAmber.withValues(alpha: 0.22)
+                      : AppTheme.safeGreen.withValues(alpha: 0.16),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  hasMissed ? Icons.replay_rounded : Icons.check_circle_rounded,
+                  color: hasMissed
+                      ? const Color(0xFFB45309)
+                      : AppTheme.safeGreen,
+                  size: 23,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      hasMissed
+                          ? strings.missedDeckTitle(missedCount)
+                          : strings.missedDeckEmpty,
+                      style: TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w800,
+                        color: hasMissed
+                            ? const Color(0xFF78350F)
+                            : const Color(0xFF14532D),
+                      ),
+                    ),
+                    if (hasMissed) ...<Widget>[
+                      const SizedBox(height: 3),
+                      Text(
+                        strings.reviewMissedBannerSubtitle,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF92400E),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              if (hasMissed) ...<Widget>[
+                const SizedBox(width: 8),
+                const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 16,
+                  color: Color(0xFFB45309),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DeckModeSelectorPill extends StatelessWidget {
+  const _DeckModeSelectorPill({
+    required this.isSprintMode,
+    required this.strings,
+    required this.onChanged,
+  });
+
+  final bool isSprintMode;
+  final AppStrings strings;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppTheme.cardBorder, width: 1.5),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: _ModeOptionButton(
+              icon: Icons.bolt_rounded,
+              label: strings.sprint10Button,
+              selected: isSprintMode,
+              onTap: () => onChanged(true),
+            ),
+          ),
+          const SizedBox(width: 4),
+          Expanded(
+            child: _ModeOptionButton(
+              icon: Icons.layers_rounded,
+              label: strings.fullDeckModeLabel,
+              selected: !isSprintMode,
+              onTap: () => onChanged(false),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ModeOptionButton extends StatelessWidget {
+  const _ModeOptionButton({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppTheme.belgianBlue : Colors.transparent,
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Icon(
+                icon,
+                size: 16,
+                color: selected ? Colors.white : AppTheme.inkMuted,
+              ),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: selected ? Colors.white : AppTheme.inkMuted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TopicDeckCard extends StatelessWidget {
+  const _TopicDeckCard({
+    required this.topic,
+    required this.icon,
+    required this.mastered,
+    required this.total,
+    required this.isSprintMode,
+    required this.strings,
+    required this.onTap,
+  });
+
+  final TopicId topic;
+  final IconData icon;
+  final int mastered;
+  final int total;
+  final bool isSprintMode;
+  final AppStrings strings;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final fraction = total <= 0 ? 0.0 : (mastered / total).clamp(0.0, 1.0);
+    final isComplete = total > 0 && mastered >= total;
+
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: AppTheme.cardBorder, width: 1.5),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: total > 0 ? onTap : null,
+        child: Padding(
+          padding: const EdgeInsets.all(15),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: isComplete
+                      ? AppTheme.safeGreenSoft
+                      : AppTheme.belgianBlueSoft,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: isComplete
+                        ? const Color(0xFFBBF7D0)
+                        : const Color(0xFFBFDBFE),
+                  ),
+                ),
+                child: Icon(
+                  icon,
+                  size: 22,
+                  color: isComplete ? AppTheme.safeGreen : AppTheme.belgianBlue,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            strings.topicTitle(topic),
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                              color: AppTheme.inkDark,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        const Icon(
+                          Icons.chevron_right_rounded,
+                          size: 20,
+                          color: AppTheme.inkMuted,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      strings.topicDescription(topic),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(999),
+                            child: LinearProgressIndicator(
+                              value: fraction,
+                              minHeight: 7,
+                              color: isComplete
+                                  ? AppTheme.safeGreen
+                                  : AppTheme.belgianBlue,
+                              backgroundColor: const Color(0xFFE2E8F0),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        if (isSprintMode)
+                          const Padding(
+                            padding: EdgeInsets.only(right: 4),
+                            child: Icon(
+                              Icons.bolt_rounded,
+                              size: 15,
+                              color: AppTheme.belgianBlue,
+                            ),
+                          )
+                        else
+                          Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: Text(
+                              strings.fullDeckButton(total),
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.belgianBlue,
+                              ),
+                            ),
+                          ),
+                        Text(
+                          '$mastered / $total',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: isComplete
+                                ? const Color(0xFF15803D)
+                                : AppTheme.inkMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

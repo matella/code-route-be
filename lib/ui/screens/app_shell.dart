@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/models/question.dart';
 import '../../state/app_state.dart';
 import '../theme/app_theme.dart';
+import 'flashcards/flashcard_hub_screen.dart';
 import 'home_screen.dart';
 import 'progress_screen.dart';
 
@@ -47,7 +48,7 @@ class AppShellState extends State<AppShell> {
       widget.onQuickMixTap!();
       return;
     }
-    selectTab(1);
+    FlashcardHubScreen.launchQuickMix(context, appState: widget.appState);
   }
 
   void _handleReviewMissed() {
@@ -55,7 +56,7 @@ class AppShellState extends State<AppShell> {
       widget.onReviewMissedTap!();
       return;
     }
-    selectTab(1);
+    FlashcardHubScreen.launchMissedDrill(context, appState: widget.appState);
   }
 
   void _handleStartExam() {
@@ -84,12 +85,7 @@ class AppShellState extends State<AppShell> {
           ),
           1 =>
             widget.flashcardsTabBuilder?.call(context) ??
-                _PlaceholderModeTab(
-                  icon: Icons.style_rounded,
-                  accentColor: AppTheme.belgianBlue,
-                  title: strings.flashcardsHubTitle,
-                  subtitle: strings.quickMixDeckSubtitle,
-                ),
+                FlashcardHubScreen(appState: widget.appState),
           2 =>
             widget.examTabBuilder?.call(context) ??
                 _PlaceholderModeTab(

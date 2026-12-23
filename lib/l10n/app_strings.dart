@@ -238,6 +238,8 @@ class AppStrings {
 
   String get sprint10Button => 'Sprint 10';
 
+  String get fullDeckModeLabel => _isNl ? 'Volledig' : 'Complet';
+
   String fullDeckButton(int count) =>
       _isNl ? 'Alles ($count)' : 'Tout ($count)';
 
@@ -254,6 +256,13 @@ class AppStrings {
       _isNl ? 'Juist antwoord!' : 'Bonne réponse !';
 
   String get wrongAnswerHeading => _isNl ? 'Fout antwoord' : 'Mauvaise réponse';
+
+  String get addedToMissedNote => _isNl
+      ? 'Toegevoegd aan te oefenen fouten'
+      : 'Ajoutée aux erreurs à revoir';
+
+  String get closeFlashcardsTooltip =>
+      _isNl ? 'Reeks sluiten' : 'Quitter la série';
 
   String get majorInfractionBadge => _isNl
       ? 'Zware overtreding (-5 op examen)'
@@ -275,6 +284,9 @@ class AppStrings {
 
   String roundCompletionBonusLabel(int bonusXp) =>
       _isNl ? 'Reeksbonus: +$bonusXp XP' : 'Bonus de série : +$bonusXp XP';
+
+  String get perfectRoundBadge =>
+      _isNl ? 'Foutloze reeks! Perfecte bonus' : 'Sans faute ! Bonus parfait';
 
   String get maxComboLabel => _isNl ? 'Beste combo' : 'Meilleur combo';
 
