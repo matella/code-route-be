@@ -11,34 +11,40 @@
     },
     "question": {
       "fr": "À ce carrefour sans feux ni panneaux de priorité, vous conduisez la voiture rouge et la voiture bleue arrive de droite. Qui a la priorité ?",
-      "nl": "Op dit kruispunt zonder verkeerslichten of voorrangsborden bestuurt u de rode auto en komt de blauwe auto van rechts. Wie heeft voorrang?"
+      "nl": "Op dit kruispunt zonder verkeerslichten of voorrangsborden bestuurt u de rode auto en komt de blauwe auto van rechts. Wie heeft voorrang?",
+      "de": "An dieser Kreuzung ohne Ampeln oder Vorrangzeichen fahren Sie das rote Auto, und das blaue Auto kommt von rechts. Wer hat Vorrang?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "La voiture bleue, car elle vient de droite",
-        "nl": "De blauwe auto, want zij komt van rechts"
+        "nl": "De blauwe auto, want zij komt van rechts",
+        "de": "Das blaue Auto, weil es von rechts kommt"
       },
       {
         "id": "b",
         "fr": "La voiture rouge, car elle continue tout droit",
-        "nl": "De rode auto, want zij rijdt rechtdoor"
+        "nl": "De rode auto, want zij rijdt rechtdoor",
+        "de": "Das rote Auto, weil es geradeaus weiterfährt"
       },
       {
         "id": "c",
         "fr": "La voiture qui roule le plus vite",
-        "nl": "De auto die het snelst rijdt"
+        "nl": "De auto die het snelst rijdt",
+        "de": "Das Auto, das am schnellsten fährt"
       },
       {
         "id": "d",
         "fr": "La voiture rouge si la voiture bleue a marqué un court arrêt",
-        "nl": "De rode auto als de blauwe auto even gestopt is"
+        "nl": "De rode auto als de blauwe auto even gestopt is",
+        "de": "Das rote Auto, wenn das blaue Auto kurz angehalten hat"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "En l'absence de signalisation, la priorité de droite s'applique. En Belgique, le conducteur venant de droite conserve sa priorité même s'il s'est brièvement arrêté puis redémarre.",
-      "nl": "Zonder signalisatie geldt voorrang van rechts. In België behoudt de bestuurder van rechts zijn voorrang, zelfs als hij even gestopt is en opnieuw vertrekt."
+      "nl": "Zonder signalisatie geldt voorrang van rechts. In België behoudt de bestuurder van rechts zijn voorrang, zelfs als hij even gestopt is en opnieuw vertrekt.",
+      "de": "Fehlen Verkehrszeichen, gilt der Rechtsvorrang. In Belgien behält der von rechts kommende Fahrer seinen Vorrang selbst dann, wenn er kurz angehalten hat und wieder anfährt."
     },
     "ruleRef": "Art. 12.3.1"
   },
@@ -54,34 +60,40 @@
     },
     "question": {
       "fr": "Vous conduisez la voiture rouge tout droit. Un tram arrive de votre gauche et tourne devant vous sur ses rails. Qui passe en premier ?",
-      "nl": "U rijdt met de rode auto rechtdoor. Een tram komt van links en slaat op zijn sporen voor u af. Wie rijdt eerst?"
+      "nl": "U rijdt met de rode auto rechtdoor. Een tram komt van links en slaat op zijn sporen voor u af. Wie rijdt eerst?",
+      "de": "Sie fahren mit dem roten Auto geradeaus. Eine Straßenbahn kommt von links und biegt auf ihren Schienen vor Ihnen ab. Wer fährt zuerst?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "La voiture rouge, car elle vient de droite par rapport au tram",
-        "nl": "De rode auto, want zij komt van rechts tegenover de tram"
+        "nl": "De rode auto, want zij komt van rechts tegenover de tram",
+        "de": "Das rote Auto, weil es im Verhältnis zur Straßenbahn von rechts kommt"
       },
       {
         "id": "b",
         "fr": "Le tram : les véhicules sur rails ont toujours priorité",
-        "nl": "De tram: spoorvoertuigen hebben altijd voorrang"
+        "nl": "De tram: spoorvoertuigen hebben altijd voorrang",
+        "de": "Die Straßenbahn: Schienenfahrzeuge haben immer Vorrang"
       },
       {
         "id": "c",
         "fr": "La voiture rouge, car le tram change de direction",
-        "nl": "De rode auto, want de tram verandert van richting"
+        "nl": "De rode auto, want de tram verandert van richting",
+        "de": "Das rote Auto, weil die Straßenbahn die Richtung ändert"
       },
       {
         "id": "d",
         "fr": "Celui qui s'engage le premier dans le carrefour",
-        "nl": "Wie zich eerst op het kruispunt begeeft"
+        "nl": "Wie zich eerst op het kruispunt begeeft",
+        "de": "Wer zuerst in die Kreuzung einfährt"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Selon l'article 12.1, tout usager doit céder le passage aux véhicules sur rails (trams), quelle que soit la direction d'où ils viennent, même s'ils viennent de gauche ou tournent (sauf feux/agents/véhicules prioritaires).",
-      "nl": "Volgens artikel 12.1 moet elke weggebruiker voorrang verlenen aan spoorvoertuigen (trams), ongeacht uit welke richting ze komen of ze afslaan (behalve bij lichten/agenten/prioritaire voertuigen)."
+      "nl": "Volgens artikel 12.1 moet elke weggebruiker voorrang verlenen aan spoorvoertuigen (trams), ongeacht uit welke richting ze komen of ze afslaan (behalve bij lichten/agenten/prioritaire voertuigen).",
+      "de": "Gemäß Artikel 12.1 muss jeder Verkehrsteilnehmer Schienenfahrzeugen (Straßenbahnen) Vorrang gewähren, unabhängig davon, aus welcher Richtung sie kommen oder ob sie abbiegen (außer bei Ampeln, befugten Beamten oder Einsatzfahrzeugen)."
     },
     "ruleRef": "Art. 12.1 (Véhicules sur rails)"
   },
@@ -97,34 +109,40 @@
     },
     "question": {
       "fr": "Vous conduisez la voiture rouge et abordez ce rond-point muni des signaux D5 et B1. La voiture bleue circule déjà sur l'anneau. Qui a priorité ?",
-      "nl": "U bestuurt de rode auto en nadert deze rotonde met borden D5 en B1. De blauwe auto rijdt al op de rotonde. Wie heeft voorrang?"
+      "nl": "U bestuurt de rode auto en nadert deze rotonde met borden D5 en B1. De blauwe auto rijdt al op de rotonde. Wie heeft voorrang?",
+      "de": "Sie fahren das rote Auto und nähern sich diesem Kreisverkehr mit den Verkehrszeichen D5 und B1. Das blaue Auto befindet sich bereits im Kreisverkehr. Wer hat Vorrang?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "La voiture rouge, car elle arrive par la droite",
-        "nl": "De rode auto, want zij komt van rechts"
+        "nl": "De rode auto, want zij komt van rechts",
+        "de": "Das rote Auto, weil es von rechts kommt"
       },
       {
         "id": "b",
         "fr": "La voiture rouge si elle prend la première sortie",
-        "nl": "De rode auto als zij de eerste afrit neemt"
+        "nl": "De rode auto als zij de eerste afrit neemt",
+        "de": "Das rote Auto, wenn es die erste Ausfahrt nimmt"
       },
       {
         "id": "c",
         "fr": "La voiture bleue qui circule déjà sur le rond-point",
-        "nl": "De blauwe auto die al op de rotonde rijdt"
+        "nl": "De blauwe auto die al op de rotonde rijdt",
+        "de": "Das blaue Auto, das sich bereits im Kreisverkehr befindet"
       },
       {
         "id": "d",
         "fr": "Les deux voitures passent en même temps en tirette",
-        "nl": "Beide auto's rijden tegelijk via ritsen"
+        "nl": "Beide auto's rijden tegelijk via ritsen",
+        "de": "Beide Autos fahren gleichzeitig im Reißverschlussverfahren"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "À l'entrée d'un rond-point signalé par D5 + B1 (ou B5) et les triangles au sol, le conducteur entrant doit céder le passage aux usagers circulant déjà sur le rond-point.",
-      "nl": "Bij het oprijden van een rotonde met D5 + B1 (of B5) en haaientanden moet de inrijdende bestuurder voorrang verlenen aan weggebruikers die al op de rotonde rijden."
+      "nl": "Bij het oprijden van een rotonde met D5 + B1 (of B5) en haaientanden moet de inrijdende bestuurder voorrang verlenen aan weggebruikers die al op de rotonde rijden.",
+      "de": "An der Einfahrt zu einem Kreisverkehr mit D5 + B1 (oder B5) und Haifischzähnen am Boden müssen einfahrende Fahrer den Verkehrsteilnehmern Vorrang gewähren, die sich bereits im Kreisverkehr befinden."
     },
     "ruleRef": "Art. 2.39 & Art. 67.3 (B1 + D5)"
   },
@@ -140,34 +158,40 @@
     },
     "question": {
       "fr": "Vous conduisez la voiture rouge et sortez d'une propriété privée (allée) en traversant le trottoir et la piste cyclable. À qui devez-vous céder le passage ?",
-      "nl": "U bestuurt de rode auto en verlaat een privéterrein (oprit) over het trottoir en het fietspad. Aan wie moet u voorrang verlenen?"
+      "nl": "U bestuurt de rode auto en verlaat een privéterrein (oprit) over het trottoir en het fietspad. Aan wie moet u voorrang verlenen?",
+      "de": "Sie fahren das rote Auto und verlassen ein Privatgrundstück (Einfahrt) über den Gehweg und den Radweg. Wem müssen Sie Vorrang gewähren?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Uniquement à la voiture bleue, car le cycliste vient de droite",
-        "nl": "Enkel aan de blauwe auto, want de fietser komt van rechts"
+        "nl": "Enkel aan de blauwe auto, want de fietser komt van rechts",
+        "de": "Nur dem blauen Auto, weil der Radfahrer von rechts kommt"
       },
       {
         "id": "b",
         "fr": "À personne, car vous arrivez par la droite de la voiture bleue",
-        "nl": "Aan niemand, want u komt van rechts ten opzichte van de blauwe auto"
+        "nl": "Aan niemand, want u komt van rechts ten opzichte van de blauwe auto",
+        "de": "Niemandem, weil Sie für das blaue Auto von rechts kommen"
       },
       {
         "id": "c",
         "fr": "Uniquement au cycliste, pas à la voiture bleue",
-        "nl": "Enkel aan de fietser, niet aan de blauwe auto"
+        "nl": "Enkel aan de fietser, niet aan de blauwe auto",
+        "de": "Nur dem Radfahrer, nicht dem blauen Auto"
       },
       {
         "id": "d",
         "fr": "À tous les autres usagers : piétons, cycliste sur la piste cyclable et voiture bleue sur la chaussée",
-        "nl": "Aan alle andere weggebruikers: voetgangers, fietser op het fietspad en blauwe auto op de rijbaan"
+        "nl": "Aan alle andere weggebruikers: voetgangers, fietser op het fietspad en blauwe auto op de rijbaan",
+        "de": "Allen anderen Verkehrsteilnehmern: Fußgängern, dem Radfahrer auf dem Radweg und dem blauen Auto auf der Fahrbahn"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Sortir d'une propriété riveraine ou d'un parking est une manœuvre (Art. 12.4) : vous perdez la priorité de droite et devez céder le passage à TOUS les autres usagers (piétons, cyclistes et véhicules).",
-      "nl": "Een aanpalend eigendom of parking verlaten is een manoeuvre (Art. 12.4): u verliest de voorrang van rechts en moet voorrang verlenen aan ALLE andere weggebruikers."
+      "nl": "Een aanpalend eigendom of parking verlaten is een manoeuvre (Art. 12.4): u verliest de voorrang van rechts en moet voorrang verlenen aan ALLE andere weggebruikers.",
+      "de": "Das Verlassen eines anliegenden Grundstücks oder eines Parkplatzes ist ein Manöver (Art. 12.4): Sie verlieren den Rechtsvorrang und müssen ALLEN anderen Verkehrsteilnehmern (Fußgängern, Radfahrern und Fahrzeugen) Vorrang gewähren."
     },
     "ruleRef": "Art. 12.4 (Manœuvre)"
   },
@@ -183,34 +207,40 @@
     },
     "question": {
       "fr": "Vous arrivez devant un panneau STOP (B5), la vue est parfaitement dégagée et aucun véhicule n'arrive. Que devez-vous faire ?",
-      "nl": "U nadert een STOP-bord (B5), het zicht is volledig vrij en er nadert geen enkel voertuig. Wat moet u doen?"
+      "nl": "U nadert een STOP-bord (B5), het zicht is volledig vrij en er nadert geen enkel voertuig. Wat moet u doen?",
+      "de": "Sie erreichen ein STOP-Zeichen (B5), die Sicht ist völlig frei und kein Fahrzeug nähert sich. Was müssen Sie tun?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Marquer obligatoirement un arrêt complet avant la ligne d'arrêt : ne pas s'arrêter est une infraction du 2e degré",
-        "nl": "Verplicht volledig tot stilstand komen vóór de stopstreep: niet stoppen is een overtreding van de 2e graad"
+        "nl": "Verplicht volledig tot stilstand komen vóór de stopstreep: niet stoppen is een overtreding van de 2e graad",
+        "de": "Zwingend vor der Haltelinie vollständig anhalten: Nicht anzuhalten ist ein Verstoß des 2. Grades"
       },
       {
         "id": "b",
         "fr": "Ralentir à 5 km/h sans immobiliser les roues",
-        "nl": "Vertragen tot 5 km/u zonder de wielen volledig stil te zetten"
+        "nl": "Vertragen tot 5 km/u zonder de wielen volledig stil te zetten",
+        "de": "Auf 5 km/h abbremsen, ohne die Räder völlig zum Stillstand zu bringen"
       },
       {
         "id": "c",
         "fr": "Passer librement puisqu'aucun véhicule n'approche",
-        "nl": "Vrij doorrijden aangezien er geen voertuig nadert"
+        "nl": "Vrij doorrijden aangezien er geen voertuig nadert",
+        "de": "Frei weiterfahren, da sich kein Fahrzeug nähert"
       },
       {
         "id": "d",
         "fr": "Vous arrêter uniquement s'il y a un agent ou un radar",
-        "nl": "Enkel stoppen als er een agent of camera staat"
+        "nl": "Enkel stoppen als er een agent of camera staat",
+        "de": "Nur anhalten, wenn ein Polizeibeamter oder ein Radargerät anwesend ist"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Le panneau B5 impose toujours un arrêt complet (roues immobilisées) avant la ligne d'arrêt ou à l'endroit offrant une bonne visibilité, suivi de la cession de passage. Ne pas respecter le signal B5 constitue une infraction du 2e degré (AR 30/09/2005, Art. 2).",
-      "nl": "Het bord B5 verplicht altijd volledig te stoppen (wielen stil) vóór de stopstreep of op een plaats met goed uitzicht, en voorrang te verlenen. Het bord B5 negeren is een overtreding van de 2e graad (KB 30/09/2005, Art. 2)."
+      "nl": "Het bord B5 verplicht altijd volledig te stoppen (wielen stil) vóór de stopstreep of op een plaats met goed uitzicht, en voorrang te verlenen. Het bord B5 negeren is een overtreding van de 2e graad (KB 30/09/2005, Art. 2).",
+      "de": "Das Zeichen B5 schreibt immer einen vollständigen Halt (stehende Räder) vor der Haltelinie oder an einer Stelle mit guter Sicht sowie das Gewähren des Vorrangs vor. Das Missachten des Zeichens B5 ist ein Verstoß des 2. Grades (KE 30.09.2005, Art. 2)."
     },
     "ruleRef": "Art. 67.3 (B5) & AR 30/09/2005, Art. 2 (2e degré)"
   },
@@ -229,34 +259,40 @@
     },
     "question": {
       "fr": "Que vous annonce cette combinaison de signaux (B5 + 150 m) ?",
-      "nl": "Wat kondigt deze combinatie van verkeersborden (B5 + 150 m) aan?"
+      "nl": "Wat kondigt deze combinatie van verkeersborden (B5 + 150 m) aan?",
+      "de": "Was kündigt diese Kombination von Verkehrszeichen (B5 + 150 m) an?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Vous devez vous arrêter immédiatement pendant 150 secondes",
-        "nl": "U moet onmiddellijk 150 seconden stoppen"
+        "nl": "U moet onmiddellijk 150 seconden stoppen",
+        "de": "Sie müssen sofort 150 Sekunden lang anhalten"
       },
       {
         "id": "b",
         "fr": "Un panneau STOP (B5) avec arrêt obligatoire se trouve à environ 150 mètres",
-        "nl": "Op ongeveer 150 meter volgt een STOP-bord (B5) met verplichte stop"
+        "nl": "Op ongeveer 150 meter volgt een STOP-bord (B5) met verplichte stop",
+        "de": "In etwa 150 Metern folgt ein STOP-Zeichen (B5) mit Haltepflicht"
       },
       {
         "id": "c",
         "fr": "Interdiction de s'arrêter sur les 150 prochains mètres",
-        "nl": "Stilstaanverbod over de volgende 150 meter"
+        "nl": "Stilstaanverbod over de volgende 150 meter",
+        "de": "Halteverbot auf den nächsten 150 Metern"
       },
       {
         "id": "d",
         "fr": "Route prioritaire sur les 150 prochains mètres",
-        "nl": "Voorrangsweg over de volgende 150 meter"
+        "nl": "Voorrangsweg over de volgende 150 meter",
+        "de": "Vorrangstraße auf den nächsten 150 Metern"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Un panneau B5 complété par une distance (150 m) pré-signale l'arrêt obligatoire au carrefour situé à 150 m. Ignorer ensuite le signal STOP au carrefour constitue une infraction du 2e degré (AR 30/09/2005, Art. 2).",
-      "nl": "Een bord B5 aangevuld met een afstand (150 m) kondigt het verplichte STOP-bord aan het kruispunt op 150 m aan. Het STOP-bord negeren is een overtreding van de 2e graad (KB 30/09/2005, Art. 2)."
+      "nl": "Een bord B5 aangevuld met een afstand (150 m) kondigt het verplichte STOP-bord aan het kruispunt op 150 m aan. Het STOP-bord negeren is een overtreding van de 2e graad (KB 30/09/2005, Art. 2).",
+      "de": "Ein Zeichen B5 mit Entfernungsangabe (150 m) kündigt das obligatorische STOP-Zeichen an der Kreuzung in 150 m Entfernung an. Das STOP-Zeichen dort zu missachten ist ein Verstoß des 2. Grades (KE 30.09.2005, Art. 2)."
     },
     "ruleRef": "Art. 67.3 — B5 + distance & AR 30/09/2005, Art. 2 (2e degré)"
   },
@@ -275,34 +311,40 @@
     },
     "question": {
       "fr": "Que signifie cette combinaison de signaux (B1 + 150 m) ?",
-      "nl": "Wat betekent deze combinatie van verkeersborden (B1 + 150 m)?"
+      "nl": "Wat betekent deze combinatie van verkeersborden (B1 + 150 m)?",
+      "de": "Was bedeutet diese Kombination von Verkehrszeichen (B1 + 150 m)?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Vous avez priorité pendant les 150 prochains mètres",
-        "nl": "U hebt voorrang gedurende de volgende 150 meter"
+        "nl": "U hebt voorrang gedurende de volgende 150 meter",
+        "de": "Sie haben auf den nächsten 150 Metern Vorrang"
       },
       {
         "id": "b",
         "fr": "Vous devez céder le passage sur toute une zone de 150 mètres",
-        "nl": "U moet over een volledige zone van 150 meter voorrang verlenen"
+        "nl": "U moet over een volledige zone van 150 meter voorrang verlenen",
+        "de": "Sie müssen über eine ganze Zone von 150 Metern Vorrang gewähren"
       },
       {
         "id": "c",
         "fr": "Un signal B1 (cédez le passage) est implanté à environ 150 mètres",
-        "nl": "Op ongeveer 150 meter staat een bord B1 (voorrang verlenen)"
+        "nl": "Op ongeveer 150 meter staat een bord B1 (voorrang verlenen)",
+        "de": "In etwa 150 Metern befindet sich ein Zeichen B1 (Vorrang gewähren)"
       },
       {
         "id": "d",
         "fr": "Un passage pour piétons se trouve à 150 mètres",
-        "nl": "Een zebrapad bevindt zich op 150 meter"
+        "nl": "Een zebrapad bevindt zich op 150 meter",
+        "de": "In 150 Metern befindet sich ein Fußgängerüberweg"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Le triangle pointe en bas (B1) surmontant l'indication de distance (150 m) annonce un signal B1 (cédez le passage) au carrefour situé à environ 150 m.",
-      "nl": "De omgekeerde driehoek (B1) met onderbord (150 m) kondigt een bord B1 (voorrang verlenen) aan op ongeveer 150 m."
+      "nl": "De omgekeerde driehoek (B1) met onderbord (150 m) kondigt een bord B1 (voorrang verlenen) aan op ongeveer 150 m.",
+      "de": "Das auf der Spitze stehende Dreieck (B1) mit Entfernungsangabe (150 m) kündigt ein Zeichen B1 (Vorrang gewähren) an der Kreuzung in etwa 150 m Entfernung an."
     },
     "ruleRef": "Art. 67.3 — B1 + distance"
   },
@@ -318,34 +360,40 @@
     },
     "question": {
       "fr": "Vous croisez ce losange jaune bordé de blanc (B9). Jusqu'où conservez-vous votre statut de voie prioritaire ?",
-      "nl": "U passeert deze gele ruit met witte rand (B9). Tot waar behoudt u uw statuut van voorrangsweg?"
+      "nl": "U passeert deze gele ruit met witte rand (B9). Tot waar behoudt u uw statuut van voorrangsweg?",
+      "de": "Sie fahren an dieser gelben Raute mit weißem Rand (B9) vorbei. Bis wohin behalten Sie den Status einer Vorrangstraße?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Uniquement au tout prochain carrefour",
-        "nl": "Enkel op het eerstvolgende kruispunt"
+        "nl": "Enkel op het eerstvolgende kruispunt",
+        "de": "Nur bis zur nächsten Kreuzung"
       },
       {
         "id": "b",
         "fr": "Uniquement hors agglomération",
-        "nl": "Enkel buiten de bebouwde kom"
+        "nl": "Enkel buiten de bebouwde kom",
+        "de": "Nur außerhalb geschlossener Ortschaften"
       },
       {
         "id": "c",
         "fr": "Sur exactement 500 mètres",
-        "nl": "Over precies 500 meter"
+        "nl": "Over precies 500 meter",
+        "de": "Genau 500 Meter lang"
       },
       {
         "id": "d",
         "fr": "Jusqu'au signal B11 (fin de voie prioritaire), sur tous les carrefours successifs",
-        "nl": "Tot aan het bord B11 (einde voorrangsweg), over alle opeenvolgende kruispunten heen"
+        "nl": "Tot aan het bord B11 (einde voorrangsweg), over alle opeenvolgende kruispunten heen",
+        "de": "Bis zum Zeichen B11 (Ende der Vorrangstraße), an allen aufeinanderfolgenden Kreuzungen"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Le signal B9 indique une voie prioritaire valable sur tous les carrefours jusqu'au signal B11 (fin de voie prioritaire), contrairement à B15 qui ne vaut que pour le prochain carrefour.",
-      "nl": "Het bord B9 duidt een voorrangsweg aan die geldt op alle volgende kruispunten tot aan het bord B11 (einde voorrangsweg), in tegenstelling tot B15 dat enkel voor het volgende kruispunt geldt."
+      "nl": "Het bord B9 duidt een voorrangsweg aan die geldt op alle volgende kruispunten tot aan het bord B11 (einde voorrangsweg), in tegenstelling tot B15 dat enkel voor het volgende kruispunt geldt.",
+      "de": "Das Zeichen B9 kennzeichnet eine Vorrangstraße, die an allen Kreuzungen bis zum Zeichen B11 (Ende der Vorrangstraße) gilt – im Gegensatz zu B15, das nur für die nächste Kreuzung gilt."
     },
     "ruleRef": "Art. 67.3 — Panneau B9"
   },
@@ -361,34 +409,40 @@
     },
     "question": {
       "fr": "Après avoir franchi ce panneau B11, quelle règle de priorité s'applique au prochain carrefour dépourvu de signalisation ?",
-      "nl": "Welke voorrangsregel geldt na het voorbijrijden van dit bord B11 op het volgende kruispunt zonder signalisatie?"
+      "nl": "Welke voorrangsregel geldt na het voorbijrijden van dit bord B11 op het volgende kruispunt zonder signalisatie?",
+      "de": "Welche Vorrangregel gilt nach dem Passieren dieses Zeichens B11 an der nächsten Kreuzung ohne weitere Beschilderung?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "La priorité de droite",
-        "nl": "Voorrang van rechts"
+        "nl": "Voorrang van rechts",
+        "de": "Der Rechtsvorrang"
       },
       {
         "id": "b",
         "fr": "Vous gardez priorité encore sur un carrefour",
-        "nl": "U behoudt nog voorrang op één kruispunt"
+        "nl": "U behoudt nog voorrang op één kruispunt",
+        "de": "Sie behalten noch an einer Kreuzung Vorrang"
       },
       {
         "id": "c",
         "fr": "Vous devez céder le passage à gauche et à droite",
-        "nl": "U moet voorrang verlenen aan links én rechts"
+        "nl": "U moet voorrang verlenen aan links én rechts",
+        "de": "Sie müssen links und rechts Vorrang gewähren"
       },
       {
         "id": "d",
         "fr": "Arrêt obligatoire comme devant un STOP",
-        "nl": "Verplicht stoppen zoals bij een STOP-bord"
+        "nl": "Verplicht stoppen zoals bij een STOP-bord",
+        "de": "Haltepflicht wie vor einem STOP-Zeichen"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "B11 met fin à la voie prioritaire (B9). Dès lors, sans autre panneau ou feu au carrefour suivant, la règle générale de la priorité de droite s'applique à nouveau.",
-      "nl": "B11 maakt een einde aan de voorrangsweg (B9). Zonder andere borden of lichten geldt op het volgende kruispunt dus opnieuw de voorrang van rechts."
+      "nl": "B11 maakt een einde aan de voorrangsweg (B9). Zonder andere borden of lichten geldt op het volgende kruispunt dus opnieuw de voorrang van rechts.",
+      "de": "B11 hebt die Vorrangstraße (B9) auf. Fehlen an der nächsten Kreuzung andere Zeichen oder Ampeln, gilt wieder die allgemeine Regel des Rechtsvorrangs."
     },
     "ruleRef": "Art. 67.3 — Panneau B11"
   },
@@ -404,34 +458,40 @@
     },
     "question": {
       "fr": "Que vous indique ce panneau triangulaire B15 ?",
-      "nl": "Wat duidt dit driehoekige verkeersbord B15 aan?"
+      "nl": "Wat duidt dit driehoekige verkeersbord B15 aan?",
+      "de": "Was zeigt Ihnen dieses dreieckige Verkehrszeichen B15 an?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "La priorité de droite s'applique au prochain carrefour",
-        "nl": "Voorrang van rechts geldt op het volgende kruispunt"
+        "nl": "Voorrang van rechts geldt op het volgende kruispunt",
+        "de": "An der nächsten Kreuzung gilt Rechtsvorrang"
       },
       {
         "id": "b",
         "fr": "Vous avez la priorité uniquement au prochain carrefour",
-        "nl": "U hebt enkel voorrang op het eerstvolgende kruispunt"
+        "nl": "U hebt enkel voorrang op het eerstvolgende kruispunt",
+        "de": "Sie haben nur an der nächsten Kreuzung Vorrang"
       },
       {
         "id": "c",
         "fr": "Vous devez céder le passage au prochain carrefour",
-        "nl": "U moet voorrang verlenen aan het volgende kruispunt"
+        "nl": "U moet voorrang verlenen aan het volgende kruispunt",
+        "de": "Sie müssen an der nächsten Kreuzung Vorrang gewähren"
       },
       {
         "id": "d",
         "fr": "Vous entrez sur une voie prioritaire permanente",
-        "nl": "U rijdt een blijvende voorrangsweg op"
+        "nl": "U rijdt een blijvende voorrangsweg op",
+        "de": "Sie fahren auf eine dauerhafte Vorrangstraße"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Le panneau B15 accorde la priorité au seul prochain carrefour (flèche épaisse traversée par un trait fin), contrairement à B9 qui vaut jusqu'à B11.",
-      "nl": "Het bord B15 geeft enkel voorrang op het eerstvolgende kruispunt (dikke pijl met dunne dwarsstreep), in tegenstelling tot B9 dat geldt tot aan B11."
+      "nl": "Het bord B15 geeft enkel voorrang op het eerstvolgende kruispunt (dikke pijl met dunne dwarsstreep), in tegenstelling tot B9 dat geldt tot aan B11.",
+      "de": "Das Zeichen B15 gewährt Vorrang nur an der unmittelbar nächsten Kreuzung (dicker Pfeil mit dünnem Querstrich) – im Gegensatz zu B9, das bis B11 gilt."
     },
     "ruleRef": "Art. 67.3 — Panneau B15"
   },
@@ -447,34 +507,40 @@
     },
     "question": {
       "fr": "Vous approchez d'un carrefour annoncé par ce panneau B17 (croix de Saint-André noire). Qui a priorité ?",
-      "nl": "U nadert een kruispunt aangekondigd door dit bord B17 (zwart andreaskruis). Wie heeft voorrang?"
+      "nl": "U nadert een kruispunt aangekondigd door dit bord B17 (zwart andreaskruis). Wie heeft voorrang?",
+      "de": "Sie nähern sich einer Kreuzung, die durch dieses Zeichen B17 (schwarzes Andreaskreuz) angekündigt wird. Wer hat Vorrang?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Vous avez priorité sur les voies latérales",
-        "nl": "U hebt voorrang op de zijstraten"
+        "nl": "U hebt voorrang op de zijstraten",
+        "de": "Sie haben Vorrang gegenüber den Seitenstraßen"
       },
       {
         "id": "b",
         "fr": "Les conducteurs venant de gauche et de droite",
-        "nl": "Bestuurders van links en van rechts"
+        "nl": "Bestuurders van links en van rechts",
+        "de": "Fahrer von links und von rechts"
       },
       {
         "id": "c",
         "fr": "Les conducteurs venant de droite (priorité de droite)",
-        "nl": "Bestuurders die van rechts komen (voorrang van rechts)"
+        "nl": "Bestuurders die van rechts komen (voorrang van rechts)",
+        "de": "Fahrer, die von rechts kommen (Rechtsvorrang)"
       },
       {
         "id": "d",
         "fr": "Uniquement les véhicules de transport en commun",
-        "nl": "Enkel voertuigen van het openbaar vervoer"
+        "nl": "Enkel voertuigen van het openbaar vervoer",
+        "de": "Nur Fahrzeuge des öffentlichen Nahverkehrs"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Le signal B17 annonce un carrefour où la priorité de droite s'applique. Ralentissez suffisamment pour pouvoir céder le passage à tout véhicule venant de droite.",
-      "nl": "Het bord B17 kondigt een kruispunt aan waar voorrang van rechts geldt. Vertraag voldoende om aan elk voertuig van rechts voorrang te kunnen verlenen."
+      "nl": "Het bord B17 kondigt een kruispunt aan waar voorrang van rechts geldt. Vertraag voldoende om aan elk voertuig van rechts voorrang te kunnen verlenen.",
+      "de": "Das Zeichen B17 kündigt eine Kreuzung an, an der Rechtsvorrang gilt. Verlangsamen Sie ausreichend, um jedem von rechts kommenden Fahrzeug Vorrang gewähren zu können."
     },
     "ruleRef": "Art. 67.3 — Panneau B17"
   },
@@ -490,34 +556,40 @@
     },
     "question": {
       "fr": "À l'entrée d'un passage étroit muni de ce panneau B19, une voiture arrive en sens inverse. Que devez-vous faire ?",
-      "nl": "Aan het begin van een smalle doorgang met dit bord B19 nadert een tegenligger. Wat moet u doen?"
+      "nl": "Aan het begin van een smalle doorgang met dit bord B19 nadert een tegenligger. Wat moet u doen?",
+      "de": "Am Eingang einer Engstelle mit diesem Zeichen B19 nähert sich ein Fahrzeug im Gegenverkehr. Was müssen Sie tun?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Passer en premier car la flèche vers le haut est rouge",
-        "nl": "Eerst doorrijden omdat de pijl naar boven rood is"
+        "nl": "Eerst doorrijden omdat de pijl naar boven rood is",
+        "de": "Zuerst fahren, weil der Pfeil nach oben rot ist"
       },
       {
         "id": "b",
         "fr": "Passer en premier si votre véhicule est plus petit",
-        "nl": "Eerst doorrijden als uw voertuig kleiner is"
+        "nl": "Eerst doorrijden als uw voertuig kleiner is",
+        "de": "Zuerst fahren, wenn Ihr Fahrzeug kleiner ist"
       },
       {
         "id": "c",
         "fr": "Klaxonner et vous engager ensemble",
-        "nl": "Claxonneren en samen de versmalling inrijden"
+        "nl": "Claxonneren en samen de versmalling inrijden",
+        "de": "Hupen und gemeinsam einfahren"
       },
       {
         "id": "d",
         "fr": "Céder le passage aux conducteurs venant en sens inverse",
-        "nl": "Voorrang verlenen aan de bestuurders die uit de tegenovergestelde richting komen"
+        "nl": "Voorrang verlenen aan de bestuurders die uit de tegenovergestelde richting komen",
+        "de": "Den entgegenkommenden Fahrern Vorrang gewähren"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Le panneau rond B19 (flèche rouge dans votre sens) vous oblige à céder le passage aux conducteurs venant en sens inverse au passage étroit.",
-      "nl": "Het ronde bord B19 (rode pijl in uw richting) verplicht u voorrang te verlenen aan tegenliggers bij de smalle doorgang."
+      "nl": "Het ronde bord B19 (rode pijl in uw richting) verplicht u voorrang te verlenen aan tegenliggers bij de smalle doorgang.",
+      "de": "Das runde Zeichen B19 (roter Pfeil in Ihrer Fahrtrichtung) verpflichtet Sie, entgegenkommenden Fahrern an der Engstelle Vorrang zu gewähren."
     },
     "ruleRef": "Art. 67.3 — Panneau B19"
   },
@@ -533,34 +605,40 @@
     },
     "question": {
       "fr": "À l'entrée d'un rétrécissement muni de ce panneau bleu carré B21, quelle est votre situation face à un conducteur venant en sens inverse ?",
-      "nl": "Aan het begin van een wegversmalling met dit vierkante blauwe bord B21: wat is uw positie tegenover een tegenligger?"
+      "nl": "Aan het begin van een wegversmalling met dit vierkante blauwe bord B21: wat is uw positie tegenover een tegenligger?",
+      "de": "Am Eingang einer Fahrbahnverengung mit diesem blauen quadratischen Zeichen B21: Wie ist Ihre Vorranglage gegenüber einem Entgegenkommenden?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Vous avez priorité par rapport aux conducteurs venant en sens inverse",
-        "nl": "U hebt voorrang ten opzichte van bestuurders uit de tegenovergestelde richting"
+        "nl": "U hebt voorrang ten opzichte van bestuurders uit de tegenovergestelde richting",
+        "de": "Sie haben Vorrang gegenüber dem Gegenverkehr"
       },
       {
         "id": "b",
         "fr": "Vous devez céder le passage aux conducteurs venant en sens inverse",
-        "nl": "U moet voorrang verlenen aan tegenliggers"
+        "nl": "U moet voorrang verlenen aan tegenliggers",
+        "de": "Sie müssen dem Gegenverkehr Vorrang gewähren"
       },
       {
         "id": "c",
         "fr": "La priorité appartient au véhicule le plus lourd",
-        "nl": "De voorrang behoort toe aan het zwaarste voertuig"
+        "nl": "De voorrang behoort toe aan het zwaarste voertuig",
+        "de": "Das schwerere Fahrzeug hat Vorrang"
       },
       {
         "id": "d",
         "fr": "La circulation y est à sens unique",
-        "nl": "Het verkeer is er eenrichtingsverkeer"
+        "nl": "Het verkeer is er eenrichtingsverkeer",
+        "de": "Dort gilt Einbahnverkehr"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Le signal carré bleu B21 (flèche blanche dans votre sens) vous donne la priorité sur les conducteurs venant en sens inverse, qui rencontrent de leur côté le signal B19.",
-      "nl": "Het vierkante blauwe bord B21 (witte pijl in uw richting) geeft u voorrang op tegenliggers, die aan hun kant het bord B19 zien."
+      "nl": "Het vierkante blauwe bord B21 (witte pijl in uw richting) geeft u voorrang op tegenliggers, die aan hun kant het bord B19 zien.",
+      "de": "Das quadratische blaue Zeichen B21 (weißer Pfeil in Ihrer Fahrtrichtung) gibt Ihnen Vorrang gegenüber entgegenkommenden Fahrern, die auf ihrer Seite das Zeichen B19 sehen."
     },
     "ruleRef": "Art. 67.3 — Panneau B21"
   },
@@ -572,34 +650,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Une ambulance approche derrière vous avec ses feux bleus clignotants ET son avertisseur sonore spécial (sirène) enclenchés. Quelle obligation s'impose à vous ?",
-      "nl": "Een ziekenwagen nadert achter u met zwaailichten én speciale geluidstoestel (sirene) ingeschakeld. Welke verplichting geldt voor u?"
+      "nl": "Een ziekenwagen nadert achter u met zwaailichten én speciale geluidstoestel (sirene) ingeschakeld. Welke verplichting geldt voor u?",
+      "de": "Ein Krankenwagen nähert sich hinter Ihnen mit eingeschaltetem Blaulicht UND eingeschaltetem Sonderwarnsignal (Sirene). Welche Pflicht haben Sie?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Maintenir votre trajectoire si votre feu est vert",
-        "nl": "Uw rijstrook aanhouden als uw verkeerslicht groen is"
+        "nl": "Uw rijstrook aanhouden als uw verkeerslicht groen is",
+        "de": "Ihre Spur beibehalten, wenn Ihre Ampel grün zeigt"
       },
       {
         "id": "b",
         "fr": "Dégager immédiatement le passage et vous arrêter au besoin : ne pas le faire est une infraction du 3e degré",
-        "nl": "Onmiddellijk de doorgang vrijmaken en zo nodig stoppen: dit nalaten is een overtreding van de 3e graad"
+        "nl": "Onmiddellijk de doorgang vrijmaken en zo nodig stoppen: dit nalaten is een overtreding van de 3e graad",
+        "de": "Sofort den Weg freimachen und nötigenfalls anhalten: Dies zu unterlassen ist ein Verstoß des 3. Grades"
       },
       {
         "id": "c",
         "fr": "Accélérer au-dessus de la limite pour rester devant elle",
-        "nl": "Versnellen boven de snelheidslimiet om ervoor te blijven"
+        "nl": "Versnellen boven de snelheidslimiet om ervoor te blijven",
+        "de": "Über das Tempolimit beschleunigen, um vor ihm zu bleiben"
       },
       {
         "id": "d",
         "fr": "Attendre le prochain carrefour avant de vous rabattre",
-        "nl": "Wachten tot het volgende kruispunt om uit te wijken"
+        "nl": "Wachten tot het volgende kruispunt om uit te wijken",
+        "de": "Bis zur nächsten Kreuzung warten, bevor Sie ausweichen"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Dès qu'un véhicule prioritaire fait usage à la fois de ses feux bleus et de sa sirène, tout usager doit immédiatement dégager et céder le passage, et au besoin s'arrêter (Art. 38 — infraction du 3e degré en cas de refus).",
-      "nl": "Zodra een prioritair voertuig zowel blauwe knipperlichten als de sirene gebruikt, moet elke weggebruiker onmiddellijk de doorgang vrijmaken en zo nodig stoppen (Art. 38 — overtreding van de 3e graad)."
+      "nl": "Zodra een prioritair voertuig zowel blauwe knipperlichten als de sirene gebruikt, moet elke weggebruiker onmiddellijk de doorgang vrijmaken en zo nodig stoppen (Art. 38 — overtreding van de 3e graad).",
+      "de": "Sobald ein Einsatzfahrzeug sowohl Blaulicht als auch Sirene einsetzt, muss jeder Verkehrsteilnehmer sofort den Weg freimachen, Vorrang gewähren und nötigenfalls anhalten (Art. 38 – Verstoß des 3. Grades bei Missachtung)."
     },
     "ruleRef": "Art. 38 & AR 30/09/2005 (3e degré)"
   },
@@ -611,34 +695,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Un véhicule de police circule avec ses feux bleus clignotants allumés, mais SANS sirène. Bénéficie-t-il du droit de priorité absolue prévu à l'article 38 ?",
-      "nl": "Een politievoertuig rijdt met ingeschakelde blauwe knipperlichten, maar ZONDER sirene. Geniet het de absolute voorrang van artikel 38?"
+      "nl": "Een politievoertuig rijdt met ingeschakelde blauwe knipperlichten, maar ZONDER sirene. Geniet het de absolute voorrang van artikel 38?",
+      "de": "Ein Polizeifahrzeug fährt mit eingeschaltetem Blaulicht, aber OHNE Sirene. Genießt es das absolute Vorrangrecht nach Artikel 38?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Oui, les feux bleus seuls suffisent toujours",
-        "nl": "Ja, blauwe knipperlichten alleen volstaan altijd"
+        "nl": "Ja, blauwe knipperlichten alleen volstaan altijd",
+        "de": "Ja, Blaulicht allein genügt immer"
       },
       {
         "id": "b",
         "fr": "Oui, mais uniquement la nuit",
-        "nl": "Ja, maar enkel 's nachts"
+        "nl": "Ja, maar enkel 's nachts",
+        "de": "Ja, aber nur nachts"
       },
       {
         "id": "c",
         "fr": "Non, la priorité absolue exige à la fois les feux bleus ET l'avertisseur sonore spécial",
-        "nl": "Nee, de absolute voorrang vereist zowel de blauwe knipperlichten ALS de sirene"
+        "nl": "Nee, de absolute voorrang vereist zowel de blauwe knipperlichten ALS de sirene",
+        "de": "Nein, der absolute Vorrang erfordert sowohl Blaulicht ALS AUCH das Sonderwarnsignal"
       },
       {
         "id": "d",
         "fr": "Oui, uniquement sur autoroute",
-        "nl": "Ja, enkel op de autosnelweg"
+        "nl": "Ja, enkel op de autosnelweg",
+        "de": "Ja, nur auf der Autobahn"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Sans l'avertisseur sonore spécial (sirène), le véhicule prioritaire ne bénéficie pas de l'obligation immédiate de dégagement de l'article 38 et reste soumis aux règles ordinaires de priorité.",
-      "nl": "Zonder het speciale geluidstoestel (sirene) geldt de onmiddellijke vrijmakingsplicht van artikel 38 niet en blijven de gewone voorrangsregels van toepassing."
+      "nl": "Zonder het speciale geluidstoestel (sirene) geldt de onmiddellijke vrijmakingsplicht van artikel 38 niet en blijven de gewone voorrangsregels van toepassing.",
+      "de": "Ohne das Sonderwarnsignal (Sirene) gilt die sofortige Freimachungspflicht nach Artikel 38 nicht, und es bleiben die normalen Vorrangregeln anwendbar."
     },
     "ruleRef": "Art. 37 & Art. 38"
   },
@@ -654,34 +744,40 @@
     },
     "question": {
       "fr": "Sur une chaussée à deux bandes dans le même sens, la voiture sur la bande de droite s'arrête devant un passage pour piétons (F49). Pouvez-vous la dépasser par la bande de gauche ?",
-      "nl": "Op een rijbaan met twee rijstroken in dezelfde richting stopt de auto rechts vóór een oversteekplaats voor voetgangers (F49). Mag u hem links voorbijrijden?"
+      "nl": "Op een rijbaan met twee rijstroken in dezelfde richting stopt de auto rechts vóór een oversteekplaats voor voetgangers (F49). Mag u hem links voorbijrijden?",
+      "de": "Auf einer Fahrbahn mit zwei Fahrstreifen in derselben Richtung hält das Auto auf dem rechten Fahrstreifen vor einem Fußgängerüberweg (F49) an. Dürfen Sie es auf dem linken Fahrstreifen überholen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Oui, à condition de rouler à moins de 30 km/h",
-        "nl": "Ja, op voorwaarde dat u trager dan 30 km/u rijdt"
+        "nl": "Ja, op voorwaarde dat u trager dan 30 km/u rijdt",
+        "de": "Ja, sofern Sie langsamer als 30 km/h fahren"
       },
       {
         "id": "b",
         "fr": "Oui, si vous ne voyez aucun piéton devant la voiture",
-        "nl": "Ja, als u geen voetganger ziet vóór die auto"
+        "nl": "Ja, als u geen voetganger ziet vóór die auto",
+        "de": "Ja, wenn Sie keinen Fußgänger vor dem Auto sehen"
       },
       {
         "id": "c",
         "fr": "Oui, en donnant un bref coup de klaxon",
-        "nl": "Ja, na een kort geluidssignaal"
+        "nl": "Ja, na een kort geluidssignaal",
+        "de": "Ja, nach einem kurzen Hupzeichen"
       },
       {
         "id": "d",
         "fr": "Non, c'est strictement interdit et constitue une infraction du 3e degré",
-        "nl": "Nee, dat is strikt verboden en een overtreding van de 3e graad"
+        "nl": "Nee, dat is strikt verboden en een overtreding van de 3e graad",
+        "de": "Nein, das ist streng verboten und ein Verstoß des 3. Grades"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Il est formellement interdit de dépasser un conducteur qui ralentit ou s'arrête devant un passage pour piétons ou pour cyclistes (Art. 17.2, 5° — infraction du 3e degré), car un usager faible peut être masqué.",
-      "nl": "Het is strikt verboden een bestuurder in te halen die vertraagt of stopt vóór een oversteekplaats voor voetgangers of fietsers (Art. 17.2, 5° — overtreding van de 3e graad), omdat een zwakke weggebruiker onzichtbaar kan zijn."
+      "nl": "Het is strikt verboden een bestuurder in te halen die vertraagt of stopt vóór een oversteekplaats voor voetgangers of fietsers (Art. 17.2, 5° — overtreding van de 3e graad), omdat een zwakke weggebruiker onzichtbaar kan zijn.",
+      "de": "Es ist streng verboten, einen Fahrer zu überholen, der vor einem Fußgänger- oder Radfahrerüberweg langsamer wird oder anhält (Art. 17.2, 5° – Verstoß des 3. Grades), da ein schwächerer Verkehrsteilnehmer verdeckt sein kann."
     },
     "ruleRef": "Art. 17.2, 5° & AR 30/09/2005 (3e degré)"
   },
@@ -697,34 +793,40 @@
     },
     "question": {
       "fr": "En agglomération (F1a), un bus des transports en commun arrêté à son arrêt met son clignotant gauche pour réintégrer la circulation. Que devez-vous faire ?",
-      "nl": "Binnen de bebouwde kom (F1a) zet een lijnbus aan zijn halte zijn linker richtingaanwijzer aan om weer het verkeer in te rijden. Wat moet u doen?"
+      "nl": "Binnen de bebouwde kom (F1a) zet een lijnbus aan zijn halte zijn linker richtingaanwijzer aan om weer het verkeer in te rijden. Wat moet u doen?",
+      "de": "In einer geschlossenen Ortschaft (F1a) schaltet ein an seiner Haltestelle stehender Linienbus den linken Blinker ein, um wieder in den Verkehr einzufahren. Was müssen Sie tun?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Ralentir et au besoin vous arrêter pour lui permettre de quitter son point d'arrêt",
-        "nl": "Vertragen en zo nodig stoppen om hem zijn halteplaats te laten verlaten"
+        "nl": "Vertragen en zo nodig stoppen om hem zijn halteplaats te laten verlaten",
+        "de": "Verlangsamen und nötigenfalls anhalten, um ihm das Verlassen der Haltestelle zu ermöglichen"
       },
       {
         "id": "b",
         "fr": "Accélérer pour le dépasser avant qu'il ne démarre",
-        "nl": "Versnellen om hem nog in te halen voor hij vertrekt"
+        "nl": "Versnellen om hem nog in te halen voor hij vertrekt",
+        "de": "Beschleunigen, um ihn noch vor dem Anfahren zu überholen"
       },
       {
         "id": "c",
         "fr": "Le bus effectue une manœuvre et doit toujours vous céder le passage",
-        "nl": "De bus voert een manoeuvre uit en moet u altijd voorrang verlenen"
+        "nl": "De bus voert een manoeuvre uit en moet u altijd voorrang verlenen",
+        "de": "Der Bus führt ein Manöver aus und muss Ihnen immer Vorrang gewähren"
       },
       {
         "id": "d",
         "fr": "Cette obligation ne s'applique qu'aux tramways",
-        "nl": "Die verplichting geldt enkel voor trams"
+        "nl": "Die verplichting geldt enkel voor trams",
+        "de": "Diese Pflicht gilt nur für Straßenbahnen"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "En agglomération uniquement (Art. 39), les conducteurs qui suivent la même direction doivent ralentir et au besoin s'arrêter pour permettre aux autobus et trolleybus de quitter leur point d'arrêt dès qu'ils indiquent leur intention par leur feu indicateur de direction.",
-      "nl": "Enkel binnen de bebouwde kom (Art. 39) moeten bestuurders in dezelfde richting vertragen en zo nodig stoppen om autobussen en trolleybussen toe te laten hun halte te verlaten zodra zij hun richtingaanwijzer aanzetten."
+      "nl": "Enkel binnen de bebouwde kom (Art. 39) moeten bestuurders in dezelfde richting vertragen en zo nodig stoppen om autobussen en trolleybussen toe te laten hun halte te verlaten zodra zij hun richtingaanwijzer aanzetten.",
+      "de": "Nur innerhalb geschlossener Ortschaften (Art. 39) müssen in derselben Richtung fahrende Fahrer verlangsamen und nötigenfalls anhalten, damit Linien- und Trolleybusse ihre Haltestelle verlassen können, sobald sie ihre Absicht mit dem Blinker anzeigen."
     },
     "ruleRef": "Art. 39 (Autobus en agglomération)"
   },
@@ -736,34 +838,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Un conducteur débouche à votre droite d'un chemin de terre non revêtu et rejoint votre chaussée asphaltée (sans aucun panneau). Qui a priorité ?",
-      "nl": "Een bestuurder komt van rechts uit een onverharde aardeweg op uw geasfalteerde rijbaan (zonder verkeersborden). Wie heeft voorrang?"
+      "nl": "Een bestuurder komt van rechts uit een onverharde aardeweg op uw geasfalteerde rijbaan (zonder verkeersborden). Wie heeft voorrang?",
+      "de": "Ein Fahrer fährt von rechts aus einem unbefestigten Erdweg auf Ihre asphaltierte Fahrbahn (ohne Verkehrszeichen). Wer hat Vorrang?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Il a priorité de droite car il vient de droite",
-        "nl": "Hij heeft voorrang van rechts omdat hij van rechts komt"
+        "nl": "Hij heeft voorrang van rechts omdat hij van rechts komt",
+        "de": "Er hat Rechtsvorrang, weil er von rechts kommt"
       },
       {
         "id": "b",
         "fr": "Vous avez priorité : le conducteur venant d'un chemin de terre ou d'un sentier doit céder le passage",
-        "nl": "U hebt voorrang: de bestuurder die uit een aardeweg of pad komt, moet voorrang verlenen"
+        "nl": "U hebt voorrang: de bestuurder die uit een aardeweg of pad komt, moet voorrang verlenen",
+        "de": "Sie haben Vorrang: Wer aus einem Erdweg oder Pfad kommt, muss Vorrang gewähren"
       },
       {
         "id": "c",
         "fr": "Uniquement s'il conduit un tracteur agricole",
-        "nl": "Enkel als hij met een landbouwtractor rijdt"
+        "nl": "Enkel als hij met een landbouwtractor rijdt",
+        "de": "Nur wenn er einen landwirtschaftlichen Traktor fährt"
       },
       {
         "id": "d",
         "fr": "La priorité appartient au premier arrivé au croisement",
-        "nl": "Wie eerst op het kruispunt aankomt, heeft voorrang"
+        "nl": "Wie eerst op het kruispunt aankomt, heeft voorrang",
+        "de": "Wer zuerst an der Kreuzung ankommt, hat Vorrang"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "L'article 12.3.1, alinéa 2 prévoit que le conducteur débouchant d'un chemin de terre ou d'un sentier sur une voie publique pourvue d'une chaussée doit céder le passage aux usagers de cette chaussée.",
-      "nl": "Artikel 12.3.1 bepaalt dat een bestuurder die uit een aardeweg of een pad een openbare weg met rijbaan oprijdt, voorrang moet verlenen aan de bestuurders op die rijbaan."
+      "nl": "Artikel 12.3.1 bepaalt dat een bestuurder die uit een aardeweg of een pad een openbare weg met rijbaan oprijdt, voorrang moet verlenen aan de bestuurders op die rijbaan.",
+      "de": "Artikel 12.3.1 Absatz 2 legt fest, dass Fahrer, die aus einem Erdweg oder Pfad auf eine öffentliche Straße mit Fahrbahn einfahren, den Verkehrsteilnehmern auf dieser Fahrbahn Vorrang gewähren müssen."
     },
     "ruleRef": "Art. 12.3.1, al. 2"
   },
@@ -775,34 +883,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "À un carrefour, vous voulez tourner à gauche tandis qu'un conducteur arrive en sens inverse et continue tout droit. Qui a priorité ?",
-      "nl": "Op een kruispunt wilt u links afslaan, terwijl een tegenligger rechtdoor rijdt. Wie heeft voorrang?"
+      "nl": "Op een kruispunt wilt u links afslaan, terwijl een tegenligger rechtdoor rijdt. Wie heeft voorrang?",
+      "de": "An einer Kreuzung möchten Sie links abbiegen, während ein entgegenkommender Fahrer geradeaus weiterfährt. Wer hat Vorrang?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Vous, si vous avez mis votre clignotant à temps",
-        "nl": "U, als u op tijd uw richtingaanwijzer hebt aangezet"
+        "nl": "U, als u op tijd uw richtingaanwijzer hebt aangezet",
+        "de": "Sie, wenn Sie rechtzeitig geblinkt haben"
       },
       {
         "id": "b",
         "fr": "Vous, si vous êtes déjà engagé au milieu du carrefour",
-        "nl": "U, als u al in het midden van het kruispunt staat"
+        "nl": "U, als u al in het midden van het kruispunt staat",
+        "de": "Sie, wenn Sie sich bereits in der Mitte der Kreuzung befinden"
       },
       {
         "id": "c",
         "fr": "Le conducteur venant en sens inverse qui continue tout droit",
-        "nl": "De tegenligger die rechtdoor rijdt"
+        "nl": "De tegenligger die rechtdoor rijdt",
+        "de": "Der entgegenkommende Fahrer, der geradeaus weiterfährt"
       },
       {
         "id": "d",
         "fr": "Le conducteur le plus rapide",
-        "nl": "De snelste bestuurder"
+        "nl": "De snelste bestuurder",
+        "de": "Der schnellere Fahrer"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Le conducteur qui tourne à gauche doit toujours céder le passage aux conducteurs venant en sens inverse sur la chaussée qu'il s'apprête à quitter (Art. 19.3, 3° — infraction du 3e degré en cas de non-respect).",
-      "nl": "De bestuurder die links afslaat, moet altijd voorrang verlenen aan tegenliggers op de rijbaan die hij gaat verlaten (Art. 19.3, 3° — overtreding van de 3e graad bij negeren)."
+      "nl": "De bestuurder die links afslaat, moet altijd voorrang verlenen aan tegenliggers op de rijbaan die hij gaat verlaten (Art. 19.3, 3° — overtreding van de 3e graad bij negeren).",
+      "de": "Wer links abbiegt, muss den entgegenkommenden Fahrern auf der Fahrbahn, die er verlassen will, stets Vorrang gewähren (Art. 19.3, 3° – Verstoß des 3. Grades bei Missachtung)."
     },
     "ruleRef": "Art. 19.3, 3° & AR 30/09/2005 (3e degré)"
   },
@@ -818,34 +932,40 @@
     },
     "question": {
       "fr": "En abordant un rond-point signalé par D5, devez-vous actionner votre clignotant en y entrant ou en le quittant ?",
-      "nl": "Moet u bij een rotonde (D5) uw richtingaanwijzer gebruiken bij het oprijden of bij het verlaten ervan?"
+      "nl": "Moet u bij een rotonde (D5) uw richtingaanwijzer gebruiken bij het oprijden of bij het verlaten ervan?",
+      "de": "Müssen Sie bei einem mit D5 gekennzeichneten Kreisverkehr Ihren Blinker beim Einfahren oder beim Verlassen betätigen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Obligatoire à gauche à l'entrée, facultatif à la sortie",
-        "nl": "Verplicht naar links bij het oprijden, facultatief bij het verlaten"
+        "nl": "Verplicht naar links bij het oprijden, facultatief bij het verlaten",
+        "de": "Pflicht nach links beim Einfahren, freiwillig beim Verlassen"
       },
       {
         "id": "b",
         "fr": "Facultatif à l'entrée comme à la sortie",
-        "nl": "Facultatief zowel bij het oprijden als bij het verlaten"
+        "nl": "Facultatief zowel bij het oprijden als bij het verlaten",
+        "de": "Freiwillig sowohl beim Einfahren als auch beim Verlassen"
       },
       {
         "id": "c",
         "fr": "Obligatoire uniquement si vous faites plus d'un demi-tour",
-        "nl": "Enkel verplicht als u meer dan een halve draai maakt"
+        "nl": "Enkel verplicht als u meer dan een halve draai maakt",
+        "de": "Nur Pflicht, wenn Sie mehr als eine halbe Runde fahren"
       },
       {
         "id": "d",
         "fr": "Pas obligatoire à l'entrée ; obligatoire à droite au moment de quitter le rond-point",
-        "nl": "Niet verplicht bij het oprijden; wel verplicht naar rechts bij het verlaten van de rotonde"
+        "nl": "Niet verplicht bij het oprijden; wel verplicht naar rechts bij het verlaten van de rotonde",
+        "de": "Nicht Pflicht beim Einfahren; Pflicht nach rechts beim Verlassen des Kreisverkehrs"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "En Belgique, vous n'êtes pas tenu de mettre votre clignotant pour entrer sur un rond-point, mais vous DEVEZ actionner votre clignotant droit avant de le quitter (ainsi que lors d'un changement de bande sur l'anneau).",
-      "nl": "In België hoeft u bij het oprijden van een rotonde niet te pinken, maar u MOET uw rechter richtingaanwijzer aanzetten vóór u de rotonde verlaat (en bij elke rijstrookwissel)."
+      "nl": "In België hoeft u bij het oprijden van een rotonde niet te pinken, maar u MOET uw rechter richtingaanwijzer aanzetten vóór u de rotonde verlaat (en bij elke rijstrookwissel).",
+      "de": "In Belgien müssen Sie beim Einfahren in einen Kreisverkehr nicht blinken, aber Sie MÜSSEN vor dem Verlassen rechts blinken (sowie bei jedem Fahrstreifenwechsel im Kreisverkehr)."
     },
     "ruleRef": "Art. 19.2 & Art. 13"
   },
@@ -861,34 +981,40 @@
     },
     "question": {
       "fr": "Vous tournez à droite à un carrefour et devez couper une piste cyclable (D7) longeant votre chaussée. Un cycliste continue tout droit sur cette piste cyclable. Qui a priorité ?",
-      "nl": "U slaat rechtsaf aan een kruispunt en kruist daarbij een fietspad (D7) langs uw rijbaan. Een fietser rijdt rechtdoor op dat fietspad. Wie heeft voorrang?"
+      "nl": "U slaat rechtsaf aan een kruispunt en kruist daarbij een fietspad (D7) langs uw rijbaan. Een fietser rijdt rechtdoor op dat fietspad. Wie heeft voorrang?",
+      "de": "Sie biegen an einer Kreuzung rechts ab und müssen einen entlang Ihrer Fahrbahn verlaufenden Radweg (D7) kreuzen. Ein Radfahrer fährt auf diesem Radweg geradeaus. Wer hat Vorrang?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Le cycliste : en changeant de direction, vous devez lui céder le passage",
-        "nl": "De fietser: omdat u van richting verandert, moet u hem voorrang verlenen"
+        "nl": "De fietser: omdat u van richting verandert, moet u hem voorrang verlenen",
+        "de": "Der Radfahrer: Wenn Sie die Richtung ändern, müssen Sie ihm Vorrang gewähren"
       },
       {
         "id": "b",
         "fr": "Vous, car le cycliste doit toujours s'arrêter aux carrefours",
-        "nl": "U, want de fietser moet altijd stoppen op kruispunten"
+        "nl": "U, want de fietser moet altijd stoppen op kruispunten",
+        "de": "Sie, weil der Radfahrer an Kreuzungen immer anhalten muss"
       },
       {
         "id": "c",
         "fr": "Vous, uniquement si vous roulez à plus de 30 km/h",
-        "nl": "U, enkel als u sneller dan 30 km/u rijdt"
+        "nl": "U, enkel als u sneller dan 30 km/u rijdt",
+        "de": "Sie, nur wenn Sie schneller als 30 km/h fahren"
       },
       {
         "id": "d",
         "fr": "Le premier qui atteint la ligne pointillée",
-        "nl": "Wie het eerst de onderbroken lijn bereikt"
+        "nl": "Wie het eerst de onderbroken lijn bereikt",
+        "de": "Wer zuerst die gestrichelte Linie erreicht"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Tout conducteur qui change de direction doit céder le passage aux conducteurs (y compris cyclistes et cyclomotoristes) et piétons qui suivent la même voie publique et continuent tout droit (Art. 19.4 — infraction du 3e degré).",
-      "nl": "Elke bestuurder die van richting verandert, moet voorrang verlenen aan bestuurders (inclusief fietsers en bromfietsers) en voetgangers die dezelfde openbare weg rechtdoor blijven volgen (Art. 19.4 — overtreding van de 3e graad)."
+      "nl": "Elke bestuurder die van richting verandert, moet voorrang verlenen aan bestuurders (inclusief fietsers en bromfietsers) en voetgangers die dezelfde openbare weg rechtdoor blijven volgen (Art. 19.4 — overtreding van de 3e graad).",
+      "de": "Jeder Fahrer, der die Richtung ändert, muss Fahrern (einschließlich Radfahrern und Kleinkrafträdern) sowie Fußgängern Vorrang gewähren, die derselben öffentlichen Straße geradeaus weiter folgen (Art. 19.4 – Verstoß des 3. Grades)."
     },
     "ruleRef": "Art. 19.4 & AR 30/09/2005 (3e degré)"
   },
@@ -904,35 +1030,1318 @@
     },
     "question": {
       "fr": "Un conducteur franchit un signal STOP (B5) sans marquer l'arrêt et oblige un véhicule prioritaire sur la chaussée transversale à freiner brusquement. De quelle infraction s'agit-il en Belgique ?",
-      "nl": "Een bestuurder rijdt een STOP-bord (B5) voorbij zonder te stoppen en dwingt een voorranghebbend voertuig op de dwarsweg bruusk te remmen. Welke overtreding is dit in België?"
+      "nl": "Een bestuurder rijdt een STOP-bord (B5) voorbij zonder te stoppen en dwingt een voorranghebbend voertuig op de dwarsweg bruusk te remmen. Welke overtreding is dit in België?",
+      "de": "Ein Fahrer überfährt ein STOP-Zeichen (B5) ohne anzuhalten und zwingt ein vorrangberechtigtes Fahrzeug auf der Querstraße zum abrupten Bremsen. Um welchen Verstoß handelt es sich in Belgien?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Une infraction du 1er degré",
-        "nl": "Een overtreding van de 1e graad"
+        "nl": "Een overtreding van de 1e graad",
+        "de": "Um einen Verstoß des 1. Grades"
       },
       {
         "id": "b",
         "fr": "Une infraction du 2e degré",
-        "nl": "Een overtreding van de 2e graad"
+        "nl": "Een overtreding van de 2e graad",
+        "de": "Um einen Verstoß des 2. Grades"
       },
       {
         "id": "c",
         "fr": "Aucune infraction s'il n'y a pas eu de collision",
-        "nl": "Geen overtreding als er geen aanrijding was"
+        "nl": "Geen overtreding als er geen aanrijding was",
+        "de": "Um keinen Verstoß, sofern kein Unfall passiert ist"
       },
       {
         "id": "d",
         "fr": "Une simple infraction de stationnement",
-        "nl": "Een gewone parkeerovertreding"
+        "nl": "Een gewone parkeerovertreding",
+        "de": "Um einen einfachen Parkverstoß"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "En Belgique, ne pas s'arrêter devant un signal B5 (STOP) et ne pas céder le passage est classé parmi les infractions du 2e degré (AR 30/09/2005, Art. 2), au même titre que le non-respect du panneau B1 ou de la priorité de droite.",
-      "nl": "In België is niet stoppen voor een bord B5 (STOP) en geen voorrang verlenen ingedeeld als een overtreding van de 2e graad (KB 30/09/2005, Art. 2), net als het negeren van bord B1 of voorrang van rechts."
+      "nl": "In België is niet stoppen voor een bord B5 (STOP) en geen voorrang verlenen ingedeeld als een overtreding van de 2e graad (KB 30/09/2005, Art. 2), net als het negeren van bord B1 of voorrang van rechts.",
+      "de": "In Belgien ist das Nichtanhalten vor einem STOP-Zeichen (B5) und das Missachten der Vorrangpflicht ein Verstoß des 2. Grades (KE 30.09.2005, Art. 2), genau wie das Missachten des Zeichens B1 oder des Rechtsvorrangs."
     },
     "ruleRef": "Art. 67.3 (B5) & AR 30/09/2005, Art. 2 (2e degré)"
+  },
+  {
+    "id": "pri_023",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "prio_right_equal"
+    },
+    "question": {
+      "fr": "À ce carrefour sans signalisation, la voiture bleue (à votre droite) s'arrête brièvement pour vérifier la vue, puis redémarre avant que vous ne passiez. Perd-elle sa priorité de droite ?",
+      "nl": "Op dit kruispunt zonder borden stopt de blauwe auto (rechts van u) even om het zicht te controleren en vertrekt daarna weer. Verliest zij haar voorrang van rechts?",
+      "de": "An dieser Kreuzung ohne Verkehrszeichen hält das blaue Auto (rechts von Ihnen) kurz an, um die Sicht zu prüfen, und fährt dann wieder los. Verliert es seinen Rechtsvorrang?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, tout arrêt volontaire supprime définitivement la priorité de droite",
+        "nl": "Ja, elke vrijwillige stop heft de voorrang van rechts definitief op",
+        "de": "Ja, jedes freiwillige Anhalten hebt den Rechtsvorrang endgültig auf"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, mais uniquement hors agglomération",
+        "nl": "Ja, maar enkel buiten de bebouwde kom",
+        "de": "Ja, aber nur außerhalb geschlossener Ortschaften"
+      },
+      {
+        "id": "c",
+        "fr": "Non, depuis 2007 en Belgique, le conducteur venant de droite conserve sa priorité même s'il s'est arrêté puis redémarre",
+        "nl": "Nee, sinds 2007 behoudt de bestuurder van rechts in België zijn voorrang, zelfs als hij gestopt is en weer vertrekt",
+        "de": "Nein, seit 2007 behält in Belgien der von rechts kommende Fahrer seinen Vorrang, selbst wenn er angehalten hat und wieder anfährt"
+      },
+      {
+        "id": "d",
+        "fr": "Non, uniquement s'il actionne ses feux de détresse",
+        "nl": "Nee, enkel als hij zijn vier richtingaanwijzers aanzet",
+        "de": "Nein, nur wenn er die Warnblinkanlage einschaltet"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Depuis la réforme belge de 2007 (Art. 12.3.1), un conducteur qui s'arrête puis remet son véhicule en marche ne perd plus sa priorité de droite.",
+      "nl": "Sinds de Belgische hervorming van 2007 (Art. 12.3.1) verliest een bestuurder die stopt en daarna weer vertrekt zijn voorrang van rechts niet meer.",
+      "de": "Seit der belgischen Reform von 2007 (Art. 12.3.1) verliert ein Fahrer, der anhält und anschließend wieder anfährt, seinen Rechtsvorrang nicht mehr."
+    },
+    "ruleRef": "Art. 12.3.1 (réforme 2007)"
+  },
+  {
+    "id": "pri_024",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B17"
+    },
+    "question": {
+      "fr": "Dans laquelle de ces situations un véhicule arrivant par votre droite ne bénéficie-t-il PAS de la priorité de droite ?",
+      "nl": "In welke van deze situaties heeft een voertuig dat van rechts komt GEEN voorrang van rechts?",
+      "de": "In welcher dieser Situationen hat ein von rechts kommendes Fahrzeug KEINEN Rechtsvorrang?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "À un carrefour signalé uniquement par le panneau B17",
+        "nl": "Op een kruispunt dat enkel wordt aangeduid door bord B17",
+        "de": "An einer Kreuzung, die nur durch das Zeichen B17 angekündigt wird"
+      },
+      {
+        "id": "b",
+        "fr": "À un carrefour sans aucun panneau ni feu lumineux",
+        "nl": "Op een kruispunt zonder borden of verkeerslichten",
+        "de": "An einer Kreuzung ohne Schilder oder Ampeln"
+      },
+      {
+        "id": "c",
+        "fr": "Lorsque la voiture de droite s'est brièvement arrêtée avant de redémarrer",
+        "nl": "Wanneer de auto van rechts even gestopt is voor hij weer vertrekt",
+        "de": "Wenn das Auto von rechts vor dem Wiederanfahren kurz angehalten hat"
+      },
+      {
+        "id": "d",
+        "fr": "Lorsque le véhicule débouche d'un chemin de terre non revêtu sur une chaussée revêtue",
+        "nl": "Wanneer het voertuig uit een onverharde aardeweg een verharde rijbaan oprijdt",
+        "de": "Wenn das Fahrzeug aus einem unbefestigten Erdweg auf eine befestigte Fahrbahn einfährt"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "La priorité de droite ne s'applique jamais à un conducteur qui débouche d'un chemin de terre ou d'un sentier sur une voie publique pourvue d'une chaussée (Art. 12.3.1, al. 2), ni lorsqu'il effectue une manœuvre.",
+      "nl": "Voorrang van rechts geldt nooit voor een bestuurder die uit een aardeweg of pad een openbare weg met rijbaan oprijdt (Art. 12.3.1, lid 2), noch bij het uitvoeren van een manoeuvre.",
+      "de": "Der Rechtsvorrang gilt niemals für einen Fahrer, der aus einem Erdweg oder Pfad auf eine öffentliche Straße mit Fahrbahn einfährt (Art. 12.3.1 Abs. 2), ebenso wenig bei einem Manöver."
+    },
+    "ruleRef": "Art. 12.3.1, al. 2"
+  },
+  {
+    "id": "pri_025",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B9"
+    },
+    "question": {
+      "fr": "Quelle est la différence principale entre le panneau B9 (losange jaune) et le panneau B15 (triangle à flèche épaisse) ?",
+      "nl": "Wat is het belangrijkste verschil tussen bord B9 (gele ruit) en bord B15 (driehoek met dikke pijl)?",
+      "de": "Was ist der Hauptunterschied zwischen dem Zeichen B9 (gelbe Raute) und dem Zeichen B15 (Dreieck mit dickem Pfeil)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "B9 vaut sur tous les carrefours jusqu'au signal B11, tandis que B15 ne vaut que pour le prochain carrefour",
+        "nl": "B9 geldt op alle kruispunten tot bord B11, terwijl B15 enkel voor het eerstvolgende kruispunt geldt",
+        "de": "B9 gilt an allen Kreuzungen bis zum Zeichen B11, während B15 nur für die nächste Kreuzung gilt"
+      },
+      {
+        "id": "b",
+        "fr": "B15 vaut jusqu'à B11, tandis que B9 ne vaut qu'au prochain carrefour",
+        "nl": "B15 geldt tot bord B11, terwijl B9 enkel op het volgende kruispunt geldt",
+        "de": "B15 gilt bis B11, während B9 nur an der nächsten Kreuzung gilt"
+      },
+      {
+        "id": "c",
+        "fr": "B9 est réservé aux autoroutes et B15 aux zones 30",
+        "nl": "B9 is voorbehouden voor autosnelwegen en B15 voor zones 30",
+        "de": "B9 ist Autobahnen vorbehalten und B15 Tempo-30-Zonen"
+      },
+      {
+        "id": "d",
+        "fr": "B9 impose la priorité de droite alors que B15 l'annule",
+        "nl": "B9 legt voorrang van rechts op terwijl B15 die opheft",
+        "de": "B9 schreibt Rechtsvorrang vor, während B15 ihn aufhebt"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "B9 désigne une voie prioritaire continue valable jusqu'au panneau B11 (répété après les carrefours hors agglomération), alors que B15 n'accorde la priorité qu'au seul carrefour suivant.",
+      "nl": "B9 duidt een doorlopende voorrangsweg aan tot bord B11 (buiten de bebouwde kom herhaald na kruispunten), terwijl B15 enkel voorrang geeft op het eerstvolgende kruispunt.",
+      "de": "B9 kennzeichnet eine durchgehende Vorrangstraße bis zum Zeichen B11 (außerorts nach Kreuzungen wiederholt), während B15 nur an der unmittelbar nächsten Kreuzung Vorrang gewährt."
+    },
+    "ruleRef": "Art. 67.3 (B9 & B15)"
+  },
+  {
+    "id": "pri_026",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B1"
+    },
+    "question": {
+      "fr": "Vous abordez un panneau B1 (cédez le passage), la visibilité est excellente et aucun usager n'arrive sur la voie transversale. Devez-vous obligatoirement immobiliser votre véhicule ?",
+      "nl": "U nadert een bord B1 (voorrang verlenen), het zicht is uitstekend en er nadert niemand op de dwarsweg. Moet u uw voertuig verplicht tot stilstand brengen?",
+      "de": "Sie nähern sich einem Zeichen B1 (Vorrang gewähren), die Sicht ist ausgezeichnet und niemand nähert sich auf der Querstraße. Müssen Sie Ihr Fahrzeug zwingend anhalten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, B1 impose toujours l'arrêt complet des roues comme le panneau B5",
+        "nl": "Ja, B1 verplicht altijd volledig te stoppen net als bord B5",
+        "de": "Ja, B1 schreibt wie B5 immer einen vollständigen Stillstand der Räder vor"
+      },
+      {
+        "id": "b",
+        "fr": "Non : contrairement à B5, B1 n'impose l'arrêt que si nécessaire pour céder le passage",
+        "nl": "Nee: in tegenstelling tot B5 verplicht B1 enkel te stoppen als dat nodig is om voorrang te verlenen",
+        "de": "Nein: Im Gegensatz zu B5 verlangt B1 nur dann einen Halt, wenn dies zum Vorranggewähren nötig ist"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, mais uniquement par temps de pluie",
+        "nl": "Ja, maar enkel bij regenweer",
+        "de": "Ja, aber nur bei Regenwetter"
+      },
+      {
+        "id": "d",
+        "fr": "Non, B1 signifie que vous avez priorité",
+        "nl": "Nee, B1 betekent dat u voorrang hebt",
+        "de": "Nein, B1 bedeutet, dass Sie Vorrang haben"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le panneau B1 vous oblige à céder le passage (et à vous arrêter si un véhicule prioritaire arrive), mais contrairement au panneau STOP (B5), l'arrêt complet n'est pas obligatoire si la voie est libre.",
+      "nl": "Bord B1 verplicht u voorrang te verlenen (en te stoppen als er een voorranghebbend voertuig aankomt), maar in tegenstelling tot STOP (B5) is volledig stoppen niet verplicht als de weg vrij is.",
+      "de": "Das Zeichen B1 verpflichtet zum Vorranggewähren (und zum Anhalten, wenn ein vorrangberechtigtes Fahrzeug kommt), aber anders als beim STOP-Zeichen (B5) ist ein vollständiger Halt bei freier Straße nicht vorgeschrieben."
+    },
+    "ruleRef": "Art. 67.3 (B1 vs B5)"
+  },
+  {
+    "id": "pri_027",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B5"
+    },
+    "question": {
+      "fr": "Vous arrivez face à un panneau STOP (B5) mais aucune ligne blanche d'arrêt n'est peinte sur la chaussée. Où devez-vous marquer l'arrêt ?",
+      "nl": "U nadert een STOP-bord (B5), maar er is geen witte stopstreep op de rijbaan geschilderd. Waar moet u stoppen?",
+      "de": "Sie nähern sich einem STOP-Zeichen (B5), aber auf der Fahrbahn ist keine weiße Haltelinie aufgemalt. Wo müssen Sie anhalten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Exactement 10 mètres avant le panneau B5",
+        "nl": "Precies 10 meter vóór het bord B5",
+        "de": "Genau 10 Meter vor dem Zeichen B5"
+      },
+      {
+        "id": "b",
+        "fr": "Uniquement au milieu du carrefour",
+        "nl": "Enkel in het midden van het kruispunt",
+        "de": "Erst in der Mitte der Kreuzung"
+      },
+      {
+        "id": "c",
+        "fr": "À l'endroit où vous disposez d'une bonne visibilité sur la chaussée transversale (sans gêner)",
+        "nl": "Op de plaats waar u goed uitzicht hebt op de dwarsweg (zonder te hinderen)",
+        "de": "An der Stelle, an der Sie eine gute Sicht auf die Querstraße haben (ohne zu behindern)"
+      },
+      {
+        "id": "d",
+        "fr": "Nulle part : sans ligne d'arrêt, le panneau B5 est sans effet",
+        "nl": "Nergens: zonder stopstreep heeft bord B5 geen werking",
+        "de": "Nirgendwo: Ohne Haltelinie ist das Zeichen B5 wirkungslos"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En présence d'une ligne d'arrêt, vous devez vous arrêter devant celle-ci. En l'absence de ligne d'arrêt, l'arrêt se fait à l'endroit offrant une bonne visibilité sur la voie abordée, sans empiéter dangereusement.",
+      "nl": "Is er een stopstreep, dan stopt u daarvóór. Ontbreekt de stopstreep, dan stopt u op een plaats waar u goed uitzicht hebt op de dwarsweg, zonder het verkeer in gevaar te brengen.",
+      "de": "Ist eine Haltelinie vorhanden, halten Sie davor. Fehlt die Haltelinie, halten Sie an einer Stelle mit guter Sicht auf die Querstraße, ohne den Verkehr zu gefährden."
+    },
+    "ruleRef": "Art. 67.3 (B5) & Art. 76.1"
+  },
+  {
+    "id": "pri_028",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B11"
+    },
+    "question": {
+      "fr": "Après avoir dépassé un panneau B11 (fin de voie prioritaire), vous abordez le prochain carrefour dépourvu de signalisation. Une voiture arrive de votre GAUCHE. Qui passe en premier ?",
+      "nl": "Na het voorbijrijden van bord B11 (einde voorrangsweg) nadert u het volgende kruispunt zonder borden. Een auto komt van uw LINKERKANT. Wie rijdt eerst?",
+      "de": "Nach dem Passieren eines Zeichens B11 (Ende der Vorrangstraße) nähern Sie sich der nächsten Kreuzung ohne Schilder. Ein Auto kommt von LINKS. Wer fährt zuerst?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La voiture de gauche, car B11 vous oblige à céder le passage à tout le monde",
+        "nl": "De auto van links, want B11 verplicht u iedereen voorrang te verlenen",
+        "de": "Das Auto von links, weil B11 Sie verpflichtet, allen Vorrang zu gewähren"
+      },
+      {
+        "id": "b",
+        "fr": "La voiture de gauche, car la priorité de gauche s'applique après B11",
+        "nl": "De auto van links, want na B11 geldt voorrang van links",
+        "de": "Das Auto von links, weil nach B11 Linksvorrang gilt"
+      },
+      {
+        "id": "c",
+        "fr": "Aucun des deux : vous devez tous les deux reculer",
+        "nl": "Geen van beiden: u moet allebei achteruitrijden",
+        "de": "Keiner von beiden: Sie müssen beide zurücksetzen"
+      },
+      {
+        "id": "d",
+        "fr": "Vous : la priorité de droite s'applique à nouveau, et vous venez de sa droite",
+        "nl": "U: voorrang van rechts geldt opnieuw, en u komt van zijn rechterkant",
+        "de": "Sie: Der Rechtsvorrang gilt wieder, und Sie kommen von seiner rechten Seite"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "B11 ne signifie pas « cédez le passage à gauche et à droite » ! Il rétablit simplement la priorité de droite. Un conducteur venant de votre gauche doit donc vous céder le passage.",
+      "nl": "B11 betekent niet 'voorrang verlenen aan links en rechts'! Het herstelt gewoon de voorrang van rechts. Een bestuurder van links moet u dus voorrang verlenen.",
+      "de": "B11 bedeutet nicht ‚links und rechts Vorrang gewähren‘! Es stellt lediglich den Rechtsvorrang wieder her. Ein von links kommender Fahrer muss Ihnen daher Vorrang gewähren."
+    },
+    "ruleRef": "Art. 67.3 (B11) & Art. 12.3.1"
+  },
+  {
+    "id": "pri_029",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F49"
+    },
+    "question": {
+      "fr": "À l'approche d'un passage pour piétons (F49) non réglé par des feux ni par un agent, un piéton est sur le point de s'y engager. Quelle est votre obligation légale ?",
+      "nl": "Bij het naderen van een voetgangersoversteekplaats (F49) zonder lichten of agent staat een voetganger op het punt om over te steken. Wat is uw wettelijke plicht?",
+      "de": "Bei der Annäherung an einen Fußgängerüberweg (F49) ohne Ampeln oder Beamten ist ein Fußgänger im Begriff, diesen zu betreten. Was ist Ihre gesetzliche Pflicht?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Approcher à allure modérée et lui céder le passage : refuser est une infraction du 3e degré",
+        "nl": "Met matige snelheid naderen en hem voorrang verlenen: weigeren is een overtreding van de 3e graad",
+        "de": "Mit mäßiger Geschwindigkeit annähern und ihm Vorrang gewähren: Dies zu verweigern ist ein Verstoß des 3. Grades"
+      },
+      {
+        "id": "b",
+        "fr": "Continuer votre route s'il n'a pas encore posé le pied sur le trottoir d'en face",
+        "nl": "Doorrijden zolang hij de overkant nog niet heeft bereikt",
+        "de": "Weiterfahren, solange er die gegenüberliegende Seite noch nicht erreicht hat"
+      },
+      {
+        "id": "c",
+        "fr": "Klaxonner pour l'avertir de ne pas traverser",
+        "nl": "Claxonneren om hem te waarschuwen niet over te steken",
+        "de": "Hupen, um ihn vor dem Überqueren zu warnen"
+      },
+      {
+        "id": "d",
+        "fr": "Céder le passage uniquement aux enfants et aux personnes âgées",
+        "nl": "Enkel voorrang verlenen aan kinderen en ouderen",
+        "de": "Nur Kindern und älteren Menschen Vorrang gewähren"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Selon l'article 40.4.2, aux passages pour piétons sans feux ni agent, le conducteur ne peut s'approcher qu'à allure modérée et doit céder le passage aux piétons qui y sont engagés ou sur le point de s'y engager. Ne pas respecter cette règle constitue une infraction du 3e degré.",
+      "nl": "Volgens artikel 40.4.2 mag een bestuurder een zebrapad zonder lichten of agent slechts met matige snelheid naderen en moet hij voorrang verlenen aan voetgangers die erop lopen of op het punt staan over te steken (overtreding van de 3e graad).",
+      "de": "Gemäß Artikel 40.4.2 darf sich der Fahrer einem Fußgängerüberweg ohne Ampel oder Beamten nur mit mäßiger Geschwindigkeit nähern und muss Fußgängern, die ihn überqueren oder betreten wollen, Vorrang gewähren (Verstoß des 3. Grades)."
+    },
+    "ruleRef": "Art. 40.4.2 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "pri_030",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B19"
+    },
+    "question": {
+      "fr": "À l'approche d'un passage étroit, vous voyez ce panneau B19 de votre côté. Quel signal rencontre le conducteur venant en sens inverse à l'autre extrémité ?",
+      "nl": "Bij het naderen van een smalle doorgang ziet u dit bord B19 aan uw kant. Welk bord ziet de tegenligger aan het andere uiteinde?",
+      "de": "Bei der Annäherung an eine Engstelle sehen Sie auf Ihrer Seite dieses Zeichen B19. Welches Zeichen sieht der entgegenkommende Fahrer am anderen Ende?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le même panneau rond B19",
+        "nl": "Hetzelfde ronde bord B19",
+        "de": "Dasselbe runde Zeichen B19"
+      },
+      {
+        "id": "b",
+        "fr": "Le panneau carré bleu B21 (priorité sur les véhicules venant en sens inverse)",
+        "nl": "Het vierkante blauwe bord B21 (voorrang op tegenliggers)",
+        "de": "Das quadratische blaue Zeichen B21 (Vorrang gegenüber dem Gegenverkehr)"
+      },
+      {
+        "id": "c",
+        "fr": "Le panneau triangulaire B17 (croix de Saint-André)",
+        "nl": "Het driehoekige bord B17 (andreaskruis)",
+        "de": "Das dreieckige Zeichen B17 (Andreaskreuz)"
+      },
+      {
+        "id": "d",
+        "fr": "Le panneau octogonal STOP (B5)",
+        "nl": "Het achthoekige STOP-bord (B5)",
+        "de": "Das achteckige STOP-Zeichen (B5)"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Les signaux B19 (rond, céder le passage au sens inverse) et B21 (carré bleu, priorité sur le sens inverse) fonctionnent toujours par paire aux deux extrémités d'un passage étroit.",
+      "nl": "De borden B19 (rond, voorrang verlenen aan tegenliggers) en B21 (vierkant blauw, voorrang op tegenliggers) staan altijd als koppel aan beide kanten van een smalle doorgang.",
+      "de": "Die Zeichen B19 (rund, Gegenverkehr durchlassen) und B21 (quadratisch blau, Vorrang vor Gegenverkehr) stehen an beiden Enden einer Engstelle immer paarweise."
+    },
+    "ruleRef": "Art. 67.3 (B19 & B21)"
+  },
+  {
+    "id": "pri_031",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B21"
+    },
+    "question": {
+      "fr": "Vous rencontrez ce panneau B21 devant un pont étroit, mais un camion venant en sens inverse s'est déjà engagé dans le passage étroit. Quelle est la conduite correcte ?",
+      "nl": "U ziet dit bord B21 vóór een smalle brug, maar een vrachtwagen uit de tegenovergestelde richting is de versmalling al binnengereden. Wat is het juiste gedrag?",
+      "de": "Sie sehen dieses Zeichen B21 vor einer engen Brücke, aber ein entgegenkommender Lkw ist bereits in die Engstelle eingefahren. Wie verhalten Sie sich richtig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous engager quand même pour faire valoir votre priorité",
+        "nl": "Toch inrijden om uw voorrang af te dwingen",
+        "de": "Trotzdem einfahren, um Ihren Vorrang durchzusetzen"
+      },
+      {
+        "id": "b",
+        "fr": "Klaxonner jusqu'à ce que le camion fasse marche arrière",
+        "nl": "Claxonneren tot de vrachtwagen achteruitrijdt",
+        "de": "Hupen, bis der Lkw rückwärtsfährt"
+      },
+      {
+        "id": "c",
+        "fr": "Ralentir et laisser le camion dégager le passage pour éviter tout accident",
+        "nl": "Vertragen en de vrachtwagen de doorgang laten vrijmaken om een ongeval te voorkomen",
+        "de": "Verlangsamen und den Lkw die Engstelle räumen lassen, um jeden Unfall zu vermeiden"
+      },
+      {
+        "id": "d",
+        "fr": "Rouler sur le trottoir pour contourner le camion",
+        "nl": "Over het trottoir rijden om de vrachtwagen te ontwijken",
+        "de": "Über den Gehweg fahren, um dem Lkw auszuweichen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En vertu du principe général de prudence (Art. 7.1 et Art. 12.2), la priorité ne donne jamais le droit de provoquer un accident. Si un véhicule est déjà engagé dans la zone étroite, laissez-le terminer sa traversée.",
+      "nl": "Volgens het algemene voorzichtigheidsbeginsel (Art. 7.1 en Art. 12.2) geeft voorrang nooit het recht een ongeval te veroorzaken. Rijdt een voertuig al in de versmalling, laat het dan eerst passeren.",
+      "de": "Nach dem allgemeinen Vorsichtsgrundsatz (Art. 7.1 und Art. 12.2) berechtigt der Vorrang niemals dazu, einen Unfall zu provozieren. Ist ein Fahrzeug bereits in der Engstelle, lassen Sie es zunächst durchfahren."
+    },
+    "ruleRef": "Art. 7.1 & Art. 12.2"
+  },
+  {
+    "id": "pri_032",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "prio_roundabout"
+    },
+    "question": {
+      "fr": "Dans ce rond-point (D5 + B1), la voiture rouge souhaite continuer tout droit (2e sortie). Quand doit-elle obligatoirement utiliser son clignotant ?",
+      "nl": "Op deze rotonde (D5 + B1) wil de rode auto rechtdoor rijden (2e afrit). Wanneer moet zij verplicht haar richtingaanwijzer gebruiken?",
+      "de": "In diesem Kreisverkehr (D5 + B1) möchte das rote Auto geradeaus weiterfahren (2. Ausfahrt). Wann muss es zwingend blinken?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "À gauche avant d'entrer dans le rond-point, puis plus du tout",
+        "nl": "Naar links vóór het oprijden, en daarna niet meer",
+        "de": "Links vor dem Einfahren und danach nicht mehr"
+      },
+      {
+        "id": "b",
+        "fr": "À gauche pendant toute la boucle jusqu'à la 2e sortie",
+        "nl": "Naar links tijdens de volledige bocht tot de 2e afrit",
+        "de": "Links während der gesamten Umrundung bis zur 2. Ausfahrt"
+      },
+      {
+        "id": "c",
+        "fr": "Jamais, puisqu'elle continue tout droit",
+        "nl": "Nooit, omdat zij rechtdoor rijdt",
+        "de": "Niemals, weil es geradeaus weiterfährt"
+      },
+      {
+        "id": "d",
+        "fr": "À droite juste avant de quitter le rond-point par la 2e sortie (inutile à l'entrée)",
+        "nl": "Naar rechts net vóór het verlaten via de 2e afrit (niet nodig bij het oprijden)",
+        "de": "Rechts kurz vor dem Verlassen an der 2. Ausfahrt (beim Einfahren nicht nötig)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Même pour aller « tout droit » (2e sortie), quitter un rond-point est un changement de direction vers la droite qui impose le clignotant droit avant la sortie. L'entrée ne requiert aucun clignotant.",
+      "nl": "Zelfs als u 'rechtdoor' rijdt (2e afrit), is het verlaten van een rotonde een richtingsverandering naar rechts waarvoor u rechts moet pinken. Bij het oprijden hoeft dat niet.",
+      "de": "Selbst wenn Sie ‚geradeaus‘ fahren (2. Ausfahrt), ist das Verlassen eines Kreisverkehrs eine Richtungsänderung nach rechts, bei der rechts geblinkt werden muss. Beim Einfahren ist kein Blinker erforderlich."
+    },
+    "ruleRef": "Art. 19.2 & Art. 13"
+  },
+  {
+    "id": "pri_033",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F49"
+    },
+    "question": {
+      "fr": "Vous tournez à droite à un carrefour et un piéton traverse la chaussée dans laquelle vous allez vous engager, mais il n'y a pas de passage pour piétons peint à cet endroit. Qui a la priorité ?",
+      "nl": "U slaat rechtsaf aan een kruispunt en een voetganger steekt de rijbaan over die u gaat oprijden, maar er is daar geen zebrapad geschilderd. Wie heeft voorrang?",
+      "de": "Sie biegen an einer Kreuzung rechts ab und ein Fußgänger überquert die Fahrbahn, in die Sie einfahren wollen, jedoch gibt es dort keinen Zebrastreifen. Wer hat Vorrang?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le piéton : en changeant de direction, vous devez lui céder le passage (infraction du 3e degré)",
+        "nl": "De voetganger: bij richtingsverandering moet u hem voorrang verlenen (overtreding van de 3e graad)",
+        "de": "Der Fußgänger: Bei einer Richtungsänderung müssen Sie ihm Vorrang gewähren (Verstoß des 3. Grades)"
+      },
+      {
+        "id": "b",
+        "fr": "Vous, car il n'y a pas de passage pour piétons",
+        "nl": "U, want er is geen zebrapad",
+        "de": "Sie, weil es keinen Fußgängerüberweg gibt"
+      },
+      {
+        "id": "c",
+        "fr": "Vous, car un piéton doit toujours attendre que les voitures soient passées",
+        "nl": "U, want een voetganger moet altijd wachten tot de auto's voorbij zijn",
+        "de": "Sie, weil ein Fußgänger immer warten muss, bis die Autos vorbei sind"
+      },
+      {
+        "id": "d",
+        "fr": "Vous, sauf si vous roulez à plus de 50 km/h",
+        "nl": "U, behalve als u sneller dan 50 km/u rijdt",
+        "de": "Sie, außer wenn Sie schneller als 50 km/h fahren"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Selon l'article 19.5, le conducteur qui change de direction doit céder le passage aux piétons qui traversent la chaussée qu'il va emprunter, même en l'absence de passage pour piétons. Ne pas respecter cette règle est une infraction du 3e degré.",
+      "nl": "Volgens artikel 19.5 moet een bestuurder die van richting verandert voorrang verlenen aan voetgangers die de rijbaan oversteken die hij gaat oprijden, zelfs zonder zebrapad. Dit negeren is een overtreding van de 3e graad.",
+      "de": "Gemäß Artikel 19.5 muss ein Fahrer, der die Richtung ändert, Fußgängern Vorrang gewähren, die die Fahrbahn überqueren, in die er einfahren will – auch ohne Zebrastreifen. Missachtung ist ein Verstoß des 3. Grades."
+    },
+    "ruleRef": "Art. 19.5 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "pri_034",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "prio_tram_turns"
+    },
+    "question": {
+      "fr": "En règle générale, un tram a priorité sur tous les autres usagers. Dans quel cas le tram doit-il malgré tout s'arrêter ou céder le passage ?",
+      "nl": "In de regel heeft een tram voorrang op alle andere weggebruikers. In welk geval moet een tram toch stoppen of voorrang verlenen?",
+      "de": "In der Regel hat eine Straßenbahn Vorrang vor allen anderen Verkehrsteilnehmern. In welchem Fall muss die Straßenbahn trotzdem anhalten oder Vorrang gewähren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Lorsqu'une voiture vient de sa droite",
+        "nl": "Wanneer een auto van rechts komt",
+        "de": "Wenn ein Auto von rechts kommt"
+      },
+      {
+        "id": "b",
+        "fr": "Face aux injonctions d'un agent qualifié, aux feux qui le concernent ou à un véhicule prioritaire avec sirène et feux bleus",
+        "nl": "Bij bevelen van een bevoegd persoon, lichten die voor hem gelden of een prioritair voertuig met sirene en zwaailichten",
+        "de": "Bei Anweisungen eines befugten Beamten, für sie geltenden Ampeln oder einem Einsatzfahrzeug mit Sirene und Blaulicht"
+      },
+      {
+        "id": "c",
+        "fr": "Lorsqu'il tourne vers la gauche",
+        "nl": "Wanneer hij linksaf slaat",
+        "de": "Wenn sie nach links abbiegt"
+      },
+      {
+        "id": "d",
+        "fr": "Lorsqu'il croise une voiture circulant sur une voie prioritaire B9",
+        "nl": "Wanneer hij een auto op een voorrangsweg B9 kruist",
+        "de": "Wenn sie ein Auto auf einer Vorrangstraße B9 kreuzt"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Un tram est prioritaire même face aux panneaux B1/B5/B9 et à la priorité de droite, mais il doit respecter les agents qualifiés, les signaux lumineux qui s'adressent à lui et dégager le passage aux véhicules prioritaires (Art. 38).",
+      "nl": "Een tram heeft zelfs voorrang tegenover borden B1/B5/B9 en voorrang van rechts, maar moet bevoegde personen, de voor hem bestemde lichten en prioritaire voertuigen (Art. 38) respecteren.",
+      "de": "Eine Straßenbahn hat sogar Vorrang gegenüber B1/B5/B9 und Rechtsvorrang, muss aber befugte Beamte, die für sie geltenden Lichtsignale sowie Einsatzfahrzeuge (Art. 38) beachten."
+    },
+    "ruleRef": "Art. 12.1, Art. 6 & Art. 38"
+  },
+  {
+    "id": "pri_035",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F49"
+    },
+    "question": {
+      "fr": "Un tram approche d'un passage pour piétons (F49) où il n'y a ni feu lumineux ni agent. Qui a la priorité ?",
+      "nl": "Een tram nadert een oversteekplaats voor voetgangers (F49) zonder verkeerslichten of agent. Wie heeft voorrang?",
+      "de": "Eine Straßenbahn nähert sich einem Fußgängerüberweg (F49) ohne Ampel und ohne Beamten. Wer hat Vorrang?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Toujours le piéton, car le passage F49 prime sur tout",
+        "nl": "Altijd de voetganger, want zebrapad F49 primeert op alles",
+        "de": "Immer der Fußgänger, weil der Zebrastreifen F49 über allem steht"
+      },
+      {
+        "id": "b",
+        "fr": "Le piéton uniquement s'il court",
+        "nl": "De voetganger enkel als hij loopt",
+        "de": "Der Fußgänger nur, wenn er rennt"
+      },
+      {
+        "id": "c",
+        "fr": "Le tram : même sur un passage pour piétons, les piétons doivent céder le passage aux véhicules sur rails",
+        "nl": "De tram: zelfs op een zebrapad moeten voetgangers voorrang verlenen aan spoorvoertuigen",
+        "de": "Die Straßenbahn: Selbst auf einem Fußgängerüberweg müssen Fußgänger Schienenfahrzeugen Vorrang gewähren"
+      },
+      {
+        "id": "d",
+        "fr": "Celui qui s'engage le premier sur la voie",
+        "nl": "Wie het eerst de sporen betreedt",
+        "de": "Wer zuerst die Gleise betritt"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En Belgique, l'article 12.1 s'impose à TOUS les usagers, y compris les piétons : un véhicule sur rails (tram) a également priorité sur les piétons traversant un passage F49 sans feux ni agent.",
+      "nl": "In België geldt artikel 12.1 voor ALLE weggebruikers, inclusief voetgangers: een spoorvoertuig (tram) heeft ook voorrang op voetgangers op een zebrapad zonder lichten of agent.",
+      "de": "In Belgien gilt Artikel 12.1 für ALLE Verkehrsteilnehmer, auch für Fußgänger: Ein Schienenfahrzeug (Straßenbahn) hat auch Vorrang vor Fußgängern auf einem Zebrastreifen ohne Ampel oder Beamten."
+    },
+    "ruleRef": "Art. 12.1 (Véhicules sur rails)"
+  },
+  {
+    "id": "pri_036",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "prio_private_exit"
+    },
+    "question": {
+      "fr": "La voiture rouge sort d'une propriété privée. Le conducteur de la voiture bleue lui fait signe de passer, mais un cycliste arrive sur la piste cyclable. Que doit faire la voiture rouge ?",
+      "nl": "De rode auto verlaat een privéterrein. De bestuurder van de blauwe auto doet teken dat zij mag doorrijden, maar een fietser nadert op het fietspad. Wat moet de rode auto doen?",
+      "de": "Das rote Auto verlässt ein Privatgrundstück. Der Fahrer des blauen Autos winkt es durch, aber ein Radfahrer nähert sich auf dem Radweg. Was muss das rote Auto tun?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "S'engager immédiatement puisque la voiture bleue lui cède le passage",
+        "nl": "Onmiddellijk oprijden omdat de blauwe auto voorrang afstaat",
+        "de": "Sofort einfahren, da das blaue Auto verzichtet"
+      },
+      {
+        "id": "b",
+        "fr": "Klaxonner pour avertir le cycliste de s'arrêter",
+        "nl": "Claxonneren om de fietser te laten stoppen",
+        "de": "Hupen, damit der Radfahrer anhält"
+      },
+      {
+        "id": "c",
+        "fr": "S'arrêter sur la piste cyclable en attendant la voiture bleue",
+        "nl": "Stilstaan op het fietspad in afwachting van de blauwe auto",
+        "de": "Auf dem Radweg anhalten und auf das blaue Auto warten"
+      },
+      {
+        "id": "d",
+        "fr": "Attendre et céder le passage au cycliste : un geste de courtoisie d'un autre conducteur ne dispense pas de respecter la priorité envers les autres usagers",
+        "nl": "Wachten en de fietser voorrang verlenen: een beleefdheidsgebaar van een andere bestuurder ontheft u niet van uw voorrangsplicht tegenover andere weggebruikers",
+        "de": "Warten und dem Radfahrer Vorrang gewähren: Eine freundliche Geste eines anderen Fahrers entbindet nicht von der Vorrangpflicht gegenüber anderen Verkehrsteilnehmern"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En sortant d'une propriété privée, vous effectuez une manœuvre (Art. 12.4) et devez céder le passage à TOUS les usagers. Même si un automobiliste vous fait signe, vous restez entièrement tenu de céder le passage au cycliste.",
+      "nl": "Bij het verlaten van een privéterrein voert u een manoeuvre uit (Art. 12.4) en moet u aan ALLE weggebruikers voorrang verlenen. Ook als een automobilist teken doet, blijft u verplicht de fietser voorrang te geven.",
+      "de": "Beim Verlassen eines Privatgrundstücks führen Sie ein Manöver aus (Art. 12.4) und müssen ALLEN Verkehrsteilnehmern Vorrang gewähren. Selbst wenn ein Autofahrer winkt, müssen Sie dem Radfahrer weiterhin Vorrang geben."
+    },
+    "ruleRef": "Art. 12.4 (Manœuvre)"
+  },
+  {
+    "id": "pri_037",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_stop_all"
+    },
+    "question": {
+      "fr": "À ce carrefour, l'agent qualifié lève un bras verticalement. Que doivent faire les véhicules qui approchent, et de quel degré est l'infraction si l'on ignore cet ordre d'arrêt ?",
+      "nl": "Op dit kruispunt steekt de bevoegde persoon één arm verticaal omhoog. Wat moeten naderende voertuigen doen, en welke graad heeft het negeren van dit stopbevel?",
+      "de": "An dieser Kreuzung hebt der befugte Beamte einen Arm senkrecht hoch. Was müssen herannahende Fahrzeuge tun, und welchen Grad hat das Missachten dieses Haltebefehls?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Continuer à vitesse réduite (infraction du 1er degré)",
+        "nl": "Aan verminderde snelheid doorrijden (overtreding van de 1e graad)",
+        "de": "Mit verminderter Geschwindigkeit weiterfahren (Verstoß des 1. Grades)"
+      },
+      {
+        "id": "b",
+        "fr": "S'arrêter tous (sauf ceux déjà engagés dans le carrefour) : ignorer l'injonction d'arrêt est une infraction du 4e degré",
+        "nl": "Allemaal stoppen (behalve wie zich al op het kruispunt bevindt): het stopbevel negeren is een overtreding van de 4e graad",
+        "de": "Alle anhalten (außer wer sich bereits in der Kreuzung befindet): Den Haltebefehl zu missachten ist ein Verstoß des 4. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "S'arrêter uniquement si vous arrivez de face (infraction du 2e degré)",
+        "nl": "Enkel stoppen als u van voren nadert (overtreding van de 2e graad)",
+        "de": "Nur anhalten, wenn Sie von vorne kommen (Verstoß des 2. Grades)"
+      },
+      {
+        "id": "d",
+        "fr": "Seul le véhicule jaune doit s'arrêter",
+        "nl": "Enkel het gele voertuig moet stoppen",
+        "de": "Nur das gelbe Fahrzeug muss anhalten"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le bras levé verticalement signifie l'arrêt pour TOUS les usagers, sauf ceux déjà engagés dans le carrefour qui doivent l'évacuer (Art. 4.2, 1°). Ignorer une injonction d'arrêt d'un agent est une infraction très grave du 3e degré.",
+      "nl": "De verticaal opgeheven arm betekent stoppen voor ALLE weggebruikers, behalve wie zich al op het kruispunt bevindt en het zo snel mogelijk moet verlaten (Art. 4.2, 1°). Het negeren van een stopbevel van een agent is een zeer zware overtreding van de 3e graad.",
+      "de": "Der senkrecht gehobene Arm bedeutet Halt für ALLE Verkehrsteilnehmer, außer für jene, die sich bereits in der Kreuzung befinden und sie räumen müssen (Art. 4.2, 1°). Das Missachten eines Haltebefehls eines Beamten ist ein sehr schwerer Verstoß des 3. Grades."
+    },
+    "ruleRef": "Art. 4.2, 1° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "pri_038",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign_group",
+      "refs": [
+        "B15",
+        "Xa_150m"
+      ]
+    },
+    "question": {
+      "fr": "Vous croisez cette pré-signalisation B15 + 150 m. Après avoir franchi le premier carrefour, vous arrivez 400 mètres plus loin à un second carrefour sans aucun panneau. Quelle règle s'applique ?",
+      "nl": "U passeert deze vooraankondiging B15 + 150 m. Nadat u het eerste kruispunt bent gepasseerd, komt u 400 meter verder aan een tweede kruispunt zonder borden. Welke regel geldt daar?",
+      "de": "Sie passieren diese Vorankündigung B15 + 150 m. Nachdem Sie die erste Kreuzung überquert haben, erreichen Sie 400 Meter weiter eine zweite Kreuzung ohne Schilder. Welche Regel gilt dort?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La priorité de droite, car B15 ne donne la priorité qu'au seul carrefour annoncé",
+        "nl": "Voorrang van rechts, want B15 geeft enkel voorrang op het ene aangekondigde kruispunt",
+        "de": "Der Rechtsvorrang, weil B15 nur an der einen angekündigten Kreuzung Vorrang gewährt"
+      },
+      {
+        "id": "b",
+        "fr": "Vous gardez la priorité car aucun panneau B11 n'a été placé",
+        "nl": "U behoudt voorrang omdat er geen bord B11 staat",
+        "de": "Sie behalten Vorrang, weil kein Zeichen B11 aufgestellt wurde"
+      },
+      {
+        "id": "c",
+        "fr": "Vous devez céder le passage à gauche et à droite",
+        "nl": "U moet voorrang verlenen aan links en rechts",
+        "de": "Sie müssen links und rechts Vorrang gewähren"
+      },
+      {
+        "id": "d",
+        "fr": "Arrêt obligatoire comme devant un panneau B5",
+        "nl": "Verplicht stoppen zoals voor een bord B5",
+        "de": "Haltepflicht wie vor einem Zeichen B5"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Un signal B15 ne s'applique jamais que pour le carrefour suivant : il n'a pas besoin d'un panneau B11 pour prendre fin. Sans signalisation au deuxième carrefour, la priorité de droite s'y applique.",
+      "nl": "Een bord B15 geldt altijd enkel voor het eerstvolgende kruispunt: het heeft geen bord B11 nodig om te eindigen. Zonder signalisatie op het tweede kruispunt geldt daar dus voorrang van rechts.",
+      "de": "Ein Zeichen B15 gilt immer nur für die nächste Kreuzung: Es benötigt kein Zeichen B11, um zu enden. Fehlen an der zweiten Kreuzung Schilder, gilt dort wieder der Rechtsvorrang."
+    },
+    "ruleRef": "Art. 67.3 (B15) & Art. 12.3.1"
+  },
+  {
+    "id": "pri_039",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F3a"
+    },
+    "question": {
+      "fr": "Vous avez quitté l'agglomération (après ce panneau F3a). Un bus des transports en commun arrêté sur le côté droit met son clignotant gauche pour quitter son arrêt. Êtes-vous légalement obligé de lui céder le passage ?",
+      "nl": "U hebt de bebouwde kom verlaten (voorbij dit bord F3a). Een lijnbus aan de rechterkant zet zijn linker richtingaanwijzer aan om zijn halte te verlaten. Bent u wettelijk verplicht hem voorrang te verlenen?",
+      "de": "Sie haben die geschlossene Ortschaft verlassen (nach diesem Zeichen F3a). Ein Linienbus am rechten Rand blinkt links, um seine Haltestelle zu verlassen. Sind Sie gesetzlich verpflichtet, ihm Vorrang zu gewähren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, cette règle s'applique partout en Belgique",
+        "nl": "Ja, die regel geldt overal in België",
+        "de": "Ja, diese Regel gilt überall in Belgien"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, mais uniquement sur les routes nationales",
+        "nl": "Ja, maar enkel op gewestwegen",
+        "de": "Ja, aber nur auf Nationalstraßen"
+      },
+      {
+        "id": "c",
+        "fr": "Non : l'obligation de l'article 39 ne s'applique qu'en agglomération (hors agglomération, le bus effectue une manœuvre)",
+        "nl": "Nee: de verplichting van artikel 39 geldt enkel binnen de bebouwde kom (daarbuiten voert de bus een manoeuvre uit)",
+        "de": "Nein: Die Pflicht aus Artikel 39 gilt nur innerhalb geschlossener Ortschaften (außerorts führt der Bus ein Manöver aus)"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, mais seulement pour les bus articulés",
+        "nl": "Ja, maar enkel voor gelede bussen",
+        "de": "Ja, aber nur für Gelenkbusse"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'article 39 impose de faciliter le départ des autobus et trolleybus quittant leur arrêt UNIQUEMENT en agglomération. Hors agglomération (après F3a), vous n'êtes pas tenu de vous arrêter pour eux.",
+      "nl": "Artikel 39 verplicht bestuurders het vertrek van autobussen en trolleybussen aan een halte ENKEL binnen de bebouwde kom mogelijk te maken. Buiten de bebouwde kom (na F3a) geldt die verplichting niet.",
+      "de": "Artikel 39 verpflichtet dazu, Bussen und Obussen das Verlassen ihrer Haltestelle NUR innerhalb geschlossener Ortschaften zu ermöglichen. Außerorts (nach F3a) gilt diese Pflicht nicht."
+    },
+    "ruleRef": "Art. 39 (hors agglomération)"
+  },
+  {
+    "id": "pri_040",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "B9"
+    },
+    "question": {
+      "fr": "Vous circulez sur une voie prioritaire (B9) et voulez tourner à gauche au carrefour. Une moto arrive en face sur cette même voie prioritaire et continue tout droit. Qui passe en premier ?",
+      "nl": "U rijdt op een voorrangsweg (B9) en wilt aan het kruispunt linksaf slaan. Een motorfiets komt uit de tegenovergestelde richting op dezelfde voorrangsweg en rijdt rechtdoor. Wie rijdt eerst?",
+      "de": "Sie fahren auf einer Vorrangstraße (B9) und wollen an der Kreuzung links abbiegen. Ein Motorrad kommt Ihnen auf derselben Vorrangstraße entgegen und fährt geradeaus. Wer fährt zuerst?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous, parce que vous êtes sur une voie prioritaire B9",
+        "nl": "U, omdat u op een voorrangsweg B9 rijdt",
+        "de": "Sie, weil Sie sich auf einer Vorrangstraße B9 befinden"
+      },
+      {
+        "id": "b",
+        "fr": "Vous, parce qu'une voiture est prioritaire face à une moto",
+        "nl": "U, omdat een auto voorrang heeft op een motor",
+        "de": "Sie, weil ein Auto Vorrang vor einem Motorrad hat"
+      },
+      {
+        "id": "c",
+        "fr": "Celui qui clignote en premier",
+        "nl": "Wie als eerste richting aangeeft",
+        "de": "Wer zuerst blinkt"
+      },
+      {
+        "id": "d",
+        "fr": "La moto : tourner à gauche sans céder le passage au trafic en sens inverse est une infraction du 3e degré",
+        "nl": "De motorfiets: links afslaan zonder voorrang te verlenen aan tegenliggers is een overtreding van de 3e graad",
+        "de": "Das Motorrad: Links abzubiegen, ohne dem Gegenverkehr Vorrang zu gewähren, ist ein Verstoß des 3. Grades"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le statut de voie prioritaire (B9) ne supprime pas les règles de changement de direction : en tournant à gauche, vous devez céder le passage à tout véhicule venant en sens inverse (y compris motos et cyclistes) selon l'article 19.3, 3° (infraction du 3e degré).",
+      "nl": "Het statuut van voorrangsweg (B9) heft de regels bij richtingsverandering niet op: bij links afslaan moet u alle tegenliggers (ook motorfietsen en fietsers) voorrang verlenen volgens artikel 19.3, 3° (overtreding van de 3e graad).",
+      "de": "Der Status als Vorrangstraße (B9) hebt die Regeln beim Richtungswechsel nicht auf: Beim Linksabbiegen müssen Sie jedem entgegenkommenden Fahrzeug (auch Motorrädern und Radfahrern) nach Artikel 19.3, 3° Vorrang gewähren (Verstoß des 3. Grades)."
+    },
+    "ruleRef": "Art. 19.3, 3° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "pri_041",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_proceed"
+    },
+    "question": {
+      "fr": "À ce carrefour, l'agent qualifié se tient de profil par rapport à la voiture rouge et lui fait signe de passer, alors que le feu tricolore affiche le rouge. Que doit faire la voiture rouge ?",
+      "nl": "Op dit kruispunt staat de bevoegde persoon in profiel tegenover de rode auto en geeft hij teken om door te rijden, terwijl het verkeerslicht op rood staat. Wat moet de rode auto doen?",
+      "de": "An dieser Kreuzung steht der befugte Beamte seitlich zum roten Auto und gibt ihm ein Zeichen weiterzufahren, obwohl die Ampel Rot zeigt. Was muss das rote Auto tun?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Passer en obéissant à l'agent : les injonctions des agents qualifiés priment toujours sur les feux et les panneaux",
+        "nl": "Doorrijden en de agent volgen: bevelen van bevoegde personen gaan altijd boven verkeerslichten en borden",
+        "de": "Weiterfahren und dem Beamten gehorchen: Die Anweisungen befugter Beamter gehen stets vor Ampeln und Verkehrszeichen"
+      },
+      {
+        "id": "b",
+        "fr": "S'arrêter devant le feu rouge, car le feu prime sur l'agent",
+        "nl": "Stoppen voor het rode licht, want het licht gaat boven de agent",
+        "de": "Vor der roten Ampel anhalten, weil die Ampel über dem Beamten steht"
+      },
+      {
+        "id": "c",
+        "fr": "Appliquer la priorité de droite avec la voiture bleue",
+        "nl": "Voorrang van rechts toepassen tegenover de blauwe auto",
+        "de": "Gegenüber dem blauen Auto den Rechtsvorrang anwenden"
+      },
+      {
+        "id": "d",
+        "fr": "Attendre que le feu repasse au vert avant d'avancer",
+        "nl": "Wachten tot het licht weer groen wordt",
+        "de": "Warten, bis die Ampel wieder Grün zeigt"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "La hiérarchie belge des règles (Art. 6.2) est stricte : 1. Injonctions des agents qualifiés > 2. Signaux lumineux > 3. Signaux routiers et marques > 4. Règles générales (comme la priorité de droite).",
+      "nl": "De Belgische hiërarchie (Art. 6.2) is strikt: 1. Bevelen van bevoegde personen > 2. Verkeerslichten > 3. Verkeersborden en markeringen > 4. Algemene regels (zoals voorrang van rechts).",
+      "de": "Die belgische Rangordnung (Art. 6.2) ist eindeutig: 1. Anweisungen befugter Beamter > 2. Lichtsignale > 3. Verkehrszeichen und Markierungen > 4. Allgemeine Regeln (wie Rechtsvorrang)."
+    },
+    "ruleRef": "Art. 6.2 (Hiérarchie)"
+  },
+  {
+    "id": "pri_042",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B1"
+    },
+    "question": {
+      "fr": "Vous continuez tout droit sur votre chaussée et un cycliste s'approche d'un passage pour cyclistes (carrés blancs discontinus) muni d'un panneau B1 pour lui. A-t-il automatiquement la priorité ?",
+      "nl": "U rijdt rechtdoor op uw rijbaan en een fietser nadert een oversteekplaats voor fietsers (witte onderbroken blokjes) waar voor hem een bord B1 staat. Heeft hij automatisch voorrang?",
+      "de": "Sie fahren geradeaus auf Ihrer Fahrbahn und ein Radfahrer nähert sich einem Radfahrerüberweg (weiße gestrichelte Quadrate), an dem für ihn ein Zeichen B1 steht. Hat er automatisch Vorrang?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, tout passage pour cyclistes donne la priorité absolue aux vélos comme un passage pour piétons",
+        "nl": "Ja, elke oversteekplaats voor fietsers geeft fietsers absolute voorrang net als een zebrapad",
+        "de": "Ja, jeder Radfahrerüberweg gibt Radfahrern genau wie ein Zebrastreifen absoluten Vorrang"
+      },
+      {
+        "id": "b",
+        "fr": "Non : un passage pour cyclistes ne confère pas de priorité en soi, et le panneau B1 impose en plus au cycliste de céder le passage",
+        "nl": "Nee: een oversteekplaats voor fietsers geeft op zich geen voorrang, en bord B1 verplicht de fietser bovendien voorrang te verlenen",
+        "de": "Nein: Ein Radfahrerüberweg gewährt an sich keinen Vorrang, und das Zeichen B1 verpflichtet den Radfahrer zusätzlich, Vorrang zu gewähren"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, mais uniquement pour les vélos électriques",
+        "nl": "Ja, maar enkel voor elektrische fietsen",
+        "de": "Ja, aber nur für E-Bikes"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, uniquement en agglomération",
+        "nl": "Ja, enkel binnen de bebouwde kom",
+        "de": "Ja, nur innerhalb geschlossener Ortschaften"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Contrairement au passage pour piétons, un passage pour cyclistes ne donne pas automatiquement la priorité aux cyclistes qui veulent s'y engager (Art. 40ter). S'il rencontre un B1, il doit céder le passage ; vous ne devez toutefois jamais mettre en danger un cycliste déjà engagé.",
+      "nl": "In tegenstelling tot een zebrapad geeft een oversteekplaats voor fietsers niet automatisch voorrang aan fietsers die willen oversteken (Art. 40ter). Bij een bord B1 moet de fietser voorrang verlenen; een fietser die al op de oversteekplaats is, mag u nooit in gevaar brengen.",
+      "de": "Anders als ein Fußgängerüberweg gibt ein Radfahrerüberweg Radfahrern, die ihn befahren wollen, nicht automatisch Vorrang (Art. 40ter). Bei einem Zeichen B1 muss der Radfahrer Vorrang gewähren; bereits auf dem Überweg befindliche Radfahrer dürfen jedoch niemals gefährdet werden."
+    },
+    "ruleRef": "Art. 40ter & Art. 67.3 (B1)"
+  },
+  {
+    "id": "pri_043",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F49"
+    },
+    "question": {
+      "fr": "La voiture devant vous sur la bande de droite ralentit fortement (sans s'immobiliser complètement) à l'approche d'un passage pour piétons non réglé par des feux ni par un agent (F49). Pouvez-vous la dépasser par la gauche ?",
+      "nl": "De auto vóór u op de rechterrijstrook vertraagt sterk (zonder volledig te stoppen) bij het naderen van een niet door lichten of een agent geregeld zebrapad (F49). Mag u hem links voorbijrijden?",
+      "de": "Das Auto vor Ihnen auf dem rechten Fahrstreifen verlangsamt stark (ohne ganz anzuhalten), während es sich einem nicht durch Ampeln oder Polizei geregelten Fußgängerüberweg (F49) nähert. Dürfen Sie es links überholen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, l'interdiction ne s'applique qu'aux voitures totalement arrêtées",
+        "nl": "Ja, het verbod geldt enkel voor volledig stilstaande auto's",
+        "de": "Ja, das Verbot gilt nur für vollständig stehende Autos"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, si vous maintenez une distance latérale d'au moins 1 mètre",
+        "nl": "Ja, als u minstens 1 meter zijdelingse afstand houdt",
+        "de": "Ja, wenn Sie mindestens 1 Meter Seitenabstand einhalten"
+      },
+      {
+        "id": "c",
+        "fr": "Non : dépasser un véhicule qui s'approche en ralentissant OU qui s'arrête devant un passage pour piétons ou cyclistes est une infraction du 3e degré",
+        "nl": "Nee: een voertuig inhalen dat vertraagt OF stopt vóór een voetgangers- of fietsersoversteekplaats is een overtreding van de 3e graad",
+        "de": "Nein: Ein Fahrzeug zu überholen, das vor einem Fußgänger- oder Radfahrerüberweg langsamer wird ODER anhält, ist ein Verstoß des 3. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, mais uniquement en ville à moins de 30 km/h",
+        "nl": "Ja, maar enkel in de stad onder 30 km/u",
+        "de": "Ja, aber nur in der Stadt unter 30 km/h"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'article 17.2, 5° interdit le dépassement par la gauche d'un conducteur qui s'approche d'un passage pour piétons ou cyclistes dès qu'il s'arrête OU ralentit (infraction du 3e degré), car sa vue masque un éventuel usager faible.",
+      "nl": "Artikel 17.2, 5° verbiedt links inhalen van een bestuurder die bij een voetgangers- of fietsersoversteekplaats stopt OF vertraagt (overtreding van de 3e graad), omdat zijn voertuig het zicht op een zwakke weggebruiker kan belemmeren.",
+      "de": "Artikel 17.2, 5° verbietet das Linksüberholen eines Fahrers, der sich einem Fußgänger- oder Radfahrerüberweg nähert, sobald er anhält ODER verlangsamt (Verstoß des 3. Grades), da sein Fahrzeug einen schwächeren Verkehrsteilnehmer verdecken kann."
+    },
+    "ruleRef": "Art. 17.2, 5° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "pri_044",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "zipper_merge"
+    },
+    "question": {
+      "fr": "En circulation fortement ralentie, la bande de droite se termine. Selon la règle belge de la tirette (Art. 12bis), comment la voiture rouge et la voiture bleue (bande de gauche) doivent-elles se comporter ?",
+      "nl": "Bij sterk vertraagd verkeer eindigt de rechterrijstrook. Hoe moeten de rode auto en de blauwe auto (linkerrijstrook) zich gedragen volgens de Belgische ritsregel (Art. 12bis)?",
+      "de": "Bei stark verlangsamtem Verkehr endet der rechte Fahrstreifen. Wie müssen sich das rote Auto und das blaue Auto (linker Fahrstreifen) nach der belgischen Reißverschlussregel (Art. 12bis) verhalten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La voiture rouge doit s'insérer 300 mètres avant le rétrécissement, sinon elle perd tout droit",
+        "nl": "De rode auto moet 300 meter vóór de versmalling invoegen, anders verliest zij elk recht",
+        "de": "Das rote Auto muss 300 Meter vor der Engstelle einfädeln, sonst verliert es jedes Recht"
+      },
+      {
+        "id": "b",
+        "fr": "La bande de gauche a toujours la priorité absolue et ne doit laisser passer personne",
+        "nl": "De linkerrijstrook heeft altijd absolute voorrang en hoeft niemand door te laten",
+        "de": "Der linke Fahrstreifen hat immer absoluten Vorrang und muss niemanden einordnen lassen"
+      },
+      {
+        "id": "c",
+        "fr": "La tirette ne s'applique que lorsque le trafic est fluide à 120 km/h",
+        "nl": "Ritsen geldt enkel bij vlot verkeer aan 120 km/u",
+        "de": "Das Reißverschlussverfahren gilt nur bei flüssigem Verkehr mit 120 km/h"
+      },
+      {
+        "id": "d",
+        "fr": "La voiture rouge avance jusqu'au rétrécissement, puis les conducteurs de la bande de gauche doivent laisser passer alternativement un véhicule de la bande supprimée",
+        "nl": "De rode auto rijdt tot aan de versmalling, waarna bestuurders op de linkerrijstrook beurtelings één voertuig uit de wegvallende rijstrook moeten voorlaten",
+        "de": "Das rote Auto fährt bis zur Engstelle vor; anschließend müssen Fahrer auf dem linken Fahrstreifen abwechselnd je ein Fahrzeug vom wegfallenden Fahrstreifen einordnen lassen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Obligatoire en Belgique depuis 2014 en cas de circulation fortement ralentie (Art. 12bis), la tirette impose de rester sur sa bande jusqu'au rétrécissement et d'alterner un véhicule de chaque bande juste avant l'obstacle.",
+      "nl": "Ritsen is in België sinds 2014 verplicht bij sterk vertraagd verkeer (Art. 12bis): blijf tot aan de versmalling op uw rijstrook en laat vlak vóór de versmalling beurtelings één voertuig van elke rijstrook invoegen.",
+      "de": "Seit 2014 ist das Reißverschlussverfahren in Belgien bei stark verlangsamtem Verkehr Pflicht (Art. 12bis): Bleiben Sie bis zur Engstelle auf Ihrem Fahrstreifen und lassen Sie unmittelbar davor abwechselnd ein Fahrzeug je Spur einfädeln."
+    },
+    "ruleRef": "Art. 12bis (Tirette / Ritsen)"
+  },
+  {
+    "id": "pri_045",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "B9"
+    },
+    "question": {
+      "fr": "Vous roulez sur une voie prioritaire (B9) et entendez un camion de pompiers approcher d'une rue latérale avec feux bleus ET sirène enclenchés. Quelle attitude est strictement interdite ?",
+      "nl": "U rijdt op een voorrangsweg (B9) en hoort een brandweerwagen uit een zijstraat naderen met blauwe knipperlichten EN sirene. Welke houding is strikt verboden?",
+      "de": "Sie fahren auf einer Vorrangstraße (B9) und hören ein Feuerwehrfahrzeug mit Blaulicht UND Sirene aus einer Seitenstraße herannahen. Welches Verhalten ist streng verboten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Maintenir votre allure en estimant que le panneau B9 vous donne la priorité (infraction du 3e degré)",
+        "nl": "Uw snelheid aanhouden omdat bord B9 u voorrang geeft (overtreding van de 3e graad)",
+        "de": "Ihre Geschwindigkeit beibehalten in der Annahme, dass Zeichen B9 Ihnen Vorrang gibt (Verstoß des 3. Grades)"
+      },
+      {
+        "id": "b",
+        "fr": "Ralentir prudemment pour laisser passer le camion de pompiers",
+        "nl": "Voorzichtig vertragen om de brandweerwagen door te laten",
+        "de": "Vorsichtig verlangsamen, um das Feuerwehrfahrzeug vorbeizulassen"
+      },
+      {
+        "id": "c",
+        "fr": "Serrer à droite et vous arrêter si nécessaire pour dégager le carrefour",
+        "nl": "Rechts houden en zo nodig stoppen om het kruispunt vrij te maken",
+        "de": "Rechts ranfahren und nötigenfalls anhalten, um die Kreuzung freizumachen"
+      },
+      {
+        "id": "d",
+        "fr": "Vérifier dans vos rétroviseurs qu'un second véhicule d'urgence ne suit pas",
+        "nl": "In uw spiegels controleren of er geen tweede prioritair voertuig volgt",
+        "de": "In den Spiegeln prüfen, ob kein zweites Einsatzfahrzeug folgt"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "L'article 38 prime sur la signalisation routière (y compris B9 et feux verts) : refuser de dégager le passage à un véhicule prioritaire utilisant feux bleus et sirène constitue une infraction du 3e degré.",
+      "nl": "Artikel 38 gaat boven de verkeersborden (ook B9 en groen licht): weigeren de weg vrij te maken voor een prioritair voertuig met zwaailichten en sirene is een overtreding van de 3e graad.",
+      "de": "Artikel 38 geht über Verkehrszeichen (auch B9 und grünes Licht): Sich zu weigern, einem Einsatzfahrzeug mit Blaulicht und Sirene den Weg freizumachen, ist ein Verstoß des 3. Grades."
+    },
+    "ruleRef": "Art. 38 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "pri_046",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "D5"
+    },
+    "question": {
+      "fr": "Un carrefour circulaire comporte un îlot central et ce panneau D5, mais AUCUN panneau B1 ni B5 aux entrées. Quelle règle de priorité s'applique légalement ?",
+      "nl": "Een rondvormig kruispunt heeft een middeneiland en dit bord D5, maar GEEN bord B1 of B5 bij de inritten. Welke voorrangsregel geldt wettelijk?",
+      "de": "Eine kreisförmige Kreuzung hat eine Mittelinsel und dieses Zeichen D5, aber KEIN Zeichen B1 oder B5 an den Einfahrten. Welche Vorrangregel gilt gesetzlich?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Les véhicules déjà sur l'anneau ont automatiquement priorité",
+        "nl": "Voertuigen die al op de ring rijden hebben automatisch voorrang",
+        "de": "Fahrzeuge im Kreis haben automatisch Vorrang"
+      },
+      {
+        "id": "b",
+        "fr": "La priorité de droite, car un rond-point au sens de l'article 2.39 exige D5 associé à B1 ou B5 aux entrées",
+        "nl": "Voorrang van rechts, want een rotonde in de zin van artikel 2.39 vereist D5 samen met B1 of B5 aan de inritten",
+        "de": "Der Rechtsvorrang, denn ein Kreisverkehr im Sinne von Artikel 2.39 erfordert D5 zusammen mit B1 oder B5 an den Einfahrten"
+      },
+      {
+        "id": "c",
+        "fr": "La priorité appartient au véhicule le plus rapide",
+        "nl": "Het snelste voertuig heeft voorrang",
+        "de": "Das schnellste Fahrzeug hat Vorrang"
+      },
+      {
+        "id": "d",
+        "fr": "La règle de la tirette (Art. 12bis)",
+        "nl": "De ritsregel (Art. 12bis)",
+        "de": "Die Reißverschlussregel (Art. 12bis)"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "En droit belge (Art. 2.39), un rond-point où l'anneau a priorité n'existe légalement que si le signal D5 est complété par des signaux B1 ou B5 à toutes les voies y débouchant. Sans B1/B5, c'est la priorité de droite qui s'applique !",
+      "nl": "In het Belgische recht (Art. 2.39) bestaat een rotonde met voorrang op de ring pas wettelijk als bord D5 wordt aangevuld met borden B1 of B5 aan alle inritten. Zonder B1/B5 geldt voorrang van rechts!",
+      "de": "Im belgischen Recht (Art. 2.39) liegt ein Kreisverkehr mit Vorrang im Kreis nur dann vor, wenn das Zeichen D5 an allen Einfahrten durch B1 oder B5 ergänzt wird. Ohne B1/B5 gilt Rechtsvorrang!"
+    },
+    "ruleRef": "Art. 2.39 & Art. 67.3 (D5 + B1/B5)"
+  },
+  {
+    "id": "pri_047",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_stop_front"
+    },
+    "question": {
+      "fr": "L'agent qualifié se tient face à la voiture rouge avec LES DEUX BRAS TENDUS horizontalement. Que doit faire la voiture rouge, et de quel degré est l'infraction si elle passe tout de même ?",
+      "nl": "De bevoegde persoon staat recht tegenover de rode auto met BEIDE ARMEN HORIZONTAAL GESTREKT. Wat moet de rode auto doen, en welke graad heeft de overtreding als zij toch doorrijdt?",
+      "de": "Der befugte Beamte steht dem roten Auto zugewandt mit BEIDEN WAAGERECHT AUSGESTRECKTEN ARMEN. Was muss das rote Auto tun, und welchen Grad hat der Verstoß, wenn es trotzdem durchfährt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Continuer tout droit avec prudence (aucune infraction)",
+        "nl": "Voorzichtig rechtdoor rijden (geen overtreding)",
+        "de": "Vorsichtig geradeaus weiterfahren (kein Verstoß)"
+      },
+      {
+        "id": "b",
+        "fr": "S'arrêter : ignorer ce geste est une infraction du 2e degré",
+        "nl": "Stoppen: dit gebaar negeren is een overtreding van de 2e graad",
+        "de": "Anhalten: Diese Geste zu missachten ist ein Verstoß des 2. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "S'arrêter impérativement avant le carrefour : ignorer l'injonction d'arrêt d'un agent est une infraction du 4e degré",
+        "nl": "Verplicht stoppen vóór het kruispunt: het stopbevel van een agent negeren is een overtreding van de 4e graad",
+        "de": "Zwingend vor der Kreuzung anhalten: Den Haltebefehl eines Beamten zu missachten ist ein Verstoß des 4. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Tourner immédiatement à gauche",
+        "nl": "Onmiddellijk linksaf slaan",
+        "de": "Sofort nach links abbiegen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le ou les bras tendus horizontalement imposent l'arrêt aux usagers qui viennent d'une direction coupant celle indiquée par le bras (ici la voiture rouge). Ignorer cette injonction d'arrêt d'un agent qualifié constitue une infraction du 4e degré (AR 30/09/2005, Art. 4).",
+      "nl": "Een of beide horizontaal gestrekte armen verplichten weggebruikers die de aangeduide richting kruisen (hier de rode auto) tot stoppen. Dit stopbevel negeren is een overtreding van de 4e graad (KB 30/09/2005, Art. 4).",
+      "de": "Ein oder beide waagerecht ausgestreckte Arme schreiben Verkehrsteilnehmern, die die angezeigte Richtung kreuzen (hier das rote Auto), das Anhalten vor. Diesen Haltebefehl zu missachten ist ein Verstoß des 4. Grades (KE 30.09.2005, Art. 4)."
+    },
+    "ruleRef": "Art. 4.2, 2° & AR 30/09/2005 (4e degré)"
+  },
+  {
+    "id": "pri_048",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B1"
+    },
+    "question": {
+      "fr": "Parmi ces infractions liées à la priorité en Belgique (AR 30/09/2005), laquelle n'est PAS une infraction du 3e ou du 4e degré ?",
+      "nl": "Welke van deze voorrangsovertredingen in België (KB 30/09/2005) is GEEN overtreding van de 3e of 4e graad?",
+      "de": "Welcher dieser Vorrangverstöße in Belgien (KE 30.09.2005) ist KEIN Verstoß des 3. oder 4. Grades?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Ne pas céder le passage à un véhicule prioritaire avec feux bleus et sirène (Art. 38)",
+        "nl": "Geen voorrang verlenen aan een prioritair voertuig met zwaailichten en sirene (Art. 38)",
+        "de": "Einem Einsatzfahrzeug mit Blaulicht und Sirene keinen Vorrang gewähren (Art. 38)"
+      },
+      {
+        "id": "b",
+        "fr": "Ne pas céder le passage à un piéton engagé sur un passage pour piétons (Art. 40.4.2)",
+        "nl": "Geen voorrang verlenen aan een voetganger op een zebrapad (Art. 40.4.2)",
+        "de": "Einem Fußgänger auf einem Fußgängerüberweg keinen Vorrang gewähren (Art. 40.4.2)"
+      },
+      {
+        "id": "c",
+        "fr": "Ignorer le signal d'arrêt d'un agent qualifié (Art. 4.2)",
+        "nl": "Het stopbevel van een bevoegd persoon negeren (Art. 4.2)",
+        "de": "Das Haltezeichen eines befugten Beamten missachten (Art. 4.2)"
+      },
+      {
+        "id": "d",
+        "fr": "Ne pas s'arrêter à un panneau STOP (B5) ou ne pas respecter un panneau B1 (2e degré)",
+        "nl": "Niet stoppen voor een STOP-bord (B5) of een bord B1 negeren (2e graad)",
+        "de": "An einem STOP-Zeichen (B5) nicht anhalten oder ein Zeichen B1 missachten (2. Grad)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Piège classique de l'examen belge : ignorer un panneau B5 (STOP) ou B1 est classé dans le 2e degré (AR 30/09/2005, Art. 2). En revanche, Art. 38, Art. 40.4.2 et Art. 19.4 sont du 3e degré, et Art. 4.2 est du 4e degré.",
+      "nl": "Klassieke examenvraag in België: bord B5 (STOP) of B1 negeren valt in de 2e graad (KB 30/09/2005, Art. 2). Art. 38, Art. 40.4.2 en Art. 19.4 vallen in de 3e graad, en Art. 4.2 in de 4e graad.",
+      "de": "Klassische Prüfungsfalle in Belgien: Ein STOP-Zeichen (B5) oder B1 zu missachten ist ein Verstoß des 2. Grades (KE 30.09.2005, Art. 2). Art. 38, Art. 40.4.2 und Art. 19.4 sind hingegen 3. Grad, und Art. 4.2 ist 4. Grad."
+    },
+    "ruleRef": "AR 30/09/2005 (degrés 2, 3 et 4)"
   }
 ]

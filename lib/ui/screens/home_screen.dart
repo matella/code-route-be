@@ -377,8 +377,8 @@ class _FlashcardsPlayCardState extends State<_FlashcardsPlayCard> {
                   label: 'XP ×3',
                 ),
                 const _ExamSpecChip(
-                  icon: Icons.translate_rounded,
-                  label: 'FR / NL',
+                  icon: Icons.public_rounded,
+                  label: 'FR / NL / DE',
                 ),
               ],
             ),

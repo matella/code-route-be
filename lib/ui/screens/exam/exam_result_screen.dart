@@ -210,11 +210,10 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
             : (windowWidth >= 840
                   ? AppTheme.maxStudyWidth
                   : AppTheme.maxContentWidth);
-        final isCupertino = PlatformAdaptive.isCupertino(context);
 
         return Scaffold(
           appBar: AppBar(
-            centerTitle: isCupertino,
+            centerTitle: false,
             bottom: const BelgianTricolorBar(height: 3),
             leading: IconButton(
               tooltip: strings.backButton,

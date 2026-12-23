@@ -2,14 +2,19 @@ import 'package:flutter/foundation.dart';
 
 enum AppLocale {
   fr('fr'),
-  nl('nl');
+  nl('nl'),
+  de('de');
 
   const AppLocale(this.code);
 
   final String code;
 
   static AppLocale fromCode(String? code) {
-    return code == 'nl' ? AppLocale.nl : AppLocale.fr;
+    return switch (code) {
+      'nl' => AppLocale.nl,
+      'de' => AppLocale.de,
+      _ => AppLocale.fr,
+    };
   }
 }
 
@@ -80,7 +85,8 @@ enum VisualType {
 
 @immutable
 class LocalizedText {
-  const LocalizedText({required this.fr, required this.nl});
+  const LocalizedText({required this.fr, required this.nl, String? de})
+    : de = de ?? fr;
 
   factory LocalizedText.fromJson(Map<String, dynamic> json) {
     final fr = json['fr'];
@@ -90,27 +96,45 @@ class LocalizedText {
         'LocalizedText requires String "fr" and "nl" fields.',
       );
     }
-    return LocalizedText(fr: fr, nl: nl);
+    final rawDe = json['de'];
+    if (rawDe != null && rawDe is! String) {
+      throw const FormatException(
+        'LocalizedText "de" field must be a String when provided.',
+      );
+    }
+    return LocalizedText(fr: fr, nl: nl, de: rawDe as String?);
   }
 
   final String fr;
   final String nl;
+  final String de;
 
-  String of(AppLocale locale) => locale == AppLocale.nl ? nl : fr;
+  String of(AppLocale locale) => switch (locale) {
+    AppLocale.fr => fr,
+    AppLocale.nl => nl,
+    AppLocale.de => de,
+  };
 
-  Map<String, dynamic> toJson() => <String, dynamic>{'fr': fr, 'nl': nl};
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'fr': fr,
+    'nl': nl,
+    'de': de,
+  };
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other is LocalizedText && other.fr == fr && other.nl == nl);
+        (other is LocalizedText &&
+            other.fr == fr &&
+            other.nl == nl &&
+            other.de == de);
   }
 
   @override
-  int get hashCode => Object.hash(fr, nl);
+  int get hashCode => Object.hash(fr, nl, de);
 
   @override
-  String toString() => 'LocalizedText(fr: $fr, nl: $nl)';
+  String toString() => 'LocalizedText(fr: $fr, nl: $nl, de: $de)';
 }
 
 @immutable
@@ -221,6 +245,7 @@ class Choice {
     'id': id,
     'fr': text.fr,
     'nl': text.nl,
+    'de': text.de,
   };
 
   @override

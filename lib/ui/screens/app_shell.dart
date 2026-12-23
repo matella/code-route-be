@@ -485,17 +485,20 @@ class AppShellState extends State<AppShell> {
       appBar: AppBar(
         toolbarHeight: 48,
         centerTitle: true,
-        leadingWidth: 96,
+        leadingWidth: 118,
         bottom: const BelgianTricolorBar(height: 2),
         leading: Padding(
           padding: const EdgeInsets.only(left: 10),
           child: Center(
-            child: Tooltip(
-              message: strings.languageToggleTooltip,
-              child: LocaleSegmentedPill(
-                currentLocale: widget.appState.locale,
-                onSelect: widget.appState.setLocale,
-                compact: true,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Tooltip(
+                message: strings.languageToggleTooltip,
+                child: LocaleSegmentedPill(
+                  currentLocale: widget.appState.locale,
+                  onSelect: widget.appState.setLocale,
+                  compact: true,
+                ),
               ),
             ),
           ),
@@ -503,15 +506,15 @@ class AppShellState extends State<AppShell> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const AppBrandIcon(size: 24, borderRadius: 6),
-            const SizedBox(width: 6),
+            const AppBrandIcon(size: 22, borderRadius: 6),
+            const SizedBox(width: 5),
             Flexible(
               child: Text(
                 strings.appName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.3,
                   color: colors.ink,
@@ -525,7 +528,7 @@ class AppShellState extends State<AppShell> {
             message: strings.toggleThemeTooltip,
             child: CupertinoButton(
               padding: EdgeInsets.zero,
-              minimumSize: const Size(36, 36),
+              minimumSize: const Size(34, 34),
               onPressed: () => widget.appState.toggleDarkTheme(brightness),
               child: Icon(
                 isDark
@@ -542,7 +545,7 @@ class AppShellState extends State<AppShell> {
                 : strings.soundDisabledTooltip,
             child: CupertinoButton(
               padding: EdgeInsets.zero,
-              minimumSize: const Size(36, 36),
+              minimumSize: const Size(34, 34),
               onPressed: widget.appState.toggleSound,
               child: Icon(
                 soundEnabled
@@ -645,21 +648,21 @@ class AppShellState extends State<AppShell> {
   }) {
     return Scaffold(
       appBar: AppBar(
-        titleSpacing: 12,
+        titleSpacing: 10,
         centerTitle: false,
         bottom: const BelgianTricolorBar(height: 3),
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const AppBrandIcon(size: 30, borderRadius: 8),
-            const SizedBox(width: 8),
+            const AppBrandIcon(size: 26, borderRadius: 7),
+            const SizedBox(width: 6),
             Flexible(
               child: Text(
                 strings.appName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 16.5,
+                  fontSize: 15.5,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.3,
                   color: colors.ink,
@@ -735,7 +738,7 @@ class AppShellState extends State<AppShell> {
       ),
       IconButton(
         visualDensity: VisualDensity.compact,
-        constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+        constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
         padding: EdgeInsets.zero,
         onPressed: () => widget.appState.toggleDarkTheme(brightness),
         tooltip: strings.toggleThemeTooltip,
@@ -747,7 +750,7 @@ class AppShellState extends State<AppShell> {
       ),
       IconButton(
         visualDensity: VisualDensity.compact,
-        constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+        constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
         padding: EdgeInsets.zero,
         onPressed: widget.appState.toggleSound,
         tooltip: soundEnabled
@@ -759,7 +762,7 @@ class AppShellState extends State<AppShell> {
           color: soundEnabled ? colors.primaryText : colors.inkMuted,
         ),
       ),
-      const SizedBox(width: 6),
+      const SizedBox(width: 4),
     ];
   }
 }

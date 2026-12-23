@@ -7,34 +7,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Quelles sont les limites standards de masse maximale autorisée (MMA) et de places d'un véhicule conduit avec un permis B ordinaire (hors dérogation électrique) ?",
-      "nl": "Wat zijn de standaardgrenzen voor de maximaal toegelaten massa (MTM) en zitplaatsen voor een voertuig met een gewoon rijbewijs B (buiten de elektrische uitzondering)?"
+      "nl": "Wat zijn de standaardgrenzen voor de maximaal toegelaten massa (MTM) en zitplaatsen voor een voertuig met een gewoon rijbewijs B (buiten de elektrische uitzondering)?",
+      "de": "Was sind die Standardgrenzen für die höchstzulässige Masse (hzM) und die Sitzplätze eines Fahrzeugs, das mit einem normalen Führerschein der Klasse B (ohne Elektro-Ausnahme) geführt wird?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "MMA jusqu'à 2 500 kg et maximum 5 places assises conducteur compris",
-        "nl": "MTM tot 2.500 kg en maximaal 5 zitplaatsen inclusief bestuurder"
+        "nl": "MTM tot 2.500 kg en maximaal 5 zitplaatsen inclusief bestuurder",
+        "de": "hzM bis 2.500 kg und maximal 5 Sitzplätze einschließlich Fahrer"
       },
       {
         "id": "b",
         "fr": "MMA jusqu'à 5 000 kg et maximum 12 places assises",
-        "nl": "MTM tot 5.000 kg en maximaal 12 zitplaatsen"
+        "nl": "MTM tot 5.000 kg en maximaal 12 zitplaatsen",
+        "de": "hzM bis 5.000 kg und maximal 12 Sitzplätze"
       },
       {
         "id": "c",
         "fr": "MMA jusqu'à 3 500 kg et maximum 8 places assises hors conducteur (9 personnes au total)",
-        "nl": "MTM tot 3.500 kg en maximaal 8 zitplaatsen buiten de bestuurder (9 personen in totaal)"
+        "nl": "MTM tot 3.500 kg en maximaal 8 zitplaatsen buiten de bestuurder (9 personen in totaal)",
+        "de": "hzM bis 3.500 kg und maximal 8 Sitzplätze außer dem Fahrer (insgesamt 9 Personen)"
       },
       {
         "id": "d",
         "fr": "MMA jusqu'à 3 500 kg et aucune limite sur le nombre de passagers",
-        "nl": "MTM tot 3.500 kg zonder limiet op het aantal passagiers"
+        "nl": "MTM tot 3.500 kg zonder limiet op het aantal passagiers",
+        "de": "hzM bis 3.500 kg ohne Begrenzung der Passagierzahl"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Le permis B autorise la conduite de véhicules dont la MMA n'excède pas 3 500 kg, conçus pour le transport de 8 passagers au maximum (non compris le conducteur), avec une remorque jusqu'à 750 kg (ou plus si la MMA de l'ensemble reste <= 3 500 kg).",
-      "nl": "Rijbewijs B laat voertuigen toe met een MTM tot 3.500 kg en maximaal 8 passagiers (bestuurder niet meegerekend), met een aanhangwagen tot 750 kg (of zwaarder zolang de totale MTM <= 3.500 kg blijft)."
+      "nl": "Rijbewijs B laat voertuigen toe met een MTM tot 3.500 kg en maximaal 8 passagiers (bestuurder niet meegerekend), met een aanhangwagen tot 750 kg (of zwaarder zolang de totale MTM <= 3.500 kg blijft).",
+      "de": "Der Führerschein B berechtigt zum Führen von Fahrzeugen mit einer hzM bis 3.500 kg und höchstens 8 Fahrgästen (ohne Fahrer), mit einem Anhänger bis 750 kg (oder schwerer, solange die Gesamt-hzM <= 3.500 kg bleibt)."
     },
     "ruleRef": "AR 23/03/1998 Art. 2 (Catégorie B)"
   },
@@ -46,34 +52,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En Belgique, à quelles conditions un titulaire du permis B peut-il conduire un utilitaire électrique ou à hydrogène dont la MMA dépasse 3 500 kg ?",
-      "nl": "Onder welke voorwaarden mag een houder van rijbewijs B in België een elektrische of waterstofbestelwagen met een MTM boven 3.500 kg besturen?"
+      "nl": "Onder welke voorwaarden mag een houder van rijbewijs B in België een elektrische of waterstofbestelwagen met een MTM boven 3.500 kg besturen?",
+      "de": "Unter welchen Bedingungen darf ein Inhaber eines Führerscheins B in Belgien einen Elektro- oder Wasserstofflieferwagen mit einer hzM über 3.500 kg fahren?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Jusqu'à 7 500 kg dès le premier jour d'obtention du permis B",
-        "nl": "Tot 7.500 kg vanaf de eerste dag van het rijbewijs B"
+        "nl": "Tot 7.500 kg vanaf de eerste dag van het rijbewijs B",
+        "de": "Bis 7.500 kg ab dem ersten Tag nach Erhalt des Führerscheins B"
       },
       {
         "id": "b",
         "fr": "C'est impossible sans permis C1",
-        "nl": "Dat is onmogelijk zonder rijbewijs C1"
+        "nl": "Dat is onmogelijk zonder rijbewijs C1",
+        "de": "Das ist ohne Führerschein C1 unmöglich"
       },
       {
         "id": "c",
         "fr": "Uniquement jusqu'à 3 800 kg et exclusivement en agglomération",
-        "nl": "Enkel tot 3.800 kg en uitsluitend binnen de bebouwde kom"
+        "nl": "Enkel tot 3.800 kg en uitsluitend binnen de bebouwde kom",
+        "de": "Nur bis 3.800 kg und ausschließlich innerhalb geschlossener Ortschaften"
       },
       {
         "id": "d",
         "fr": "Jusqu'à 4 250 kg de MMA (sans remorque), si le permis B est détenu depuis au moins 2 ans et que le surpoids provient uniquement du système de propulsion alternatif",
-        "nl": "Tot 4.250 kg MTM (zonder aanhangwagen), als u het rijbewijs B minstens 2 jaar bezit en het extra gewicht uitsluitend te wijten is aan de alternatieve aandrijving"
+        "nl": "Tot 4.250 kg MTM (zonder aanhangwagen), als u het rijbewijs B minstens 2 jaar bezit en het extra gewicht uitsluitend te wijten is aan de alternatieve aandrijving",
+        "de": "Bis 4.250 kg hzM (ohne Anhänger), wenn der Führerschein B seit mindestens 2 Jahren besteht und das Mehrgewicht ausschließlich vom alternativen Antriebssystem stammt"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "La dérogation belge en vigueur autorise les titulaires d'un permis B depuis au moins 2 ans à conduire des véhicules de transport de marchandises à carburant alternatif (électrique, hydrogène, GNL/GNC) jusqu'à 4 250 kg de MMA sans remorque, si le dépassement des 3 500 kg résulte uniquement du système de propulsion.",
-      "nl": "De geldende Belgische afwijking laat houders van een rijbewijs B (minstens 2 jaar) toe om voertuigen voor goederenvervoer op alternatieve brandstof (elektrisch, waterstof, LNG/CNG) tot 4.250 kg MTM zonder aanhangwagen te besturen, als het meergewicht louter door de aandrijving komt."
+      "nl": "De geldende Belgische afwijking laat houders van een rijbewijs B (minstens 2 jaar) toe om voertuigen voor goederenvervoer op alternatieve brandstof (elektrisch, waterstof, LNG/CNG) tot 4.250 kg MTM zonder aanhangwagen te besturen, als het meergewicht louter door de aandrijving komt.",
+      "de": "Die geltende belgische Ausnahmeregelung erlaubt Inhabern eines Führerscheins B (seit mindestens 2 Jahren) das Führen von Güterkraftfahrzeugen mit alternativem Antrieb (Elektro, Wasserstoff, LNG/CNG) bis 4.250 kg hzM ohne Anhänger, sofern das Mehrgewicht über 3.500 kg allein auf das Antriebssystem zurückzuführen ist."
     },
     "ruleRef": "AR 23/03/1998 Art. 20 §2 (Dérogation 4 250 kg)"
   },
@@ -85,34 +97,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Le certificat d'immatriculation belge d'une voiture se compose de deux volets (Partie I et Partie II). Où devez-vous les conserver ?",
-      "nl": "Het Belgische inschrijvingsbewijs (kentekenbewijs) van een auto bestaat uit twee delen (Deel I en Deel II). Waar moet u ze bewaren?"
+      "nl": "Het Belgische inschrijvingsbewijs (kentekenbewijs) van een auto bestaat uit twee delen (Deel I en Deel II). Waar moet u ze bewaren?",
+      "de": "Die belgische Zulassungsbescheinigung eines Pkw besteht aus zwei Teilen (Teil I und Teil II). Wo müssen Sie sie aufbewahren?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "La Partie I à bord du véhicule ; la Partie II en lieu sûr à domicile",
-        "nl": "Deel I in het voertuig; Deel II op een veilige plaats thuis"
+        "nl": "Deel I in het voertuig; Deel II op een veilige plaats thuis",
+        "de": "Teil I im Fahrzeug; Teil II sicher zu Hause"
       },
       {
         "id": "b",
         "fr": "Les deux parties doivent rester ensemble dans la boîte à gants",
-        "nl": "Beide delen moeten samen in het handschoenkastje blijven"
+        "nl": "Beide delen moeten samen in het handschoenkastje blijven",
+        "de": "Beide Teile müssen zusammen im Handschuhfach bleiben"
       },
       {
         "id": "c",
         "fr": "Les deux parties restent à domicile, une photo sur smartphone suffit à bord",
-        "nl": "Beide delen blijven thuis, een foto op de smartphone volstaat in de auto"
+        "nl": "Beide delen blijven thuis, een foto op de smartphone volstaat in de auto",
+        "de": "Beide Teile bleiben zu Hause, ein Foto auf dem Smartphone genügt im Auto"
       },
       {
         "id": "d",
         "fr": "La Partie II à bord et la Partie I à la commune",
-        "nl": "Deel II in het voertuig en Deel I bij de gemeente"
+        "nl": "Deel II in het voertuig en Deel I bij de gemeente",
+        "de": "Teil II im Fahrzeug und Teil I bei der Gemeinde"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Pour lutter contre le vol et la revente frauduleuse, seule la Partie I du certificat d'immatriculation doit se trouver à bord du véhicule ; la Partie II doit impérativement être conservée à domicile.",
-      "nl": "Om diefstal en frauduleuze doorverkoop tegen te gaan, moet enkel Deel I van het inschrijvingsbewijs in het voertuig liggen; Deel II bewaart u verplicht thuis."
+      "nl": "Om diefstal en frauduleuze doorverkoop tegen te gaan, moet enkel Deel I van het inschrijvingsbewijs in het voertuig liggen; Deel II bewaart u verplicht thuis.",
+      "de": "Um Diebstahl und betrügerischen Weiterverkauf zu verhindern, darf sich nur Teil I der Zulassungsbescheinigung im Fahrzeug befinden; Teil II muss zwingend zu Hause aufbewahrt werden."
     },
     "ruleRef": "AR 20/07/2001 Art. 16 (Certificat d'immatriculation)"
   },
@@ -124,34 +142,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Quel ensemble d'accessoires de sécurité est légalement obligatoire à bord d'une voiture immatriculée en Belgique ?",
-      "nl": "Welke set veiligheidsuitrusting is wettelijk verplicht aan boord van een in België ingeschreven personenwagen?"
+      "nl": "Welke set veiligheidsuitrusting is wettelijk verplicht aan boord van een in België ingeschreven personenwagen?",
+      "de": "Welche Sicherheitsausrüstung ist an Bord eines in Belgien zugelassenen Pkw gesetzlich vorgeschrieben?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Uniquement un triangle de danger et un gilet fluo",
-        "nl": "Enkel een gevarendriehoek en een fluohesje"
+        "nl": "Enkel een gevarendriehoek en een fluohesje",
+        "de": "Nur ein Warndreieck und eine Warnweste"
       },
       {
         "id": "b",
         "fr": "Un triangle de danger, un gilet rétroréfléchissant, un extincteur conforme et une trousse de secours",
-        "nl": "Een gevarendriehoek, een fluohesje, een goedgekeurde brandblusser en een verbanddoos"
+        "nl": "Een gevarendriehoek, een fluohesje, een goedgekeurde brandblusser en een verbanddoos",
+        "de": "Ein Warndreieck, eine reflektierende Warnweste, ein zugelassener Feuerlöscher und ein Verbandskasten"
       },
       {
         "id": "c",
         "fr": "Des chaînes à neige, un bidon d'essence et deux éthylotests",
-        "nl": "Sneeuwkettingen, een jerrycan en twee blaastesten"
+        "nl": "Sneeuwkettingen, een jerrycan en twee blaastesten",
+        "de": "Schneeketten, ein Benzinkanister und zwei Alkoholtests"
       },
       {
         "id": "d",
         "fr": "Uniquement une roue de secours et un cric",
-        "nl": "Enkel een reservewiel en een krik"
+        "nl": "Enkel een reservewiel en een krik",
+        "de": "Nur ein Ersatzrad und ein Wagenheber"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Toute voiture particulière immatriculée en Belgique doit disposer à bord de 4 équipements obligatoires : triangle de danger, gilet rétroréfléchissant, extincteur homologué (non périmé) et trousse de secours.",
-      "nl": "Elke in België ingeschreven personenwagen moet 4 verplichte uitrustingen aan boord hebben: gevarendriehoek, reflecterend veiligheidsvest, goedgekeurde brandblusser (niet vervallen) en verbanddoos."
+      "nl": "Elke in België ingeschreven personenwagen moet 4 verplichte uitrustingen aan boord hebben: gevarendriehoek, reflecterend veiligheidsvest, goedgekeurde brandblusser (niet vervallen) en verbanddoos.",
+      "de": "Jeder in Belgien zugelassene Pkw muss 4 vorgeschriebene Ausrüstungsgegenstände an Bord haben: Warndreieck, reflektierende Warnweste, zugelassenen Feuerlöscher (nicht abgelaufen) und Verbandskasten."
     },
     "ruleRef": "AR 15/03/1968 Art. 70 & Art. 51.4"
   },
@@ -163,34 +187,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Quelle est la profondeur minimale légale des rainures principales des pneus d'une voiture particulière en Belgique ?",
-      "nl": "Wat is in België de wettelijke minimale profieldiepte van de hoofdgroeven van de banden van een personenwagen?"
+      "nl": "Wat is in België de wettelijke minimale profieldiepte van de hoofdgroeven van de banden van een personenwagen?",
+      "de": "Wie groß ist die gesetzliche Mindestprofiltiefe der Hauptprofilrillen bei Pkw-Reifen in Belgien?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "0,8 mm",
-        "nl": "0,8 mm"
+        "nl": "0,8 mm",
+        "de": "0,8 mm"
       },
       {
         "id": "b",
         "fr": "3,0 mm",
-        "nl": "3,0 mm"
+        "nl": "3,0 mm",
+        "de": "3,0 mm"
       },
       {
         "id": "c",
         "fr": "1,6 mm",
-        "nl": "1,6 mm"
+        "nl": "1,6 mm",
+        "de": "1,6 mm"
       },
       {
         "id": "d",
         "fr": "4,0 mm obligatoire toute l'année",
-        "nl": "4,0 mm verplicht het hele jaar door"
+        "nl": "4,0 mm verplicht het hele jaar door",
+        "de": "4,0 mm das ganze Jahr über vorgeschrieben"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "La profondeur des rainures principales des pneumatiques d'une voiture particulière doit atteindre au minimum 1,6 mm sur toute la circonférence (pour les pneus hiver, 4 mm est recommandé pour l'adhérence, mais le minimum légal reste 1,6 mm).",
-      "nl": "De hoofdgroeven van de banden van een personenwagen moeten over de hele omtrek minstens 1,6 mm diep zijn (voor winterbanden is 4 mm aanbevolen voor grip, maar het wettelijk minimum blijft 1,6 mm)."
+      "nl": "De hoofdgroeven van de banden van een personenwagen moeten over de hele omtrek minstens 1,6 mm diep zijn (voor winterbanden is 4 mm aanbevolen voor grip, maar het wettelijk minimum blijft 1,6 mm).",
+      "de": "Die Hauptprofilrillen von Pkw-Reifen müssen auf dem gesamten Umfang mindestens 1,6 mm tief sein (für Winterreifen werden 4 mm für bessere Haftung empfohlen, das gesetzliche Minimum bleibt jedoch 1,6 mm)."
     },
     "ruleRef": "AR 15/03/1968 Art. 34 §4 (Pneumatiques)"
   },
@@ -202,34 +232,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "À quel âge une voiture particulière neuve (sans dispositif d'attelage pour remorque > 750 kg) doit-elle passer son tout premier contrôle technique périodique en Belgique ?",
-      "nl": "Op welke leeftijd moet een nieuwe personenwagen (zonder trekhaak voor aanhangwagen > 750 kg) in België voor het eerst naar de periodieke autokeuring?"
+      "nl": "Op welke leeftijd moet een nieuwe personenwagen (zonder trekhaak voor aanhangwagen > 750 kg) in België voor het eerst naar de periodieke autokeuring?",
+      "de": "In welchem Alter muss ein neuer Pkw (ohne Anhängerkupplung für Anhänger > 750 kg) in Belgien erstmals zur periodischen technischen Kontrolle (Autokontrolle)?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "À 2 ans",
-        "nl": "Op 2 jaar"
+        "nl": "Op 2 jaar",
+        "de": "Nach 2 Jahren"
       },
       {
         "id": "b",
         "fr": "À 3 ans",
-        "nl": "Op 3 jaar"
+        "nl": "Op 3 jaar",
+        "de": "Nach 3 Jahren"
       },
       {
         "id": "c",
         "fr": "À 6 ans",
-        "nl": "Op 6 jaar"
+        "nl": "Op 6 jaar",
+        "de": "Nach 6 Jahren"
       },
       {
         "id": "d",
         "fr": "À 4 ans (à partir de la date de première mise en circulation)",
-        "nl": "Op 4 jaar (vanaf de datum van eerste inschrijving)"
+        "nl": "Op 4 jaar (vanaf de datum van eerste inschrijving)",
+        "de": "Nach 4 Jahren (ab dem Datum der Erstzulassung)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Une voiture particulière neuve doit être présentée au premier contrôle technique périodique le jour où elle atteint l'âge de 4 ans (au plus tôt 2 mois avant cette date).",
-      "nl": "Een nieuwe personenwagen moet voor het eerst naar de periodieke autokeuring op de dag dat het voertuig 4 jaar oud wordt (ten vroegste 2 maanden voordien)."
+      "nl": "Een nieuwe personenwagen moet voor het eerst naar de periodieke autokeuring op de dag dat het voertuig 4 jaar oud wordt (ten vroegste 2 maanden voordien).",
+      "de": "Ein neuer Pkw muss am Tag seines 4. Jahrestags erstmals zur periodischen technischen Kontrolle vorgeführt werden (frühestens 2 Monate vor diesem Datum)."
     },
     "ruleRef": "AR 15/03/1968 Art. 23ter (Contrôle technique)"
   },
@@ -241,34 +277,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Un conducteur circule sur la voie publique avec une voiture qui n'est couverte par aucune assurance Responsabilité Civile (RC Auto) valable. Quelle est la nature de cette infraction ?",
-      "nl": "Een bestuurder rijdt op de openbare weg met een auto zonder geldige verplichte verzekering Burgerlijke Aansprakelijkheid (BA Auto). Wat voor overtreding is dit?"
+      "nl": "Een bestuurder rijdt op de openbare weg met een auto zonder geldige verplichte verzekering Burgerlijke Aansprakelijkheid (BA Auto). Wat voor overtreding is dit?",
+      "de": "Ein Fahrer fährt auf öffentlichen Straßen mit einem Auto, das durch keine gültige Haftpflichtversicherung (RC Auto) gedeckt ist. Um welche Art von Verstoß handelt es sich?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Une infraction pénale grave : citation devant le tribunal, lourde amende, déchéance du droit de conduire et saisie possible du véhicule",
-        "nl": "Een zwaar strafrechtelijk misdrijf: dagvaarding voor de politierechtbank, zware boete, rijverbod en mogelijke inbeslagname van het voertuig"
+        "nl": "Een zwaar strafrechtelijk misdrijf: dagvaarding voor de politierechtbank, zware boete, rijverbod en mogelijke inbeslagname van het voertuig",
+        "de": "Eine schwere Straftat: Vorladung vor das Polizeigericht, hohe Geldstrafe, Fahrverbot (Entzug der Fahrerlaubnis) und mögliche Beschlagnahmung des Fahrzeugs"
       },
       {
         "id": "b",
         "fr": "Une simple perception immédiate de 58 €",
-        "nl": "Een gewone onmiddellijke inning van € 58"
+        "nl": "Een gewone onmiddellijke inning van € 58",
+        "de": "Eine einfache sofortige Erhebung von 58 €"
       },
       {
         "id": "c",
         "fr": "Autorisé tant que le véhicule est en ordre de contrôle technique",
-        "nl": "Toegelaten zolang het voertuig gekeurd is"
+        "nl": "Toegelaten zolang het voertuig gekeurd is",
+        "de": "Zulässig, solange das Fahrzeug technisch kontrolliert ist"
       },
       {
         "id": "d",
         "fr": "Uniquement une majoration de prime l'année suivante",
-        "nl": "Enkel een premieverhoging het volgende jaar"
+        "nl": "Enkel een premieverhoging het volgende jaar",
+        "de": "Lediglich eine Prämienerhöhung im folgenden Jahr"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "L'assurance RC Auto est strictement obligatoire pour tout véhicule automoteur admis à la circulation (Loi du 21 novembre 1989). Rouler sans assurance valable est une infraction grave entraînant poursuites pénales, saisie du véhicule et déchéance du droit de conduire.",
-      "nl": "De BA-autoverzekering is strikt verplicht voor elk motorrijtuig op de openbare weg (Wet van 21 november 1989). Onverzekerd rijden is een zwaar misdrijf met strafvervolging, mogelijke inbeslagname en rijverbod."
+      "nl": "De BA-autoverzekering is strikt verplicht voor elk motorrijtuig op de openbare weg (Wet van 21 november 1989). Onverzekerd rijden is een zwaar misdrijf met strafvervolging, mogelijke inbeslagname en rijverbod.",
+      "de": "Die Kfz-Haftpflichtversicherung ist für jedes zum öffentlichen Straßenverkehr zugelassene Kraftfahrzeug streng vorgeschrieben (Gesetz vom 21. November 1989). Fahren ohne gültige Versicherung ist ein schwerer Verstoß mit Strafverfolgung, Beschlagnahmung des Fahrzeugs und Fahrverbot."
     },
     "ruleRef": "Loi 21/11/1989 Art. 2 & Art. 22 (Assurance RC)"
   },
@@ -280,34 +322,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Que risque un conducteur qui prend le volant d'une voiture alors qu'il est sous le coup d'une déchéance du droit de conduire (retrait de permis) ?",
-      "nl": "Wat riskeert een bestuurder die toch met de auto rijdt terwijl hij onder een rijverbod (verval van het recht tot sturen) staat?"
+      "nl": "Wat riskeert een bestuurder die toch met de auto rijdt terwijl hij onder een rijverbod (verval van het recht tot sturen) staat?",
+      "de": "Was riskiert ein Fahrer, der trotz eines bestehenden Fahrverbots (Entzug der Fahrerlaubnis) ein Auto lenkt?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Un simple avertissement s'il conduit prudemment",
-        "nl": "Een gewone waarschuwing als hij voorzichtig rijdt"
+        "nl": "Een gewone waarschuwing als hij voorzichtig rijdt",
+        "de": "Eine einfache Verwarnung, wenn er vorsichtig fährt"
       },
       {
         "id": "b",
         "fr": "Une sanction pénale très lourde : amende élevée, nouvelle déchéance et peine de prison possible (infraction grave)",
-        "nl": "Een zeer zware strafsanctie: hoge geldboete, nieuw rijverbod en mogelijke gevangenisstraf (zware overtreding)"
+        "nl": "Een zeer zware strafsanctie: hoge geldboete, nieuw rijverbod en mogelijke gevangenisstraf (zware overtreding)",
+        "de": "Eine sehr schwere strafrechtliche Sanktion: hohe Geldstrafe, erneutes Fahrverbot und mögliche Gefängnisstrafe (schwerer Verstoß)"
       },
       {
         "id": "c",
         "fr": "Une amende forfaitaire de 116 € sans tribunal",
-        "nl": "Een forfaitaire boete van € 116 zonder rechtbank"
+        "nl": "Een forfaitaire boete van € 116 zonder rechtbank",
+        "de": "Eine Pauschalstrafe von 116 € ohne Gericht"
       },
       {
         "id": "d",
         "fr": "Autorisé pour se rendre au travail uniquement",
-        "nl": "Enkel toegelaten voor woon-werkverkeer"
+        "nl": "Enkel toegelaten voor woon-werkverkeer",
+        "de": "Nur für den Arbeitsweg zulässig"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Conduire malgré une déchéance du droit de conduire (Art. 48 de la loi du 16 mars 1968) est une infraction pénale grave punie d'une lourde amende, d'une peine d'emprisonnement possible et d'une nouvelle déchéance (sans compter le recours de l'assureur en cas d'accident).",
-      "nl": "Rijden ondanks een verval van het recht tot sturen (Art. 48 Wegverkeerswet) is een zwaar misdrijf bestraft met hoge geldboete, mogelijke gevangenisstraf en een nieuw rijverbod."
+      "nl": "Rijden ondanks een verval van het recht tot sturen (Art. 48 Wegverkeerswet) is een zwaar misdrijf bestraft met hoge geldboete, mogelijke gevangenisstraf en een nieuw rijverbod.",
+      "de": "Das Führen eines Fahrzeugs trotz Fahrverbot (Art. 48 des Gesetzes vom 16. März 1968) ist eine schwere Straftat, die mit einer hohen Geldstrafe, möglicher Freiheitsstrafe und einem neuen Fahrverbot geahndet wird (abgesehen vom Regress des Versicherers bei einem Unfall)."
     },
     "ruleRef": "Loi 16/03/1968 Art. 48"
   },
@@ -319,34 +367,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En Région de Bruxelles-Capitale, quelle formation spécifique obligatoire devez-vous suivre avant de pouvoir présenter l'examen pratique du permis B ?",
-      "nl": "Welke specifieke verplichte opleiding moet u in het Brussels Hoofdstedelijk Gewest volgen voordat u het praktijkexamen rijbewijs B mag afleggen?"
+      "nl": "Welke specifieke verplichte opleiding moet u in het Brussels Hoofdstedelijk Gewest volgen voordat u het praktijkexamen rijbewijs B mag afleggen?",
+      "de": "Welche spezifische Pflichtausbildung müssen Sie in der Region Brüssel-Hauptstadt absolvieren, bevor Sie zur praktischen Prüfung für den Führerschein B antreten dürfen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Un stage de conduite sur neige de 2 jours",
-        "nl": "Een tweedaagse stage rijden op sneeuw"
+        "nl": "Een tweedaagse stage rijden op sneeuw",
+        "de": "Ein zweitägiges Fahrsicherheitstraining auf Schnee"
       },
       {
         "id": "b",
         "fr": "Aucune formation spécifique n'est requise à Bruxelles",
-        "nl": "In Brussel is geen enkele specifieke opleiding vereist"
+        "nl": "In Brussel is geen enkele specifieke opleiding vereist",
+        "de": "In Brüssel ist keine spezifische Ausbildung erforderlich"
       },
       {
         "id": "c",
         "fr": "Une formation aux premiers secours (théorie en ligne et pratique en présentiel)",
-        "nl": "Een verplichte EHBO-opleiding (eerstehulpopleiding: online theorie en praktijk)"
+        "nl": "Een verplichte EHBO-opleiding (eerstehulpopleiding: online theorie en praktijk)",
+        "de": "Eine Erste-Hilfe-Ausbildung (Online-Theorie und praktische Präsenzschulung)"
       },
       {
         "id": "d",
         "fr": "Uniquement un examen médical chez un cardiologue",
-        "nl": "Enkel een medisch onderzoek bij een cardioloog"
+        "nl": "Enkel een medisch onderzoek bij een cardioloog",
+        "de": "Lediglich eine medizinische Untersuchung beim Kardiologen"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "En Région de Bruxelles-Capitale, tout candidat au permis B doit valider une formation gratuite aux premiers secours (EHBO) ainsi que le test de perception des risques avant l'examen pratique.",
-      "nl": "In het Brussels Hoofdstedelijk Gewest moet elke kandidaat voor rijbewijs B een gratis EHBO-opleiding en de risicoperceptietest voltooien vóór het praktijkexamen."
+      "nl": "In het Brussels Hoofdstedelijk Gewest moet elke kandidaat voor rijbewijs B een gratis EHBO-opleiding en de risicoperceptietest voltooien vóór het praktijkexamen.",
+      "de": "In der Region Brüssel-Hauptstadt muss jeder Bewerber für den Führerschein B vor der praktischen Prüfung eine kostenlose Erste-Hilfe-Ausbildung (EHBO) sowie den Risikowahrnehmungstest bestehen."
     },
     "ruleRef": "Arrêté Gouv. RBC — Formation permis B (Bruxelles)"
   },
@@ -358,34 +412,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En Région de Bruxelles-Capitale, vous passez et réussissez votre examen théorique dans un centre bruxellois. Pouvez-vous choisir librement de passer votre examen pratique en Flandre ou en Wallonie sans déménager ?",
-      "nl": "In het Brussels Hoofdstedelijk Gewest slaagt u voor uw theorie-examen in een Brussels examencentrum. Mag u vrij kiezen om uw praktijkexamen in Vlaanderen of Wallonië af te leggen zonder te verhuizen?"
+      "nl": "In het Brussels Hoofdstedelijk Gewest slaagt u voor uw theorie-examen in een Brussels examencentrum. Mag u vrij kiezen om uw praktijkexamen in Vlaanderen of Wallonië af te leggen zonder te verhuizen?",
+      "de": "In der Region Brüssel-Hauptstadt bestehen Sie Ihre theoretische Prüfung in einem Brüsseler Prüfzentrum. Dürfen Sie frei wählen, Ihre praktische Prüfung in Flandern oder in der Wallonie abzulegen, ohne umzuziehen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Oui, on peut librement changer de Région entre la théorie et la pratique",
-        "nl": "Ja, u mag vrij van gewest wisselen tussen theorie en praktijk"
+        "nl": "Ja, u mag vrij van gewest wisselen tussen theorie en praktijk",
+        "de": "Ja, man darf zwischen Theorie und Praxis frei die Region wechseln"
       },
       {
         "id": "b",
         "fr": "Oui, uniquement si vous prenez 6 heures d'auto-école",
-        "nl": "Ja, enkel als u 6 uur rijschool volgt"
+        "nl": "Ja, enkel als u 6 uur rijschool volgt",
+        "de": "Ja, aber nur, wenn man 6 Stunden Fahrschule nimmt"
       },
       {
         "id": "c",
         "fr": "Oui, mais uniquement en langue néerlandaise",
-        "nl": "Ja, maar enkel in het Nederlands"
+        "nl": "Ja, maar enkel in het Nederlands",
+        "de": "Ja, aber nur in niederländischer Sprache"
       },
       {
         "id": "d",
         "fr": "Non, les examens du permis B doivent en principe être passés dans la même Région (la Région de résidence / du centre d'examen)",
-        "nl": "Nee, de examens voor rijbewijs B moeten in principe in hetzelfde gewest worden afgelegd (gewest van woonplaats / examencentrum)"
+        "nl": "Nee, de examens voor rijbewijs B moeten in principe in hetzelfde gewest worden afgelegd (gewest van woonplaats / examencentrum)",
+        "de": "Nein, die Prüfungen für den Führerschein B müssen grundsätzlich in derselben Region abgelegt werden (Region des Wohnsitzes / des Prüfzentrums)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Depuis la régionalisation de la formation à la conduite, la règle de territorialité impose de poursuivre son parcours d'examen dans la même Région (Bruxelles-Capitale pour les candidats bruxellois), sauf changement effectif de résidence principale.",
-      "nl": "Sinds de regionalisering van de rijopleiding geldt de territorialiteitsregel: u legt uw examens in principe af in hetzelfde gewest (Brussel voor Brusselse kandidaten), behoudens een officiële verhuizing."
+      "nl": "Sinds de regionalisering van de rijopleiding geldt de territorialiteitsregel: u legt uw examens in principe af in hetzelfde gewest (Brussel voor Brusselse kandidaten), behoudens een officiële verhuizing.",
+      "de": "Seit der Regionalisierung der Fahrausbildung gilt das Territorialitätsprinzip: Sie müssen Ihren Prüfungsweg grundsätzlich in derselben Region fortsetzen (Brüssel-Hauptstadt für Brüsseler Bewerber), außer bei einem tatsächlichen Wechsel des Hauptwohnsitzes."
     },
     "ruleRef": "Règle régionale de territorialité (Bruxelles)"
   },
@@ -397,34 +457,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En Flandre (depuis le 1er mars 2024), quelle est la durée minimale obligatoire du stage de conduite sous permis provisoire B avant de pouvoir présenter l'examen pratique ?",
-      "nl": "Wat is in Vlaanderen (sinds 1 maart 2024) de verplichte minimale oefenperiode met een voorlopig rijbewijs B voordat u het praktijkexamen mag afleggen?"
+      "nl": "Wat is in Vlaanderen (sinds 1 maart 2024) de verplichte minimale oefenperiode met een voorlopig rijbewijs B voordat u het praktijkexamen mag afleggen?",
+      "de": "Wie lang ist in Flandern (seit dem 1. März 2024) die vorgeschriebene Mindestübungszeit mit einem vorläufigen Führerschein B, bevor Sie die praktische Prüfung ablegen dürfen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "5 mois",
-        "nl": "5 maanden"
+        "nl": "5 maanden",
+        "de": "5 Monate"
       },
       {
         "id": "b",
         "fr": "1 mois",
-        "nl": "1 maand"
+        "nl": "1 maand",
+        "de": "1 Monat"
       },
       {
         "id": "c",
         "fr": "3 mois",
-        "nl": "3 maanden"
+        "nl": "3 maanden",
+        "de": "3 Monate"
       },
       {
         "id": "d",
         "fr": "12 mois",
-        "nl": "12 maanden"
+        "nl": "12 maanden",
+        "de": "12 Monate"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "En Région flamande, la période de stage minimale sous permis provisoire B a été portée de 3 mois à 5 mois depuis le 1er mars 2024 afin d'améliorer l'expérience de conduite avant l'examen pratique.",
-      "nl": "In het Vlaams Gewest bedraagt de minimale oefenperiode met een voorlopig rijbewijs B sinds 1 maart 2024 opnieuw 5 maanden (verlengd van 3 naar 5 maanden)."
+      "nl": "In het Vlaams Gewest bedraagt de minimale oefenperiode met een voorlopig rijbewijs B sinds 1 maart 2024 opnieuw 5 maanden (verlengd van 3 naar 5 maanden).",
+      "de": "In der Flämischen Region beträgt die Mindestübungszeit mit einem vorläufigen Führerschein B seit dem 1. März 2024 5 Monate (verlängert von 3 auf 5 Monate), um die Fahrpraxis vor der praktischen Prüfung zu verbessern."
     },
     "ruleRef": "Arrêté Gouv. flamand (Vlaanderen — 5 maanden)"
   },
@@ -436,34 +502,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En Flandre, pour accompagner un candidat titulaire d'un permis provisoire B avec guide (M36), quelle obligation spécifique le guide (begeleider) doit-il remplir ?",
-      "nl": "Aan welke specifieke verplichting moet een begeleider in Vlaanderen voldoen om een kandidaat met een voorlopig rijbewijs B met begeleider (M36) te begeleiden?"
+      "nl": "Aan welke specifieke verplichting moet een begeleider in Vlaanderen voldoen om een kandidaat met een voorlopig rijbewijs B met begeleider (M36) te begeleiden?",
+      "de": "Welche besondere Verpflichtung muss ein Begleiter in Flandern erfüllen, um einen Bewerber mit vorläufigem Führerschein B mit Begleiter (M36) zu begleiten?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Détenir un permis B depuis 2 ans sans aucune formation",
-        "nl": "2 jaar houder zijn van rijbewijs B zonder opleiding"
+        "nl": "2 jaar houder zijn van rijbewijs B zonder opleiding",
+        "de": "Seit 2 Jahren einen Führerschein B besitzen, ohne jede Schulung"
       },
       {
         "id": "b",
         "fr": "Détenir un permis B depuis au moins 8 ans ET avoir suivi le « vormingsmoment » obligatoire (3 heures)",
-        "nl": "Minstens 8 jaar houder zijn van rijbewijs B ÉN het verplichte vormingsmoment (3 uur) gevolgd hebben"
+        "nl": "Minstens 8 jaar houder zijn van rijbewijs B ÉN het verplichte vormingsmoment (3 uur) gevolgd hebben",
+        "de": "Seit mindestens 8 Jahren einen Führerschein B besitzen UND den vorgeschriebenen Weiterbildungsmoment („vormingsmoment“, 3 Stunden) absolviert haben"
       },
       {
         "id": "c",
         "fr": "Être obligatoirement un parent au premier degré",
-        "nl": "Verplicht een ouder in de eerste graad zijn"
+        "nl": "Verplicht een ouder in de eerste graad zijn",
+        "de": "Zwingend ein Elternteil ersten Grades sein"
       },
       {
         "id": "d",
         "fr": "Détenir un permis C ou D",
-        "nl": "Houder zijn van een rijbewijs C of D"
+        "nl": "Houder zijn van een rijbewijs C of D",
+        "de": "Einen Führerschein C oder D besitzen"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "En Flandre, le guide d'un permis provisoire M36 doit être titulaire d'un permis B belge ou européen depuis au moins 8 ans (sans déchéance ces 3 dernières années) ET avoir suivi le « vormingsmoment » obligatoire de 3 heures.",
-      "nl": "In Vlaanderen moet de begeleider van een voorlopig rijbewijs M36 minstens 8 jaar een Belgisch/Europees rijbewijs B bezitten (zonder verval de laatste 3 jaar) ÉN het verplichte vormingsmoment van 3 uur gevolgd hebben."
+      "nl": "In Vlaanderen moet de begeleider van een voorlopig rijbewijs M36 minstens 8 jaar een Belgisch/Europees rijbewijs B bezitten (zonder verval de laatste 3 jaar) ÉN het verplichte vormingsmoment van 3 uur gevolgd hebben.",
+      "de": "In Flandern muss der Begleiter eines vorläufigen Führerscheins M36 seit mindestens 8 Jahren einen belgischen oder europäischen Führerschein B besitzen (ohne Fahrverbot in den letzten 3 Jahren) UND den vorgeschriebenen Weiterbildungsmoment („vormingsmoment“) von 3 Stunden besucht haben."
     },
     "ruleRef": "Décret flamand — Vormingsmoment (Vlaanderen)"
   },
@@ -475,34 +547,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En Wallonie, dans le cadre de la filière libre (permis provisoire M36 avec guide), quelles conditions minimales devez-vous remplir avant l'examen pratique ?",
-      "nl": "Aan welke minimumvoorwaarden moet u in Wallonië in de vrije begeleiding (voorlopig rijbewijs M36 met begeleider) voldoen vóór het praktijkexamen?"
+      "nl": "Aan welke minimumvoorwaarden moet u in Wallonië in de vrije begeleiding (voorlopig rijbewijs M36 met begeleider) voldoen vóór het praktijkexamen?",
+      "de": "Welche Mindestbedingungen müssen Sie in der Wallonie bei der freien Begleitung (vorläufiger Führerschein M36 mit Begleiter) vor der praktischen Prüfung erfüllen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Au moins 12 mois de stage et 5 000 km sans rendez-vous pédagogique",
-        "nl": "Minstens 12 maanden oefenperiode en 5.000 km zonder vormingsmoment"
+        "nl": "Minstens 12 maanden oefenperiode en 5.000 km zonder vormingsmoment",
+        "de": "Mindestens 12 Monate Übungszeit und 5.000 km ohne pädagogischen Termin"
       },
       {
         "id": "b",
         "fr": "Aucun minimum de kilomètres ni de durée de stage",
-        "nl": "Geen minimum aantal kilometers noch oefenperiode"
+        "nl": "Geen minimum aantal kilometers noch oefenperiode",
+        "de": "Keine Mindestkilometerzahl und keine Mindestübungszeit"
       },
       {
         "id": "c",
         "fr": "Au moins 3 mois de stage, au moins 1 500 km parcourus inscrits dans le roadbook et le rendez-vous pédagogique obligatoire avec le guide",
-        "nl": "Minstens 3 maanden oefenperiode, minstens 1.500 km geregistreerd in het logboek (roadbook) en het verplichte pedagogisch vormingsmoment met de begeleider"
+        "nl": "Minstens 3 maanden oefenperiode, minstens 1.500 km geregistreerd in het logboek (roadbook) en het verplichte pedagogisch vormingsmoment met de begeleider",
+        "de": "Mindestens 3 Monate Übungszeit, mindestens 1.500 im Fahrtenbuch (Roadbook) eingetragene Kilometer und den vorgeschriebenen pädagogischen Termin mit dem Begleiter"
       },
       {
         "id": "d",
         "fr": "Uniquement 1 mois de stage sans roadbook",
-        "nl": "Enkel 1 maand oefenperiode zonder logboek"
+        "nl": "Enkel 1 maand oefenperiode zonder logboek",
+        "de": "Nur 1 Monat Übungszeit ohne Fahrtenbuch"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "En Wallonie, la filière libre (M36) requiert un stage minimal de 3 mois, la réalisation d'au moins 1 500 km consignés dans le carnet de route (roadbook) et le suivi du rendez-vous pédagogique de 3 heures avec le guide.",
-      "nl": "In Wallonië vereist de vrije begeleiding (M36) minstens 3 maanden stage, minstens 1.500 km vastgelegd in het roadbook en het verplichte pedagogisch moment van 3 uur met de begeleider."
+      "nl": "In Wallonië vereist de vrije begeleiding (M36) minstens 3 maanden stage, minstens 1.500 km vastgelegd in het roadbook en het verplichte pedagogisch moment van 3 uur met de begeleider.",
+      "de": "In der Wallonie erfordert die freie Begleitung (M36) mindestens 3 Monate Übungszeit, mindestens 1.500 km im Fahrtenbuch (Roadbook) sowie die Teilnahme am vorgeschriebenen 3-stündigen pädagogischen Termin mit dem Begleiter."
     },
     "ruleRef": "AGW Formation à la conduite (Wallonie — M36)"
   },
@@ -518,35 +596,949 @@
     },
     "question": {
       "fr": "En Wallonie, qu'en est-il des Zones de Basses Émissions (LEZ — panneau F117) par rapport à Bruxelles et à la Flandre ?",
-      "nl": "Hoe zit het in Wallonië met Lage-emissiezones (LEZ — bord F117) in vergelijking met Brussel en Vlaanderen?"
+      "nl": "Hoe zit het in Wallonië met Lage-emissiezones (LEZ — bord F117) in vergelijking met Brussel en Vlaanderen?",
+      "de": "Wie verhält es sich in der Wallonie mit Umweltzonen (LEZ — Schild F117) im Vergleich zu Brüssel und Flandern?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "La Wallonie applique une LEZ régionale généralisée dans toutes ses communes",
-        "nl": "Wallonië past een veralgemeende gewestelijke LEZ toe in alle gemeenten"
+        "nl": "Wallonië past een veralgemeende gewestelijke LEZ toe in alle gemeenten",
+        "de": "Die Wallonie wendet eine flächendeckende regionale LEZ in allen Gemeinden an"
       },
       {
         "id": "b",
         "fr": "Tous les véhicules diesel sont interdits en Wallonie depuis 2023",
-        "nl": "Alle dieselvoertuigen zijn sinds 2023 verboden in Wallonië"
+        "nl": "Alle dieselvoertuigen zijn sinds 2023 verboden in Wallonië",
+        "de": "Alle Dieselfahrzeuge sind seit 2023 in der Wallonie verboten"
       },
       {
         "id": "c",
         "fr": "Le panneau F117 signifie « zone 90 km/h » en Wallonie",
-        "nl": "Het bord F117 betekent 'zone 90 km/u' in Wallonië"
+        "nl": "Het bord F117 betekent 'zone 90 km/u' in Wallonië",
+        "de": "Das Schild F117 bedeutet in der Wallonie „Zone 90 km/h“"
       },
       {
         "id": "d",
         "fr": "Contrairement à Bruxelles et à Anvers/Gand en Flandre, la Wallonie a abandonné son projet de LEZ régionale généralisée : aucune LEZ régionale permanente n'y est active",
-        "nl": "In tegenstelling tot Brussel en Antwerpen/Gent in Vlaanderen heeft Wallonië zijn algemene gewestelijke LEZ stopgezet: er is geen permanente gewestelijke LEZ actief"
+        "nl": "In tegenstelling tot Brussel en Antwerpen/Gent in Vlaanderen heeft Wallonië zijn algemene gewestelijke LEZ stopgezet: er is geen permanente gewestelijke LEZ actief",
+        "de": "Im Gegensatz zu Brüssel und Antwerpen/Gent in Flandern hat die Wallonie ihr Projekt einer allgemeinen regionalen LEZ aufgegeben: Es gibt dort keine dauerhafte regionale LEZ"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Contrairement à la Région de Bruxelles-Capitale (19 communes) et à la Flandre (Anvers et Gand), la Wallonie a renoncé à instaurer une LEZ régionale généralisée. Vérifiez néanmoins toujours la réglementation locale si vous entrez à Bruxelles ou en Flandre.",
-      "nl": "In tegenstelling tot het Brussels Gewest (19 gemeenten) en Vlaanderen (Antwerpen en Gent) zag Wallonië af van een algemene gewestelijke LEZ. Controleer wel steeds de toegangsvoorwaarden zodra u naar Brussel of Antwerpen/Gent rijdt."
+      "nl": "In tegenstelling tot het Brussels Gewest (19 gemeenten) en Vlaanderen (Antwerpen en Gent) zag Wallonië af van een algemene gewestelijke LEZ. Controleer wel steeds de toegangsvoorwaarden zodra u naar Brussel of Antwerpen/Gent rijdt.",
+      "de": "Im Gegensatz zur Region Brüssel-Hauptstadt (19 Gemeinden) und Flandern (Antwerpen und Gent) hat die Wallonie auf die Einführung einer allgemeinen regionalen LEZ verzichtet. Prüfen Sie jedoch stets die lokalen Zugangsregeln, sobald Sie nach Brüssel oder nach Antwerpen/Gent fahren."
     },
     "ruleRef": "Décret wallon Qualité de l'air (Wallonie — LEZ)"
+  },
+  {
+    "id": "veh_015",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Lors d'un contrôle de police en Belgique, lequel de ces documents ne doit PAS être conservé en permanence à bord de votre voiture ?",
+      "nl": "Welk van deze documenten moet tijdens een politiecontrole in België NIET permanent in uw auto bewaard worden?",
+      "de": "Welches dieser Dokumente darf bei einer Polizeikontrolle in Belgien NICHT dauerhaft im Auto mitgeführt werden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le certificat de conformité (COC) du véhicule",
+        "nl": "Het gelijkvormigheidsattest (COC) van het voertuig",
+        "de": "Die Konformitätsbescheinigung (COC) des Fahrzeugs"
+      },
+      {
+        "id": "b",
+        "fr": "La Partie II du certificat d'immatriculation (à garder en sécurité à domicile)",
+        "nl": "Deel II van het inschrijvingsbewijs (veilig thuis te bewaren)",
+        "de": "Teil II der Zulassungsbescheinigung (sicher zu Hause aufzubewahren)"
+      },
+      {
+        "id": "c",
+        "fr": "Le permis de conduire valable du conducteur",
+        "nl": "Het geldige rijbewijs van de bestuurder",
+        "de": "Der gültige Führerschein des Fahrers"
+      },
+      {
+        "id": "d",
+        "fr": "Le certificat de contrôle technique en cours de validité (si le véhicule y est soumis)",
+        "nl": "Het geldige keuringsbewijs (als het voertuig keuringsplichtig is)",
+        "de": "Die gültige Bescheinigung der technischen Kontrolle (falls kontrollpflichtig)"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "À bord doivent se trouver : permis de conduire, certificat d'immatriculation Partie I, certificat de conformité (COC), preuve d'assurance RC Auto et certificat de contrôle technique (si applicable). La Partie II du certificat d'immatriculation doit impérativement rester à domicile.",
+      "nl": "Aan boord moeten liggen: rijbewijs, inschrijvingsbewijs Deel I, gelijkvormigheidsattest (COC), bewijs van BA-verzekering en keuringsbewijs (indien van toepassing). Deel II van het inschrijvingsbewijs blijft verplicht thuis.",
+      "de": "An Bord müssen sein: Führerschein, Zulassungsbescheinigung Teil I, Konformitätsbescheinigung (COC), Nachweis der Kfz-Haftpflichtversicherung und Prüfbescheinigung (falls erforderlich). Teil II der Zulassungsbescheinigung muss zwingend zu Hause bleiben."
+    },
+    "ruleRef": "AR 20/07/2001 Art. 16 & AR 15/03/1968"
+  },
+  {
+    "id": "veh_016",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Votre assureur vous envoie votre certificat d'assurance RC Auto au format PDF noir sur fond blanc plutôt qu'une carte verte en papier. Pouvez-vous légalement le présenter sur votre smartphone en Belgique ?",
+      "nl": "Uw verzekeraar stuurt u uw BA-verzekeringsbewijs als zwart-wit pdf in plaats van een groene papieren kaart. Mag u dit in België wettelijk op uw smartphone tonen?",
+      "de": "Ihr Versicherer sendet Ihnen Ihre Kfz-Haftpflichtversicherungsbescheinigung als weißes PDF statt als grüne Papierkarte. Dürfen Sie sie in Belgien gesetzlich auf Ihrem Smartphone vorzeigen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, seule une carte imprimée sur papier vert foncé est légalement valable",
+        "nl": "Nee, enkel een op groen papier gedrukte kaart is wettelijk geldig",
+        "de": "Nein, nur eine auf grünem Papier gedruckte Karte ist gesetzlich gültig"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, mais uniquement si le véhicule est immatriculé comme ancêtre",
+        "nl": "Ja, maar enkel als het voertuig als oldtimer is ingeschreven",
+        "de": "Ja, aber nur, wenn das Fahrzeug als Oldtimer zugelassen ist"
+      },
+      {
+        "id": "c",
+        "fr": "Non, un format numérique n'est accepté que si la police peut appeler votre assureur",
+        "nl": "Nee, een digitaal formaat is enkel aanvaard als de politie uw verzekeraar kan bellen",
+        "de": "Nein, ein digitales Format wird nur akzeptiert, wenn die Polizei Ihren Versicherer anrufen kann"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, le certificat blanc (imprimé ou numérique sur smartphone) est accepté en Belgique depuis juillet 2020 ; pensez à le partager avec tout conducteur occasionnel",
+        "nl": "Ja, het witte attest (gedrukt of digitaal op smartphone) is sinds juli 2020 aanvaard in België; deel het ook met elke occasionele bestuurder",
+        "de": "Ja, die weiße Bescheinigung (ausgedruckt oder digital auf dem Smartphone) ist in Belgien seit Juli 2020 zulässig; teilen Sie sie auch mit jedem Gelegenheitsfahrer"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Depuis le 1er juillet 2020, la carte internationale d'assurance peut être blanche (papier ou PDF numérique sur smartphone). Une version imprimée reste toutefois conseillée en cas de batterie déchargée ou de voyage à l'étranger, et chaque conducteur doit y avoir accès.",
+      "nl": "Sinds 1 juli 2020 mag de internationale verzekeringskaart wit zijn (papier of digitale pdf op smartphone). Een afgedrukt exemplaar blijft wel aangeraden bij een lege batterij of buitenlandse reis, en elke bestuurder moet het kunnen tonen.",
+      "de": "Seit dem 1. Juli 2020 darf die internationale Versicherungskarte weiß sein (auf Papier oder als digitales PDF auf dem Smartphone). Ein Ausdruck bleibt jedoch bei leerem Akku oder Auslandsreisen ratsam, und jeder Fahrer muss Zugriff darauf haben."
+    },
+    "ruleRef": "Loi 21/11/1989 (Certificat international d'assurance)"
+  },
+  {
+    "id": "veh_017",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelle est la fonction exacte du certificat de conformité (COC) qui fait partie des documents de bord d'une voiture particulière en Belgique ?",
+      "nl": "Wat is de precieze functie van het gelijkvormigheidsattest (COC) dat bij de boorddocumenten van een personenwagen in België hoort?",
+      "de": "Welche genaue Funktion hat die Konformitätsbescheinigung (COC), die zu den Borddokumenten eines Pkw in Belgien gehört?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Attester que le véhicule est conforme à l'homologation technique européenne/belge (caractéristiques techniques, masses et émissions)",
+        "nl": "Bewijzen dat het voertuig voldoet aan de Europese/Belgische technische goedkeuring (technische gegevens, massa's en uitstoot)",
+        "de": "Nachweisen, dass das Fahrzeug der europäischen/belgischen technischen Typgenehmigung entspricht (technische Daten, Massen und Emissionen)"
+      },
+      {
+        "id": "b",
+        "fr": "Remplacer la carte d'assurance RC Auto en cas de contrôle",
+        "nl": "De BA-verzekeringskaart vervangen bij een controle",
+        "de": "Die Kfz-Haftpflichtversicherungsbescheinigung bei einer Kontrolle ersetzen"
+      },
+      {
+        "id": "c",
+        "fr": "Servir de facture d'achat prouvant légalement le droit de propriété",
+        "nl": "Dienen als aankoopfactuur die wettelijk het eigendomsrecht bewijst",
+        "de": "Als Kaufrechnung dienen, die das Eigentumsrecht gesetzlich beweist"
+      },
+      {
+        "id": "d",
+        "fr": "Autoriser le conducteur à tracter toute remorque sans limite de poids",
+        "nl": "De bestuurder toelaten elke aanhangwagen zonder gewichtslimiet te trekken",
+        "de": "Dem Fahrer erlauben, jeden Anhänger ohne Gewichtslimit zu ziehen"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le certificat de conformité (COC) confirme que le véhicule correspond exactement au type homologué par le constructeur (dimensions, puissance, MMA, norme Euro). Il ne remplace ni l'assurance ni la facture d'achat.",
+      "nl": "Het gelijkvormigheidsattest (COC) bevestigt dat het voertuig exact overeenkomt met het door de constructeur gehomologeerde type (afmetingen, vermogen, MTM, Euronorm). Het vervangt noch de verzekering noch de aankoopfactuur.",
+      "de": "Die Konformitätsbescheinigung (COC) bestätigt, dass das Fahrzeug exakt dem vom Hersteller genehmigten Typ entspricht (Abmessungen, Leistung, hzM, Euro-Norm). Sie ersetzt weder die Versicherung noch die Kaufrechnung."
+    },
+    "ruleRef": "AR 15/03/1968 (Certificat de conformité / COC)"
+  },
+  {
+    "id": "veh_018",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Concernant l'extincteur obligatoire d'au moins 1 kg dans une voiture particulière en Belgique, quelle exigence d'emplacement et d'état est correcte ?",
+      "nl": "Welke vereiste over plaatsing en staat geldt voor de verplichte brandblusser van minstens 1 kg in een personenwagen in België?",
+      "de": "Welche Anforderung an Aufbewahrungsort und Zustand gilt für den vorgeschriebenen Feuerlöscher von mindestens 1 kg in einem Pkw in Belgien?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Il peut être posé en vrac au fond du coffre tant qu'il pèse au moins 500 g",
+        "nl": "Hij mag los achteraan in de koffer liggen zolang hij minstens 500 g weegt",
+        "de": "Er darf lose ganz hinten im Kofferraum liegen, solange er mindestens 500 g wiegt"
+      },
+      {
+        "id": "b",
+        "fr": "Il peut être conservé à domicile avec la Partie II du certificat d'immatriculation",
+        "nl": "Hij mag thuis bewaard worden samen met Deel II van het inschrijvingsbewijs",
+        "de": "Er darf zusammen mit Teil II der Zulassungsbescheinigung zu Hause aufbewahrt werden"
+      },
+      {
+        "id": "c",
+        "fr": "Il doit être fixé dans l'habitacle à portée facile du conducteur, conforme (ex. BENOR), avec scellé intact et date de validité non dépassée",
+        "nl": "Hij moet vastgemaakt zijn in de passagiersruimte binnen handbereik van de bestuurder, conform (bv. BENOR), verzegeld en niet vervallen",
+        "de": "Er muss im Innenraum griffbereit für den Fahrer befestigt sein, geprüft (z. B. BENOR), mit unversehrter Plombe und nicht abgelaufenem Haltbarkeitsdatum"
+      },
+      {
+        "id": "d",
+        "fr": "Il n'est obligatoire que dans les voitures hybrides ou électriques",
+        "nl": "Hij is enkel verplicht in hybride of elektrische wagens",
+        "de": "Er ist nur in Hybrid- oder Elektroautos vorgeschrieben"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Une voiture particulière (MMA <= 3 500 kg) doit être équipée d'un extincteur à poudre d'au moins 1 kg homologué (marque BENOR), fixé solidement dans un support accessible depuis le siège du conducteur, non périmé et dont le scellé est intact.",
+      "nl": "Een personenwagen (MTM <= 3.500 kg) moet uitgerust zijn met een goedgekeurde poederblusser van minstens 1 kg (BENOR-label), stevig vastgezet op een voor de bestuurder vlot bereikbare plaats, niet vervallen en met intacte verzegeling.",
+      "de": "Ein Pkw (hzM <= 3.500 kg) muss mit einem zugelassenen Pulverfeuerlöscher von mindestens 1 kg (BENOR-Zeichen) ausgestattet sein, fest in einer vom Fahrersitz leicht erreichbaren Halterung montiert, nicht abgelaufen und mit intakter Plombe."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 70 (Extincteur)"
+  },
+  {
+    "id": "veh_019",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous tombez en panne la nuit sur une autoroute belge et vous devez sortir de votre voiture. Quelle règle s'applique au gilet rétroréfléchissant obligatoire ?",
+      "nl": "U krijgt 's nachts pech op een Belgische autosnelweg en moet uw wagen verlaten. Welke regel geldt voor het verplichte fluohesje?",
+      "de": "Sie haben nachts eine Panne auf einer belgischen Autobahn und müssen Ihr Auto verlassen. Welche Regel gilt für die vorgeschriebene Warnweste?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous devez porter le gilet rétroréfléchissant dès que vous quittez le véhicule sur une autoroute ou une route pour automobiles où l'arrêt et le stationnement sont interdits",
+        "nl": "U moet het fluohesje aantrekken zodra u het voertuig verlaat op een autosnelweg of autoweg waar stilstaan en parkeren verboden zijn",
+        "de": "Sie müssen die Warnweste anlegen, sobald Sie das Fahrzeug auf einer Autobahn oder Kraftfahrstraße verlassen, wo Halten und Parken verboten sind"
+      },
+      {
+        "id": "b",
+        "fr": "Il suffit de poser le gilet sur le siège avant sans l'enfiler",
+        "nl": "Het volstaat om het hesje op de voorzetel te leggen zonder het aan te trekken",
+        "de": "Es genügt, die Weste auf den Vordersitz zu legen, ohne sie anzuziehen"
+      },
+      {
+        "id": "c",
+        "fr": "Le port du gilet n'est obligatoire qu'en plein jour et par temps ensoleillé",
+        "nl": "Het dragen van het hesje is enkel verplicht overdag bij zonnig weer",
+        "de": "Das Tragen der Weste ist nur tagsüber bei sonnigem Wetter vorgeschrieben"
+      },
+      {
+        "id": "d",
+        "fr": "Au moins quatre gilets doivent obligatoirement se trouver dans le véhicule même lorsque vous conduisez seul",
+        "nl": "Er moeten verplicht minstens vier hesjes in het voertuig liggen, zelfs als u alleen rijdt",
+        "de": "Es müssen zwingend mindestens vier Westen im Fahrzeug liegen, auch wenn Sie allein fahren"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "La loi belge impose au moins un gilet rétroréfléchissant à bord (idéalement dans l'habitacle). En cas de panne sur une autoroute ou route pour automobiles à un endroit où l'arrêt et le stationnement sont interdits, le conducteur doit obligatoirement l'enfiler en sortant du véhicule (et placer le triangle à au moins 100 m sur autoroute).",
+      "nl": "De Belgische wet verplicht minstens één fluohesje aan boord (bij voorkeur binnen handbereik). Bij pech op een autosnelweg of autoweg waar stilstaan en parkeren verboden zijn, moet de bestuurder het verplicht aantrekken bij het verlaten van het voertuig (en de gevarendriehoek op minstens 100 m plaatsen op de autosnelweg).",
+      "de": "Das belgische Recht schreibt mindestens eine Warnweste an Bord vor (ideal im Innenraum). Bei einer Panne auf einer Autobahn oder Kraftfahrstraße an einer Stelle mit Halte- und Parkverbot muss der Fahrer sie beim Verlassen des Fahrzeugs zwingend anlegen (und das Warndreieck auf Autobahnen mindestens 100 m entfernt aufstellen)."
+    },
+    "ruleRef": "AR 01/12/1975 Art. 51.4 (Veste de sécurité)"
+  },
+  {
+    "id": "veh_020",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Avant un long trajet sur autoroute, vous souhaitez vérifier la pression des pneus de votre voiture. À quel moment la mesure est-elle la plus fiable ?",
+      "nl": "Voor een lange autosnelwegrit wilt u de bandenspanning van uw auto controleren. Wanneer is de meting het meest betrouwbaar?",
+      "de": "Vor einer langen Autobahnfahrt möchten Sie den Reifendruck Ihres Autos prüfen. Wann ist die Messung am zuverlässigsten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Immédiatement après 100 km à 120 km/h, lorsque les pneus sont bien chauds",
+        "nl": "Onmiddellijk na 100 km aan 120 km/u, wanneer de banden goed warm zijn",
+        "de": "Unmittelbar nach 100 km bei 120 km/h, wenn die Reifen richtig warm sind"
+      },
+      {
+        "id": "b",
+        "fr": "À froid (avant de rouler ou après quelques kilomètres à faible vitesse), car l'échauffement augmente artificiellement la pression",
+        "nl": "Koud (voor het rijden of na slechts enkele kilometers aan lage snelheid), omdat opwarming de spanning kunstmatig verhoogt",
+        "de": "Im kalten Zustand (vor der Fahrt oder nach wenigen Kilometern bei niedriger Geschwindigkeit), da Erwärmung den Druck künstlich erhöht"
+      },
+      {
+        "id": "c",
+        "fr": "Peu importe la température, il suffit de sous-gonfler de 0,5 bar pour mieux adhérer",
+        "nl": "De temperatuur maakt niet uit, u laat gewoon 0,5 bar af voor meer grip",
+        "de": "Die Temperatur ist egal, man sollte einfach 0,5 bar weniger einfüllen für besseren Halt"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement une fois par an lors du contrôle technique",
+        "nl": "Enkel één keer per jaar tijdens de autokeuring",
+        "de": "Nur einmal jährlich bei der technischen Kontrolle"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "La pression des pneus se vérifie toujours à froid selon les valeurs prescrites par le constructeur (souvent adaptées en cas de forte charge). Des pneus sous-gonflés s'usent plus vite, augmentent la consommation de carburant et dégradent la tenue de route.",
+      "nl": "U controleert de bandenspanning altijd koud volgens de voorgeschreven waarden van de constructeur (vaak hoger bij zware belading). Een te lage spanning veroorzaakt snellere slijtage, hoger brandstofverbruik en slechtere wegligging.",
+      "de": "Der Reifendruck wird immer bei kalten Reifen gemäß den Herstellerangaben geprüft (bei voller Beladung oft erhöht). Zu niedriger Luftdruck verursacht höheren Verschleiß, mehr Kraftstoffverbrauch und schlechtere Straßenlage."
+    },
+    "ruleRef": "Sécurité routière & éco-conduite (Pression à froid)"
+  },
+  {
+    "id": "veh_021",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Belgique, quelle affirmation est exacte au sujet des pneus hiver (M+S ou 3PMSF / flocon alpin) ?",
+      "nl": "Welke bewering over winterbanden (M+S of 3PMSF / sneeuwvloksymbool) is juist in België?",
+      "de": "Welche Aussage über Winterreifen (M+S oder 3PMSF / Schneeflockensymbol) trifft in Belgien zu?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Les pneus hiver sont obligatoires partout en Belgique du 1er novembre au 31 mars",
+        "nl": "Winterbanden zijn overal in België verplicht van 1 november tot 31 maart",
+        "de": "Winterreifen sind in ganz Belgien vom 1. November bis 31. März vorgeschrieben"
+      },
+      {
+        "id": "b",
+        "fr": "Un pneu hiver est légalement interdit dès que la température dépasse 10 °C",
+        "nl": "Een winterband is wettelijk verboden zodra de temperatuur boven 10 °C stijgt",
+        "de": "Ein Winterreifen ist gesetzlich verboten, sobald die Temperatur über 10 °C steigt"
+      },
+      {
+        "id": "c",
+        "fr": "Les pneus hiver doivent légalement avoir 6 mm de profondeur de sculpture",
+        "nl": "Winterbanden moeten wettelijk een profieldiepte van 6 mm hebben",
+        "de": "Winterreifen müssen gesetzlich eine Profiltiefe von 6 mm haben"
+      },
+      {
+        "id": "d",
+        "fr": "Ils ne sont pas légalement obligatoires en Belgique (minimum légal : 1,6 mm, recommandé : 4 mm) ; des pneus M+S à indice de vitesse inférieur ne sont autorisés que du 1er octobre au 30 avril avec autocollant visible",
+        "nl": "Ze zijn niet wettelijk verplicht in België (wettelijk minimum: 1,6 mm, aanbevolen: 4 mm); M+S-banden met een lagere snelheidsindex zijn enkel toegelaten van 1 oktober tot 30 april met zichtbare sticker",
+        "de": "Sie sind in Belgien gesetzlich nicht vorgeschrieben (gesetzliches Minimum: 1,6 mm, empfohlen: 4 mm); M+S-Reifen mit niedrigerem Geschwindigkeitsindex sind nur vom 1. Oktober bis 30. April mit sichtbarem Aufkleber erlaubt"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En Belgique, les pneus hiver ne sont pas imposés par la loi, bien qu'ils soient vivement recommandés sous 7 °C (et 4 mm de profil). Si vous montez des pneus M+S dont l'indice de vitesse est inférieur à la vitesse maximale du véhicule, ils ne sont autorisés que du 1er octobre au 30 avril avec un autocollant de vitesse visible du conducteur.",
+      "nl": "In België zijn winterbanden niet wettelijk verplicht, al zijn ze sterk aanbevolen onder 7 °C (met minstens 4 mm profiel). Monteert u M+S-banden met een lagere snelheidsindex dan de maximumsnelheid van de wagen, dan mogen die enkel van 1 oktober tot 30 april met een zichtbare snelheidssticker.",
+      "de": "In Belgien besteht keine gesetzliche Winterreifenpflicht, auch wenn Winterreifen unter 7 °C (und ab 4 mm Profil) dringend empfohlen werden. M+S-Reifen mit niedrigerem Geschwindigkeitsindex als die Höchstgeschwindigkeit des Pkw dürfen nur vom 1. Oktober bis 30. April mit sichtbarem Geschwindigkeitsaufkleber gefahren werden."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 34 (Pneumatiques hiver / M+S)"
+  },
+  {
+    "id": "veh_022",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous transportez de longues planches sur la galerie de toit de votre voiture. De combien de centimètres le chargement peut-il dépasser à l'avant du véhicule ?",
+      "nl": "U vervoert lange planken op het dakrek van uw auto. Hoeveel centimeter mag de lading vooraan het voertuig uitsteken?",
+      "de": "Sie transportieren lange Bretter auf dem Dachgepäckträger Ihres Autos. Wie viele Zentimeter darf die Ladung vorne über das Fahrzeug hinausragen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "0 mètre : le chargement ne peut jamais dépasser l'extrémité avant de la carrosserie",
+        "nl": "0 meter: de lading mag nooit voorbij de voorkant van het koetswerk uitsteken",
+        "de": "0 Meter: Die Ladung darf niemals über die Vorderseite der Karosserie hinausragen"
+      },
+      {
+        "id": "b",
+        "fr": "Jusqu'à 50 cm avec un chiffon rouge attaché",
+        "nl": "Tot 50 cm met een rode doek eraan",
+        "de": "Bis zu 50 cm mit einem befestigten roten Tuch"
+      },
+      {
+        "id": "c",
+        "fr": "Jusqu'à 1 mètre de jour uniquement",
+        "nl": "Tot 1 meter, enkel overdag",
+        "de": "Bis zu 1 Meter, jedoch nur tagsüber"
+      },
+      {
+        "id": "d",
+        "fr": "Jusqu'à 30 cm si la vitesse est limitée à 50 km/h",
+        "nl": "Tot 30 cm als de snelheid beperkt wordt tot 50 km/u",
+        "de": "Bis zu 30 cm, sofern nicht schneller als 50 km/h gefahren wird"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Selon l'article 46 du Code de la route, le chargement d'une voiture particulière ne peut en aucun cas dépasser l'avant du véhicule (0 m). Seul un dépassement arrière est toléré dans des limites strictes.",
+      "nl": "Volgens artikel 46 van de Wegcode mag de lading van een personenwagen in geen geval vooraan uitsteken (0 m). Enkel achteraan is een beperkt uitsteken toegestaan onder strikte voorwaarden.",
+      "de": "Gemäß Artikel 46 der Straßenverkehrsordnung darf die Ladung eines Pkw keinesfalls vorne über das Fahrzeug hinausragen (0 m). Nur nach hinten ist ein Überstand innerhalb strenger Grenzen erlaubt."
+    },
+    "ruleRef": "AR 01/12/1975 Art. 46.1 (Chargement — avant)"
+  },
+  {
+    "id": "veh_023",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous transportez de nuit (visibilité inférieure à 200 m) une échelle indivisible qui dépasse de 2,20 m à l'arrière de votre voiture. Quelle signalisation est légalement obligatoire ?",
+      "nl": "U vervoert 's nachts (zichtbaarheid minder dan 200 m) een ondeelbare ladder die 2,20 m achteraan uw wagen uitsteekt. Welke signalisatie is wettelijk verplicht?",
+      "de": "Sie transportieren nachts (Sichtweite unter 200 m) eine unteilbare Leiter, die hinten 2,20 m über Ihr Auto hinausragt. Welche Kennzeichnung ist gesetzlich vorgeschrieben?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Aucune signalisation tant que le dépassement reste inférieur à 3 m",
+        "nl": "Geen enkele signalisatie zolang het uitsteken minder dan 3 m bedraagt",
+        "de": "Keine Kennzeichnung, solange der Überstand unter 3 m bleibt"
+      },
+      {
+        "id": "b",
+        "fr": "Un simple gilet fluo noué au bout de l'échelle",
+        "nl": "Een gewoon fluohesje aan het uiteinde van de ladder",
+        "de": "Eine einfache Warnweste am Ende der Leiter"
+      },
+      {
+        "id": "c",
+        "fr": "Un panneau carré à rayures diagonales rouges et blanches (min. 50 x 50 cm), complété de nuit par un feu rouge vers l'arrière et des catadioptres orange sur les côtés",
+        "nl": "Een vierkant bord met rode en witte diagonale strepen (min. 50 x 50 cm), 's nachts aangevuld met een rood licht achteraan en oranje reflectoren opzij",
+        "de": "Eine quadratische Tafel mit rot-weißen Diagonalstreifen (mind. 50 x 50 cm), nachts ergänzt durch ein rotes Rücklicht und orangefarbene Seitenreflektoren"
+      },
+      {
+        "id": "d",
+        "fr": "Les feux de détresse allumés en permanence à la place de tout panneau",
+        "nl": "De vier richtingaanwijzers permanent aan in plaats van een bord",
+        "de": "Ständig eingeschaltete Warnblinkanlage anstelle einer Tafel"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Un dépassement arrière est limité à 1 m pour les charges divisibles, et jusqu'à 3 m uniquement pour les pièces indivisibles. Dès qu'il dépasse 1 m, il faut un panneau carré rouge/blanc (50 x 50 cm). De nuit ou par visibilité < 200 m, ajoutez obligatoirement un feu rouge arrière et des catadioptres orange latéraux.",
+      "nl": "Achteraan mag een gewone lading max. 1 m uitsteken; een ondeelbare lading mag tot 3 m uitsteken. Boven 1 m is een vierkant rood-wit bord (50 x 50 cm) verplicht. 's Nachts of bij zichtbaarheid < 200 m moeten daar een rood licht achteraan en oranje zijreflectoren bij.",
+      "de": "Hinten darf eine teilbare Ladung höchstens 1 m überstehen; eine unteilbare Ladung bis zu 3 m. Ab mehr als 1 m ist eine quadratische rot-weiße Tafel (50 x 50 cm) Pflicht. Nachts oder bei Sichtweite < 200 m müssen zusätzlich ein rotes Rücklicht und orangefarbene Seitenreflektoren angebracht werden."
+    },
+    "ruleRef": "AR 01/12/1975 Art. 46 & Art. 47"
+  },
+  {
+    "id": "veh_024",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Un samedi soir à 23 h 30, vous conduisez seul avec un permis provisoire B modèle M18 (obtenu après 20 h d'auto-école). Est-ce autorisé en Belgique ?",
+      "nl": "Op zaterdagavond om 23 u 30 rijdt u alleen met een voorlopig rijbewijs B model M18 (na 20 uur rijschool). Is dat toegestaan in België?",
+      "de": "An einem Samstagabend um 23:30 Uhr fahren Sie allein mit einem vorläufigen Führerschein B Modell M18 (nach 20 Stunden Fahrschule). Ist das in Belgien erlaubt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, seul le permis provisoire M36 avec guide est interdit la nuit le week-end",
+        "nl": "Ja, enkel het voorlopig rijbewijs M36 met begeleider is 's nachts in het weekend verboden",
+        "de": "Ja, nur der vorläufige Führerschein M36 mit Begleiter ist am Wochenende nachts verboten"
+      },
+      {
+        "id": "b",
+        "fr": "Non, infraction grave : entre 22 h et 6 h les vendredis, samedis, dimanches, veilles de jours fériés et jours fériés, la conduite est strictement interdite tant en M18 qu'en M36",
+        "nl": "Nee, zware overtreding: tussen 22 u en 6 u op vrijdag, zaterdag, zondag, vooravond van een feestdag en feestdag is rijden strikt verboden met zowel M18 als M36",
+        "de": "Nein, schwerer Verstoß: Zwischen 22 Uhr und 6 Uhr an Freitagen, Samstagen, Sonntagen, Vorabenden gesetzlicher Feiertage und Feiertagen ist das Fahren sowohl mit M18 als auch mit M36 streng verboten"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, à condition de ne pas dépasser 50 km/h",
+        "nl": "Ja, op voorwaarde dat u niet sneller rijdt dan 50 km/u",
+        "de": "Ja, sofern Sie nicht schneller als 50 km/h fahren"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, si le conducteur est âgé d'au moins 21 ans",
+        "nl": "Ja, als de bestuurder minstens 21 jaar oud is",
+        "de": "Ja, wenn der Fahrer mindestens 21 Jahre alt ist"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "C'est un piège classique : l'interdiction nocturne de 22 h à 6 h les vendredis, samedis, dimanches, veilles de jours fériés légaux et jours fériés légaux s'applique à TOUS les permis provisoires B (M18 et M36). Ne pas la respecter expose à une lourde amende pénale et à une déchéance du droit de conduire.",
+      "nl": "Dit is een klassieke valkuil: het nachtelijk rijverbod van 22 u tot 6 u op vrijdag, zaterdag, zondag, de vooravond van wettelijke feestdagen en wettelijke feestdagen geldt voor ALLE voorlopige rijbewijzen B (M18 én M36). Overtreding leidt tot zware geldboetes en mogelijk rijverbod.",
+      "de": "Dies ist eine klassische Falle: Das nächtliche Fahrverbot von 22 bis 6 Uhr an Freitagen, Samstagen, Sonntagen, Vorabenden gesetzlicher Feiertage sowie an gesetzlichen Feiertagen gilt für ALLE vorläufigen Führerscheine B (M18 und M36). Ein Verstoß wird mit hohen Geldstrafen und möglichem Fahrverbot geahndet."
+    },
+    "ruleRef": "AR 10/07/2006 (Interdiction nuit week-end M18/M36)"
+  },
+  {
+    "id": "veh_025",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Belgique, quelles sont les limites générales de largeur et de hauteur maximales (coffre de toit, barres ou vélos compris) d'une voiture particulière chargée ?",
+      "nl": "Wat zijn in België de algemene maximale breedte- en hoogtematen (dakkoffer, dakdragers of fietsen inbegrepen) van een beladen personenwagen?",
+      "de": "Was sind in Belgien die allgemeinen Höchstgrenzen für Breite und Höhe (einschließlich Dachbox, Dachträger oder Fahrräder) eines beladenen Pkw?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Largeur maximale : 2,55 m — hauteur maximale : 4,00 m",
+        "nl": "Maximale breedte: 2,55 m — maximale hoogte: 4,00 m",
+        "de": "Maximale Breite: 2,55 m — maximale Höhe: 4,00 m"
+      },
+      {
+        "id": "b",
+        "fr": "Largeur maximale : 2,00 m — hauteur maximale : 3,00 m",
+        "nl": "Maximale breedte: 2,00 m — maximale hoogte: 3,00 m",
+        "de": "Maximale Breite: 2,00 m — maximale Höhe: 3,00 m"
+      },
+      {
+        "id": "c",
+        "fr": "Largeur maximale : 3,00 m — hauteur maximale : 4,50 m",
+        "nl": "Maximale breedte: 3,00 m — maximale hoogte: 4,50 m",
+        "de": "Maximale Breite: 3,00 m — maximale Höhe: 4,50 m"
+      },
+      {
+        "id": "d",
+        "fr": "Largeur maximale : 2,55 m — aucune limite de hauteur sur autoroute",
+        "nl": "Maximale breedte: 2,55 m — geen hoogtelimiet op de autosnelweg",
+        "de": "Maximale Breite: 2,55 m — keine Höhenbegrenzung auf Autobahnen"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En règle générale (Art. 46 du Code de la route), un véhicule automobile chargé ne peut dépasser 2,55 m de largeur ni 4,00 m de hauteur depuis le sol. Restez néanmoins toujours attentif aux panneaux limitant la hauteur sous les ponts ou tunnels.",
+      "nl": "Als algemene regel (Art. 46 Wegcode) mag een beladen motorvoertuig niet breder zijn dan 2,55 m en niet hoger dan 4,00 m vanaf het wegdek. Let uiteraard steeds op borden met een lagere doorrijhoogte bij bruggen of tunnels.",
+      "de": "Als allgemeine Regel (Art. 46 der Straßenverkehrsordnung) darf ein beladenes Kraftfahrzeug weder breiter als 2,55 m noch höher als 4,00 m über dem Boden sein. Achten Sie dennoch stets auf Schilder mit geringerer Durchfahrtshöhe bei Brücken oder Tunneln."
+    },
+    "ruleRef": "AR 01/12/1975 Art. 46 (Largeur et hauteur maximales)"
+  },
+  {
+    "id": "veh_026",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Un porte-vélos fixé à l'arrière de votre voiture dépasse de 70 cm (moins d'1 m), mais masque partiellement la plaque d'immatriculation et les feux stop. Est-ce légal ?",
+      "nl": "Een fietsendrager achteraan uw auto steekt 70 cm uit (minder dan 1 m), maar bedekt gedeeltelijk de nummerplaat en de stoplichten. Is dat wettelijk?",
+      "de": "Ein hinten am Auto befestigter Fahrradträger ragt 70 cm über (weniger als 1 m), verdeckt jedoch teilweise das Kennzeichen und die Bremslichter. Ist das erlaubt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, parce que le dépassement reste inférieur à 1 mètre",
+        "nl": "Ja, omdat de lading minder dan 1 meter uitsteekt",
+        "de": "Ja, weil der Überstand unter 1 Meter bleibt"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, uniquement de jour par beau temps",
+        "nl": "Ja, enkel overdag bij mooi weer",
+        "de": "Ja, nur tagsüber bei schönem Wetter"
+      },
+      {
+        "id": "c",
+        "fr": "Non : un chargement ne peut jamais masquer les feux ni la plaque ; une reproduction de la plaque d'immatriculation et une rampe de feux supplémentaire sont obligatoires",
+        "nl": "Nee: een lading mag nooit de lichten of nummerplaat verbergen; een duplicaatnummerplaat en extra verlichtingsbalk zijn verplicht",
+        "de": "Nein: Eine Ladung darf niemals Beleuchtung oder Kennzeichen verdecken; ein Wiederholungskennzeichen und eine zusätzliche Beleuchtungsleiste sind Pflicht"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, il suffit d'écrire le numéro de plaque au marqueur sur un carton",
+        "nl": "Ja, als u het nummer met stift op een karton schrijft",
+        "de": "Ja, wenn man die Nummer einfach mit einem Filzstift auf Pappe schreibt"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Même avec un dépassement inférieur à 1 m, le chargement ne peut jamais cacher les feux réglementaires, catadioptres ou la plaque d'immatriculation. Un porte-vélos masquant ces éléments doit impérativement être équipé de feux supplémentaires et d'une plaque officielle reproduite.",
+      "nl": "Zelfs bij minder dan 1 m uitsteken mag een lading nooit de verplichte lichten, reflectoren of nummerplaat verbergen. Een fietsendrager die ze afdekt, moet verplicht voorzien zijn van bijkomende verlichting en een officiële reproductie van de nummerplaat.",
+      "de": "Selbst bei weniger als 1 m Überstand darf eine Ladung niemals die vorgeschriebenen Leuchten, Reflektoren oder das Kennzeichen verdecken. Ein Fahrradträger, der diese Elemente verdeckt, muss zwingend mit zusätzlichen Lichtern und einem offiziellen Wiederholungskennzeichen ausgestattet sein."
+    },
+    "ruleRef": "AR 01/12/1975 Art. 45 & Art. 46"
+  },
+  {
+    "id": "veh_027",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Votre voiture a une MMA de 2 100 kg et vous voulez tracter une remorque dont la MMA est de 1 300 kg. Quel permis de conduire suffit en Belgique (si la voiture est homologuée pour ce poids) ?",
+      "nl": "Uw auto heeft een MTM van 2.100 kg en u wilt een aanhangwagen met een MTM van 1.300 kg trekken. Welk rijbewijs volstaat in België (als de wagen dat gewicht mag trekken)?",
+      "de": "Ihr Auto hat eine hzM von 2.100 kg und Sie möchten einen Anhänger mit einer hzM von 1.300 kg ziehen. Welcher Führerschein genügt in Belgien (sofern das Auto für dieses Gewicht zugelassen ist)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Il faut obligatoirement un permis C1",
+        "nl": "Een rijbewijs C1 is verplicht",
+        "de": "Es ist zwingend ein Führerschein C1 erforderlich"
+      },
+      {
+        "id": "b",
+        "fr": "Il faut obligatoirement le permis BE dès que la remorque dépasse 750 kg",
+        "nl": "Een rijbewijs BE is altijd verplicht zodra de aanhangwagen meer dan 750 kg weegt",
+        "de": "Ein Führerschein BE ist immer nötig, sobald der Anhänger mehr als 750 kg wiegt"
+      },
+      {
+        "id": "c",
+        "fr": "Il faut obligatoirement le Code 96 dès 3 000 kg combinés",
+        "nl": "Code 96 is verplicht vanaf 3.000 kg samen",
+        "de": "Code 96 ist bereits ab 3.000 kg Gesamtmasse erforderlich"
+      },
+      {
+        "id": "d",
+        "fr": "Le permis B standard suffit, car la MMA cumulée de l'ensemble (2 100 + 1 300 = 3 400 kg) reste inférieure ou égale à 3 500 kg",
+        "nl": "Het gewone rijbewijs B volstaat, want de totale MTM van de sleep (2.100 + 1.300 = 3.400 kg) blijft <= 3.500 kg",
+        "de": "Der normale Führerschein B genügt, da die kombinierte hzM der Fahrzeugkombination (2.100 + 1.300 = 3.400 kg) <= 3.500 kg bleibt"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Avec un permis B, vous pouvez toujours tracter une remorque jusqu'à 750 kg de MMA. Si la remorque dépasse 750 kg, le permis B suffit encore tant que la somme des MMA (voiture + remorque) ne dépasse pas 3 500 kg (ici 3 400 kg). Vérifiez aussi la masse remorquable maximale du véhicule.",
+      "nl": "Met rijbewijs B mag u altijd een aanhangwagen tot 750 kg MTM trekken. Weegt de aanhangwagen meer dan 750 kg, dan volstaat rijbewijs B zolang de som van de MTM's (auto + aanhangwagen) maximaal 3.500 kg bedraagt (hier 3.400 kg). Controleer ook de maximale sleepmassa op het keurings-/inschrijvingsbewijs.",
+      "de": "Mit dem Führerschein B dürfen Sie stets einen Anhänger bis 750 kg hzM ziehen. Wiegt der Anhänger mehr als 750 kg, genügt Klasse B weiterhin, solange die Summe der hzM (Pkw + Anhänger) 3.500 kg nicht überschreitet (hier 3.400 kg). Prüfen Sie zudem die maximale Anhängelast des Zugfahrzeugs."
+    },
+    "ruleRef": "AR 23/03/1998 Art. 2 (Catégorie B — remorque)"
+  },
+  {
+    "id": "veh_028",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Votre voiture a une MMA de 2 500 kg et vous attelez une remorque de 1 500 kg de MMA (total : 4 000 kg). Vous ne possédez qu'un permis B standard (sans Code 96 ni permis BE). Quelle est la situation légale ?",
+      "nl": "Uw auto heeft een MTM van 2.500 kg en u koppelt een aanhangwagen van 1.500 kg MTM aan (totaal: 4.000 kg). U hebt enkel een gewoon rijbewijs B (zonder Code 96 of BE). Wat is de wettelijke situatie?",
+      "de": "Ihr Auto hat eine hzM von 2.500 kg und Sie kuppeln einen Anhänger mit 1.500 kg hzM an (gesamt: 4.000 kg). Sie besitzen nur einen normalen Führerschein B (ohne Code 96 oder BE). Wie ist die Rechtslage?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "C'est autorisé si la remorque est vide au moment du trajet",
+        "nl": "Dat is toegelaten zolang de aanhangwagen leeg is tijdens de rit",
+        "de": "Das ist erlaubt, solange der Anhänger während der Fahrt leer ist"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction grave (conduite sans la catégorie de permis requise) : entre 3 500 et 4 250 kg de MMA cumulée, il faut au minimum B + Code 96 (ou BE)",
+        "nl": "Zware overtreding (rijden zonder vereiste rijbewijscategorie): tussen 3.500 en 4.250 kg totale MTM is minstens B + Code 96 (of BE) vereist",
+        "de": "Schwerer Verstoß (Fahren ohne die erforderliche Führerscheinklasse): Zwischen 3.500 und 4.250 kg kombinierter hzM ist mindestens B + Code 96 (oder BE) erforderlich"
+      },
+      {
+        "id": "c",
+        "fr": "Une simple amende administrative de 25 € est prévue",
+        "nl": "Er geldt enkel een administratieve boete van € 25",
+        "de": "Es ist lediglich ein Verwaltungsbußgeld von 25 € vorgesehen"
+      },
+      {
+        "id": "d",
+        "fr": "C'est légal tant que la vitesse ne dépasse pas 70 km/h",
+        "nl": "Dat is wettelijk zolang de snelheid niet boven 70 km/u uitkomt",
+        "de": "Das ist legal, solange man nicht schneller als 70 km/h fährt"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "C'est la MMA (théorique) inscrite sur les documents qui compte, pas le poids réel à vide. Pour un ensemble dont la MMA totale est comprise entre 3 500 kg et 4 250 kg, il faut le permis B + Code 96 (ou BE). Rouler avec un simple permis B constitue une infraction pénale grave (amende, déchéance, recours de l'assurance).",
+      "nl": "Het is de (theoretische) MTM op de papieren die telt, niet het echte gewicht. Voor een sleep met een totale MTM tussen 3.500 kg en 4.250 kg is rijbewijs B + Code 96 (of BE) nodig. Rijden met een gewoon rijbewijs B is een zwaar strafrechtelijk misdrijf (geldboete, rijverbod, verhaal van de verzekeraar).",
+      "de": "Maßgeblich ist die in den Papieren eingetragene (theoretische) hzM, nicht das tatsächliche Leergewicht. Für eine Fahrzeugkombination zwischen 3.500 kg und 4.250 kg kombinierter hzM ist Klasse B + Code 96 (oder BE) nötig. Mit bloßem Führerschein B zu fahren, ist eine schwere Straftat (Geldstrafe, Fahrverbot, Regress des Versicherers)."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 30 §1 & AR 23/03/1998 (Code 96)"
+  },
+  {
+    "id": "veh_029",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F117"
+    },
+    "question": {
+      "fr": "En Région de Bruxelles-Capitale, vous franchissez ce panneau F117 (Zone de Basses Émissions — LEZ). Quelle règle s'applique ?",
+      "nl": "In het Brussels Hoofdstedelijk Gewest rijdt u dit bord F117 (Lage-emissiezone — LEZ) voorbij. Welke regel geldt er?",
+      "de": "In der Region Brüssel-Hauptstadt passieren Sie dieses Schild F117 (Umweltzone — LEZ). Welche Regel gilt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La LEZ bruxelloise ne s'applique qu'en semaine de 8 h à 18 h dans le centre-ville",
+        "nl": "De Brusselse LEZ geldt enkel op weekdagen van 8 u tot 18 u in het stadscentrum",
+        "de": "Die Brüsseler Umweltzone gilt nur werktags von 8 bis 18 Uhr in der Innenstadt"
+      },
+      {
+        "id": "b",
+        "fr": "Les véhicules immatriculés à l'étranger en sont automatiquement dispensés sans enregistrement",
+        "nl": "Voertuigen met buitenlandse nummerplaat zijn automatisch vrijgesteld zonder registratie",
+        "de": "Im Ausland zugelassene Fahrzeuge sind ohne Registrierung automatisch befreit"
+      },
+      {
+        "id": "c",
+        "fr": "La LEZ couvre de façon permanente (24 h/24, 7 j/7) l'ensemble des 19 communes bruxelloises ; l'accès dépend de la norme Euro et du carburant (contrôle par caméras ANPR)",
+        "nl": "De LEZ geldt permanent (24/7) in alle 19 Brusselse gemeenten; de toegang hangt af van Euronorm en brandstoftype (controle via ANPR-camera's)",
+        "de": "Die Umweltzone gilt dauerhaft (24/7) in allen 19 Brüsseler Gemeinden; der Zugang richtet sich nach Euro-Norm und Kraftstoffart (Überwachung durch ANPR-Kameras)"
+      },
+      {
+        "id": "d",
+        "fr": "Seuls les camions de plus de 3,5 tonnes sont concernés à Bruxelles",
+        "nl": "Enkel vrachtwagens boven 3,5 ton vallen onder de Brusselse LEZ",
+        "de": "Nur Lkw über 3,5 Tonnen sind in Brüssel betroffen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "La Région de Bruxelles-Capitale applique une LEZ permanente 24 h/24 et 7 j/7 sur ses 19 communes (hors Ring R0 et certains parkings de transit). Les véhicules non conformes à la norme Euro en vigueur risquent une amende administrative (sauf achat préalable d'un pass journalier limité par an). Les véhicules étrangers doivent être enregistrés.",
+      "nl": "Het Brussels Hoofdstedelijk Gewest past 24/7 een permanente LEZ toe in alle 19 gemeenten (buiten de Ring R0 en enkele overstapparkings). Niet-conforme voertuigen riskeren een administratieve boete (tenzij via een beperkte dagpas). Buitenlandse voertuigen moeten vooraf geregistreerd worden.",
+      "de": "Die Region Brüssel-Hauptstadt betreibt rund um die Uhr eine dauerhafte Umweltzone in allen 19 Gemeinden (ausgenommen Ring R0 und ausgewählte Pendlerparkplätze). Nicht konformen Fahrzeugen droht ein Verwaltungsbußgeld (außer bei vorherigem Kauf eines begrenzten Tagestickets). Ausländische Fahrzeuge müssen vorab registriert werden."
+    },
+    "ruleRef": "Ordonnance RBC — LEZ (Bruxelles-Capitale)"
+  },
+  {
+    "id": "veh_030",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "flanders",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F117"
+    },
+    "question": {
+      "fr": "En Flandre, où s'appliquent des Zones de Basses Émissions permanentes (panneau F117), par comparaison avec la Wallonie ?",
+      "nl": "Waar gelden in Vlaanderen permanente Lage-emissiezones (bord F117), in vergelijking met Wallonië?",
+      "de": "Wo gelten in Flandern dauerhafte Umweltzonen (Schild F117) im Vergleich zur Wallonie?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "En Flandre, des LEZ permanentes sont actives dans des villes comme Anvers et Gand (selon la norme Euro), alors que la Wallonie a annulé son projet de LEZ régionale généralisée",
+        "nl": "In Vlaanderen zijn permanente LEZ's actief in steden zoals Antwerpen en Gent (op basis van de Euronorm), terwijl Wallonië zijn algemene gewestelijke LEZ heeft geannuleerd",
+        "de": "In Flandern gibt es dauerhafte Umweltzonen in Städten wie Antwerpen und Gent (je nach Euro-Norm), während die Wallonie ihr Projekt einer allgemeinen regionalen Umweltzone abgesagt hat"
+      },
+      {
+        "id": "b",
+        "fr": "La Flandre interdit toute LEZ communale sur son territoire",
+        "nl": "Vlaanderen verbiedt elke gemeentelijke LEZ op zijn grondgebied",
+        "de": "Flandern verbietet jede kommunale Umweltzone auf seinem Gebiet"
+      },
+      {
+        "id": "c",
+        "fr": "La Wallonie applique une LEZ plus stricte qu'Anvers dans chaque village",
+        "nl": "Wallonië past in elk dorp een strengere LEZ toe dan Antwerpen",
+        "de": "Die Wallonie wendet in jedem Dorf eine strengere Umweltzone an als Antwerpen"
+      },
+      {
+        "id": "d",
+        "fr": "Le panneau F117 indique simplement une zone piétonne temporaire en Flandre",
+        "nl": "Het bord F117 duidt in Vlaanderen gewoon een tijdelijke voetgangerszone aan",
+        "de": "Das Schild F117 zeigt in Flandern lediglich eine vorübergehende Fußgängerzone an"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En Flandre, Anvers et Gand appliquent des LEZ permanentes (24 h/24, 7 j/7) contrôlées par caméras ANPR ; vérifiez l'éligibilité de votre véhicule et enregistrez les véhicules étrangers si nécessaire. Contrairement à Bruxelles et à Anvers/Gand en Flandre, la Wallonie a abandonné son projet de LEZ régionale généralisée.",
+      "nl": "In Vlaanderen hebben Antwerpen en Gent permanente LEZ's (24/7) met ANPR-cameracontrole; controleer de toegang van uw voertuig en registreer buitenlandse voertuigen indien nodig. In tegenstelling tot Brussel en Antwerpen/Gent in Vlaanderen heeft Wallonië zijn algemene gewestelijke LEZ stopgezet.",
+      "de": "In Flandern betreiben Antwerpen und Gent dauerhafte Umweltzonen (24/7) mit ANPR-Kamerakontrolle; prüfen Sie die Zufahrtsberechtigung Ihres Fahrzeugs und registrieren Sie ausländische Fahrzeuge bei Bedarf. Im Gegensatz zu Brüssel und Antwerpen/Gent in Flandern hat die Wallonie ihre allgemeine regionale Umweltzone aufgegeben."
+    },
+    "ruleRef": "Décret flamand LEZ (Vlaanderen — Antwerpen / Gent)"
+  },
+  {
+    "id": "veh_031",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelle affirmation compare correctement les permis provisoires de catégorie B modèle M18 et modèle M36 en Belgique ?",
+      "nl": "Welke uitspraak vergelijkt het voorlopig rijbewijs B model M18 en model M36 in België correct?",
+      "de": "Welche Aussage vergleicht die vorläufigen Führerscheine der Klasse B Modell M18 und Modell M36 in Belgien richtig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le signe « L » bleu et blanc n'est obligatoire que sur un permis M36",
+        "nl": "Het blauw-witte L-teken is enkel verplicht bij een rijbewijs M36",
+        "de": "Das blau-weiße L-Zeichen ist nur bei einem Führerschein M36 vorgeschrieben"
+      },
+      {
+        "id": "b",
+        "fr": "Le M18 permet de conduire seul sans jamais suivre de cours d'auto-école",
+        "nl": "Met een M18 mag u alleen rijden zonder ooit rijschool te volgen",
+        "de": "Mit einem M18 darf man allein fahren, ohne jemals Fahrschule zu nehmen"
+      },
+      {
+        "id": "c",
+        "fr": "Le M36 est valable 18 mois et interdit tout accompagnant",
+        "nl": "De M36 is 18 maanden geldig en verbiedt elke begeleider",
+        "de": "Der M36 ist 18 Monate gültig und verbietet jede Begleitperson"
+      },
+      {
+        "id": "d",
+        "fr": "Le M18 (valable 18 mois après 20 h d'auto-école) autorise la conduite sans guide ; le M36 (36 mois) exige un guide agréé. Dans les deux cas, le signe « L » à l'arrière et le couvre-feu week-end/jours fériés (22 h–6 h) sont obligatoires",
+        "nl": "De M18 (18 maanden geldig na 20 u rijschool) laat rijden zonder begeleider toe; de M36 (36 maanden) vereist een begeleider. In beide gevallen zijn het L-teken achteraan en het nachtelijk rijverbod in weekend/feestdagen (22 u–6 u) verplicht",
+        "de": "Der M18 (18 Monate gültig nach 20 Std. Fahrschule) erlaubt das Fahren ohne Begleiter; der M36 (36 Monate) erfordert einen Begleiter. In beiden Fällen sind das L-Zeichen hinten und das Nachtfahrverbot an Wochenenden/Feiertagen (22–6 Uhr) Pflicht"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le permis provisoire M18 (après 20 heures de pratique en école de conduite agréée) permet d'apprendre seul ; le M36 impose un guide inscrit. Tous deux obligent à apposer un signe « L » bleu et blanc bien visible à l'arrière et à respecter l'interdiction de rouler de 22 h à 6 h les vendredis, samedis, dimanches, veilles de jours fériés et jours fériés.",
+      "nl": "Met een voorlopig rijbewijs M18 (na 20 uur erkende rijschool) mag u alleen oefenen; met een M36 is een geregistreerde begeleider verplicht. Beide verplichten een duidelijk zichtbaar blauw-wit L-teken achteraan en het rijverbod tussen 22 u en 6 u op vrijdag, zaterdag, zondag, vooravonden van feestdagen en feestdagen.",
+      "de": "Mit einem vorläufigen Führerschein M18 (nach 20 Stunden in einer anerkannten Fahrschule) darf man allein üben; beim M36 ist ein eingetragener Begleiter Pflicht. Bei beiden müssen ein gut sichtbares blau-weißes L-Zeichen hinten angebracht und das Fahrverbot von 22 bis 6 Uhr an Freitagen, Samstagen, Sonntagen, Vorabenden von Feiertagen und Feiertagen eingehalten werden."
+    },
+    "ruleRef": "AR 10/07/2006 (Permis provisoires M18 et M36)"
+  },
+  {
+    "id": "veh_032",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelle habitude de conduite correspond le mieux aux principes de l'éco-conduite pour réduire la consommation et les émissions ?",
+      "nl": "Welk rijgedrag past het best bij ecologisch rijden (eco-driving) om brandstofverbruik en uitstoot te verlagen?",
+      "de": "Welches Fahrverhalten entspricht am besten den Grundsätzen des ökologischen Fahrens (Eco-Driving), um Verbrauch und Emissionen zu senken?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Monter systématiquement dans les tours jusqu'à 4 500 tr/min avant de passer la vitesse supérieure",
+        "nl": "Steeds doortrekken tot 4.500 tr/min voordat u opschakelt",
+        "de": "Vor dem Hochschalten stets bis 4.500 U/min ausdrehen"
+      },
+      {
+        "id": "b",
+        "fr": "Anticiper la circulation, passer tôt à la vitesse supérieure (vers 2 000–2 500 tr/min) et ralentir en utilisant le frein moteur",
+        "nl": "Anticiperen op het verkeer, vroeg opschakelen (rond 2.000–2.500 tr/min) en vertragen op de motorrem",
+        "de": "Vorausschauend fahren, früh hochschalten (bei ca. 2.000–2.500 U/min) und mit der Motorbremse verzögern"
+      },
+      {
+        "id": "c",
+        "fr": "Descendre les côtes au point mort pour économiser le moteur",
+        "nl": "Hellingen in neutraal afdalen om de motor te sparen",
+        "de": "Gefällestrecken im Leerlauf hinunterrollen, um den Motor zu schonen"
+      },
+      {
+        "id": "d",
+        "fr": "Freiner brusquement au dernier moment devant chaque feu rouge",
+        "nl": "Laat en bruusk remmen voor elk rood licht",
+        "de": "Vor jeder roten Ampel spät und stark bremsen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "En éco-conduite, passer tôt les rapports (vers 2 000 tr/min en diesel et 2 500 tr/min en essence), anticiper le trafic et relâcher l'accélérateur vitesse enclenchée (frein moteur : coupure d'injection) permet de réduire nettement la consommation tout en restant plus sûr que le point mort.",
+      "nl": "Bij eco-driving verlaagt u het verbruik sterk door vroeg op te schakelen (rond 2.000 tr/min bij diesel en 2.500 tr/min bij benzine), te anticiperen en op de motorrem te vertragen (brandstoftoevoer wordt afgesloten), wat ook veel veiliger is dan in neutraal rijden.",
+      "de": "Beim Eco-Driving senken Sie den Verbrauch deutlich durch frühes Hochschalten (ca. 2.000 U/min beim Diesel, 2.500 U/min beim Benziner), vorausschauendes Fahren und Verzögern mit eingelegtem Gang (Schubabschaltung der Motorbremse), was auch sicherer ist als im Leerlauf."
+    },
+    "ruleRef": "Éco-conduite (Régime moteur & frein moteur)"
+  },
+  {
+    "id": "veh_033",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Parmi ces pratiques, laquelle augmente INUTILEMENT votre consommation de carburant ?",
+      "nl": "Welke van deze gewoonten verhoogt ONNODIG uw brandstofverbruik?",
+      "de": "Welche dieser Gewohnheiten erhöht UNNÖTIG Ihren Kraftstoffverbrauch?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Retirer le coffre de toit et les barres dès qu'ils ne servent plus",
+        "nl": "De dakkoffer en dakdragers verwijderen zodra u ze niet meer gebruikt",
+        "de": "Dachbox und Dachträger abnehmen, sobald sie nicht mehr gebraucht werden"
+      },
+      {
+        "id": "b",
+        "fr": "Couper le moteur lors d'un arrêt prolongé (plus de 30 à 60 secondes) hors circulation active",
+        "nl": "De motor uitzetten bij een langere stilstand (meer dan 30 à 60 seconden) buiten actief verkeer",
+        "de": "Den Motor bei längerem Stillstand (mehr als 30 bis 60 Sekunden) außerhalb des fließenden Verkehrs abstellen"
+      },
+      {
+        "id": "c",
+        "fr": "Laisser un coffre de toit vide monté toute l'année et laisser tourner le moteur au ralenti pendant plusieurs minutes à l'arrêt",
+        "nl": "Het hele jaar door met een lege dakkoffer rijden en de motor minutenlang stationair laten draaien bij stilstand",
+        "de": "Das ganze Jahr über mit einer leeren Dachbox fahren und den Motor im Stand minutenlang im Leerlauf laufen lassen"
+      },
+      {
+        "id": "d",
+        "fr": "Maintenir la pression des pneus à la valeur prescrite par le constructeur",
+        "nl": "De bandenspanning op de door de constructeur aanbevolen waarde houden",
+        "de": "Den Reifendruck auf dem vom Hersteller vorgeschriebenen Wert halten"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Un coffre de toit (même vide) dégrade l'aérodynamique et augmente la consommation (surtout à grande vitesse). Laisser tourner le moteur inutilement à l'arrêt plus d'environ 30 à 60 secondes consomme du carburant et pollue sans raison (et peut être sanctionné si le moteur tourne sans nécessité).",
+      "nl": "Een dakkoffer (zelfs leeg) verslechtert de luchtweerstand en verhoogt het verbruik (vooral op hoge snelheid). De motor langer dan 30 à 60 seconden onnodig stationair laten draaien verbruikt brandstof en vervuilt zonder reden (en kan zelfs beboet worden).",
+      "de": "Eine Dachbox (auch leer) verschlechtert die Aerodynamik und erhöht den Verbrauch (vor allem bei höherem Tempo). Den Motor länger als etwa 30 bis 60 Sekunden unnötig im Leerlauf laufen zu lassen, verbraucht Kraftstoff und verschmutzt die Luft grundlos (und kann sogar geahndet werden)."
+    },
+    "ruleRef": "AR 01/12/1975 Art. 8.6 & Éco-conduite"
+  },
+  {
+    "id": "veh_034",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Votre voiture particulière neuve est équipée dès la livraison d'un attelage destiné à tracter des remorques de plus de 750 kg de MMA. Pouvez-vous attendre les 4 ans de la voiture pour passer le contrôle technique ?",
+      "nl": "Uw nieuwe personenwagen is bij levering uitgerust met een trekhaak voor aanhangwagens boven 750 kg MTM. Mag u wachten tot de auto 4 jaar oud is voor de autokeuring?",
+      "de": "Ihr neuer Pkw ist ab Werk mit einer Anhängerkupplung für Anhänger über 750 kg hzM ausgestattet. Dürfen Sie bis zum 4. Jahr des Autos auf die technische Kontrolle warten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non : le véhicule doit être contrôlé avant de tracter une remorque de plus de 750 kg, puis soumis à une périodicité de contrôle technique plus fréquente (annuelle)",
+        "nl": "Nee: het voertuig moet gekeurd worden voordat het een aanhangwagen boven 750 kg trekt, en valt daarna onder een jaarlijkse periodieke keuring",
+        "de": "Nein: Das Fahrzeug muss vor dem Ziehen eines Anhängers über 750 kg geprüft werden und unterliegt danach einer häufigeren (jährlichen) periodischen Kontrolle"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, toute voiture particulière neuve est toujours dispensée de contrôle jusqu'à 4 ans sans aucune exception",
+        "nl": "Ja, elke nieuwe personenwagen is altijd zonder uitzondering vrijgesteld tot 4 jaar",
+        "de": "Ja, jeder neue Pkw ist ausnahmslos immer bis 4 Jahre von der Kontrolle befreit"
+      },
+      {
+        "id": "c",
+        "fr": "Seule la remorque passe le contrôle ; l'attelage de la voiture neuve n'est jamais contrôlé",
+        "nl": "Enkel de aanhangwagen moet gekeurd worden; de trekhaak van de nieuwe auto wordt nooit gecontroleerd",
+        "de": "Nur der Anhänger wird geprüft; die Anhängerkupplung des Neuwagens wird niemals kontrolliert"
+      },
+      {
+        "id": "d",
+        "fr": "Le premier contrôle technique n'est alors exigé qu'à 6 ans",
+        "nl": "De eerste keuring is dan pas verplicht op 6 jaar",
+        "de": "Die erste technische Kontrolle ist dann erst nach 6 Jahren fällig"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "L'échéance des 4 ans concerne une voiture particulière standard sans attelage pour remorque > 750 kg. Tout dispositif d'attelage doit être contrôlé avant utilisation (contrôle partiel s'il est limité à 750 kg ou porte-vélos ; contrôle complet et périodicité annuelle dès qu'il est destiné à tracter plus de 750 kg).",
+      "nl": "De termijn van 4 jaar geldt voor een gewone personenwagen zonder trekhaak voor aanhangwagens > 750 kg. Elke trekhaak moet vóór gebruik gekeurd worden (gedeeltelijke keuring tot 750 kg of fietsendrager; volledige en jaarlijkse keuring zodra bedoeld voor meer dan 750 kg).",
+      "de": "Die 4-Jahres-Frist gilt für einen Standard-Pkw ohne Anhängerkupplung für Anhänger > 750 kg. Jede Anhängerkupplung muss vor der Nutzung geprüft werden (Teilkontrolle bis 750 kg oder Fahrradträger; vollständige und jährliche Kontrolle, sobald sie für über 750 kg vorgesehen ist)."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 23ter (Attelage > 750 kg)"
   }
 ]

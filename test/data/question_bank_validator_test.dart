@@ -3,8 +3,10 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:code_route_be/data/models/question.dart';
+import 'package:code_route_be/data/models/user_progress.dart';
 import 'package:code_route_be/data/question_repository.dart';
 import 'package:code_route_be/domain/exam_generator.dart';
+import 'package:code_route_be/domain/flashcard_engine.dart';
 import 'package:code_route_be/ui/widgets/road_sign_view.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,8 +52,8 @@ void main() {
       ]);
     });
 
-    test('contains >= 164 unique questions covering all 8 topics (>= 12 each)', () {
-      expect(questions.length, greaterThanOrEqualTo(164));
+    test('contains >= 350 unique questions covering all 8 topics (>= 30 each)', () {
+      expect(questions.length, greaterThanOrEqualTo(350));
 
       final ids = <String>{};
       final byTopic = <TopicId, int>{};
@@ -63,7 +65,7 @@ void main() {
       for (final topic in TopicId.values) {
         expect(
           byTopic[topic] ?? 0,
-          greaterThanOrEqualTo(12),
+          greaterThanOrEqualTo(30),
           reason: 'Topic ${topic.jsonKey} has too few questions',
         );
       }
@@ -87,13 +89,14 @@ void main() {
       }
     });
 
-    test('satisfies regional quotas (>= 8 per region) and explicit region naming in FR & NL prompts', () {
+    test('satisfies regional quotas (>= 15 per region) and explicit region naming in FR, NL & DE prompts', () {
       final byRegion = <RegionCode, int>{};
       for (final q in questions) {
         byRegion[q.region] = (byRegion[q.region] ?? 0) + 1;
 
         final frLower = q.prompt.fr.toLowerCase();
         final nlLower = q.prompt.nl.toLowerCase();
+        final deLower = q.prompt.de.toLowerCase();
 
         switch (q.region) {
           case RegionCode.brussels:
@@ -107,6 +110,11 @@ void main() {
               isTrue,
               reason: '${q.id} (brussels) NL prompt must mention Brussel: ${q.prompt.nl}',
             );
+            expect(
+              deLower.contains('brüssel'),
+              isTrue,
+              reason: '${q.id} (brussels) DE prompt must mention Brüssel: ${q.prompt.de}',
+            );
           case RegionCode.wallonia:
             expect(
               frLower.contains('wallonie') || frLower.contains('wallon'),
@@ -117,6 +125,11 @@ void main() {
               nlLower.contains('wallonië') || nlLower.contains('waals'),
               isTrue,
               reason: '${q.id} (wallonia) NL prompt must mention Wallonië: ${q.prompt.nl}',
+            );
+            expect(
+              deLower.contains('wallon'),
+              isTrue,
+              reason: '${q.id} (wallonia) DE prompt must mention Wallonien: ${q.prompt.de}',
             );
           case RegionCode.flanders:
             expect(
@@ -129,14 +142,19 @@ void main() {
               isTrue,
               reason: '${q.id} (flanders) NL prompt must mention Vlaanderen: ${q.prompt.nl}',
             );
+            expect(
+              deLower.contains('flandern') || deLower.contains('flämisch'),
+              isTrue,
+              reason: '${q.id} (flanders) DE prompt must mention Flandern: ${q.prompt.de}',
+            );
           case RegionCode.all:
             break;
         }
       }
 
-      expect(byRegion[RegionCode.brussels] ?? 0, greaterThanOrEqualTo(8));
-      expect(byRegion[RegionCode.wallonia] ?? 0, greaterThanOrEqualTo(8));
-      expect(byRegion[RegionCode.flanders] ?? 0, greaterThanOrEqualTo(8));
+      expect(byRegion[RegionCode.brussels] ?? 0, greaterThanOrEqualTo(15));
+      expect(byRegion[RegionCode.wallonia] ?? 0, greaterThanOrEqualTo(15));
+      expect(byRegion[RegionCode.flanders] ?? 0, greaterThanOrEqualTo(15));
     });
 
     test('maintains realistic major infraction ratio between 22% and 35%', () {
@@ -149,25 +167,113 @@ void main() {
       );
     });
 
-    test('validates schema, bilingual text quality, choices, and ruleRef for every question', () {
+    test('validates schema, trilingual text quality, raw DE presence, unique prompts, balanced answers, and ruleRef', () async {
       const validChoiceIds = <String>{'a', 'b', 'c', 'd'};
+
+      // Verify raw JSON files contain explicit non-empty "de" strings (no fallback masking).
+      for (final path in QuestionRepository.questionAssetPaths) {
+        final raw = await rootBundle.loadString(path);
+        final decoded = jsonDecode(raw) as List<dynamic>;
+        final topicDist = <String, int>{};
+        for (final entry in decoded) {
+          final map = Map<String, dynamic>.from(entry as Map);
+          final id = map['id'];
+          final qMap = Map<String, dynamic>.from(
+            (map['question'] ?? map['prompt']) as Map,
+          );
+          final eMap = Map<String, dynamic>.from(map['explanation'] as Map);
+          expect(qMap['de'], isA<String>(), reason: '$id missing raw question.de');
+          expect((qMap['de'] as String).trim(), isNotEmpty, reason: '$id empty question.de');
+          expect(eMap['de'], isA<String>(), reason: '$id missing raw explanation.de');
+          expect((eMap['de'] as String).trim(), isNotEmpty, reason: '$id empty explanation.de');
+
+          final visual = map['visual'];
+          if (visual is Map && visual['caption'] is Map) {
+            final cMap = Map<String, dynamic>.from(visual['caption'] as Map);
+            expect(cMap['de'], isA<String>(), reason: '$id missing visual.caption.de');
+            expect((cMap['de'] as String).trim(), isNotEmpty, reason: '$id empty visual.caption.de');
+          }
+
+          for (final rawChoice in (map['choices'] as List<dynamic>)) {
+            final c = Map<String, dynamic>.from(rawChoice as Map);
+            final textMap = c['text'] is Map
+                ? Map<String, dynamic>.from(c['text'] as Map)
+                : c;
+            expect(textMap['de'], isA<String>(), reason: '$id.${c['id']} missing raw choice.de');
+            expect((textMap['de'] as String).trim(), isNotEmpty, reason: '$id.${c['id']} empty choice.de');
+          }
+
+          final correctId = map['correctChoiceId'] as String;
+          topicDist[correctId] = (topicDist[correctId] ?? 0) + 1;
+        }
+
+        for (final cid in validChoiceIds) {
+          expect(
+            topicDist[cid] ?? 0,
+            greaterThan(0),
+            reason: '$path is missing correctChoiceId "$cid" in distribution $topicDist',
+          );
+        }
+      }
+
+      final allFrPrompts = <String>{};
+      final allNlPrompts = <String>{};
+      final allDePrompts = <String>{};
+      final overallDist = <String, int>{};
 
       for (final q in questions) {
         expect(q.rulesetVersion, 'be-1975-2026', reason: '${q.id} rulesetVersion');
         expect(q.prompt.fr.trim(), isNotEmpty, reason: '${q.id} prompt.fr');
         expect(q.prompt.nl.trim(), isNotEmpty, reason: '${q.id} prompt.nl');
+        expect(q.prompt.de.trim(), isNotEmpty, reason: '${q.id} prompt.de');
         expect(
           q.prompt.fr.trim(),
           isNot(equals(q.prompt.nl.trim())),
           reason: '${q.id} FR and NL prompts must differ',
         );
+        expect(
+          q.prompt.de.trim(),
+          isNot(equals(q.prompt.fr.trim())),
+          reason: '${q.id} DE and FR prompts must differ',
+        );
+        expect(
+          q.prompt.de.trim(),
+          isNot(equals(q.prompt.nl.trim())),
+          reason: '${q.id} DE and NL prompts must differ',
+        );
+        expect(
+          allFrPrompts.add(q.prompt.fr.trim().toLowerCase()),
+          isTrue,
+          reason: '${q.id} duplicate FR prompt: ${q.prompt.fr}',
+        );
+        expect(
+          allNlPrompts.add(q.prompt.nl.trim().toLowerCase()),
+          isTrue,
+          reason: '${q.id} duplicate NL prompt: ${q.prompt.nl}',
+        );
+        expect(
+          allDePrompts.add(q.prompt.de.trim().toLowerCase()),
+          isTrue,
+          reason: '${q.id} duplicate DE prompt: ${q.prompt.de}',
+        );
 
         expect(q.explanation.fr.trim(), isNotEmpty, reason: '${q.id} explanation.fr');
         expect(q.explanation.nl.trim(), isNotEmpty, reason: '${q.id} explanation.nl');
+        expect(q.explanation.de.trim(), isNotEmpty, reason: '${q.id} explanation.de');
         expect(
           q.explanation.fr.trim(),
           isNot(equals(q.explanation.nl.trim())),
           reason: '${q.id} FR and NL explanations must differ',
+        );
+        expect(
+          q.explanation.de.trim(),
+          isNot(equals(q.explanation.fr.trim())),
+          reason: '${q.id} DE and FR explanations must differ',
+        );
+        expect(
+          q.explanation.de.trim(),
+          isNot(equals(q.explanation.nl.trim())),
+          reason: '${q.id} DE and NL explanations must differ',
         );
 
         expect(q.ruleRef, isNotNull, reason: '${q.id} ruleRef is null');
@@ -184,14 +290,19 @@ void main() {
           isTrue,
           reason: '${q.id} invalid correctChoiceId: ${q.correctChoiceId}',
         );
+        overallDist[q.correctChoiceId] =
+            (overallDist[q.correctChoiceId] ?? 0) + 1;
 
         final frChoices = <String>{};
         final nlChoices = <String>{};
+        final deChoices = <String>{};
         for (final choice in q.choices) {
           final frText = choice.text.fr.trim();
           final nlText = choice.text.nl.trim();
+          final deText = choice.text.de.trim();
           expect(frText, isNotEmpty, reason: '${q.id}.${choice.id} empty FR');
           expect(nlText, isNotEmpty, reason: '${q.id}.${choice.id} empty NL');
+          expect(deText, isNotEmpty, reason: '${q.id}.${choice.id} empty DE');
           expect(
             frChoices.add(frText),
             isTrue,
@@ -202,7 +313,63 @@ void main() {
             isTrue,
             reason: '${q.id} duplicate NL choice text: $nlText',
           );
+          expect(
+            deChoices.add(deText),
+            isTrue,
+            reason: '${q.id} duplicate DE choice text: $deText',
+          );
         }
+      }
+
+      for (final cid in validChoiceIds) {
+        final share = (overallDist[cid] ?? 0) / questions.length;
+        expect(
+          share,
+          inInclusiveRange(0.15, 0.35),
+          reason: 'Unbalanced overall correctChoiceId "$cid": $overallDist',
+        );
+      }
+    });
+
+    test('runtime shuffling distributes correct answer across all 4 slots in both flashcards and exams', () {
+      final flashcardSlots = <int, int>{};
+      final examSlots = <int, int>{};
+      final emptyProgress = UserProgress.initial();
+
+      for (var seed = 0; seed < 60; seed++) {
+        final deck = FlashcardEngine.buildFlashcardDeck(
+          pool: questions,
+          progress: emptyProgress,
+          limit: 10,
+          random: Random(seed),
+        );
+        for (final item in deck) {
+          final idx = item.shuffledChoices.indexWhere(
+            (c) => c.id == item.question.correctChoiceId,
+          );
+          flashcardSlots[idx] = (flashcardSlots[idx] ?? 0) + 1;
+        }
+
+        final exam = ExamGenerator(random: Random(seed)).generate(questions);
+        for (final item in exam) {
+          final idx = item.shuffledChoices.indexWhere(
+            (c) => c.id == item.question.correctChoiceId,
+          );
+          examSlots[idx] = (examSlots[idx] ?? 0) + 1;
+        }
+      }
+
+      for (var slot = 0; slot < 4; slot++) {
+        expect(
+          flashcardSlots[slot] ?? 0,
+          greaterThan(0),
+          reason: 'Flashcards never placed correct answer in slot $slot: $flashcardSlots',
+        );
+        expect(
+          examSlots[slot] ?? 0,
+          greaterThan(0),
+          reason: 'Exam never placed correct answer in slot $slot: $examSlots',
+        );
       }
     });
 

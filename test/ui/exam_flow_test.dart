@@ -246,11 +246,20 @@ void main() {
         expect(find.text('Question 2 / 2'), findsOneWidget);
         expect(find.text('Bruxelles'), findsOneWidget);
 
-        // Live FR | NL switch mid-exam updates prompt & counter cleanly
+        // Live FR | NL | DE switch mid-exam updates prompt & counter cleanly
         await tester.tap(find.text('NL'));
         await tester.pump();
         expect(find.text('Vraag 2 / 2'), findsOneWidget);
         expect(find.text('Vraag q2_std in het Nederlands?'), findsOneWidget);
+
+        await tester.tap(find.text('DE'));
+        await tester.pump();
+        expect(find.text('Frage 2 / 2'), findsOneWidget);
+        expect(find.text('Brüssel'), findsOneWidget);
+
+        await tester.tap(find.text('NL'));
+        await tester.pump();
+        expect(find.text('Vraag 2 / 2'), findsOneWidget);
 
         // Tap the CORRECT choice on Q2 (Optie A): identical neutral selection state!
         await tester.tap(find.text('Optie A q2_std'));

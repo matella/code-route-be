@@ -1,6 +1,6 @@
 # CodeRoute BE
 
-**Offline-first bilingual (FR / NL) Belgian Category B driving theory revision mini-game — Flashcards & Official 50-Question Exam Simulation.**
+**Offline-first trilingual (FR / NL / DE) Belgian Category B driving theory revision mini-game — Flashcards & Official 50-Question Exam Simulation (372 multi-variant questions).**
 
 [![Live Web App](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-0055A4?style=flat-square&logo=github)](https://matella.github.io/code-route-be/)
 [![CI](https://github.com/matella/code-route-be/actions/workflows/ci.yml/badge.svg)](https://github.com/matella/code-route-be/actions/workflows/ci.yml)
@@ -13,11 +13,12 @@
 **CodeRoute BE** helps candidates in Belgium prepare for the **Category B theoretical driving exam** (*Permis théorique B* / *Theoretisch rijbewijs B*) on Web (GitHub Pages PWA) and Android:
 
 - **100% Offline-First & Private**: No account, no ads, no analytics, and zero network calls required to study. All questions, vector signs, intersection diagrams, and study progress live locally on your device.
-- **Instant Bilingual Toggle (`FR` / `NL`)**: Switch between French and Dutch at any moment — every UI label, question prompt, choice, pedagogical explanation, and legal article citation (`ruleRef`) updates immediately.
+- **Instant Trilingual Toggle (`FR` / `NL` / `DE`)**: Switch between Belgium's three national languages — French, Dutch, and German (*Deutschsprachige Gemeinschaft*) — at any moment. Every UI label, question prompt, choice, pedagogical explanation, and legal article citation (`ruleRef`) updates immediately.
+- **372 Multi-Variant Anti-Memorization Questions**: Covers all 8 official syllabus topics with multiple differently-formulated versions of key signs, rules, regional limits, and *fautes graves*, balanced `a/b/c/d` keys, and runtime choice-slot shuffling on every session.
 - **All 3 Belgian Regions + Federal Code**: Explicit regional coverage and badges across all three regional built-up-area / outside-built-up-area speed regimes — **Brussels (30 / 70 km/h)** (*Bruxelles-Capitale / Brussel*, *Ville 30 / Stad 30*), **Flanders (50 / 70 km/h)** (*Flandre / Vlaanderen*), and **Wallonia (50 / 90 km/h)** (*Wallonie / Wallonië*) — alongside federal traffic rules.
 - **Arcade Flashcards Mini-Game**:
   - **Quick Mix (10 cards)** prioritizing unseen and previously missed cards, **8 Topic Decks**, and a dedicated **Missed-Cards Drill** queue.
-  - **Combo streaks (`x1.5`, `x2`, `x3` XP multipliers) and optional haptic feedback**, immediate legal explanations, and a 6-tier bilingual Belgian rank ladder (*Piéton Curieux / Nieuwsgierige Voetganger* -> *Permis en Poche / Rijbewijs op Zak*).
+  - **Combo streaks (`x1.5`, `x2`, `x3` XP multipliers) and optional haptic feedback**, immediate legal explanations, and a 6-tier trilingual Belgian rank ladder (*Piéton Curieux / Nieuwsgierige Voetganger / Neugieriger Fußgänger* -> *Permis en Poche / Rijbewijs op Zak / Führerschein sicher*).
 - **Official 50-Question Belgian Exam Simulation**:
   - Quota-balanced 50-question generator drawing across all 8 official syllabus topics, all 3 regions, and realistic major-infraction (*faute grave / zware overtreding*) proportions.
   - **15-second timer** per question with automatic progression.
@@ -146,8 +147,8 @@ To migrate the question bank to **`be-2028-cvp`** (or incorporate interim federa
    ```
 
    The validator test gate automatically checks:
-   - Schema integrity, unique IDs, 4 distinct choices (`a`–`d`) in both FR and NL, non-empty bilingual explanations, and `ruleRef` citations on every question.
-   - Topic minimums (`>= 12` per topic across all 8 topics, `>= 164` total), regional quotas (`>= 8` each for Brussels, Wallonia, and Flanders with explicit region naming in both FR and NL prompts), and realistic major-infraction ratio (`22%`–`35%`).
+   - Schema integrity, unique IDs, 4 distinct choices (`a`–`d`) in FR, NL, and DE, non-empty trilingual explanations, raw JSON `"de"` completeness, zero duplicate prompts across all 3 languages, balanced `a/b/c/d` keys, runtime choice-slot shuffling across 60 seeds, and `ruleRef` citations on every question.
+   - Topic minimums (`>= 30` per topic across all 8 topics, `>= 350` total — currently **372**), regional quotas (`>= 15` each for Brussels, Wallonia, and Flanders with explicit region naming in FR, NL, and DE prompts), and realistic major-infraction ratio (`22%`–`35%`).
    - Existence on disk of every referenced SVG sign/diagram and solvability of the 50-question `ExamGenerator` across 30 deterministic seeds.
 
 ---

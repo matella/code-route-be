@@ -11,34 +11,40 @@
     },
     "question": {
       "fr": "Vous rencontrez ce panneau E1 du côté droit de la chaussée. Pouvez-vous vous immobiliser 30 secondes pour laisser descendre un passager ?",
-      "nl": "U ziet dit verkeersbord E1 aan de rechterkant van de rijbaan. Mag u 30 seconden stilstaan om een passagier te laten uitstappen?"
+      "nl": "U ziet dit verkeersbord E1 aan de rechterkant van de rijbaan. Mag u 30 seconden stilstaan om een passagier te laten uitstappen?",
+      "de": "Sie sehen dieses Verkehrszeichen E1 auf der rechten Seite der Fahrbahn. Dürfen Sie 30 Sekunden lang anhalten, um einen Fahrgast aussteigen zu lassen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Oui, E1 interdit uniquement le stationnement ; l'arrêt pour embarquer ou débarquer un passager reste autorisé",
-        "nl": "Ja, E1 verbiedt enkel parkeren; stilstaan om een passagier te laten in- of uitstappen blijft toegelaten"
+        "nl": "Ja, E1 verbiedt enkel parkeren; stilstaan om een passagier te laten in- of uitstappen blijft toegelaten",
+        "de": "Ja, E1 verbietet nur das Parken; das Halten zum Ein- oder Aussteigenlassen eines Fahrgastes bleibt erlaubt"
       },
       {
         "id": "b",
         "fr": "Non, E1 interdit aussi bien l'arrêt que le stationnement",
-        "nl": "Nee, E1 verbiedt zowel stilstaan als parkeren"
+        "nl": "Nee, E1 verbiedt zowel stilstaan als parkeren",
+        "de": "Nein, E1 verbietet sowohl das Halten als auch das Parken"
       },
       {
         "id": "c",
         "fr": "Oui, mais uniquement si vous allumez vos quatre clignotants",
-        "nl": "Ja, maar enkel als u uw vier richtingaanwijzers aanzet"
+        "nl": "Ja, maar enkel als u uw vier richtingaanwijzers aanzet",
+        "de": "Ja, aber nur wenn Sie Ihre Warnblinkanlage einschalten"
       },
       {
         "id": "d",
         "fr": "Non, sauf entre 20 h et 7 h",
-        "nl": "Nee, behalve tussen 20 en 7 uur"
+        "nl": "Nee, behalve tussen 20 en 7 uur",
+        "de": "Nein, außer zwischen 20 Uhr und 7 Uhr"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Le panneau E1 (une seule barre rouge) interdit le stationnement à partir du panneau jusqu'au prochain carrefour, mais autorise l'arrêt (temps strictement nécessaire à l'embarquement/débarquement ou chargement/déchargement).",
-      "nl": "Het bord E1 (één schuine rode streep) verbiedt parkeren vanaf het bord tot het volgende kruispunt, maar laat stilstaan (in-/uitstappen of laden/lossen) wel toe."
+      "nl": "Het bord E1 (één schuine rode streep) verbiedt parkeren vanaf het bord tot het volgende kruispunt, maar laat stilstaan (in-/uitstappen of laden/lossen) wel toe.",
+      "de": "Das Verkehrszeichen E1 (ein schräger roter Balken) verbietet das Parken ab dem Schild bis zur nächsten Kreuzung, erlaubt aber das Halten (die unbedingt erforderliche Zeit zum Ein- und Aussteigen von Personen oder zum Be- und Entladen)."
     },
     "ruleRef": "Art. 70.2.1 — Panneau E1"
   },
@@ -54,34 +60,40 @@
     },
     "question": {
       "fr": "Devant ce signal E3 (croix rouge), pouvez-vous vous arrêter 20 secondes pour déposer un colis devant la porte ?",
-      "nl": "Mag u voorbij dit bord E3 (rood kruis) 20 seconden stilstaan om een pakje af te zetten voor de deur?"
+      "nl": "Mag u voorbij dit bord E3 (rood kruis) 20 seconden stilstaan om een pakje af te zetten voor de deur?",
+      "de": "Dürfen Sie nach diesem Verkehrszeichen E3 (rotes Kreuz) 20 Sekunden lang anhalten, um ein Paket vor der Tür abzugeben?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Oui, si vous restez au volant moteur allumé",
-        "nl": "Ja, als u achter het stuur blijft met draaiende motor"
+        "nl": "Ja, als u achter het stuur blijft met draaiende motor",
+        "de": "Ja, wenn Sie mit laufendem Motor am Steuer sitzen bleiben"
       },
       {
         "id": "b",
         "fr": "Non, le panneau E3 interdit à la fois l'arrêt ET le stationnement",
-        "nl": "Nee, het bord E3 verbiedt zowel stilstaan ALS parkeren"
+        "nl": "Nee, het bord E3 verbiedt zowel stilstaan ALS parkeren",
+        "de": "Nein, das Zeichen E3 verbietet sowohl das Halten ALS AUCH das Parken"
       },
       {
         "id": "c",
         "fr": "Oui, pour moins d'une minute avec feux de détresse",
-        "nl": "Ja, minder dan één minuut met waarschuwingsknipperlichten"
+        "nl": "Ja, minder dan één minuut met waarschuwingsknipperlichten",
+        "de": "Ja, für weniger als eine Minute mit eingeschalteter Warnblinkanlage"
       },
       {
         "id": "d",
         "fr": "Oui, le dimanche uniquement",
-        "nl": "Ja, enkel op zondag"
+        "nl": "Ja, enkel op zondag",
+        "de": "Ja, nur sonntags"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Le panneau E3 interdit tout arrêt volontaire (y compris pour embarquer/débarquer ou charger/décharger) et tout stationnement du côté où il est placé, jusqu'au prochain carrefour.",
-      "nl": "Het bord E3 verbiedt zowel vrijwillig stilstaan (ook voor in-/uitstappen of laden/lossen) als parkeren aan de zijde waar het staat, tot het volgende kruispunt."
+      "nl": "Het bord E3 verbiedt zowel vrijwillig stilstaan (ook voor in-/uitstappen of laden/lossen) als parkeren aan de zijde waar het staat, tot het volgende kruispunt.",
+      "de": "Das Verkehrszeichen E3 verbietet jedes freiwillige Halten (auch zum Ein- und Aussteigen oder Be- und Entladen) sowie jedes Parken auf der Seite, auf der es steht, bis zur nächsten Kreuzung."
     },
     "ruleRef": "Art. 70.2.1 — Panneau E3"
   },
@@ -97,34 +109,40 @@
     },
     "question": {
       "fr": "Une ligne discontinue jaune est peinte sur le bord du trottoir à droite de la voiture rouge. Que signifie cette marque routière ?",
-      "nl": "Een onderbroken gele streep is geschilderd op de trottoirband rechts van de rode auto. Wat betekent deze wegmarkering?"
+      "nl": "Een onderbroken gele streep is geschilderd op de trottoirband rechts van de rode auto. Wat betekent deze wegmarkering?",
+      "de": "Auf dem Bordstein rechts neben dem roten Auto ist eine unterbrochene gelbe Linie aufgemalt. Was bedeutet diese Straßenmarkierung?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Arrêt et stationnement tous deux strictement interdits",
-        "nl": "Zowel stilstaan als parkeren strikt verboden"
+        "nl": "Zowel stilstaan als parkeren strikt verboden",
+        "de": "Halten und Parken sind beide streng verboten"
       },
       {
         "id": "b",
         "fr": "Emplacement réservé aux taxis et livraisons",
-        "nl": "Plaats voorbehouden aan taxi's en leveringen"
+        "nl": "Plaats voorbehouden aan taxi's en leveringen",
+        "de": "Reservierter Stellplatz für Taxis und Lieferungen"
       },
       {
         "id": "c",
         "fr": "Stationnement interdit sur la chaussée le long de cette ligne, mais arrêt autorisé",
-        "nl": "Parkeren verboden op de rijbaan langs deze streep, maar stilstaan is toegelaten"
+        "nl": "Parkeren verboden op de rijbaan langs deze streep, maar stilstaan is toegelaten",
+        "de": "Parken auf der Fahrbahn entlang dieser Linie verboten, Halten jedoch erlaubt"
       },
       {
         "id": "d",
         "fr": "Zone de stationnement à disque bleu obligatoire",
-        "nl": "Blauwe parkeerzone met verplichte parkeerschijf"
+        "nl": "Blauwe parkeerzone met verplichte parkeerschijf",
+        "de": "Blaue Parkzone mit Pflicht zur Parkscheibe"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Une ligne discontinue jaune tracée sur le bord réel de la chaussée ou la bordure du trottoir interdit le stationnement sur la chaussée le long de cette ligne, mais n'interdit pas l'arrêt.",
-      "nl": "Een onderbroken gele streep op de rand van de rijbaan of trottoirband verbiedt parkeren op de rijbaan langs die streep, maar laat stilstaan wel toe."
+      "nl": "Een onderbroken gele streep op de rand van de rijbaan of trottoirband verbiedt parkeren op de rijbaan langs die streep, maar laat stilstaan wel toe.",
+      "de": "Eine unterbrochene gelbe Linie auf dem tatsächlichen Fahrbahnrand oder dem Bordstein verbietet das Parken auf der Fahrbahn entlang dieser Linie, verbietet jedoch nicht das Halten."
     },
     "ruleRef": "Art. 75.1.2° (Ligne jaune discontinue)"
   },
@@ -136,34 +154,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Vous immobilisez votre voiture 2 minutes devant une boulangerie pour aller acheter un pain. Selon le Code de la route, êtes-vous à l'arrêt ou en stationnement ?",
-      "nl": "U zet uw auto 2 minuten stil voor een bakkerij om een brood te kopen. Staat u volgens de wegcode stil of geparkeerd?"
+      "nl": "U zet uw auto 2 minuten stil voor een bakkerij om een brood te kopen. Staat u volgens de wegcode stil of geparkeerd?",
+      "de": "Sie stellen Ihr Auto 2 Minuten vor einer Bäckerei ab, um ein Brot zu kaufen. Halten oder parken Sie laut Straßenverkehrsordnung?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "À l'arrêt, car cela dure moins de 5 minutes",
-        "nl": "Stilstaand, omdat het minder dan 5 minuten duurt"
+        "nl": "Stilstaand, omdat het minder dan 5 minuten duurt",
+        "de": "Sie halten, da es weniger als 5 Minuten dauert"
       },
       {
         "id": "b",
         "fr": "À l'arrêt si un passager reste dans le véhicule",
-        "nl": "Stilstaand als een passagier in het voertuig blijft"
+        "nl": "Stilstaand als een passagier in het voertuig blijft",
+        "de": "Sie halten, wenn ein Fahrgast im Fahrzeug bleibt"
       },
       {
         "id": "c",
         "fr": "À l'arrêt si le moteur reste en marche",
-        "nl": "Stilstaand als de motor blijft draaien"
+        "nl": "Stilstaand als de motor blijft draaien",
+        "de": "Sie halten, wenn der Motor weiterläuft"
       },
       {
         "id": "d",
         "fr": "En stationnement, car vous n'embarquez/débarquez personne et ne chargez/déchargez pas de marchandises",
-        "nl": "Geparkeerd, omdat u niemand laat in- of uitstappen en geen goederen laadt of lost"
+        "nl": "Geparkeerd, omdat u niemand laat in- of uitstappen en geen goederen laadt of lost",
+        "de": "Sie parken, weil Sie niemanden ein- oder aussteigen lassen und keine Güter be- oder entladen"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "L'arrêt (Art. 2.22) ne couvre QUE le temps strictement nécessaire à l'embarquement/débarquement de personnes ou au chargement/déchargement de choses. Aller faire une course, même 1 minute, est du stationnement (Art. 2.23).",
-      "nl": "Stilstaan (Art. 2.22) geldt ENKEL voor de tijd nodig om personen te laten in-/uitstappen of zaken te laden/lossen. Even een boodschap doen is altijd parkeren (Art. 2.23)."
+      "nl": "Stilstaan (Art. 2.22) geldt ENKEL voor de tijd nodig om personen te laten in-/uitstappen of zaken te laden/lossen. Even een boodschap doen is altijd parkeren (Art. 2.23).",
+      "de": "Das Halten (Art. 2.22) umfasst NUR die unbedingt erforderliche Zeit zum Ein- oder Aussteigen von Personen oder zum Be- und Entladen von Sachen. Kurz eine Besorgung zu erledigen – selbst für 1 Minute – gilt als Parken (Art. 2.23)."
     },
     "ruleRef": "Art. 2.22 & Art. 2.23"
   },
@@ -179,34 +203,40 @@
     },
     "question": {
       "fr": "Dans une rue à stationnement alterné semi-mensuel (E5 d'un côté, E7 de l'autre), durant quelle tranche horaire le changement de côté doit-il avoir lieu le dernier jour de chaque période (le 15 et le dernier jour du mois) ?",
-      "nl": "In een straat met halfmaandelijks beurtelings parkeren (E5 aan de ene kant, E7 aan de andere): tijdens welk tijdstip moet u op de laatste dag van elke periode (de 15e en de laatste dag van de maand) van kant wisselen?"
+      "nl": "In een straat met halfmaandelijks beurtelings parkeren (E5 aan de ene kant, E7 aan de andere): tijdens welk tijdstip moet u op de laatste dag van elke periode (de 15e en de laatste dag van de maand) van kant wisselen?",
+      "de": "In einer Straße mit halbmonatlichem Wechselparken (E5 auf der einen Seite, E7 auf der anderen): In welchem Zeitfenster muss am letzten Tag jedes Zeitraums (am 15. und am letzten Tag des Monats) die Straßenseite gewechselt werden?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Entre 19 h 30 et 20 h 00",
-        "nl": "Tussen 19u30 en 20u00"
+        "nl": "Tussen 19u30 en 20u00",
+        "de": "Zwischen 19:30 Uhr und 20:00 Uhr"
       },
       {
         "id": "b",
         "fr": "Entre 18 h 00 et 18 h 30",
-        "nl": "Tussen 18u00 en 18u30"
+        "nl": "Tussen 18u00 en 18u30",
+        "de": "Zwischen 18:00 Uhr und 18:30 Uhr"
       },
       {
         "id": "c",
         "fr": "Entre 23 h 30 et minuit",
-        "nl": "Tussen 23u30 en middernacht"
+        "nl": "Tussen 23u30 en middernacht",
+        "de": "Zwischen 23:30 Uhr und Mitternacht"
       },
       {
         "id": "d",
         "fr": "Entre 8 h 00 et 9 h 00 le lendemain",
-        "nl": "Tussen 8u00 en 9u00 de volgende ochtend"
+        "nl": "Tussen 8u00 en 9u00 de volgende ochtend",
+        "de": "Zwischen 8:00 Uhr und 9:00 Uhr am nächsten Morgen"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "E5 interdit le stationnement du 1er au 15 du mois et E7 du 16 à la fin du mois. Le changement de côté s'effectue toujours le dernier jour de chaque période entre 19 h 30 et 20 h 00.",
-      "nl": "E5 verbiedt parkeren van de 1e tot de 15e en E7 van de 16e tot het einde van de maand. Het wisselen van zijde gebeurt altijd op de laatste dag van elke periode tussen 19u30 en 20u00."
+      "nl": "E5 verbiedt parkeren van de 1e tot de 15e en E7 van de 16e tot het einde van de maand. Het wisselen van zijde gebeurt altijd op de laatste dag van elke periode tussen 19u30 en 20u00.",
+      "de": "E5 verbietet das Parken vom 1. bis zum 15. des Monats und E7 vom 16. bis zum Monatsende. Der Seitenwechsel erfolgt immer am letzten Tag jedes Zeitraums zwischen 19:30 Uhr und 20:00 Uhr."
     },
     "ruleRef": "Art. 26 & Art. 70.2.1 (E5 / E7)"
   },
@@ -222,34 +252,40 @@
     },
     "question": {
       "fr": "Nous sommes le 20 du mois à 14 h 00. Pouvez-vous stationner du côté de la chaussée où se trouve ce panneau E7 ?",
-      "nl": "Het is de 20e van de maand om 14u00. Mag u parkeren aan de kant van de rijbaan waar dit bord E7 staat?"
+      "nl": "Het is de 20e van de maand om 14u00. Mag u parkeren aan de kant van de rijbaan waar dit bord E7 staat?",
+      "de": "Es ist der 20. des Monats um 14:00 Uhr. Dürfen Sie auf der Fahrbahnseite parken, auf der dieses Verkehrszeichen E7 steht?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Oui, E7 n'interdit le stationnement que du 1er au 15",
-        "nl": "Ja, E7 verbiedt parkeren enkel van de 1e tot de 15e"
+        "nl": "Ja, E7 verbiedt parkeren enkel van de 1e tot de 15e",
+        "de": "Ja, E7 verbietet das Parken nur vom 1. bis zum 15."
       },
       {
         "id": "b",
         "fr": "Non, E7 interdit le stationnement du 16 jusqu'à la fin du mois",
-        "nl": "Nee, E7 verbiedt parkeren van de 16e tot het einde van de maand"
+        "nl": "Nee, E7 verbiedt parkeren van de 16e tot het einde van de maand",
+        "de": "Nein, E7 verbietet das Parken vom 16. bis zum Monatsende"
       },
       {
         "id": "c",
         "fr": "Oui, uniquement pour 2 heures avec disque bleu",
-        "nl": "Ja, enkel voor 2 uur met parkeerschijf"
+        "nl": "Ja, enkel voor 2 uur met parkeerschijf",
+        "de": "Ja, aber nur für 2 Stunden mit blauer Parkscheibe"
       },
       {
         "id": "d",
         "fr": "Oui, car le stationnement est toujours autorisé en journée",
-        "nl": "Ja, want overdag is parkeren altijd toegelaten"
+        "nl": "Ja, want overdag is parkeren altijd toegelaten",
+        "de": "Ja, denn tagsüber ist das Parken immer erlaubt"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Le panneau E7 (16-31) interdit le stationnement du 16 jusqu'à la fin du mois. Le 20 du mois, vous devez stationner du côté où se trouve le panneau E5 (1-15).",
-      "nl": "Het bord E7 (16-31) verbiedt parkeren van de 16e tot het einde van de maand. Op de 20e moet u dus parkeren aan de kant met bord E5 (1-15)."
+      "nl": "Het bord E7 (16-31) verbiedt parkeren van de 16e tot het einde van de maand. Op de 20e moet u dus parkeren aan de kant met bord E5 (1-15).",
+      "de": "Das Verkehrszeichen E7 (16–31) verbietet das Parken vom 16. bis zum Monatsende. Am 20. des Monats müssen Sie daher auf der Seite parken, auf der das Zeichen E5 (1–15) steht."
     },
     "ruleRef": "Art. 70.2.1 — Panneau E7"
   },
@@ -265,34 +301,40 @@
     },
     "question": {
       "fr": "Vous vous garez un mardi à 10 h 10 dans une zone bleue (E9a avec disque de stationnement). Sur quelle graduation devez-vous placer la flèche du disque ?",
-      "nl": "U parkeert op dinsdag om 10u10 in een blauwe zone (E9a met parkeerschijf). Op welk streepje moet u de pijl van de parkeerschijf plaatsen?"
+      "nl": "U parkeert op dinsdag om 10u10 in een blauwe zone (E9a met parkeerschijf). Op welk streepje moet u de pijl van de parkeerschijf plaatsen?",
+      "de": "Sie parken an einem Dienstag um 10:10 Uhr in einer blauen Zone (E9a mit Parkscheibe). Auf welchen Teilstrich müssen Sie den Pfeil der Parkscheibe stellen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Sur 10 h 00",
-        "nl": "Op 10u00"
+        "nl": "Op 10u00",
+        "de": "Auf 10:00 Uhr"
       },
       {
         "id": "b",
         "fr": "Sur 10 h 15",
-        "nl": "Op 10u15"
+        "nl": "Op 10u15",
+        "de": "Auf 10:15 Uhr"
       },
       {
         "id": "c",
         "fr": "Sur 10 h 30 (le trait qui suit le moment de votre arrivée)",
-        "nl": "Op 10u30 (het streepje volgend op het tijdstip van aankomst)"
+        "nl": "Op 10u30 (het streepje volgend op het tijdstip van aankomst)",
+        "de": "Auf 10:30 Uhr (den Strich, der auf Ihre Ankunftszeit folgt)"
       },
       {
         "id": "d",
         "fr": "Sur 12 h 10 (l'heure de départ maximale)",
-        "nl": "Op 12u10 (het maximale vertrekuur)"
+        "nl": "Op 12u10 (het maximale vertrekuur)",
+        "de": "Auf 12:10 Uhr (die späteste Abfahrtszeit)"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "En zone bleue, la flèche du disque européen doit être placée sur le trait (demi-heure) qui suit le moment de l'arrivée : arrivé à 10 h 10, vous indiquez 10 h 30 (durée maximale par défaut : 2 heures, du lundi au samedi de 9 h à 18 h).",
-      "nl": "In een blauwe zone plaatst u de pijl van de Europese parkeerschijf op het halfuurstreepje dat volgt op uw aankomsttijd: om 10u10 aangekomen, zet u de pijl op 10u30 (standaard max. 2 uur, ma–za van 9u tot 18u)."
+      "nl": "In een blauwe zone plaatst u de pijl van de Europese parkeerschijf op het halfuurstreepje dat volgt op uw aankomsttijd: om 10u10 aangekomen, zet u de pijl op 10u30 (standaard max. 2 uur, ma–za van 9u tot 18u).",
+      "de": "In einer blauen Zone muss der Pfeil der europäischen Parkscheibe auf den Halbstundenstrich gestellt werden, der auf den Zeitpunkt der Ankunft folgt: Bei Ankunft um 10:10 Uhr stellen Sie 10:30 Uhr ein (Standardhöchstdauer: 2 Stunden, Mo–Sa von 9 bis 18 Uhr)."
     },
     "ruleRef": "Art. 27.1 (Disque de stationnement)"
   },
@@ -308,34 +350,40 @@
     },
     "question": {
       "fr": "Sauf mention contraire sur un panneau additionnel, quels jours et heures le disque bleu est-il obligatoire dans une zone bleue belge ?",
-      "nl": "Op welke dagen en uren is de blauwe parkeerschijf in een Belgische blauwe zone standaard verplicht, tenzij een onderbord anders vermeldt?"
+      "nl": "Op welke dagen en uren is de blauwe parkeerschijf in een Belgische blauwe zone standaard verplicht, tenzij een onderbord anders vermeldt?",
+      "de": "An welchen Tagen und zu welchen Uhrzeiten ist die blaue Parkscheibe in einer belgischen blauen Zone standardmäßig vorgeschrieben, sofern ein Zusatzschild nichts anderes angibt?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Du lundi au vendredi de 8 h à 17 h",
-        "nl": "Van maandag tot vrijdag van 8u tot 17u"
+        "nl": "Van maandag tot vrijdag van 8u tot 17u",
+        "de": "Montag bis Freitag von 8 bis 17 Uhr"
       },
       {
         "id": "b",
         "fr": "Tous les jours, dimanches inclus, de 7 h à 21 h",
-        "nl": "Elke dag, ook op zondag, van 7u tot 21u"
+        "nl": "Elke dag, ook op zondag, van 7u tot 21u",
+        "de": "Jeden Tag, auch sonntags, von 7 bis 21 Uhr"
       },
       {
         "id": "c",
         "fr": "Uniquement le samedi et le dimanche",
-        "nl": "Enkel op zaterdag en zondag"
+        "nl": "Enkel op zaterdag en zondag",
+        "de": "Nur samstags und sonntags"
       },
       {
         "id": "d",
         "fr": "Du lundi au samedi de 9 h à 18 h (sauf dimanches et jours fériés légaux)",
-        "nl": "Van maandag tot zaterdag van 9u tot 18u (behalve zondagen en wettelijke feestdagen)"
+        "nl": "Van maandag tot zaterdag van 9u tot 18u (behalve zondagen en wettelijke feestdagen)",
+        "de": "Montag bis Samstag von 9 bis 18 Uhr (außer an Sonn- und gesetzlichen Feiertagen)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Sauf modalités particulières indiquées sur le panneau, la réglementation de zone bleue s'applique entre 9 h et 18 h tous les jours ouvrables, y compris le samedi, mais pas les dimanches ni jours fériés légaux.",
-      "nl": "Tenzij anders aangeduid op het bord geldt de blauwe zone van 9u tot 18u op alle werkdagen inclusief zaterdag, maar niet op zon- en wettelijke feestdagen."
+      "nl": "Tenzij anders aangeduid op het bord geldt de blauwe zone van 9u tot 18u op alle werkdagen inclusief zaterdag, maar niet op zon- en wettelijke feestdagen.",
+      "de": "Sofern auf dem Schild keine besonderen Bedingungen vermerkt sind, gilt die Regelung der blauen Zone an allen Werktagen einschließlich Samstag von 9 bis 18 Uhr, jedoch nicht an Sonn- und gesetzlichen Feiertagen."
     },
     "ruleRef": "Art. 27.1.1"
   },
@@ -351,34 +399,40 @@
     },
     "question": {
       "fr": "À quelle distance minimale AVANT un passage pour piétons (F49) l'arrêt et le stationnement sur la chaussée sont-ils interdits ?",
-      "nl": "Op welke minimumafstand VÓÓR een oversteekplaats voor voetgangers (F49) is stilstaan en parkeren op de rijbaan verboden?"
+      "nl": "Op welke minimumafstand VÓÓR een oversteekplaats voor voetgangers (F49) is stilstaan en parkeren op de rijbaan verboden?",
+      "de": "In welchem Mindestabstand VOR einem Fußgängerüberweg (F49) sind das Halten und Parken auf der Fahrbahn verboten?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "À moins de 5 mètres en deçà du passage pour piétons",
-        "nl": "Op minder dan 5 meter vóór de oversteekplaats"
+        "nl": "Op minder dan 5 meter vóór de oversteekplaats",
+        "de": "Weniger als 5 Meter vor dem Fußgängerüberweg"
       },
       {
         "id": "b",
         "fr": "À moins de 15 mètres avant et après le passage",
-        "nl": "Op minder dan 15 meter vóór en na de oversteekplaats"
+        "nl": "Op minder dan 15 meter vóór en na de oversteekplaats",
+        "de": "Weniger als 15 Meter vor und hinter dem Überweg"
       },
       {
         "id": "c",
         "fr": "À moins de 1 mètre uniquement",
-        "nl": "Enkel op minder dan 1 meter"
+        "nl": "Enkel op minder dan 1 meter",
+        "de": "Nur weniger als 1 Meter"
       },
       {
         "id": "d",
         "fr": "L'arrêt est autorisé tant que vous ne touchez pas les bandes blanches",
-        "nl": "Stilstaan is toegelaten zolang u de witte strepen niet raakt"
+        "nl": "Stilstaan is toegelaten zolang u de witte strepen niet raakt",
+        "de": "Halten ist erlaubt, solange Sie die weißen Streifen nicht berühren"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "L'article 24, 4° interdit l'arrêt et le stationnement sur les passages pour piétons (et pour cyclistes) ainsi que sur la chaussée à moins de 5 mètres en deçà (avant) de ces passages, afin de ne pas masquer les piétons.",
-      "nl": "Artikel 24, 4° verbiedt stilstaan en parkeren op oversteekplaatsen voor voetgangers (en fietsers) én op de rijbaan op minder dan 5 meter ervóór, om het zicht op overstekende voetgangers vrij te houden."
+      "nl": "Artikel 24, 4° verbiedt stilstaan en parkeren op oversteekplaatsen voor voetgangers (en fietsers) én op de rijbaan op minder dan 5 meter ervóór, om het zicht op overstekende voetgangers vrij te houden.",
+      "de": "Artikel 24, 4° verbietet das Halten und Parken auf Fußgängerüberwegen (und Radfahrerüberwegen) sowie auf der Fahrbahn weniger als 5 Meter davor, um die Sicht auf überquerende Fußgänger freizuhalten."
     },
     "ruleRef": "Art. 24, 4°"
   },
@@ -390,34 +444,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "À quelle distance d'un poteau d'arrêt d'autobus ou de tram le STATIONNEMENT est-il interdit (alors que l'arrêt reste permis) ?",
-      "nl": "Op welke afstand van een haltebord van een bus of tram is PARKEREN verboden (terwijl stilstaan wel toegelaten blijft)?"
+      "nl": "Op welke afstand van een haltebord van een bus of tram is PARKEREN verboden (terwijl stilstaan wel toegelaten blijft)?",
+      "de": "In welchem Abstand von einem Haltestellenschild für Bus oder Straßenbahn ist das PARKEN verboten (während das Halten erlaubt bleibt)?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "À moins de 5 mètres de part et d'autre",
-        "nl": "Op minder dan 5 meter aan weerszijden"
+        "nl": "Op minder dan 5 meter aan weerszijden",
+        "de": "Weniger als 5 Meter auf beiden Seiten"
       },
       {
         "id": "b",
         "fr": "À moins de 15 mètres de part et d'autre du signal d'arrêt",
-        "nl": "Op minder dan 15 meter aan weerszijden van het haltebord"
+        "nl": "Op minder dan 15 meter aan weerszijden van het haltebord",
+        "de": "Weniger als 15 Meter auf beiden Seiten des Haltestellenschildes"
       },
       {
         "id": "c",
         "fr": "À moins de 25 mètres avant uniquement",
-        "nl": "Enkel op minder dan 25 meter ervóór"
+        "nl": "Enkel op minder dan 25 meter ervóór",
+        "de": "Nur weniger als 25 Meter davor"
       },
       {
         "id": "d",
         "fr": "À moins de 3 mètres de part et d'autre",
-        "nl": "Op minder dan 3 meter aan weerszijden"
+        "nl": "Op minder dan 3 meter aan weerszijden",
+        "de": "Weniger als 3 Meter auf beiden Seiten"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Il est interdit de mettre un véhicule en stationnement à moins de 15 mètres de part et d'autre d'un panneau indiquant un arrêt d'autobus, de trolleybus ou de tram (Art. 25.1, 2°). Un bref arrêt y reste permis.",
-      "nl": "Parkeren is verboden op minder dan 15 meter aan weerszijden van een bord dat een autobus-, trolleybus- of tramhalte aanduidt (Art. 25.1, 2°). Kort stilstaan blijft toegelaten."
+      "nl": "Parkeren is verboden op minder dan 15 meter aan weerszijden van een bord dat een autobus-, trolleybus- of tramhalte aanduidt (Art. 25.1, 2°). Kort stilstaan blijft toegelaten.",
+      "de": "Es ist verboten, ein Fahrzeug weniger als 15 Meter beiderseits eines Schildes zu parken, das eine Bus-, Obus- oder Straßenbahnhaltestelle anzeigt (Art. 25.1, 2°). Kurzes Halten bleibt dort erlaubt."
     },
     "ruleRef": "Art. 25.1, 2°"
   },
@@ -429,34 +489,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Devant l'accès carrossable d'un garage privé (sans panneau E3), que vous autorise le Code de la route ?",
-      "nl": "Wat laat de wegcode toe vóór de inrij van een privégarage (zonder bord E3)?"
+      "nl": "Wat laat de wegcode toe vóór de inrij van een privégarage (zonder bord E3)?",
+      "de": "Was erlaubt Ihnen die Straßenverkehrsordnung vor der befahrbaren Einfahrt einer Privatgarage (ohne Zeichen E3)?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Ni l'arrêt ni le stationnement",
-        "nl": "Noch stilstaan, noch parkeren"
+        "nl": "Noch stilstaan, noch parkeren",
+        "de": "Weder das Halten noch das Parken"
       },
       {
         "id": "b",
         "fr": "Le stationnement gratuit pendant maximum 15 minutes",
-        "nl": "Gratis parkeren gedurende maximaal 15 minuten"
+        "nl": "Gratis parkeren gedurende maximaal 15 minuten",
+        "de": "Kostenloses Parken für maximal 15 Minuten"
       },
       {
         "id": "c",
         "fr": "Uniquement l'arrêt (embarquer/débarquer ou charger/décharger) ; le stationnement est interdit sauf si la plaque du véhicule figure lisiblement sur l'accès",
-        "nl": "Enkel stilstaan (in-/uitstappen of laden/lossen); parkeren is verboden tenzij de nummerplaat van het voertuig leesbaar op de inrij staat"
+        "nl": "Enkel stilstaan (in-/uitstappen of laden/lossen); parkeren is verboden tenzij de nummerplaat van het voertuig leesbaar op de inrij staat",
+        "de": "Nur das Halten (Ein-/Aussteigen oder Be-/Entladen); das Parken ist verboten, außer das Kennzeichen des Fahrzeugs ist lesbar an der Einfahrt angebracht"
       },
       {
         "id": "d",
         "fr": "Le stationnement libre entre 22 h et 6 h",
-        "nl": "Vrij parkeren tussen 22u en 6u"
+        "nl": "Vrij parkeren tussen 22u en 6u",
+        "de": "Freies Parken zwischen 22 Uhr und 6 Uhr"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "L'article 25.1, 3° interdit le stationnement devant les accès carrossables des propriétés (sauf véhicules dont le signe d'immatriculation est reproduit lisiblement à cet accès), mais n'interdit pas l'arrêt.",
-      "nl": "Artikel 25.1, 3° verbiedt parkeren vóór de inrij van eigendommen (behalve voor voertuigen waarvan het inschrijvingsteken leesbaar op die inrij is aangebracht), maar verbiedt stilstaan niet."
+      "nl": "Artikel 25.1, 3° verbiedt parkeren vóór de inrij van eigendommen (behalve voor voertuigen waarvan het inschrijvingsteken leesbaar op die inrij is aangebracht), maar verbiedt stilstaan niet.",
+      "de": "Artikel 25.1, 3° verbietet das Parken vor befahrbaren Zufahrten von Grundstücken (außer für Fahrzeuge, deren Kennzeichen lesbar an dieser Einfahrt angebracht ist), verbietet jedoch nicht das Halten."
     },
     "ruleRef": "Art. 25.1, 3°"
   },
@@ -472,34 +538,40 @@
     },
     "question": {
       "fr": "Vous circulez dans une rue à sens unique signalée par F19 (sans panneau d'interdiction de stationner). De quel côté pouvez-vous vous garer ?",
-      "nl": "U rijdt in een eenrichtingsstraat aangeduid door F19 (zonder parkeerverbod). Aan welke zijde mag u parkeren?"
+      "nl": "U rijdt in een eenrichtingsstraat aangeduid door F19 (zonder parkeerverbod). Aan welke zijde mag u parkeren?",
+      "de": "Sie fahren in einer durch F19 gekennzeichneten Einbahnstraße (ohne Parkverbotsschild). Auf welcher Seite dürfen Sie parken?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Uniquement du côté droit",
-        "nl": "Enkel aan de rechterzijde"
+        "nl": "Enkel aan de rechterzijde",
+        "de": "Nur auf der rechten Seite"
       },
       {
         "id": "b",
         "fr": "Uniquement du côté gauche",
-        "nl": "Enkel aan de linkerzijde"
+        "nl": "Enkel aan de linkerzijde",
+        "de": "Nur auf der linken Seite"
       },
       {
         "id": "c",
         "fr": "À cheval sur le trottoir de gauche",
-        "nl": "Half op het linkertrottoir"
+        "nl": "Half op het linkertrottoir",
+        "de": "Halb auf dem linken Gehweg"
       },
       {
         "id": "d",
         "fr": "À droite OU à gauche (dans le sens de la marche), à condition de laisser au moins 3 mètres de passage libre",
-        "nl": "Rechts OF links (in de rijrichting), op voorwaarde dat minstens 3 meter vrije doorgang overblijft"
+        "nl": "Rechts OF links (in de rijrichting), op voorwaarde dat minstens 3 meter vrije doorgang overblijft",
+        "de": "Rechts ODER links (in Fahrtrichtung), sofern mindestens 3 Meter freie Durchfahrt verbleiben"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Sur une chaussée à sens unique (F19), tout véhicule peut s'arrêter ou stationner à droite ou à gauche par rapport au sens de sa marche (Art. 23.1, 1°), en laissant un passage libre d'au moins 3 m (Art. 25.1, 7°).",
-      "nl": "Op een rijbaan met eenrichtingsverkeer (F19) mag u zowel rechts als links in uw rijrichting stilstaan of parkeren (Art. 23.1, 1°), zolang minstens 3 m vrije doorgang overblijft (Art. 25.1, 7°)."
+      "nl": "Op een rijbaan met eenrichtingsverkeer (F19) mag u zowel rechts als links in uw rijrichting stilstaan of parkeren (Art. 23.1, 1°), zolang minstens 3 m vrije doorgang overblijft (Art. 25.1, 7°).",
+      "de": "Auf einer Fahrbahn mit Einbahnverkehr (F19) darf jedes Fahrzeug in Fahrtrichtung rechts oder links halten oder parken (Art. 23.1, 1°), sofern eine freie Durchfahrtsbreite von mindestens 3 m verbleibt (Art. 25.1, 7°)."
     },
     "ruleRef": "Art. 23.1, 1° & Art. 25.1, 7°"
   },
@@ -511,34 +583,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Dans une rue étroite à double sens, quelle largeur minimale de passage libre devez-vous laisser sur la chaussée pour avoir le droit de stationner ?",
-      "nl": "Welke minimale vrije doorgangsbreedte moet u op de rijbaan overlaten om in een smalle straat met tweerichtingsverkeer te mogen parkeren?"
+      "nl": "Welke minimale vrije doorgangsbreedte moet u op de rijbaan overlaten om in een smalle straat met tweerichtingsverkeer te mogen parkeren?",
+      "de": "Welche minimale freie Durchfahrtsbreite müssen Sie in einer schmalen Straße mit Gegenverkehr auf der Fahrbahn frei lassen, um parken zu dürfen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "3 mètres",
-        "nl": "3 meter"
+        "nl": "3 meter",
+        "de": "3 Meter"
       },
       {
         "id": "b",
         "fr": "2 mètres",
-        "nl": "2 meter"
+        "nl": "2 meter",
+        "de": "2 Meter"
       },
       {
         "id": "c",
         "fr": "2,5 mètres",
-        "nl": "2,5 meter"
+        "nl": "2,5 meter",
+        "de": "2,5 Meter"
       },
       {
         "id": "d",
         "fr": "4,5 mètres",
-        "nl": "4,5 meter"
+        "nl": "4,5 meter",
+        "de": "4,5 Meter"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Il est interdit de stationner lorsque la largeur du passage libre sur la chaussée serait réduite à moins de 3 mètres (Art. 25.1, 7°).",
-      "nl": "Parkeren is verboden wanneer de breedte van de vrije doorgang op de rijbaan minder dan 3 meter zou bedragen (Art. 25.1, 7°)."
+      "nl": "Parkeren is verboden wanneer de breedte van de vrije doorgang op de rijbaan minder dan 3 meter zou bedragen (Art. 25.1, 7°).",
+      "de": "Das Parken ist verboten, wenn die Breite der freien Durchfahrt auf der Fahrbahn auf weniger als 3 Meter verringert würde (Art. 25.1, 7°)."
     },
     "ruleRef": "Art. 25.1, 7°"
   },
@@ -550,34 +628,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "À quelle distance minimale du prolongement du bord le plus rapproché de la chaussée transversale d'un carrefour l'arrêt et le stationnement sont-ils interdits ?",
-      "nl": "Op welke minimumafstand van het verlengde van de dichtstbijzijnde rand van de dwarsrijbaan van een kruispunt is stilstaan en parkeren verboden?"
+      "nl": "Op welke minimumafstand van het verlengde van de dichtstbijzijnde rand van de dwarsrijbaan van een kruispunt is stilstaan en parkeren verboden?",
+      "de": "In welchem Mindestabstand von der Verlängerung des nächstgelegenen Randes der Querfahrbahn einer Kreuzung sind Halten und Parken verboten?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "À moins de 2 mètres",
-        "nl": "Op minder dan 2 meter"
+        "nl": "Op minder dan 2 meter",
+        "de": "Weniger als 2 Meter"
       },
       {
         "id": "b",
         "fr": "À moins de 5 mètres",
-        "nl": "Op minder dan 5 meter"
+        "nl": "Op minder dan 5 meter",
+        "de": "Weniger als 5 Meter"
       },
       {
         "id": "c",
         "fr": "À moins de 10 mètres",
-        "nl": "Op minder dan 10 meter"
+        "nl": "Op minder dan 10 meter",
+        "de": "Weniger als 10 Meter"
       },
       {
         "id": "d",
         "fr": "À moins de 15 mètres",
-        "nl": "Op minder dan 15 meter"
+        "nl": "Op minder dan 15 meter",
+        "de": "Weniger als 15 Meter"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "L'article 24, 7° interdit l'arrêt et le stationnement dans les carrefours et à moins de 5 mètres du prolongement du bord le plus rapproché de la chaussée transversale (sauf réglementation locale).",
-      "nl": "Artikel 24, 7° verbiedt stilstaan en parkeren op kruispunten en op minder dan 5 meter van het verlengde van de dichtstbijzijnde rand van de dwarsrijbaan (behoudens plaatselijke regeling)."
+      "nl": "Artikel 24, 7° verbiedt stilstaan en parkeren op kruispunten en op minder dan 5 meter van het verlengde van de dichtstbijzijnde rand van de dwarsrijbaan (behoudens plaatselijke regeling).",
+      "de": "Artikel 24, 7° verbietet das Halten und Parken auf Kreuzungen sowie weniger als 5 Meter von der Verlängerung des nächstgelegenen Randes der Querfahrbahn (sofern keine örtliche Regelung etwas anderes vorsieht)."
     },
     "ruleRef": "Art. 24, 7°"
   },
@@ -593,36 +677,42 @@
     },
     "question": {
       "fr": "En cas d'embouteillage devant un passage à niveau, un conducteur s'immobilise directement sur les rails. Quelle est la gravité de cette infraction ?",
-      "nl": "Bij file vóór een overweg komt een bestuurder rechtstreeks op de sporen tot stilstand. Hoe zwaar is deze overtreding?"
+      "nl": "Bij file vóór een overweg komt een bestuurder rechtstreeks op de sporen tot stilstand. Hoe zwaar is deze overtreding?",
+      "de": "Bei einem Stau vor einem Bahnübergang kommt ein Fahrer direkt auf den Gleisen zum Stillstand. Wie schwer wiegt dieser Verstoß?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Infraction du 1er degré",
-        "nl": "Overtreding van de 1e graad"
+        "nl": "Overtreding van de 1e graad",
+        "de": "Verstoß des 1. Grades"
       },
       {
         "id": "b",
         "fr": "Infraction du 2e degré",
-        "nl": "Overtreding van de 2e graad"
+        "nl": "Overtreding van de 2e graad",
+        "de": "Verstoß des 2. Grades"
       },
       {
         "id": "c",
         "fr": "Infraction du 4e degré (danger mortel)",
-        "nl": "Overtreding van de 4e graad (levensgevaarlijk)"
+        "nl": "Overtreding van de 4e graad (levensgevaarlijk)",
+        "de": "Verstoß des 4. Grades (Lebensgefahr)"
       },
       {
         "id": "d",
         "fr": "Toléré tant que les barrières sont levées",
-        "nl": "Toegelaten zolang de slagbomen omhoog staan"
+        "nl": "Toegelaten zolang de slagbomen omhoog staan",
+        "de": "Geduldet, solange die Schranken geöffnet sind"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
-      "fr": "S'arrêter ou stationner sur un passage à niveau (Art. 24, 9°) constitue une infraction du 4e degré. Ne vous engagez jamais sur un passage à niveau sans être certain de pouvoir le dégager entièrement.",
-      "nl": "Stilstaan of parkeren op een overweg (Art. 24, 9°) is een overtreding van de 4e graad. Rijd een overweg nooit op als u niet zeker bent dat u ze volledig kunt verlaten."
+      "fr": "S'arrêter ou stationner sur un passage à niveau (Art. 24, al. 1er, 3°) constitue une infraction du 4e degré. Ne vous engagez jamais sur un passage à niveau sans être certain de pouvoir le dégager entièrement.",
+      "nl": "Stilstaan of parkeren op een overweg (Art. 24, lid 1, 3°) is een overtreding van de 4e graad. Rijd een overweg nooit op als u niet zeker bent dat u ze volledig kunt verlaten.",
+      "de": "Auf einem Bahnübergang anzuhalten oder zu parken (Art. 24, Abs. 1, 3°) ist ein Verstoß des 4. Grades. Fahren Sie niemals auf einen Bahnübergang, wenn Sie nicht sicher sind, ihn vollständig räumen zu können."
     },
-    "ruleRef": "Art. 24, 9° & AR 30/09/2005 (4e degré)"
+    "ruleRef": "Art. 24, al. 1er, 3° & AR 30/09/2005 (4e degré)"
   },
   {
     "id": "par_016",
@@ -636,34 +726,40 @@
     },
     "question": {
       "fr": "Sur autoroute (F5), un passager souhaite faire une pause rapide pour téléphoner. Pouvez-vous vous arrêter 2 minutes sur la bande d'arrêt d'urgence ?",
-      "nl": "Op de autosnelweg (F5) wil een passagier snel even bellen. Mag u 2 minuten stoppen op de pechstrook?"
+      "nl": "Op de autosnelweg (F5) wil een passagier snel even bellen. Mag u 2 minuten stoppen op de pechstrook?",
+      "de": "Auf einer Autobahn (F5) möchte ein Fahrgast eine kurze Pause zum Telefonieren machen. Dürfen Sie 2 Minuten auf dem Pannenstreifen anhalten?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Oui, avec vos feux de détresse allumés",
-        "nl": "Ja, met uw waarschuwingsknipperlichten aan"
+        "nl": "Ja, met uw waarschuwingsknipperlichten aan",
+        "de": "Ja, mit eingeschalteter Warnblinkanlage"
       },
       {
         "id": "b",
         "fr": "Oui, à condition de placer le triangle de danger",
-        "nl": "Ja, op voorwaarde dat u de gevarendriehoek plaatst"
+        "nl": "Ja, op voorwaarde dat u de gevarendriehoek plaatst",
+        "de": "Ja, unter der Bedingung, dass Sie das Warndreieck aufstellen"
       },
       {
         "id": "c",
         "fr": "Oui, uniquement de jour par bonne visibilité",
-        "nl": "Ja, enkel overdag bij goed zicht"
+        "nl": "Ja, enkel overdag bij goed zicht",
+        "de": "Ja, aber nur tagsüber bei guter Sicht"
       },
       {
         "id": "d",
         "fr": "Non, l'arrêt et le stationnement sur autoroute (hors aires dédiées ou panne/urgence réelle) sont strictement interdits (2e degré)",
-        "nl": "Nee, stilstaan en parkeren op de autosnelweg (buiten parkings of echte pech/noodgeval) zijn strikt verboden (2e graad)"
+        "nl": "Nee, stilstaan en parkeren op de autosnelweg (buiten parkings of echte pech/noodgeval) zijn strikt verboden (2e graad)",
+        "de": "Nein, Halten und Parken auf der Autobahn (außer auf Parkplätzen oder bei echter Panne/Notlage) sind streng verboten (2. Grad)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Sur autoroute, il est strictement interdit de s'arrêter ou de stationner ailleurs que sur les aires de parcage signalées (E9a), sauf en cas de panne ou d'accident (Art. 21.4, 4° — infraction du 2e degré).",
-      "nl": "Op de autosnelweg is stilstaan en parkeren buiten de aangegeven parkeerterreinen (E9a) strikt verboden, behalve bij pech of ongeval (Art. 21.4, 4° — overtreding van de 2e graad)."
+      "nl": "Op de autosnelweg is stilstaan en parkeren buiten de aangegeven parkeerterreinen (E9a) strikt verboden, behalve bij pech of ongeval (Art. 21.4, 4° — overtreding van de 2e graad).",
+      "de": "Auf Autobahnen ist das Halten und Parken außerhalb der ausgeschilderten Parkplätze (E9a) streng verboten, außer bei einer Panne oder einem Unfall (Art. 21.4, 4° — Verstoß des 2. Grades)."
     },
     "ruleRef": "Art. 21.4, 4° & AR 30/09/2005 (2e degré)"
   },
@@ -679,36 +775,42 @@
     },
     "question": {
       "fr": "Hors agglomération, sur une route prioritaire signalée par le losange jaune B9, pouvez-vous stationner sur la CHAUSSÉE ?",
-      "nl": "Mag u buiten de bebouwde kom op de RIJBAAN parkeren langs een voorrangsweg aangeduid met het bord B9?"
+      "nl": "Mag u buiten de bebouwde kom op de RIJBAAN parkeren langs een voorrangsweg aangeduid met het bord B9?",
+      "de": "Dürfen Sie außerhalb geschlossener Ortschaften auf der FAHRBAHN einer Vorrangstraße parken, die mit der gelben Raute B9 gekennzeichnet ist?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Non, le stationnement sur la chaussée d'une voie prioritaire hors agglomération est interdit (sauf emplacements délimités)",
-        "nl": "Nee, parkeren op de rijbaan van een voorrangsweg buiten de bebouwde kom is verboden (behalve op afgebakende parkeervakken)"
+        "nl": "Nee, parkeren op de rijbaan van een voorrangsweg buiten de bebouwde kom is verboden (behalve op afgebakende parkeervakken)",
+        "de": "Nein, das Parken auf der Fahrbahn einer Vorrangstraße außerhalb geschlossener Ortschaften ist verboten (außer auf markierten Parkflächen)"
       },
       {
         "id": "b",
         "fr": "Oui, s'il n'y a pas de panneau E1",
-        "nl": "Ja, als er geen bord E1 staat"
+        "nl": "Ja, als er geen bord E1 staat",
+        "de": "Ja, wenn dort kein Zeichen E1 steht"
       },
       {
         "id": "c",
         "fr": "Oui, uniquement la nuit avec feux de position",
-        "nl": "Ja, enkel 's nachts met standlichten"
+        "nl": "Ja, enkel 's nachts met standlichten",
+        "de": "Ja, aber nur nachts mit Standlicht"
       },
       {
         "id": "d",
         "fr": "Oui, à condition de laisser 3 mètres libres",
-        "nl": "Ja, als u 3 meter vrij laat"
+        "nl": "Ja, als u 3 meter vrij laat",
+        "de": "Ja, sofern Sie 3 Meter frei lassen"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "En dehors des agglomérations, il est interdit de stationner sur la chaussée d'une voie publique munie du signal B9 (voie prioritaire), sauf aux endroits réglementés. L'accotement de plain-pied reste utilisable si rien ne l'interdit.",
-      "nl": "Buiten de bebouwde kom is parkeren op de rijbaan van een voorrangsweg (B9) verboden, tenzij op daartoe aangeduide plaatsen. De gelijkgrondse berm mag wel worden gebruikt indien niets dit verbiedt."
+      "nl": "Buiten de bebouwde kom is parkeren op de rijbaan van een voorrangsweg (B9) verboden, tenzij op daartoe aangeduide plaatsen. De gelijkgrondse berm mag wel worden gebruikt indien niets dit verbiedt.",
+      "de": "Außerhalb geschlossener Ortschaften ist das Parken auf der Fahrbahn einer öffentlichen Straße mit dem Zeichen B9 (Vorrangstraße) verboten, außer an besonders geregelten Stellen. Der ebenerdige Seitenstreifen darf genutzt werden, sofern nichts dem entgegensteht."
     },
-    "ruleRef": "Art. 25.1, 14°"
+    "ruleRef": "Art. 25.1, 8°"
   },
   {
     "id": "par_018",
@@ -718,34 +820,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En créneau le long d'une rue, quelle distance minimale devez-vous laisser devant et derrière un autre véhicule à l'arrêt ou en stationnement ?",
-      "nl": "Welke minimumafstand moet u bij het fileparkeren vóór en achter een ander stilstaand of geparkeerd voertuig vrijlaten?"
+      "nl": "Welke minimumafstand moet u bij het fileparkeren vóór en achter een ander stilstaand of geparkeerd voertuig vrijlaten?",
+      "de": "Welchen Mindestabstand müssen Sie beim Längsparken vor und hinter einem anderen haltenden oder parkenden Fahrzeug frei lassen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Au moins 30 centimètres",
-        "nl": "Minstens 30 centimeter"
+        "nl": "Minstens 30 centimeter",
+        "de": "Mindestens 30 Zentimeter"
       },
       {
         "id": "b",
         "fr": "Au moins 1 mètre",
-        "nl": "Minstens 1 meter"
+        "nl": "Minstens 1 meter",
+        "de": "Mindestens 1 Meter"
       },
       {
         "id": "c",
         "fr": "Au moins 2,5 mètres",
-        "nl": "Minstens 2,5 meter"
+        "nl": "Minstens 2,5 meter",
+        "de": "Mindestens 2,5 Meter"
       },
       {
         "id": "d",
         "fr": "Aucune distance minimale n'est prévue par le Code",
-        "nl": "De wegcode voorziet geen minimumafstand"
+        "nl": "De wegcode voorziet geen minimumafstand",
+        "de": "Die Straßenverkehrsordnung schreibt keinen Mindestabstand vor"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "L'article 25.1, 5° interdit de stationner à moins de 1 mètre tant devant que derrière un autre véhicule à l'arrêt ou en stationnement, ainsi qu'à tout endroit où le véhicule empêcherait l'accès ou le dégagement d'un autre véhicule.",
-      "nl": "Artikel 25.1, 5° verbiedt parkeren op minder dan 1 meter zowel voor als achter een ander stilstaand of geparkeerd voertuig, of op elke plaats waar u de toegang of het wegrijden verhindert."
+      "nl": "Artikel 25.1, 5° verbiedt parkeren op minder dan 1 meter zowel voor als achter een ander stilstaand of geparkeerd voertuig, of op elke plaats waar u de toegang of het wegrijden verhindert.",
+      "de": "Artikel 25.1, 5° verbietet das Parken in einem Abstand von weniger als 1 Meter vor und hinter einem anderen haltenden oder parkenden Fahrzeug sowie an jeder Stelle, an der das Fahrzeug den Zugang zu einem anderen Fahrzeug oder dessen Wegfahren behindern würde."
     },
     "ruleRef": "Art. 25.1, 5°"
   },
@@ -761,34 +869,40 @@
     },
     "question": {
       "fr": "Vous tombez en panne sur une autoroute (F5) et parvenez à vous ranger sur la bande d'arrêt d'urgence. Dans quel ordre de sécurité devez-vous agir ?",
-      "nl": "U krijgt pech op een autosnelweg (F5) en kunt uitwijken naar de pechstrook. Welke veilige handelswijze volgt u?"
+      "nl": "U krijgt pech op een autosnelweg (F5) en kunt uitwijken naar de pechstrook. Welke veilige handelswijze volgt u?",
+      "de": "Sie haben auf einer Autobahn (F5) eine Panne und können auf den Pannenstreifen ausweichen. In welcher sicheren Reihenfolge müssen Sie handeln?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Rester dans la voiture avec les ceintures détachées en attendant la dépanneuse",
-        "nl": "In de auto blijven zitten zonder gordel in afwachting van de takeldienst"
+        "nl": "In de auto blijven zitten zonder gordel in afwachting van de takeldienst",
+        "de": "Mit gelöstem Sicherheitsgurt im Auto sitzen bleiben und auf den Abschleppdienst warten"
       },
       {
         "id": "b",
         "fr": "Placer le triangle à 10 mètres derrière la voiture sans gilet",
-        "nl": "De gevarendriehoek op 10 meter achter de auto plaatsen zonder fluohesje"
+        "nl": "De gevarendriehoek op 10 meter achter de auto plaatsen zonder fluohesje",
+        "de": "Das Warndreieck ohne Warnweste 10 Meter hinter dem Auto aufstellen"
       },
       {
         "id": "c",
         "fr": "Allumer les feux de détresse, enfiler le gilet fluo avant de sortir, faire évacuer les passagers derrière la glissière et placer le triangle à au moins 100 m",
-        "nl": "Waarschuwingsknipperlichten aanzetten, fluohesje aantrekken voor u uitstapt, passagiers achter de vangrail laten wachten en de gevarendriehoek op minstens 100 m plaatsen"
+        "nl": "Waarschuwingsknipperlichten aanzetten, fluohesje aantrekken voor u uitstapt, passagiers achter de vangrail laten wachten en de gevarendriehoek op minstens 100 m plaatsen",
+        "de": "Warnblinkanlage einschalten, Warnweste vor dem Aussteigen anziehen, Mitfahrer hinter die Leitplanke bringen und das Warndreieck in mindestens 100 m Entfernung aufstellen"
       },
       {
         "id": "d",
         "fr": "Tenter de pousser le véhicule jusqu'à la sortie suivante",
-        "nl": "Proberen de auto tot de volgende afrit te duwen"
+        "nl": "Proberen de auto tot de volgende afrit te duwen",
+        "de": "Versuchen, das Fahrzeug bis zur nächsten Ausfahrt zu schieben"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "En cas de panne sur autoroute : feux de détresse, port obligatoire du gilet rétroréfléchissant dès la sortie du véhicule (Art. 51.4), mise en sécurité derrière la glissière, et triangle à au moins 100 m (visible à 50 m).",
-      "nl": "Bij pech op de autosnelweg: waarschuwingsknipperlichten aan, verplicht fluohesje aan vóór het uitstappen (Art. 51.4), veilig achter de vangrail gaan staan en gevarendriehoek op minstens 100 m plaatsen."
+      "nl": "Bij pech op de autosnelweg: waarschuwingsknipperlichten aan, verplicht fluohesje aan vóór het uitstappen (Art. 51.4), veilig achter de vangrail gaan staan en gevarendriehoek op minstens 100 m plaatsen.",
+      "de": "Bei einer Panne auf der Autobahn gilt: Warnblinkanlage einschalten, Pflicht zum Tragen der Warnweste ab dem Verlassen des Fahrzeugs (Art. 51.4), Sicherheit hinter der Leitplanke suchen und das Warndreieck in mindestens 100 m Entfernung (auf 50 m sichtbar) aufstellen."
     },
     "ruleRef": "Art. 51.2 & Art. 51.4 (Sécurité autoroute)"
   },
@@ -804,35 +918,1180 @@
     },
     "question": {
       "fr": "Votre véhicule s'immobilise subitement en panne sur les rails d'un passage à niveau (A47) et le moteur ne redémarre pas. Quelle est la priorité absolue ?",
-      "nl": "Uw voertuig valt plots stil op de sporen van een overweg (A47) en de motor start niet meer. Wat is de absolute prioriteit?"
+      "nl": "Uw voertuig valt plots stil op de sporen van een overweg (A47) en de motor start niet meer. Wat is de absolute prioriteit?",
+      "de": "Ihr Fahrzeug bleibt plötzlich mit einer Panne auf den Gleisen eines Bahnübergangs (A47) stehen und der Motor springt nicht mehr an. Was hat absolute Priorität?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Rester au volant pour essayer de redémarrer pendant 5 minutes",
-        "nl": "Achter het stuur blijven en 5 minuten proberen te herstarten"
+        "nl": "Achter het stuur blijven en 5 minuten proberen te herstarten",
+        "de": "Am Steuer bleiben und 5 Minuten lang versuchen, neu zu starten"
       },
       {
         "id": "b",
         "fr": "Décharger les bagages du coffre avant de sortir",
-        "nl": "Eerst alle bagage uit de koffer halen voor u uitstapt"
+        "nl": "Eerst alle bagage uit de koffer halen voor u uitstapt",
+        "de": "Vor dem Aussteigen zuerst das Gepäck aus dem Kofferraum laden"
       },
       {
         "id": "c",
         "fr": "Attendre que le conducteur du train vous voie",
-        "nl": "Wachten tot de treinbestuurder u opmerkt"
+        "nl": "Wachten tot de treinbestuurder u opmerkt",
+        "de": "Warten, bis der Lokführer Sie bemerkt"
       },
       {
         "id": "d",
         "fr": "Faire évacuer immédiatement tous les occupants hors des rails en lieu sûr, puis prévenir les secours (112) et le gestionnaire ferroviaire (numéro d'identification sur le poteau)",
-        "nl": "Onmiddellijk alle inzittenden van de sporen in veiligheid brengen en daarna 112 en de spoorwegbeheerder (identificatienummer op de paal) verwittigen"
+        "nl": "Onmiddellijk alle inzittenden van de sporen in veiligheid brengen en daarna 112 en de spoorwegbeheerder (identificatienummer op de paal) verwittigen",
+        "de": "Sofort alle Insassen von den Gleisen in Sicherheit bringen und dann den Notruf (112) sowie den Bahnbetreiber (Kennnummer am Mast) verständigen"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "La sécurité des vies humaines passe avant tout : évacuez immédiatement le véhicule, éloignez-vous des rails et appelez le 112 (ou le 1711 Infrabel avec le numéro du passage à niveau). S'immobiliser volontairement sur un passage à niveau est une infraction du 4e degré.",
-      "nl": "Mensenlevens gaan altijd voor: verlaat het voertuig onmiddellijk, ga ver weg van de sporen en bel 112 (of 1711 Infrabel met het nummer van de overweg). Vrijwillig stilstaan op een overweg is een overtreding van de 4e graad."
+      "nl": "Mensenlevens gaan altijd voor: verlaat het voertuig onmiddellijk, ga ver weg van de sporen en bel 112 (of 1711 Infrabel met het nummer van de overweg). Vrijwillig stilstaan op een overweg is een overtreding van de 4e graad.",
+      "de": "Menschenleben haben immer Vorrang: Verlassen Sie das Fahrzeug sofort, entfernen Sie sich von den Gleisen und rufen Sie die 112 (oder 1711 Infrabel mit der Nummer des Bahnübergangs) an. Freiwilliges Anhalten auf einem Bahnübergang ist ein Verstoß des 4. Grades."
     },
-    "ruleRef": "Art. 24, 9° & Art. 51 (Passage à niveau)"
+    "ruleRef": "Art. 24, al. 1er, 3° & Art. 51 (Passage à niveau)"
+  },
+  {
+    "id": "par_021",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E1"
+    },
+    "question": {
+      "fr": "Vous rencontrez ce panneau E1. Deux conducteurs s'immobilisent au même endroit : l'un décharge des caisses lourdes pendant 3 minutes, l'autre verrouille son auto pour aller boire un café pendant 2 minutes. Qui est en infraction ?",
+      "nl": "U komt dit bord E1 tegen. Twee bestuurders zetten hun wagen op dezelfde plaats stil: de eerste lost 3 minuten lang zware kisten, de tweede sluit zijn auto af om 2 minuten koffie te drinken. Wie is in overtreding?",
+      "de": "Sie begegnen diesem Schild E1. Zwei Fahrer halten an derselben Stelle: Der erste lädt 3 Minuten lang schwere Kisten aus, der zweite schließt sein Auto ab, um 2 Minuten Kaffee zu trinken. Wer begeht einen Verstoß?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Les deux conducteurs, car toute immobilisation de plus d'une minute est interdite",
+        "nl": "Beide bestuurders, want elke stilstand van meer dan één minuut is verboden",
+        "de": "Beide Fahrer, da jedes Stillstehen von mehr als einer Minute verboten ist"
+      },
+      {
+        "id": "b",
+        "fr": "Uniquement celui qui va boire un café : il est en stationnement, alors que le déchargement est un arrêt autorisé sous E1",
+        "nl": "Enkel degene die koffie gaat drinken: hij staat geparkeerd, terwijl lossen een toegelaten stilstand is bij E1",
+        "de": "Nur derjenige, der Kaffee trinkt: Er parkt, während das Entladen ein bei E1 erlaubtes Halten ist"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement celui qui décharge des caisses, car il reste plus longtemps que l'autre",
+        "nl": "Enkel degene die kisten lost, omdat hij langer blijft staan dan de andere",
+        "de": "Nur derjenige, der Kisten entlädt, weil er länger dort steht als der andere"
+      },
+      {
+        "id": "d",
+        "fr": "Aucun des deux, car la durée est inférieure à 5 minutes dans les deux cas",
+        "nl": "Geen van beiden, want in beide gevallen duurt het minder dan 5 minuten",
+        "de": "Keiner von beiden, da es in beiden Fällen weniger als 5 Minuten dauert"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "La différence entre arrêt (Art. 2.22) et stationnement (Art. 2.23) ne dépend pas de la durée mais du motif. Décharger des marchandises est un arrêt autorisé sous E1, tandis qu'aller chercher un café est toujours du stationnement interdit.",
+      "nl": "Het verschil tussen stilstaan (Art. 2.22) en parkeren (Art. 2.23) hangt niet af van de duur maar van het doel. Goederen lossen is stilstaan (toegelaten bij E1), even koffie halen is altijd verboden parkeren.",
+      "de": "Der Unterschied zwischen Halten (Art. 2.22) und Parken (Art. 2.23) hängt nicht von der Dauer, sondern vom Zweck ab. Das Entladen von Gütern ist bei E1 erlaubtes Halten, während ein Kaffeeholen stets verbotenes Parken ist."
+    },
+    "ruleRef": "Art. 2.22, Art. 2.23 & Art. 70.2.1 (E1)"
+  },
+  {
+    "id": "par_022",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E3"
+    },
+    "question": {
+      "fr": "Un panneau E3 est placé à droite. Pouvez-vous vous immobiliser pour attendre un ami qui arrive, en restant au volant avec les quatre clignotants allumés ?",
+      "nl": "Aan de rechterkant staat een bord E3. Mag u zich daar stilzetten om op een vriend te wachten, terwijl u achter het stuur blijft met de vier richtingaanwijzers aan?",
+      "de": "Rechts steht ein Verkehrszeichen E3. Dürfen Sie dort anhalten, um auf einen Freund zu warten, wenn Sie mit eingeschalteter Warnblinkanlage am Steuer bleiben?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, car rester au volant empêche de considérer l'auto comme stationnée",
+        "nl": "Ja, want achter het stuur blijven voorkomt dat de auto als geparkeerd geldt",
+        "de": "Ja, denn wer am Steuer bleibt, parkt nicht"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, les quatre clignotants autorisent une attente de maximum 2 minutes",
+        "nl": "Ja, de vier richtingaanwijzers laten een wachttijd van maximaal 2 minuten toe",
+        "de": "Ja, die Warnblinkanlage erlaubt ein Warten von höchstens 2 Minuten"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, si vous laissez le moteur en marche pour repartir immédiatement",
+        "nl": "Ja, als u de motor laat draaien om meteen weg te rijden",
+        "de": "Ja, wenn Sie den Motor laufen lassen, um sofort weiterzufahren"
+      },
+      {
+        "id": "d",
+        "fr": "Non, le panneau E3 interdit tout arrêt volontaire, même en restant au volant avec feux de détresse",
+        "nl": "Nee, het bord E3 verbiedt elk vrijwillig stilstaan, zelfs als u achter het stuur blijft met waarschuwingsknipperlichten",
+        "de": "Nein, das Zeichen E3 verbietet jedes freiwillige Halten, selbst wenn Sie mit Warnblinkanlage am Steuer bleiben"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le panneau E3 interdit aussi bien l'arrêt que le stationnement. Rester au volant, laisser le moteur tourner ou allumer les feux de détresse ne crée aucune exception. Seule une immobilisation imposée par la circulation ou une urgence est permise.",
+      "nl": "Het bord E3 verbiedt zowel stilstaan als parkeren. Achter het stuur blijven, de motor laten draaien of waarschuwingsknipperlichten aanzetten geeft geen enkele uitzondering. Enkel stilstaan opgelegd door het verkeer of noodgeval is toegelaten.",
+      "de": "Das Verkehrszeichen E3 verbietet sowohl das Halten als auch das Parken. Am Steuer sitzen zu bleiben, den Motor laufen zu lassen oder die Warnblinkanlage einzuschalten begründet keine Ausnahme. Nur verkehrsbedingtes Anhalten oder ein Notfall ist erlaubt."
+    },
+    "ruleRef": "Art. 70.2.1 — Panneau E3 & Art. 2.22"
+  },
+  {
+    "id": "par_023",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E1"
+    },
+    "question": {
+      "fr": "Sauf panneau additionnel indiquant une autre portée, où s'applique l'interdiction de stationner du signal E1 (sur la chaussée et l'accotement) ?",
+      "nl": "Waar geldt het parkeerverbod van het bord E1 (op de rijbaan en de berm), tenzij een onderbord een andere draagwijdte aangeeft?",
+      "de": "Wo gilt das Parkverbot des Verkehrszeichens E1 (auf Fahrbahn und Seitenstreifen), sofern ein Zusatzschild keine andere Reichweite angibt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Du côté de la voie publique où il est placé, à partir du signal jusqu'au prochain carrefour",
+        "nl": "Aan de zijde van de openbare weg waar het staat, vanaf het bord tot het volgende kruispunt",
+        "de": "Auf der Seite der öffentlichen Straße, auf der es steht, ab dem Schild bis zur nächsten Kreuzung"
+      },
+      {
+        "id": "b",
+        "fr": "Des deux côtés de la chaussée pendant 100 mètres",
+        "nl": "Aan beide zijden van de rijbaan over een afstand van 100 meter",
+        "de": "Auf beiden Seiten der Fahrbahn über eine Strecke von 100 Metern"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement sur les 20 mètres qui précèdent le signal",
+        "nl": "Enkel op de 20 meter vóór het bord",
+        "de": "Nur auf den 20 Metern vor dem Schild"
+      },
+      {
+        "id": "d",
+        "fr": "Sur la chaussée uniquement ; vous pouvez toujours stationner sur l'accotement",
+        "nl": "Enkel op de rijbaan; u mag altijd op de berm parkeren",
+        "de": "Nur auf der Fahrbahn; auf dem Seitenstreifen dürfen Sie immer parken"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Selon l'Art. 70.2.1, les signaux E1, E3, E5 et E7 s'appliquent sur la chaussée ET sur l'accotement, du côté où ils sont placés, à partir du signal jusqu'au prochain carrefour (sauf indication contraire sur panneau additionnel).",
+      "nl": "Volgens Art. 70.2.1 gelden de borden E1, E3, E5 en E7 op de rijbaan ÉN op de berm, aan de zijde waar ze staan, vanaf het bord tot het volgende kruispunt (tenzij anders aangeduid op een onderbord).",
+      "de": "Gemäß Art. 70.2.1 gelten die Zeichen E1, E3, E5 und E7 auf der Fahrbahn UND auf dem Seitenstreifen, auf der Seite, auf der sie aufgestellt sind, ab dem Schild bis zur nächsten Kreuzung (sofern ein Zusatzschild nichts anderes angibt)."
+    },
+    "ruleRef": "Art. 70.2.1, 1°"
+  },
+  {
+    "id": "par_024",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_yellow_line"
+    },
+    "question": {
+      "fr": "Le long d'une ligne discontinue jaune peinte sur la bordure du trottoir (sans autre signalisation), vous devez décharger deux valises lourdes. Est-ce autorisé ?",
+      "nl": "Langs een onderbroken gele streep op de trottoirband (zonder andere signalisatie) moet u twee zware koffers uitladen. Is dat toegelaten?",
+      "de": "Entlang einer unterbrochenen gelben Linie auf dem Bordstein (ohne weitere Beschilderung) müssen Sie zwei schwere Koffer ausladen. Ist das erlaubt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, la ligne discontinue jaune interdit à la fois l'arrêt et le stationnement",
+        "nl": "Nee, de onderbroken gele streep verbiedt zowel stilstaan als parkeren",
+        "de": "Nein, die unterbrochene gelbe Linie verbietet sowohl das Halten als auch das Parken"
+      },
+      {
+        "id": "b",
+        "fr": "Non, sauf si vous vous garez entièrement sur le trottoir",
+        "nl": "Nee, tenzij u volledig op het trottoir parkeert",
+        "de": "Nein, außer wenn Sie vollständig auf dem Gehweg parken"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, cette ligne interdit uniquement le stationnement sur la chaussée ; un arrêt pour décharger reste autorisé",
+        "nl": "Ja, deze streep verbiedt enkel parkeren op de rijbaan; stilstaan om te lossen blijft toegelaten",
+        "de": "Ja, diese Linie verbietet nur das Parken auf der Fahrbahn; ein Halten zum Entladen bleibt erlaubt"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, mais uniquement entre 18 h et 9 h",
+        "nl": "Ja, maar enkel tussen 18u en 9u",
+        "de": "Ja, aber nur zwischen 18 Uhr und 9 Uhr"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "La ligne discontinue jaune (Art. 75.1.2°) interdit le stationnement sur la chaussée le long de cette marque, mais autorise l'arrêt (embarquer/débarquer des passagers ou charger/décharger des bagages). Contrairement au panneau E1, elle ne concerne que la chaussée.",
+      "nl": "De onderbroken gele streep (Art. 75.1.2°) verbiedt parkeren op de rijbaan langs die markering, maar laat stilstaan (in-/uitstappen of bagage laden/lossen) wel toe. Anders dan bord E1 geldt ze enkel voor de rijbaan.",
+      "de": "Die unterbrochene gelbe Linie (Art. 75.1.2°) verbietet das Parken auf der Fahrbahn entlang dieser Markierung, erlaubt jedoch das Halten (Ein-/Aussteigen oder Be-/Entladen von Gepäck). Anders als das Zeichen E1 gilt sie nur für die Fahrbahn."
+    },
+    "ruleRef": "Art. 75.1.2° & Art. 2.22"
+  },
+  {
+    "id": "par_025",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous vous rangez le long du trottoir dans une zone marquée E1 pour répondre calmement à un SMS pendant 40 secondes, moteur allumé et mains sur le téléphone. Quelle est votre situation juridique ?",
+      "nl": "U zet zich langs het trottoir in een zone met bord E1 om 40 seconden rustig een sms te beantwoorden, met draaiende motor. Wat is uw juridische situatie?",
+      "de": "Sie halten am Bordstein in einer mit E1 gekennzeichneten Zone an, um bei laufendem Motor 40 Sekunden lang in Ruhe eine SMS zu beantworten. Wie ist Ihre rechtliche Lage?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous êtes à l'arrêt régulier, donc en règle sous E1",
+        "nl": "U staat reglementair stil, dus in orde onder E1",
+        "de": "Sie halten vorschriftsmäßig an und handeln unter E1 korrekt"
+      },
+      {
+        "id": "b",
+        "fr": "Vous êtes en stationnement interdit sous E1, car vous ne chargez/déchargez rien et n'embarquez/débarquez personne",
+        "nl": "U staat verboden geparkeerd onder E1, want u laadt/lost niets en laat niemand in- of uitstappen",
+        "de": "Sie parken verbotenerweise unter E1, da Sie weder etwas be- oder entladen noch jemanden ein- oder aussteigen lassen"
+      },
+      {
+        "id": "c",
+        "fr": "Vous êtes en règle si vos quatre clignotants fonctionnent",
+        "nl": "U bent in orde als uw vier richtingaanwijzers werken",
+        "de": "Sie handeln korrekt, wenn Ihre Warnblinkanlage eingeschaltet ist"
+      },
+      {
+        "id": "d",
+        "fr": "La règle du stationnement ne s'applique qu'après 3 minutes d'immobilisation",
+        "nl": "De parkeerregel geldt pas na 3 minuten stilstand",
+        "de": "Die Parkregelung gilt erst nach 3 Minuten Stillstand"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Répondre à un SMS ou passer un appel n'est ni embarquer/débarquer ni charger/décharger : vous êtes donc en STATIONNEMENT (Art. 2.23), ce qui est interdit sous E1. Garez-vous à un endroit autorisé pour téléphoner.",
+      "nl": "Een sms beantwoorden of bellen is noch in-/uitstappen noch laden/lossen: u staat dus GEPARKEERD (Art. 2.23), wat verboden is bij E1. Zoek een toegelaten parkeerplaats om veilig te bellen.",
+      "de": "Eine SMS zu beantworten oder zu telefonieren ist weder Ein-/Aussteigen noch Be-/Entladen: Sie PARKEN also (Art. 2.23), was unter E1 verboten ist. Suchen Sie sich zum Telefonieren einen erlaubten Parkplatz."
+    },
+    "ruleRef": "Art. 2.22, Art. 2.23 & Art. 70.2.1 (E1)"
+  },
+  {
+    "id": "par_026",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E5"
+    },
+    "question": {
+      "fr": "Nous sommes le 12 du mois à 11 h 00. Pouvez-vous stationner votre voiture du côté de la rue où se trouve ce panneau E5 ?",
+      "nl": "Het is de 12e van de maand om 11u00. Mag u uw auto parkeren aan de kant van de straat waar dit bord E5 staat?",
+      "de": "Es ist der 12. des Monats um 11:00 Uhr. Dürfen Sie Ihr Auto auf der Straßenseite parken, auf der dieses Zeichen E5 steht?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, E5 autorise le stationnement du 1er au 15",
+        "nl": "Ja, E5 laat parkeren toe van de 1e tot de 15e",
+        "de": "Ja, E5 erlaubt das Parken vom 1. bis zum 15."
+      },
+      {
+        "id": "b",
+        "fr": "Oui, uniquement pour une durée maximale de 2 heures",
+        "nl": "Ja, enkel voor een maximale duur van 2 uur",
+        "de": "Ja, nur für eine Höchstdauer von 2 Stunden"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, car le 12 est un nombre pair",
+        "nl": "Ja, want 12 is een even getal",
+        "de": "Ja, weil 12 eine gerade Zahl ist"
+      },
+      {
+        "id": "d",
+        "fr": "Non, le panneau E5 interdit le stationnement du 1er au 15 du mois inclus",
+        "nl": "Nee, het bord E5 verbiedt parkeren van de 1e tot en met de 15e van de maand",
+        "de": "Nein, das Zeichen E5 verbietet das Parken vom 1. bis einschließlich zum 15. des Monats"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Ne confondez pas les panneaux rouges et bleus ! Le panneau E5 affiche « 1–15 » sur fond bleu barré de rouge : il INTERDIT le stationnement du 1er au 15 du mois. Le 12, vous devez stationner du côté E7 (16–31).",
+      "nl": "Haal de borden niet door elkaar! Het bord E5 toont « 1–15 » met een rode streep: het VERBIEDT parkeren van de 1e tot en met de 15e van de maand. Op de 12e moet u dus parkeren aan de kant E7 (16–31).",
+      "de": "Verwechseln Sie die Zeichen nicht! Das Schild E5 zeigt „1–15“ mit einem roten Schrägbalken: Es VERBIETET das Parken vom 1. bis einschließlich zum 15. des Monats. Am 12. müssen Sie auf der Seite E7 (16–31) parken."
+    },
+    "ruleRef": "Art. 70.2.1 — Panneau E5"
+  },
+  {
+    "id": "par_027",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E5"
+    },
+    "question": {
+      "fr": "Nous sommes le 10 du mois. Pouvez-vous vous ARRÊTER 30 secondes du côté du panneau E5 pour laisser monter un passager ?",
+      "nl": "Het is de 10e van de maand. Mag u 30 seconden STILSTAAN aan de kant met het bord E5 om een passagier te laten instappen?",
+      "de": "Es ist der 10. des Monats. Dürfen Sie auf der Seite des Zeichens E5 30 Sekunden lang ANHALTEN, um einen Fahrgast einsteigen zu lassen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, les panneaux E5 et E7 interdisent uniquement le stationnement, jamais l'arrêt",
+        "nl": "Ja, de borden E5 en E7 verbieden enkel parkeren, nooit stilstaan",
+        "de": "Ja, die Zeichen E5 und E7 verbieten nur das Parken, niemals das Halten"
+      },
+      {
+        "id": "b",
+        "fr": "Non, même l'arrêt est interdit du 1er au 15",
+        "nl": "Nee, zelfs stilstaan is verboden van de 1e tot de 15e",
+        "de": "Nein, selbst das Halten ist vom 1. bis zum 15. verboten"
+      },
+      {
+        "id": "c",
+        "fr": "Non, sauf le week-end",
+        "nl": "Nee, behalve in het weekend",
+        "de": "Nein, außer am Wochenende"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, mais seulement entre 19 h 30 et 20 h 00",
+        "nl": "Ja, maar enkel tussen 19u30 en 20u00",
+        "de": "Ja, aber nur zwischen 19:30 Uhr und 20:00 Uhr"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Tout comme le panneau E1 (une seule barre rouge), les panneaux de stationnement alterné semi-mensuel E5 et E7 n'interdisent que le stationnement. L'arrêt pour embarquer/débarquer ou charger/décharger reste permis.",
+      "nl": "Net als bord E1 (één schuine rode streep) verbieden de borden E5 en E7 voor halfmaandelijks beurtelings parkeren enkel parkeren. Stilstaan om in-/uit te stappen of te laden/lossen blijft toegelaten.",
+      "de": "Genau wie das Zeichen E1 (ein schräger roter Balken) verbieten die Zeichen E5 und E7 für halbmonatliches Wechselparken nur das Parken. Das Halten zum Ein-/Aussteigen oder Be-/Entladen bleibt erlaubt."
+    },
+    "ruleRef": "Art. 70.2.1 — Panneaux E5 & E7"
+  },
+  {
+    "id": "par_028",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E7"
+    },
+    "question": {
+      "fr": "Dans une rue à stationnement alterné semi-mensuel (E5 d'un côté, E7 de l'autre), nous sommes le 30 juin à 19 h 45. Vous déplacez votre voiture du côté E5 vers le côté E7. Êtes-vous en règle ?",
+      "nl": "In een straat met halfmaandelijks beurtelings parkeren (E5 en E7) is het 30 juni om 19u45. U verplaatst uw auto van de kant E5 naar de kant E7. Bent u in orde?",
+      "de": "In einer Straße mit halbmonatlichem Wechselparken (E5 und E7) ist es der 30. Juni um 19:45 Uhr. Sie fahren Ihr Auto von der Seite E5 auf die Seite E7 um. Handeln Sie vorschriftsmäßig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, le changement ne peut avoir lieu qu'à minuit pile",
+        "nl": "Nee, de wissel mag pas exact om middernacht plaatsvinden",
+        "de": "Nein, der Wechsel darf erst punkt Mitternacht stattfinden"
+      },
+      {
+        "id": "b",
+        "fr": "Non, vous devez attendre le 1er juillet à 9 h 00",
+        "nl": "Nee, u moet wachten tot 1 juli om 9u00",
+        "de": "Nein, Sie müssen bis zum 1. Juli um 9:00 Uhr warten"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, car le changement de côté s'effectue le dernier jour de chaque période (ici le 30 juin) entre 19 h 30 et 20 h 00",
+        "nl": "Ja, want het wisselen van zijde gebeurt op de laatste dag van elke periode (hier 30 juni) tussen 19u30 en 20u00",
+        "de": "Ja, denn der Seitenwechsel erfolgt am letzten Tag jedes Zeitraums (hier am 30. Juni) zwischen 19:30 Uhr und 20:00 Uhr"
+      },
+      {
+        "id": "d",
+        "fr": "Non, en juin vous devez changer de côté dès le 29 juin",
+        "nl": "Nee, in juni moet u al op 29 juni van kant wisselen",
+        "de": "Nein, im Juni müssen Sie bereits am 29. Juni die Seite wechseln"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Au 30 juin (dernier jour de la période du 16 à la fin du mois), la période suivante (1er–15 juillet) débute dès 20 h 00. Le changement du côté E5 vers le côté E7 s'opère entre 19 h 30 et 20 h 00 : à 19 h 45 vous êtes parfaitement en règle.",
+      "nl": "Op 30 juni (laatste dag van de periode 16 tot einde maand) begint de nieuwe periode (1–15 juli) vanaf 20u00. Het wisselen van E5 naar E7 gebeurt tussen 19u30 en 20u00: om 19u45 bent u dus volledig in orde.",
+      "de": "Am 30. Juni (letzter Tag des Zeitraums vom 16. bis Monatsende) beginnt der nächste Zeitraum (1.–15. Juli) um 20:00 Uhr. Der Wechsel von E5 nach E7 erfolgt zwischen 19:30 Uhr und 20:00 Uhr: Um 19:45 Uhr sind Sie also vollkommen korrekt."
+    },
+    "ruleRef": "Art. 26 & Art. 70.2.1 (E5 / E7)"
+  },
+  {
+    "id": "par_029",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E9a_disc"
+    },
+    "question": {
+      "fr": "Vous vous garez un samedi à 14 h 40 dans une zone bleue standard (sans panneau additionnel modifiant la durée). Sur quelle heure placez-vous le disque et jusqu'à quelle heure pouvez-vous rester ?",
+      "nl": "U parkeert op een zaterdag om 14u40 in een gewone blauwe zone (zonder onderbord met afwijkende duur). Op welk uur zet u de parkeerschijf en tot hoe laat mag u blijven staan?",
+      "de": "Sie parken an einem Samstag um 14:40 Uhr in einer normalen blauen Zone (ohne abweichendes Zusatzschild). Auf welche Uhrzeit stellen Sie die Parkscheibe und bis wann dürfen Sie stehen bleiben?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Sur 14 h 30, départ au plus tard à 16 h 30",
+        "nl": "Op 14u30, vertrek uiterlijk om 16u30",
+        "de": "Auf 14:30 Uhr, Abfahrt spätestens um 16:30 Uhr"
+      },
+      {
+        "id": "b",
+        "fr": "Sur 15 h 00, départ au plus tard à 17 h 00",
+        "nl": "Op 15u00, vertrek uiterlijk om 17u00",
+        "de": "Auf 15:00 Uhr, Abfahrt spätestens um 17:00 Uhr"
+      },
+      {
+        "id": "c",
+        "fr": "Pas de disque nécessaire le samedi",
+        "nl": "Geen parkeerschijf nodig op zaterdag",
+        "de": "Samstags ist keine Parkscheibe erforderlich"
+      },
+      {
+        "id": "d",
+        "fr": "Sur 14 h 45, départ au plus tard à 16 h 45",
+        "nl": "Op 14u45, vertrek uiterlijk om 16u45",
+        "de": "Auf 14:45 Uhr, Abfahrt spätestens um 16:45 Uhr"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le samedi fait partie des jours où le disque bleu est obligatoire (9 h–18 h). Arrivé à 14 h 40, vous placez la flèche sur la demi-heure suivante (15 h 00) et pouvez rester 2 heures au maximum, soit jusqu'à 17 h 00.",
+      "nl": "Zaterdag valt onder de verplichte dagen voor de blauwe parkeerschijf (9u–18u). Aangekomen om 14u40 zet u de pijl op het volgende halfuurstreepje (15u00) en mag u maximaal 2 uur blijven, dus tot 17u00.",
+      "de": "Der Samstag zählt zu den Tagen mit Parkscheibenpflicht (9–18 Uhr). Bei Ankunft um 14:40 Uhr stellen Sie den Pfeil auf den nächsten Halbstundenstrich (15:00 Uhr) und dürfen höchstens 2 Stunden, also bis 17:00 Uhr, parken."
+    },
+    "ruleRef": "Art. 27.1.1 & Art. 27.1.2"
+  },
+  {
+    "id": "par_030",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E9a_disc"
+    },
+    "question": {
+      "fr": "Vous stationnez un dimanche à 11 h 00 dans une zone bleue qui ne comporte aucun panneau additionnel mentionnant des jours particuliers. Devez-vous apposer votre disque bleu ?",
+      "nl": "U parkeert op een zondag om 11u00 in een blauwe zone zonder onderbord met bijzondere dagen. Moet u uw blauwe parkeerschijf leggen?",
+      "de": "Sie parken an einem Sonntag um 11:00 Uhr in einer blauen Zone ohne Zusatzschild mit besonderen Tagen. Müssen Sie Ihre blaue Parkscheibe auslegen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, toute la journée sans exception",
+        "nl": "Ja, de hele dag zonder uitzondering",
+        "de": "Ja, den ganzen Tag ohne Ausnahme"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, mais la durée est doublée à 4 heures",
+        "nl": "Ja, maar de duur wordt verdubbeld tot 4 uur",
+        "de": "Ja, aber die Parkdauer verdoppelt sich auf 4 Stunden"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, mais uniquement entre 9 h et 12 h",
+        "nl": "Ja, maar enkel tussen 9u en 12u",
+        "de": "Ja, aber nur zwischen 9 Uhr und 12 Uhr"
+      },
+      {
+        "id": "d",
+        "fr": "Non, sauf mention contraire sur un panneau additionnel, le disque n'est pas obligatoire les dimanches et jours fériés légaux",
+        "nl": "Nee, tenzij anders vermeld op een onderbord is de schijf niet verplicht op zondagen en wettelijke feestdagen",
+        "de": "Nein, sofern ein Zusatzschild nichts anderes angibt, ist die Parkscheibe an Sonn- und gesetzlichen Feiertagen nicht vorgeschrieben"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En Belgique, sauf mention contraire sur un panneau additionnel (par ex. « y compris dim. et jours fériés »), l'obligation du disque bleu s'applique uniquement du lundi au samedi de 9 h à 18 h, hors dimanches et jours fériés légaux.",
+      "nl": "In België geldt de parkeerschijfplicht standaard enkel van maandag tot zaterdag van 9u tot 18u, behalve wanneer een onderbord uitdrukkelijk ook zondagen en feestdagen vermeldt.",
+      "de": "In Belgien gilt die Parkscheibenpflicht standardmäßig nur montags bis samstags von 9 bis 18 Uhr, es sei denn, ein Zusatzschild schreibt ausdrücklich auch Sonn- und Feiertage vor."
+    },
+    "ruleRef": "Art. 27.1.1"
+  },
+  {
+    "id": "par_031",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous ne possédez pas de carte de stationnement pour personnes handicapées. Pouvez-vous vous ARRÊTER brièvement sur un emplacement réservé aux personnes handicapées pour déposer un passager ?",
+      "nl": "U bezit geen parkeerkaart voor personen met een handicap. Mag u kort STILSTAAN op een parkeerplaats voorbehouden aan personen met een handicap om een passagier af te zetten?",
+      "de": "Sie besitzen keinen Sonderparkausweis für Menschen mit Behinderung. Dürfen Sie auf einem für Menschen mit Behinderung reservierten Parkplatz kurz ANHALTEN, um einen Fahrgast abzusetzen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, seul le stationnement y est interdit (2e degré si vous y stationnez sans carte) ; l'arrêt reste permis s'il ne gêne personne",
+        "nl": "Ja, enkel parkeren is er verboden (2e graad zonder kaart); stilstaan blijft toegelaten als u niemand hindert",
+        "de": "Ja, nur das Parken ist dort verboten (Verstoß 2. Grades ohne Ausweis); das Halten bleibt erlaubt, wenn niemand behindert wird"
+      },
+      {
+        "id": "b",
+        "fr": "Non, même un arrêt de 10 secondes y est une infraction du 3e degré",
+        "nl": "Nee, zelfs 10 seconden stilstaan is er een overtreding van de 3e graad",
+        "de": "Nein, selbst ein Anhalten von 10 Sekunden ist dort ein Verstoß des 3. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Non, le stationnement y est permis 10 minutes sans carte, mais l'arrêt est interdit",
+        "nl": "Nee, parkeren mag er 10 minuten zonder kaart, maar stilstaan is verboden",
+        "de": "Nein, das Parken ist dort 10 Minuten ohne Ausweis erlaubt, aber das Halten ist verboten"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, et vous pouvez également y stationner la nuit entre 22 h et 7 h",
+        "nl": "Ja, en u mag er 's nachts tussen 22u en 7u ook parkeren",
+        "de": "Ja, und nachts zwischen 22 Uhr und 7 Uhr dürfen Sie dort auch parken"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "L'article 25.1, 14° figure dans les interdictions de STATIONNEMENT (infraction du 2e degré en cas de stationnement sans carte spéciale). L'arrêt pour embarquer ou débarquer un passager n'y est donc pas interdit par cet article, à condition de ne pas gêner.",
+      "nl": "Artikel 25.1, 14° staat bij de PARKEERverboden (overtreding van de 2e graad bij parkeren zonder speciale kaart). Stilstaan om een passagier te laten in- of uitstappen wordt door dit artikel dus niet verboden, zolang u niemand hindert.",
+      "de": "Artikel 25.1, 14° zählt zu den PARKverboten (Verstoß des 2. Grades beim Parken ohne Sonderausweis). Das Halten zum Ein- oder Aussteigenlassen eines Fahrgastes wird durch diesen Artikel nicht verboten, solange niemand behindert wird."
+    },
+    "ruleRef": "Art. 25.1, 14° & AR 30/09/2005 (2e degré)"
+  },
+  {
+    "id": "par_032",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F49"
+    },
+    "question": {
+      "fr": "En l'absence d'autre interdiction (pas de carrefour ni de panneau), pouvez-vous stationner immédiatement APRÈS un passage pour piétons (F49) par rapport à votre sens de marche ?",
+      "nl": "Mag u, bij gebrek aan een ander verbod (geen kruispunt of bord), onmiddellijk NA een oversteekplaats voor voetgangers (F49) in uw rijrichting parkeren?",
+      "de": "Dürfen Sie, sofern kein anderes Verbot gilt (keine Kreuzung, kein Schild), in Ihrer Fahrtrichtung unmittelbar NACH einem Fußgängerüberweg (F49) parken?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, il faut toujours laisser 5 mètres avant ET 5 mètres après",
+        "nl": "Nee, u moet altijd 5 meter vóór ÉN 5 meter na vrij laten",
+        "de": "Nein, Sie müssen immer 5 Meter vor UND 5 Meter nach dem Überweg frei lassen"
+      },
+      {
+        "id": "b",
+        "fr": "Non, il faut laisser 10 mètres après le passage",
+        "nl": "Nee, u moet 10 meter na de oversteekplaats vrij laten",
+        "de": "Nein, Sie müssen 10 Meter nach dem Überweg frei lassen"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, l'interdiction des 5 mètres s'applique uniquement EN DEÇÀ (avant) du passage pour piétons",
+        "nl": "Ja, het verbod van 5 meter geldt enkel VÓÓR (aan deze zijde van) de oversteekplaats",
+        "de": "Ja, das 5-Meter-Verbot gilt ausschließlich VOR dem Fußgängerüberweg"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, mais seulement dans les rues à sens unique",
+        "nl": "Ja, maar enkel in eenrichtingsstraten",
+        "de": "Ja, aber nur in Einbahnstraßen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'article 24, al. 1er, 4° interdit l'arrêt et le stationnement sur le passage pour piétons et à moins de 5 mètres EN DEÇÀ (avant) celui-ci par rapport à votre sens de circulation. Après le passage, vous ne masquez pas les piétons venant de droite (attention toutefois à l'autre sens sur une route à double sens).",
+      "nl": "Artikel 24, lid 1, 4° verbiedt stilstaan en parkeren op de oversteekplaats en op minder dan 5 meter VÓÓR de oversteekplaats in uw rijrichting. Erna hindert u het zicht op voetgangers niet vanuit uw rijrichting (let wel op de tegengestelde richting bij tweerichtingsverkeer).",
+      "de": "Artikel 24, Abs. 1, 4° verbietet das Halten und Parken auf dem Fußgängerüberweg sowie weniger als 5 Meter VOR diesem in Ihrer Fahrtrichtung. Dahinter verdecken Sie die Fußgänger nicht für Ihre Fahrtrichtung (achten Sie bei Gegenverkehr jedoch auf die andere Seite)."
+    },
+    "ruleRef": "Art. 24, al. 1er, 4°"
+  },
+  {
+    "id": "par_033",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "À quelle distance minimale de l'endroit où les cyclistes sont obligés de quitter une piste cyclable pour rejoindre la chaussée (ou inversement) l'arrêt et le stationnement sont-ils interdits ?",
+      "nl": "Op welke minimumafstand van de plaats waar fietsers een fietspad moeten verlaten om de rijbaan op te rijden (of omgekeerd) is stilstaan en parkeren verboden?",
+      "de": "In welchem Mindestabstand von der Stelle, an der Radfahrer einen Radweg verlassen müssen, um auf die Fahrbahn zu fahren (oder umgekehrt), sind Halten und Parken verboten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "1 mètre",
+        "nl": "1 meter",
+        "de": "1 Meter"
+      },
+      {
+        "id": "b",
+        "fr": "3 mètres",
+        "nl": "3 meter",
+        "de": "3 Meter"
+      },
+      {
+        "id": "c",
+        "fr": "15 mètres",
+        "nl": "15 meter",
+        "de": "15 Meter"
+      },
+      {
+        "id": "d",
+        "fr": "5 mètres",
+        "nl": "5 meter",
+        "de": "5 Meter"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Selon l'Art. 24, al. 1er, 2°, il est interdit de s'arrêter ou de stationner sur les pistes cyclables et à moins de 5 mètres de l'endroit où les cyclistes et conducteurs de cyclomoteurs à deux roues doivent quitter la piste cyclable pour emprunter la chaussée (ou inversement).",
+      "nl": "Volgens Art. 24, lid 1, 2° is het verboden stil te staan of te parkeren op fietspaden en op minder dan 5 meter van de plaats waar fietsers en bromfietsers het fietspad moeten verlaten om op de rijbaan te rijden (of omgekeerd).",
+      "de": "Gemäß Art. 24, Abs. 1, 2° ist das Halten und Parken auf Radwegen sowie weniger als 5 Meter von der Stelle entfernt verboten, an der Radfahrer und Kleinkraftradfahrer den Radweg verlassen müssen, um auf die Fahrbahn zu fahren (oder umgekehrt)."
+    },
+    "ruleRef": "Art. 24, al. 1er, 2°"
+  },
+  {
+    "id": "par_034",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Sans panneau E3 ni ligne jaune, votre passager souhaite descendre à 8 mètres d'un poteau d'arrêt d'autobus. Pouvez-vous vous y arrêter brièvement ?",
+      "nl": "Zonder bord E3 of gele streep wil uw passagier uitstappen op 8 meter van een bushaltebord. Mag u daar kort stilstaan?",
+      "de": "Ohne Schild E3 oder gelbe Linie möchte Ihr Fahrgast 8 Meter von einem Bushaltestellenschild entfernt aussteigen. Dürfen Sie dort kurz anhalten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, dans les 15 mètres de part et d'autre d'un arrêt de bus, seul le stationnement est interdit ; l'arrêt reste autorisé",
+        "nl": "Ja, binnen de 15 meter aan weerszijden van een bushalte is enkel parkeren verboden; stilstaan blijft toegelaten",
+        "de": "Ja, innerhalb von 15 Metern beiderseits einer Bushaltestelle ist nur das Parken verboten; das Halten bleibt erlaubt"
+      },
+      {
+        "id": "b",
+        "fr": "Non, l'arrêt est interdit à moins de 15 mètres d'un arrêt de bus",
+        "nl": "Nee, stilstaan is verboden op minder dan 15 meter van een bushalte",
+        "de": "Nein, das Halten ist weniger als 15 Meter von einer Bushaltestelle entfernt verboten"
+      },
+      {
+        "id": "c",
+        "fr": "Non, vous devez vous placer à au moins 20 mètres",
+        "nl": "Nee, u moet minstens 20 meter afstand houden",
+        "de": "Nein, Sie müssen mindestens 20 Meter Abstand halten"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, et vous pouvez également y stationner pendant 15 minutes",
+        "nl": "Ja, en u mag er ook 15 minuten parkeren",
+        "de": "Ja, und Sie dürfen dort auch 15 Minuten lang parken"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "L'article 25.1, 2° interdit uniquement le STATIONNEMENT à moins de 15 mètres de part et d'autre d'un panneau d'arrêt de bus, de trolleybus ou de tram. S'arrêter brièvement pour déposer un passager reste donc autorisé (sans gêner le bus).",
+      "nl": "Artikel 25.1, 2° verbiedt enkel PARKEREN op minder dan 15 meter aan weerszijden van een haltebord van bus, trolleybus of tram. Kort stilstaan om een passagier af te zetten blijft dus toegelaten (zonder de bus te hinderen).",
+      "de": "Artikel 25.1, 2° verbietet ausschließlich das PARKEN weniger als 15 Meter beiderseits eines Haltestellenschildes für Bus, Obus oder Straßenbahn. Kurzes Halten zum Aussteigenlassen eines Fahrgastes bleibt also erlaubt (ohne den Bus zu behindern)."
+    },
+    "ruleRef": "Art. 25.1, 2°"
+  },
+  {
+    "id": "par_035",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Hors carrefour, un feu de circulation a son bord inférieur à 2,20 m du sol. Votre voiture mesure 1,50 m de haut (sans chargement). Pouvez-vous stationner à 10 mètres en deçà de ce feu (en l'absence d'autre interdiction) ?",
+      "nl": "Buiten een kruispunt hangt de onderrand van een verkeerslicht op 2,20 m boven de grond. Uw auto is 1,50 m hoog (zonder lading). Mag u op 10 meter vóór dat licht parkeren (zonder ander verbod)?",
+      "de": "Außerhalb einer Kreuzung befindet sich die Unterkante einer Ampel 2,20 m über der Fahrbahn. Ihr Auto ist 1,50 m hoch (ohne Ladung). Dürfen Sie 10 Meter vor dieser Ampel parken (sofern kein anderes Verbot gilt)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, la règle des 20 mètres ne connaît aucune exception",
+        "nl": "Nee, de 20-meterregel kent geen enkele uitzondering",
+        "de": "Nein, die 20-Meter-Regel kennt keinerlei Ausnahme"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, car votre véhicule ne dépasse pas 1,65 m de haut et le bord inférieur du feu (hors carrefour) se trouve à au moins 2 m",
+        "nl": "Ja, omdat uw voertuig niet hoger is dan 1,65 m en de onderrand van het licht (buiten kruispunt) op minstens 2 m hangt",
+        "de": "Ja, weil Ihr Fahrzeug nicht höher als 1,65 m ist und die Unterkante der Ampel (außerhalb der Kreuzung) mindestens 2 m hoch angebracht ist"
+      },
+      {
+        "id": "c",
+        "fr": "Non, la hauteur maximale autorisée est de 1,40 m",
+        "nl": "Nee, de maximaal toegelaten hoogte is 1,40 m",
+        "de": "Nein, die maximal zulässige Höhe beträgt 1,40 m"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, mais seulement à plus de 15 mètres du feu",
+        "nl": "Ja, maar alleen op meer dan 15 meter van het licht",
+        "de": "Ja, aber nur mehr als 15 Meter vor der Ampel"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "En principe, l'arrêt et le stationnement sont interdits à moins de 20 mètres en deçà des feux et panneaux (Art. 24, al. 1er, 8°, 9° et 10°). Exception pour les feux HORS carrefour (9°) et les panneaux routiers (10°) : les véhicules de maximum 1,65 m (chargement compris) peuvent y stationner si le bord inférieur du signal est à au moins 2 m de haut.",
+      "nl": "In principe is stilstaan en parkeren verboden op minder dan 20 meter vóór verkeerslichten en borden (Art. 24, lid 1, 8°, 9° en 10°). Uitzondering voor lichten BUITEN een kruispunt (9°) en verkeersborden (10°): voertuigen van max. 1,65 m (lading inbegrepen) mogen er wel staan als de onderrand minstens 2 m hoog hangt.",
+      "de": "Grundsätzlich sind Halten und Parken weniger als 20 Meter vor Ampeln und Verkehrszeichen verboten (Art. 24, Abs. 1, 8°, 9° und 10°). Ausnahme für Ampeln AUSSERHALB von Kreuzungen (9°) und Verkehrszeichen (10°): Fahrzeuge bis max. 1,65 m Höhe (inkl. Ladung) dürfen dort parken, wenn die Unterkante mindestens 2 m hoch liegt."
+    },
+    "ruleRef": "Art. 24, al. 1er, 9° & 10°"
+  },
+  {
+    "id": "par_036",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous stationnez devant votre PROPRE porte de garage, mais aucune plaque d'immatriculation n'est reproduite sur la porte. Êtes-vous en règle ?",
+      "nl": "U parkeert vóór uw EIGEN garagepoort, maar uw nummerplaat staat niet leesbaar op de poort aangebracht. Bent u in orde?",
+      "de": "Sie parken vor Ihrem EIGENEN Garagentor, aber Ihr Kennzeichen ist nicht lesbar am Tor angebracht. Handeln Sie vorschriftsmäßig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, le propriétaire peut toujours se garer devant son garage sans formalité",
+        "nl": "Ja, de eigenaar mag altijd zonder formaliteit voor zijn garage parkeren",
+        "de": "Ja, der Eigentümer darf immer ohne Weiteres vor seiner Garage parken"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, à condition de laisser votre adresse derrière le pare-brise",
+        "nl": "Ja, op voorwaarde dat u uw adres achter de voorruit legt",
+        "de": "Ja, sofern Sie Ihre Adresse hinter die Windschutzscheibe legen"
+      },
+      {
+        "id": "c",
+        "fr": "Non, le stationnement devant un accès carrossable reste interdit si le signe d'immatriculation du véhicule n'y est pas reproduit lisiblement",
+        "nl": "Nee, parkeren vóór een inrij blijft verboden als de nummerplaat van het voertuig er niet leesbaar op staat",
+        "de": "Nein, das Parken vor einer befahrbaren Zufahrt bleibt verboten, wenn das Kennzeichen des Fahrzeugs dort nicht lesbar angebracht ist"
+      },
+      {
+        "id": "d",
+        "fr": "Non, il est interdit même au propriétaire d'y stationner avec sa plaque affichée",
+        "nl": "Nee, zelfs de eigenaar mag er nooit parkeren met vermelde nummerplaat",
+        "de": "Nein, selbst der Eigentümer darf dort auch mit angebrachtem Kennzeichen nicht parken"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'article 25.1, 3° interdit le stationnement devant les accès carrossables des propriétés, à la seule exception des véhicules dont le signe d'immatriculation est reproduit lisiblement à cet accès. Sans plaque affichée, même le propriétaire est verbalisable !",
+      "nl": "Artikel 25.1, 3° verbiedt parkeren vóór de inrij van eigendommen, met als enige uitzondering voertuigen waarvan het inschrijvingsteken leesbaar op die inrij is aangebracht. Zonder nummerplaat op de poort riskeert zelfs de eigenaar een boete!",
+      "de": "Artikel 25.1, 3° verbietet das Parken vor befahrbaren Grundstückseinfahrten, mit einziger Ausnahme von Fahrzeugen, deren Kennzeichen lesbar an dieser Einfahrt angebracht ist. Ohne angebrachtes Kennzeichen riskiert selbst der Eigentümer ein Bußgeld!"
+    },
+    "ruleRef": "Art. 25.1, 3°"
+  },
+  {
+    "id": "par_037",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F19"
+    },
+    "question": {
+      "fr": "Une rue à sens unique (F19) mesure 5,00 m de large. Des voitures larges de 1,80 m sont déjà garées à droite. Pouvez-vous stationner une voiture de 1,80 m en face, du côté gauche ?",
+      "nl": "Een eenrichtingsstraat (F19) is 5,00 m breed. Rechts staan al auto's van 1,80 m breed geparkeerd. Mag u een auto van 1,80 m tegenover hen aan de linkerkant parkeren?",
+      "de": "Eine Einbahnstraße (F19) ist 5,00 m breit. Rechts parken bereits 1,80 m breite Autos. Dürfen Sie ein 1,80 m breites Auto gegenüber auf der linken Seite parken?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, car dans une rue à sens unique le stationnement est toujours permis des deux côtés",
+        "nl": "Ja, want in een eenrichtingsstraat is parkeren altijd aan beide kanten toegelaten",
+        "de": "Ja, denn in einer Einbahnstraße ist das Parken immer auf beiden Seiten erlaubt"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, car il reste 1,40 m ce qui suffit pour une voiture citadine",
+        "nl": "Ja, want er blijft 1,40 m over, genoeg voor een stadsauto",
+        "de": "Ja, denn es bleiben 1,40 m frei, was für einen Kleinwagen ausreicht"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, si vous rabattez vos rétroviseurs",
+        "nl": "Ja, als u uw spiegels inklapt",
+        "de": "Ja, wenn Sie Ihre Außenspiegel einklappen"
+      },
+      {
+        "id": "d",
+        "fr": "Non, il ne resterait que 1,40 m de passage libre, alors que le Code impose au moins 3 mètres",
+        "nl": "Nee, er zou slechts 1,40 m vrije doorgang overblijven, terwijl de wegcode minstens 3 meter eist",
+        "de": "Nein, es blieben nur 1,40 m freie Durchfahrt übrig, während die Straßenverkehrsordnung mindestens 3 Meter vorschreibt"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Même dans une rue à sens unique (F19), où le stationnement est autorisé à droite ET à gauche (Art. 23.1, 1°), vous devez toujours laisser un passage libre d'au moins 3 m (Art. 25.1, 7°). Calcul : 5,00 m − 1,80 m − 1,80 m = 1,40 m, donc stationnement interdit à gauche en face !",
+      "nl": "Zelfs in een eenrichtingsstraat (F19), waar u rechts ÉN links mag parkeren (Art. 23.1, 1°), moet steeds minstens 3 m vrije doorgang overblijven (Art. 25.1, 7°). Berekening: 5,00 m − 1,80 m − 1,80 m = 1,40 m, dus links ertegenover parkeren is verboden!",
+      "de": "Selbst in einer Einbahnstraße (F19), in der rechts UND links geparkt werden darf (Art. 23.1, 1°), muss immer eine freie Durchfahrt von mindestens 3 m verbleiben (Art. 25.1, 7°). Rechnung: 5,00 m − 1,80 m − 1,80 m = 1,40 m — links gegenüber zu parken ist also verboten!"
+    },
+    "ruleRef": "Art. 23.1, 1° & Art. 25.1, 7°"
+  },
+  {
+    "id": "par_038",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F1a"
+    },
+    "question": {
+      "fr": "Quelle est la règle concernant l'arrêt et le stationnement sur un accotement en saillie (surélevé) à l'intérieur d'une agglomération (F1a) versus hors agglomération ?",
+      "nl": "Wat is de regel voor stilstaan en parkeren op een verhoogde berm binnen de bebouwde kom (F1a) tegenover buiten de bebouwde kom?",
+      "de": "Was gilt für das Halten und Parken auf einem erhöhten Seitenstreifen innerhalb einer geschlossenen Ortschaft (F1a) im Vergleich zu außerhalb geschlossener Ortschaften?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Interdits en agglomération (sauf réglementation locale), mais obligatoires/autorisés hors agglomération si l'accotement est praticable",
+        "nl": "Verboden in de bebouwde kom (behoudens plaatselijke regeling), maar toegelaten/verplicht buiten de bebouwde kom als de berm berijdbaar is",
+        "de": "Innerhalb geschlossener Ortschaften verboten (außer bei örtlicher Regelung), außerhalb jedoch erlaubt bzw. vorgeschrieben, sofern der Seitenstreifen befahrbar ist"
+      },
+      {
+        "id": "b",
+        "fr": "Toujours interdits, aussi bien en agglomération qu'en dehors",
+        "nl": "Altijd verboden, zowel binnen als buiten de bebouwde kom",
+        "de": "Immer verboten, sowohl innerhalb als auch außerhalb geschlossener Ortschaften"
+      },
+      {
+        "id": "c",
+        "fr": "Toujours autorisés en agglomération, mais interdits hors agglomération",
+        "nl": "Altijd toegelaten in de bebouwde kom, maar verboden erbuiten",
+        "de": "Innerhalb geschlossener Ortschaften immer erlaubt, außerhalb jedoch verboten"
+      },
+      {
+        "id": "d",
+        "fr": "Autorisés en agglomération uniquement pour l'arrêt de moins de 2 minutes",
+        "nl": "In de bebouwde kom toegelaten voor stilstaan van minder dan 2 minuten",
+        "de": "Innerhalb geschlossener Ortschaften nur zum Halten unter 2 Minuten erlaubt"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En agglomération (F1a), l'Art. 24, al. 1er, 1° interdit l'arrêt et le stationnement sur les trottoirs et accotements en saillie (sauf réglementation locale). Hors agglomération, l'Art. 23.1, 2° impose de se ranger sur tout accotement praticable (y compris en saillie) tant qu'on n'est pas sur un trottoir ou une piste cyclable.",
+      "nl": "Binnen de bebouwde kom (F1a) verbiedt Art. 24, lid 1, 1° stilstaan en parkeren op trottoirs en verhoogde bermen (behoudens plaatselijke regeling). Buiten de bebouwde kom verplicht Art. 23.1, 2° om op elke berijdbare berm (ook verhoogd) te gaan staan, zolang het geen trottoir of fietspad is.",
+      "de": "Innerhalb geschlossener Ortschaften (F1a) verbietet Art. 24, Abs. 1, 1° das Halten und Parken auf Gehwegen und erhöhten Seitenstreifen (außer bei örtlicher Regelung). Außerhalb geschlossener Ortschaften schreibt Art. 23.1, 2° vor, auf jedem befahrbaren Seitenstreifen (auch erhöht) zu halten/parken, sofern es sich nicht um einen Geh- oder Radweg handelt."
+    },
+    "ruleRef": "Art. 23.1, 2° & Art. 24, al. 1er, 1°"
+  },
+  {
+    "id": "par_039",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Une voiture est garée le long du trottoir. Pouvez-vous vous arrêter en double file (à côté d'elle) pendant 30 secondes avec vos feux de détresse pour faire monter un passager ?",
+      "nl": "Er staat een auto geparkeerd langs het trottoir. Mag u 30 seconden in dubbele file (ernaast) stilstaan met uw waarschuwingsknipperlichten om een passagier te laten instappen?",
+      "de": "Entlang des Bordsteins parkt ein Auto. Dürfen Sie 30 Sekunden lang in zweiter Reihe (daneben) mit Warnblinkanlage anhalten, um einen Fahrgast einsteigen zu lassen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, tant que les feux de détresse sont allumés",
+        "nl": "Ja, zolang de waarschuwingsknipperlichten branden",
+        "de": "Ja, solange die Warnblinkanlage eingeschaltet ist"
+      },
+      {
+        "id": "b",
+        "fr": "Non, sur la chaussée tout véhicule à l'arrêt ou en stationnement doit être rangé en une seule file ; les feux de détresse n'autorisent jamais la double file",
+        "nl": "Nee, op de rijbaan moet elk stilstaand of geparkeerd voertuig in één enkele file staan; knipperlichten geven nooit recht op dubbele file",
+        "de": "Nein, auf der Fahrbahn muss jedes haltende oder parkende Fahrzeug in einer einzigen Reihe stehen; die Warnblinkanlage erlaubt niemals das Halten in zweiter Reihe"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, pour un simple arrêt de moins d'une minute",
+        "nl": "Ja, voor een gewone stilstand van minder dan één minuut",
+        "de": "Ja, für ein einfaches Halten von weniger als einer Minute"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, s'il reste au moins 3 mètres sur la voie opposée",
+        "nl": "Ja, als er minstens 3 meter overblijft op de tegenoverliggende rijstrook",
+        "de": "Ja, wenn auf der Gegenfahrbahn mindestens 3 Meter frei bleiben"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "L'article 23.2 impose de ranger tout véhicule à l'arrêt ou en stationnement sur la chaussée parallèlement au bord et EN UNE SEULE FILE. La double file est donc interdite même pour un bref arrêt, et les quatre clignotants ne confèrent aucun droit.",
+      "nl": "Artikel 23.2 verplicht om elk stilstaand of geparkeerd voertuig op de rijbaan evenwijdig met de rand en IN ÉÉN ENKELE FILE op te stellen. Dubbele file is dus verboden, ook voor kort stilstaan, en de vier richtingaanwijzers geven geen enkel recht.",
+      "de": "Artikel 23.2 schreibt vor, jedes haltende oder parkende Fahrzeug auf der Fahrbahn parallel zum Rand und IN EINER EINZIGEN REIHE abzustellen. Das Halten in zweiter Reihe ist daher auch kurzfristig verboten, und die Warnblinkanlage verleiht kein Recht dazu."
+    },
+    "ruleRef": "Art. 23.2"
+  },
+  {
+    "id": "par_040",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En créneau, vous parvenez à insérer votre voiture dans un espace très étroit en laissant 40 cm devant le pare-chocs avant et 45 cm derrière le pare-chocs arrière. Est-ce conforme au Code de la route ?",
+      "nl": "Bij het fileparkeren slaagt u erin uw auto in een zeer krappe ruimte te zetten met 40 cm voor de voorbumper en 45 cm achter de achterbumper. Is dat conform de wegcode?",
+      "de": "Beim Längsparken gelingt es Ihnen, Ihr Auto in eine sehr enge Lücke zu stellen, mit 40 cm vor der vorderen und 45 cm hinter der hinteren Stoßstange. Entspricht das der Straßenverkehrsordnung?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, tant que vous ne touchez aucun pare-chocs",
+        "nl": "Ja, zolang u geen enkele bumper raakt",
+        "de": "Ja, solange Sie keine Stoßstange berühren"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, la distance minimale légale est de 30 cm",
+        "nl": "Ja, de wettelijke minimumafstand is 30 cm",
+        "de": "Ja, der gesetzliche Mindestabstand beträgt 30 cm"
+      },
+      {
+        "id": "c",
+        "fr": "Non, il est interdit de stationner à moins de 1 mètre devant et derrière un autre véhicule à l'arrêt ou en stationnement",
+        "nl": "Nee, het is verboden te parkeren op minder dan 1 meter vóór en achter een ander stilstaand of geparkeerd voertuig",
+        "de": "Nein, es ist verboten, weniger als 1 Meter vor oder hinter einem anderen haltenden oder parkenden Fahrzeug zu parken"
+      },
+      {
+        "id": "d",
+        "fr": "Non, la distance minimale légale est de 2 mètres de chaque côté",
+        "nl": "Nee, de wettelijke minimumafstand is 2 meter aan elke kant",
+        "de": "Nein, der gesetzliche Mindestabstand beträgt 2 Meter auf jeder Seite"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Selon l'Art. 25.1, 5°, il est interdit de stationner à moins d'1 mètre tant devant que derrière un autre véhicule à l'arrêt ou en stationnement, ainsi qu'à tout endroit empêchant l'accès à un autre véhicule ou son dégagement.",
+      "nl": "Volgens Art. 25.1, 5° is parkeren verboden op minder dan 1 meter zowel vóór als achter een ander stilstaand of geparkeerd voertuig, en op elke plaats waar u de toegang of het wegrijden verhindert.",
+      "de": "Gemäß Art. 25.1, 5° ist das Parken weniger als 1 Meter vor und hinter einem anderen haltenden oder parkenden Fahrzeug sowie an jeder Stelle verboten, an der der Zugang oder das Wegfahren eines anderen Fahrzeugs behindert wird."
+    },
+    "ruleRef": "Art. 25.1, 5°"
+  },
+  {
+    "id": "par_041",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Dans un tunnel (sans panne ni embouteillage), pouvez-vous vous arrêter 20 secondes sur la chaussée pour changer de conducteur ?",
+      "nl": "Mag u in een tunnel (zonder pech of file) 20 seconden stilstaan op de rijbaan om van bestuurder te wisselen?",
+      "de": "Dürfen Sie in einem Tunnel (ohne Panne oder Stau) 20 Sekunden lang auf der Fahrbahn anhalten, um den Fahrer zu wechseln?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, si le tunnel est bien éclairé",
+        "nl": "Ja, als de tunnel goed verlicht is",
+        "de": "Ja, wenn der Tunnel gut beleuchtet ist"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, car un échange de conducteur est un arrêt rapide",
+        "nl": "Ja, want van bestuurder wisselen is een snelle stilstand",
+        "de": "Ja, denn ein Fahrerwechsel ist ein kurzes Halten"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, uniquement si vous actionnez vos feux de détresse",
+        "nl": "Ja, alleen als u uw waarschuwingsknipperlichten aanzet",
+        "de": "Ja, aber nur mit eingeschalteter Warnblinkanlage"
+      },
+      {
+        "id": "d",
+        "fr": "Non, l'arrêt et le stationnement sur la chaussée dans les tunnels, passages inférieurs et (sauf règle locale) sous les ponts sont interdits (2e degré)",
+        "nl": "Nee, stilstaan en parkeren op de rijbaan in tunnels, onderdoorgangen en (behoudens plaatselijke regeling) onder bruggen zijn verboden (2e graad)",
+        "de": "Nein, Halten und Parken auf der Fahrbahn in Tunneln, Unterführungen und (außer bei örtlicher Regelung) unter Brücken sind verboten (2. Grad)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "L'article 24, al. 1er, 5° interdit aussi bien l'arrêt que le stationnement sur la chaussée dans les passages inférieurs, dans les tunnels et, sauf réglementation locale, sous les ponts (infraction du 2e degré).",
+      "nl": "Artikel 24, lid 1, 5° verbiedt zowel stilstaan als parkeren op de rijbaan in onderdoorgangen, in tunnels en (behoudens plaatselijke regeling) onder bruggen (overtreding van de 2e graad).",
+      "de": "Artikel 24, Abs. 1, 5° verbietet sowohl das Halten als auch das Parken auf der Fahrbahn in Unterführungen, in Tunneln und (sofern keine örtliche Regelung gilt) unter Brücken (Verstoß des 2. Grades)."
+    },
+    "ruleRef": "Art. 24, al. 1er, 5° & AR 30/09/2005 (2e degré)"
+  },
+  {
+    "id": "par_042",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Un agent qualifié (policier) vous ordonne de déplacer immédiatement votre véhicule stationné pour dégager un axe. Vous refusez en affirmant que vous êtes garé légalement. Quelle est la gravité de cette infraction ?",
+      "nl": "Een bevoegd persoon (politieagent) beveelt u uw geparkeerde voertuig onmiddellijk te verplaatsen om een as vrij te maken. U weigert omdat u reglementair geparkeerd staat. Hoe zwaar is deze overtreding?",
+      "de": "Ein befugter Beamter (Polizist) fordert Sie auf, Ihr geparktes Fahrzeug sofort wegzufahren, um eine Straße freizumachen. Sie weigern sich mit der Begründung, Sie parkten rechtmäßig. Wie schwer wiegt dieser Verstoß?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Aucune infraction, puisque vous êtes sur un emplacement autorisé",
+        "nl": "Geen overtreding, aangezien u op een toegelaten plaats staat",
+        "de": "Kein Verstoß, da Sie auf einem erlaubten Parkplatz stehen"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 3e degré : tout conducteur doit déplacer son véhicule à l'arrêt ou en stationnement dès qu'il en est requis par un agent qualifié",
+        "nl": "Overtreding van de 3e graad: elke bestuurder moet zijn stilstaand of geparkeerd voertuig verplaatsen zodra een bevoegd persoon daarom vraagt",
+        "de": "Verstoß des 3. Grades: Jeder Fahrer muss sein haltendes oder parkendes Fahrzeug wegfahren, sobald ein befugter Beamter dies verlangt"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 1er degré (simple avertissement)",
+        "nl": "Overtreding van de 1e graad (gewone waarschuwing)",
+        "de": "Verstoß des 1. Grades (einfache Verwarnung)"
+      },
+      {
+        "id": "d",
+        "fr": "Simple taxe communale de stationnement",
+        "nl": "Gewone gemeentelijke parkeerretributie",
+        "de": "Einfache kommunale Parkgebühr"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Selon l'Art. 4.4, al. 1er du Code de la route, tout conducteur d'un véhicule à l'arrêt ou en stationnement est tenu de le déplacer dès qu'il en est requis par un agent qualifié (même sur une place normalement autorisée !). Ne pas y obéir est une infraction du 3e degré (AR 30/09/2005, Art. 3, 2°).",
+      "nl": "Volgens Art. 4.4, lid 1 van de wegcode is elke bestuurder van een stilstaand of geparkeerd voertuig verplicht het te verplaatsen zodra een bevoegd persoon dat beveelt (zelfs op een normaal toegelaten plaats!). Weigeren is een overtreding van de 3e graad (KB 30/09/2005, Art. 3, 2°).",
+      "de": "Gemäß Art. 4.4, Abs. 1 der Straßenverkehrsordnung ist jeder Fahrer eines haltenden oder parkenden Fahrzeugs verpflichtet, es wegzufahren, sobald ein befugter Beamter dies anordnet (selbst auf einem normalerweise erlaubten Parkplatz!). Eine Weigerung ist ein Verstoß des 3. Grades (KE 30/09/2005, Art. 3, 2°)."
+    },
+    "ruleRef": "Art. 4.4, al. 1er & AR 30/09/2005, Art. 3, 2° (3e degré)"
+  },
+  {
+    "id": "par_043",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign_group",
+      "refs": [
+        "A45",
+        "Xa_150m"
+      ]
+    },
+    "question": {
+      "fr": "À un passage à niveau annoncé par ce signal (à 150 m), les barrières sont levées et aucun feu rouge ne clignote. Un conducteur s'arrête 15 secondes directement sur les rails pour déposer un passager. Quelle est la qualification exacte ?",
+      "nl": "Bij een overweg aangekondigd door dit bord (op 150 m) staan de slagbomen omhoog en knippert geen enkel rood licht. Een bestuurder stopt 15 seconden rechtstreeks op de sporen om een passagier af te zetten. Wat is de juiste kwalificatie?",
+      "de": "An einem durch dieses Schild (in 150 m Entfernung) angekündigten Bahnübergang sind die Schranken geöffnet und es blinkt kein rotes Licht. Ein Fahrer hält 15 Sekunden lang direkt auf den Gleisen, um einen Fahrgast abzusetzen. Wie ist dies rechtlich einzustufen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Toléré car aucun train n'est annoncé et l'arrêt est très bref",
+        "nl": "Toegelaten omdat geen trein wordt aangekondigd en de stop heel kort is",
+        "de": "Geduldet, weil kein Zug angekündigt ist und das Halten sehr kurz ist"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad",
+        "de": "Verstoß des 2. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 4e degré (citation devant le tribunal de police et risque élevé de déchéance du droit de conduire)",
+        "nl": "Overtreding van de 4e graad (dagvaarding voor de politierechtbank en groot risico op rijverbod)",
+        "de": "Verstoß des 4. Grades (Vorladung vor das Polizeigericht und hohes Risiko eines Fahrverbots)"
+      },
+      {
+        "id": "d",
+        "fr": "Infraction du 1er degré uniquement si vous coupez le moteur",
+        "nl": "Overtreding van de 1e graad enkel als u de motor afzet",
+        "de": "Verstoß des 1. Grades nur dann, wenn Sie den Motor abstellen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Mettre un véhicule à l'arrêt OU en stationnement sur un passage à niveau est strictement interdit à tout moment, même barrières levées (Art. 24, al. 1er, 3°). L'AR du 30/09/2005 (Art. 4, 6°) classe ce comportement en infraction du 4e degré.",
+      "nl": "Een voertuig laten stilstaan OF parkeren op een overweg is altijd strikt verboden, zelfs als de slagbomen openstaan (Art. 24, lid 1, 3°). Het KB van 30/09/2005 (Art. 4, 6°) classificeert dit als een overtreding van de 4e graad.",
+      "de": "Das Halten ODER Parken auf einem Bahnübergang ist jederzeit streng verboten, selbst bei geöffneten Schranken (Art. 24, Abs. 1, 3°). Der Königliche Erlass vom 30.09.2005 (Art. 4, 6°) stuft dieses Verhalten als Verstoß des 4. Grades ein."
+    },
+    "ruleRef": "Art. 24, al. 1er, 3° & AR 30/09/2005, Art. 4, 6° (4e degré)"
+  },
+  {
+    "id": "par_044",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "parking",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Sur une autoroute (F5), vous manquez l'entrée d'une aire de stationnement (E9a) de 50 mètres. Vous reculez prudemment sur la bande d'arrêt d'urgence pour y entrer. Quelle est la gravité de cette infraction ?",
+      "nl": "Op een autosnelweg (F5) mist u de ingang van een parkeerterrein (E9a) met 50 meter. U rijdt voorzichtig achteruit op de pechstrook om er toch in te rijden. Hoe zwaar is deze overtreding?",
+      "de": "Auf einer Autobahn (F5) verpassen Sie die Einfahrt zu einem Parkplatz (E9a) um 50 Meter. Sie setzen vorsichtig auf dem Pannenstreifen zurück, um hineinzufahren. Wie schwer wiegt dieser Verstoß?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 4e degré : faire marche arrière sur une autoroute est formellement interdit, y compris sur la bande d'arrêt d'urgence",
+        "nl": "Overtreding van de 4e graad: achteruitrijden op een autosnelweg is strikt verboden, ook op de pechstrook",
+        "de": "Verstoß des 4. Grades: Rückwärtsfahren auf einer Autobahn ist streng verboten, auch auf dem Pannenstreifen"
+      },
+      {
+        "id": "b",
+        "fr": "Autorisé tant que vous roulez à moins de 15 km/h avec vos feux de détresse",
+        "nl": "Toegelaten zolang u minder dan 15 km/u rijdt met waarschuwingsknipperlichten",
+        "de": "Erlaubt, solange Sie unter 15 km/h mit Warnblinkanlage fahren"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 1er degré uniquement",
+        "nl": "Enkel een overtreding van de 1e graad",
+        "de": "Nur ein Verstoß des 1. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Infraction du 2e degré assimilée à un simple arrêt",
+        "nl": "Overtreding van de 2e graad gelijkgesteld met gewoon stilstaan",
+        "de": "Verstoß des 2. Grades, gleichgestellt mit einfachem Halten"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Alors que le simple arrêt/stationnement sur la bande d'arrêt d'urgence relève du 2e degré (Art. 21.4, 4°), faire marche arrière, faire demi-tour ou rouler en sens contraire sur une autoroute (Art. 21.4, 2° et 3°) est une infraction du 4e degré (AR 30/09/2005, Art. 4) — poursuivez toujours jusqu'à la prochaine aire ou sortie !",
+      "nl": "Terwijl gewoon stilstaan/parkeren op de pechstrook onder de 2e graad valt (Art. 21.4, 4°), is achteruitrijden, keren of spookrijden op een autosnelweg (Art. 21.4, 2° en 3°) een overtreding van de 4e graad (KB 30/09/2005, Art. 4) — rijd altijd door tot de volgende parking of afrit!",
+      "de": "Während bloßes Halten/Parken auf dem Pannenstreifen unter den 2. Grad fällt (Art. 21.4, 4°), sind Rückwärtsfahren, Wenden oder Geisterfahren auf einer Autobahn (Art. 21.4, 2° und 3°) Verstöße des 4. Grades (KE 30/09/2005, Art. 4) — fahren Sie stets bis zum nächsten Parkplatz oder zur nächsten Ausfahrt weiter!"
+    },
+    "ruleRef": "Art. 21.4, 3° & AR 30/09/2005, Art. 4 (4e degré)"
   }
 ]

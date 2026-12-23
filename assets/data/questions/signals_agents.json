@@ -11,36 +11,42 @@
     },
     "question": {
       "fr": "Au carrefour, un agent qualifié lève un bras verticalement. Que doivent faire les conducteurs ?",
-      "nl": "Op het kruispunt steekt een bevoegd persoon één arm verticaal omhoog. Wat moeten de bestuurders doen?"
+      "nl": "Op het kruispunt steekt een bevoegd persoon één arm verticaal omhoog. Wat moeten de bestuurders doen?",
+      "de": "Auf der Kreuzung hebt eine befugte Person einen Arm senkrecht nach oben. Was müssen die Fahrer tun?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Seule la voiture rouge doit s'arrêter",
-        "nl": "Enkel de rode auto moet stoppen"
+        "nl": "Enkel de rode auto moet stoppen",
+        "de": "Nur das rote Auto muss anhalten"
       },
       {
         "id": "b",
         "fr": "Tous les usagers peuvent avancer au ralenti",
-        "nl": "Alle weggebruikers mogen stapvoets doorrijden"
+        "nl": "Alle weggebruikers mogen stapvoets doorrijden",
+        "de": "Alle Verkehrsteilnehmer dürfen im Schritttempo weiterfahren"
       },
       {
         "id": "c",
         "fr": "Tous les usagers doivent s'arrêter (ceux déjà engagés dans le carrefour doivent le dégager)",
-        "nl": "Alle weggebruikers moeten stoppen (wie zich al op het kruispunt bevindt, moet het ontruimen)"
+        "nl": "Alle weggebruikers moeten stoppen (wie zich al op het kruispunt bevindt, moet het ontruimen)",
+        "de": "Alle Verkehrsteilnehmer müssen anhalten (wer sich bereits in der Kreuzung befindet, muss sie räumen)"
       },
       {
         "id": "d",
         "fr": "Les véhicules venant de droite ont priorité",
-        "nl": "De voertuigen van rechts hebben voorrang"
+        "nl": "De voertuigen van rechts hebben voorrang",
+        "de": "Die Fahrzeuge von rechts haben Vorrang"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
-      "fr": "Un bras levé verticalement signifie arrêt pour tous les usagers, sauf ceux déjà dans le carrefour qui doivent l'évacuer. Ignorer l'injonction d'un agent qualifié est une infraction du 4e degré.",
-      "nl": "Een verticaal opgeheven arm betekent stoppen voor alle weggebruikers, behalve wie zich al op het kruispunt bevindt en dit moet ontruimen. Een bevel van een bevoegd persoon negeren is een overtreding van de 4e graad."
+      "fr": "Un bras levé verticalement signifie arrêt pour tous les usagers, sauf ceux déjà dans le carrefour qui doivent l'évacuer. Ignorer l'injonction d'un agent qualifié est une infraction du 3e degré.",
+      "nl": "Een verticaal opgeheven arm betekent stoppen voor alle weggebruikers, behalve wie zich al op het kruispunt bevindt en dit moet ontruimen. Een bevel van een bevoegd persoon negeren is een overtreding van de 3e graad.",
+      "de": "Ein senkrecht gehobener Arm bedeutet Anhalten für alle Verkehrsteilnehmer, außer für jene, die sich bereits in der Kreuzung befinden und sie räumen müssen. Die Anweisung einer befugten Person zu missachten ist ein Verstoß 3. Grades."
     },
-    "ruleRef": "Art. 4.2, 1° & AR 30/09/2005 (4e degré)"
+    "ruleRef": "Art. 4.2, 1° & AR 30/09/2005 (3e degré)"
   },
   {
     "id": "sig_002",
@@ -54,34 +60,40 @@
     },
     "question": {
       "fr": "Vous conduisez la voiture rouge et faites face à l'agent qualifié qui tend les deux bras horizontalement. Que devez-vous faire ?",
-      "nl": "U bestuurt de rode auto en rijdt recht op de bevoegde persoon af die beide armen horizontaal uitstrekt. Wat moet u doen?"
+      "nl": "U bestuurt de rode auto en rijdt recht op de bevoegde persoon af die beide armen horizontaal uitstrekt. Wat moet u doen?",
+      "de": "Sie fahren das rote Auto und bewegen sich direkt auf die befugte Person zu, die beide Arme waagerecht ausstreckt. Was müssen Sie tun?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Passer tout droit en contournant l'agent",
-        "nl": "Rechtdoor rijden en om de agent heen rijden"
+        "nl": "Rechtdoor rijden en om de agent heen rijden",
+        "de": "Geradeaus an der befugten Person vorbeifahren"
       },
       {
         "id": "b",
         "fr": "Tourner uniquement à droite",
-        "nl": "Enkel rechts afslaan"
+        "nl": "Enkel rechts afslaan",
+        "de": "Nur nach rechts abbiegen"
       },
       {
         "id": "c",
         "fr": "Klaxonner puis traverser prudemment",
-        "nl": "Claxonneren en voorzichtig oversteken"
+        "nl": "Claxonneren en voorzichtig oversteken",
+        "de": "Hupen und vorsichtig überqueren"
       },
       {
         "id": "d",
         "fr": "Vous arrêter avant le carrefour : l'arrêt s'impose aux usagers venant de face et de dos",
-        "nl": "Stoppen vóór het kruispunt: het stopbevel geldt voor weggebruikers die van voren of van achteren naderen"
+        "nl": "Stoppen vóór het kruispunt: het stopbevel geldt voor weggebruikers die van voren of van achteren naderen",
+        "de": "Vor der Kreuzung anhalten: Das Haltegebot gilt für Verkehrsteilnehmer, die von vorne oder von hinten herannahen"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Les bras tendus horizontalement imposent l'arrêt aux usagers venant de directions qui coupent celle des bras (face et dos de l'agent). Ne pas s'arrêter est une infraction du 4e degré.",
-      "nl": "Horizontaal uitgestrekte armen verplichten weggebruikers die dwars op de armen naderen (voor- en achterzijde van de agent) om te stoppen. Niet stoppen is een overtreding van de 4e graad."
+      "nl": "Horizontaal uitgestrekte armen verplichten weggebruikers die dwars op de armen naderen (voor- en achterzijde van de agent) om te stoppen. Niet stoppen is een overtreding van de 4e graad.",
+      "de": "Waagerecht ausgestreckte Arme verpflichten Verkehrsteilnehmer, die quer zu den Armen herannahen (Vorder- und Rückseite der befugten Person), zum Anhalten. Nicht anzuhalten ist ein Verstoß 4. Grades."
     },
     "ruleRef": "Art. 4.2, 2° & AR 30/09/2005 (4e degré)"
   },
@@ -97,34 +109,40 @@
     },
     "question": {
       "fr": "Vous conduisez la voiture rouge. L'agent se tient de profil par rapport à vous, bras tendus parallèlement à votre trajectoire. Qui peut avancer ?",
-      "nl": "U bestuurt de rode auto. De agent staat zijdelings ten opzichte van u met de armen evenwijdig aan uw rijrichting. Wie mag doorrijden?"
+      "nl": "U bestuurt de rode auto. De agent staat zijdelings ten opzichte van u met de armen evenwijdig aan uw rijrichting. Wie mag doorrijden?",
+      "de": "Sie fahren das rote Auto. Die befugte Person steht seitlich zu Ihnen, mit den Armen parallel zu Ihrer Fahrtrichtung. Wer darf weiterfahren?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "La voiture rouge peut avancer ; la voiture bleue doit s'arrêter",
-        "nl": "De rode auto mag doorrijden; de blauwe auto moet stoppen"
+        "nl": "De rode auto mag doorrijden; de blauwe auto moet stoppen",
+        "de": "Das rote Auto darf weiterfahren; das blaue Auto muss anhalten"
       },
       {
         "id": "b",
         "fr": "La voiture bleue peut avancer ; la voiture rouge doit s'arrêter",
-        "nl": "De blauwe auto mag doorrijden; de rode auto moet stoppen"
+        "nl": "De blauwe auto mag doorrijden; de rode auto moet stoppen",
+        "de": "Das blaue Auto darf weiterfahren; das rote Auto muss anhalten"
       },
       {
         "id": "c",
         "fr": "Les deux voitures doivent s'arrêter",
-        "nl": "Beide auto's moeten stoppen"
+        "nl": "Beide auto's moeten stoppen",
+        "de": "Beide Autos müssen anhalten"
       },
       {
         "id": "d",
         "fr": "Les deux voitures peuvent avancer en appliquant la priorité de droite",
-        "nl": "Beide auto's mogen doorrijden met voorrang van rechts"
+        "nl": "Beide auto's mogen doorrijden met voorrang van rechts",
+        "de": "Beide Autos dürfen unter Beachtung der Rechtsvorrang weiterfahren"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Les usagers qui circulent dans le sens parallèle aux bras tendus de l'agent (voiture rouge) sont autorisés à passer, tandis que ceux qui font face ou dos à l'agent (voiture bleue) doivent s'arrêter.",
-      "nl": "Weggebruikers die evenwijdig aan de uitgestrekte armen rijden (rode auto) mogen doorrijden, terwijl bestuurders die recht op de voor- of achterkant van de agent afrijden (blauwe auto) moeten stoppen."
+      "nl": "Weggebruikers die evenwijdig aan de uitgestrekte armen rijden (rode auto) mogen doorrijden, terwijl bestuurders die recht op de voor- of achterkant van de agent afrijden (blauwe auto) moeten stoppen.",
+      "de": "Verkehrsteilnehmer, die parallel zu den ausgestreckten Armen fahren (rotes Auto), dürfen passieren, während Fahrer, die auf die Vorder- oder Rückseite der befugten Person zufahren (blaues Auto), anhalten müssen."
     },
     "ruleRef": "Art. 4.2, 2°"
   },
@@ -140,36 +158,42 @@
     },
     "question": {
       "fr": "Le feu tricolore devant vous est VERT et vous roulez sur une route prioritaire (B9), mais un policier vous impose l'arrêt. Que devez-vous respecter ?",
-      "nl": "Het verkeerslicht voor u staat op GROEN en u rijdt op een voorrangsweg (B9), maar een politieagent geeft u een stopteken. Wat moet u opvolgen?"
+      "nl": "Het verkeerslicht voor u staat op GROEN en u rijdt op een voorrangsweg (B9), maar een politieagent geeft u een stopteken. Wat moet u opvolgen?",
+      "de": "Die Ampel vor Ihnen zeigt GRÜN und Sie fahren auf einer Vorrangstraße (B9), aber ein Polizeibeamter gibt Ihnen ein Haltezeichen. Was müssen Sie befolgen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Le feu vert, car les feux priment sur les agents",
-        "nl": "Het groene licht, want verkeerslichten hebben voorrang op agenten"
+        "nl": "Het groene licht, want verkeerslichten hebben voorrang op agenten",
+        "de": "Das grüne Licht, da Ampeln Vorrang vor Polizeibeamten haben"
       },
       {
         "id": "b",
         "fr": "L'injonction du policier : vous devez vous arrêter immédiatement",
-        "nl": "Het bevel van de politieagent: u moet onmiddellijk stoppen"
+        "nl": "Het bevel van de politieagent: u moet onmiddellijk stoppen",
+        "de": "Die Anweisung des Polizeibeamten: Sie müssen sofort anhalten"
       },
       {
         "id": "c",
         "fr": "Le panneau B9, car vous êtes sur une voie prioritaire",
-        "nl": "Het bord B9, want u rijdt op een voorrangsweg"
+        "nl": "Het bord B9, want u rijdt op een voorrangsweg",
+        "de": "Das Schild B9, da Sie sich auf einer Vorrangstraße befinden"
       },
       {
         "id": "d",
         "fr": "Vous avancez prudemment en lui faisant signe",
-        "nl": "U rijdt voorzichtig door terwijl u teken doet"
+        "nl": "U rijdt voorzichtig door terwijl u teken doet",
+        "de": "Sie fahren vorsichtig weiter und geben ihm ein Handzeichen"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Dans la hiérarchie du Code de la route, les injonctions des agents qualifiés prévalent toujours sur les feux lumineux, les panneaux et les règles générales. Ne pas obéir est une infraction du 4e degré.",
-      "nl": "In de hiërarchie van de wegcode gaan bevelen van bevoegde personen altijd boven verkeerslichten, verkeersborden en algemene verkeersregels. Niet gehoorzamen is een overtreding van de 4e graad."
+      "nl": "In de hiërarchie van de wegcode gaan bevelen van bevoegde personen altijd boven verkeerslichten, verkeersborden en algemene verkeersregels. Niet gehoorzamen is een overtreding van de 4e graad.",
+      "de": "In der Rangordnung der Straßenverkehrsordnung gehen Anweisungen befugter Personen stets den Verkehrslichtzeichen, Verkehrszeichen und allgemeinen Verkehrsregeln vor. Nicht zu gehorchen ist ein Verstoß 4. Grades."
     },
-    "ruleRef": "Art. 4.4 & Art. 6.1 (4e degré)"
+    "ruleRef": "Art. 4.2 & Art. 6.1 (4e degré)"
   },
   {
     "id": "sig_005",
@@ -179,34 +203,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Quel est l'ordre exact de la hiérarchie des règles de circulation en Belgique, de la plus forte à la plus faible ?",
-      "nl": "Wat is de juiste volgorde van de hiërarchie van de verkeersregels in België, van hoog naar laag?"
+      "nl": "Wat is de juiste volgorde van de hiërarchie van de verkeersregels in België, van hoog naar laag?",
+      "de": "Wie lautet die genaue Rangordnung der Verkehrsregeln in Belgien, von der höchsten zur niedrigsten?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Feux lumineux > Agents qualifiés > Signaux routiers > Règles générales",
-        "nl": "Verkeerslichten > Bevoegde personen > Verkeersborden > Verkeersregels"
+        "nl": "Verkeerslichten > Bevoegde personen > Verkeersborden > Verkeersregels",
+        "de": "Verkehrslichtzeichen > Befugte Personen > Verkehrszeichen > Allgemeine Regeln"
       },
       {
         "id": "b",
         "fr": "Signaux routiers > Feux lumineux > Agents qualifiés > Règles générales",
-        "nl": "Verkeersborden > Verkeerslichten > Bevoegde personen > Verkeersregels"
+        "nl": "Verkeersborden > Verkeerslichten > Bevoegde personen > Verkeersregels",
+        "de": "Verkehrszeichen > Verkehrslichtzeichen > Befugte Personen > Allgemeine Regeln"
       },
       {
         "id": "c",
         "fr": "Agents qualifiés > Feux lumineux > Signaux routiers > Règles générales",
-        "nl": "Bevoegde personen > Verkeerslichten > Verkeersborden > Verkeersregels"
+        "nl": "Bevoegde personen > Verkeerslichten > Verkeersborden > Verkeersregels",
+        "de": "Befugte Personen > Verkehrslichtzeichen > Verkehrszeichen > Allgemeine Regeln"
       },
       {
         "id": "d",
         "fr": "Agents qualifiés > Signaux routiers > Feux lumineux > Règles générales",
-        "nl": "Bevoegde personen > Verkeersborden > Verkeerslichten > Verkeersregels"
+        "nl": "Bevoegde personen > Verkeersborden > Verkeerslichten > Verkeersregels",
+        "de": "Befugte Personen > Verkehrszeichen > Verkehrslichtzeichen > Allgemeine Regeln"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "En Belgique, les injonctions des agents qualifiés priment sur la signalisation lumineuse, qui prime sur les signaux routiers de priorité, qui priment eux-mêmes sur les règles générales de circulation.",
-      "nl": "In België gaan bevelen van bevoegde personen boven verkeerslichten, die op hun beurt boven verkeersborden gaan, die boven de algemene verkeersregels staan."
+      "nl": "In België gaan bevelen van bevoegde personen boven verkeerslichten, die op hun beurt boven verkeersborden gaan, die boven de algemene verkeersregels staan.",
+      "de": "In Belgien haben die Anweisungen befugter Personen Vorrang vor Verkehrslichtzeichen, diese vor Verkehrszeichen zur Vorrang und diese wiederum vor den allgemeinen Verkehrsregeln."
     },
     "ruleRef": "Art. 6.1, 6.2 & 6.3"
   },
@@ -218,75 +248,87 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Un policier placé sur la chaussée balance son bras de haut en bas (mouvement vertical) de votre côté. Que vous ordonne-t-il ?",
-      "nl": "Een politieagent op de rijbaan beweegt zijn arm aan uw zijde op en neer. Wat beveelt hij u?"
+      "nl": "Een politieagent op de rijbaan beweegt zijn arm aan uw zijde op en neer. Wat beveelt hij u?",
+      "de": "Ein Polizeibeamter auf der Fahrbahn bewegt seinen Arm auf Ihrer Seite auf und ab (senkrechte Bewegung). Was befiehlt er Ihnen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "D'accélérer pour dégager le carrefour",
-        "nl": "Te versnellen om het kruispunt vrij te maken"
+        "nl": "Te versnellen om het kruispunt vrij te maken",
+        "de": "Zu beschleunigen, um die Kreuzung zu räumen"
       },
       {
         "id": "b",
         "fr": "De faire demi-tour immédiatement",
-        "nl": "Onmiddellijk rechtsomkeer te maken"
+        "nl": "Onmiddellijk rechtsomkeer te maken",
+        "de": "Sofort umzukehren"
       },
       {
         "id": "c",
         "fr": "De vous ranger définitivement sur le trottoir",
-        "nl": "Definitief op het trottoir te parkeren"
+        "nl": "Definitief op het trottoir te parkeren",
+        "de": "Dauerhaft auf dem Gehweg zu parken"
       },
       {
         "id": "d",
         "fr": "De ralentir",
-        "nl": "Te vertragen"
+        "nl": "Te vertragen",
+        "de": "Langsamer zu fahren"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Le balancement transversal d'un feu rouge signifie arrêt, tandis que le mouvement de haut en bas du bras tendu ordonne de ralentir aux conducteurs approchant du côté de ce bras.",
-      "nl": "Het dwars zwaaien met een rood licht betekent stoppen, terwijl het op- en neerbewegen van de arm de bestuurders aan die zijde beveelt te vertragen."
+      "nl": "Het dwars zwaaien met een rood licht betekent stoppen, terwijl het op- en neerbewegen van de arm de bestuurders aan die zijde beveelt te vertragen.",
+      "de": "Das quere Schwenken eines roten Lichts bedeutet Anhalten, während die Auf- und Abbewegung des ausgestreckten Arms den Fahrern auf dieser Seite befiehlt, die Geschwindigkeit zu verringern."
     },
-    "ruleRef": "Art. 4.2, 3°"
+    "ruleRef": "Art. 4.2"
   },
   {
     "id": "sig_007",
     "rulesetVersion": "be-1975-2026",
     "topic": "signals_agents",
     "region": "all",
-    "isMajorInfraction": false,
+    "isMajorInfraction": true,
     "question": {
       "fr": "De nuit, un agent qualifié balance transversalement un feu rouge devant vous. Que signifie cette injonction ?",
-      "nl": "'s Nachts zwaait een bevoegd persoon dwars met een rood licht voor u. Wat betekent dit teken?"
+      "nl": "'s Nachts zwaait een bevoegd persoon dwars met een rood licht voor u. Wat betekent dit teken?",
+      "de": "Nachts schwenkt eine befugte Person vor Ihnen ein rotes Licht quer hin und her. Was bedeutet diese Anweisung?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Arrêt obligatoire pour les conducteurs vers lesquels le feu est dirigé",
-        "nl": "Verplicht stoppen voor de bestuurders naar wie het licht is gericht"
+        "nl": "Verplicht stoppen voor de bestuurders naar wie het licht is gericht",
+        "de": "Verbindliches Anhalten für die Fahrer, auf die das Licht gerichtet ist"
       },
       {
         "id": "b",
         "fr": "Ralentir sans s'arrêter",
-        "nl": "Vertragen zonder te stoppen"
+        "nl": "Vertragen zonder te stoppen",
+        "de": "Verlangsamen ohne anzuhalten"
       },
       {
         "id": "c",
         "fr": "Contourner l'agent par la gauche",
-        "nl": "Links om de agent heen rijden"
+        "nl": "Links om de agent heen rijden",
+        "de": "Links an der befugten Person vorbeifahren"
       },
       {
         "id": "d",
         "fr": "Allumer vos feux de route",
-        "nl": "Uw grootlichten aanzetten"
+        "nl": "Uw grootlichten aanzetten",
+        "de": "Das Fernlicht einschalten"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
-      "fr": "Le balancement transversal d'un feu rouge par un agent qualifié impose l'arrêt aux conducteurs vers lesquels il est dirigé.",
-      "nl": "Het dwars zwaaien met een rood licht door een bevoegd persoon betekent stoppen voor de bestuurders naar wie het gericht is."
+      "fr": "Le balancement transversal d'un feu rouge par un agent qualifié impose l'arrêt aux conducteurs vers lesquels il est dirigé. Ignorer cette injonction d’arrêt constitue une infraction du 4e degré.",
+      "nl": "Het dwars zwaaien met een rood licht door een bevoegd persoon betekent stoppen voor de bestuurders naar wie het gericht is. Dit stopbevel negeren is een overtreding van de 4e graad.",
+      "de": "Das quere Schwenken eines roten Lichts durch eine befugte Person schreibt den Fahrern, auf die es gerichtet ist, das Anhalten vor. Dieses Anhaltezeichen zu missachten ist ein Verstoß 4. Grades."
     },
-    "ruleRef": "Art. 4.2, 3°"
+    "ruleRef": "Art. 4.2, 3° & AR 30/09/2005 Art. 4 (4e degré)"
   },
   {
     "id": "sig_008",
@@ -300,34 +342,40 @@
     },
     "question": {
       "fr": "Vous conduisez la voiture rouge face à un feu rouge plein accompagné d'une flèche verte d'évacuation vers la droite. Pouvez-vous tourner à droite ?",
-      "nl": "U bestuurt de rode auto voor een vol rood licht met een verlichte groene pijl naar rechts. Mag u rechts afslaan?"
+      "nl": "U bestuurt de rode auto voor een vol rood licht met een verlichte groene pijl naar rechts. Mag u rechts afslaan?",
+      "de": "Sie fahren das rote Auto vor einem vollen roten Licht zusammen mit einem grünen Räumpfeil nach rechts. Dürfen Sie rechts abbiegen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Oui, avec priorité absolue sur tous les usagers",
-        "nl": "Ja, met absolute voorrang op alle weggebruikers"
+        "nl": "Ja, met absolute voorrang op alle weggebruikers",
+        "de": "Ja, mit absolutem Vorrang vor allen Verkehrsteilnehmern"
       },
       {
         "id": "b",
         "fr": "Oui, uniquement après avoir cédé le passage aux conducteurs venant d'autres directions et aux piétons",
-        "nl": "Ja, maar enkel nadat u voorrang hebt verleend aan bestuurders uit andere richtingen en aan voetgangers"
+        "nl": "Ja, maar enkel nadat u voorrang hebt verleend aan bestuurders uit andere richtingen en aan voetgangers",
+        "de": "Ja, aber erst nachdem Sie Fahrern aus anderen Richtungen und Fußgängern Vorrang gewährt haben"
       },
       {
         "id": "c",
         "fr": "Non, le feu rouge interdit toujours de tourner à droite",
-        "nl": "Nee, het rode licht verbiedt altijd rechts af te slaan"
+        "nl": "Nee, het rode licht verbiedt altijd rechts af te slaan",
+        "de": "Nein, das rote Licht verbietet stets das Rechtsabbiegen"
       },
       {
         "id": "d",
         "fr": "Oui, et vous pouvez aussi continuer tout droit prudemment",
-        "nl": "Ja, en u mag ook voorzichtig rechtdoor rijden"
+        "nl": "Ja, en u mag ook voorzichtig rechtdoor rijden",
+        "de": "Ja, und Sie dürfen auch vorsichtig geradeaus weiterfahren"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Lorsqu'une ou plusieurs flèches vertes s'allument en même temps qu'un feu rouge plein, vous ne pouvez avancer que dans le sens de la flèche ET à condition de céder le passage aux conducteurs venant d'autres directions et aux piétons. Franchir le feu rouge tout droit est une infraction du 3e degré.",
-      "nl": "Wanneer een groene pijl samen met een vol rood licht brandt, mag u enkel in de richting van de pijl rijden OP VOORWAARDE dat u voorrang verleent aan bestuurders uit andere richtingen en voetgangers. Toch rechtdoor rijden door rood is een overtreding van de 3e graad."
+      "nl": "Wanneer een groene pijl samen met een vol rood licht brandt, mag u enkel in de richting van de pijl rijden OP VOORWAARDE dat u voorrang verleent aan bestuurders uit andere richtingen en voetgangers. Toch rechtdoor rijden door rood is een overtreding van de 3e graad.",
+      "de": "Leuchten ein oder mehrere grüne Pfeile gleichzeitig mit einem vollen roten Licht, dürfen Sie nur in Pfeilrichtung fahren UND unter der Bedingung, dass Sie Fahrern aus anderen Richtungen und Fußgängern Vorrang gewähren. Bei Rot geradeaus weiterzufahren ist ein Verstoß 3. Grades."
     },
     "ruleRef": "Art. 61.1, 5° & AR 30/09/2005 (3e degré)"
   },
@@ -339,34 +387,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Franchir un feu rouge fixe à un carrefour constitue en Belgique une infraction de quel degré ?",
-      "nl": "Door een vast rood verkeerslicht rijden op een kruispunt is in België een overtreding van welke graad?"
+      "nl": "Door een vast rood verkeerslicht rijden op een kruispunt is in België een overtreding van welke graad?",
+      "de": "Das Überfahren einer festen roten Ampel an einer Kreuzung ist in Belgien ein Verstoß welchen Grades?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "1er degré",
-        "nl": "1e graad"
+        "nl": "1e graad",
+        "de": "1. Grades"
       },
       {
         "id": "b",
         "fr": "2e degré",
-        "nl": "2e graad"
+        "nl": "2e graad",
+        "de": "2. Grades"
       },
       {
         "id": "c",
         "fr": "3e degré (infraction grave, -5 points à l'examen)",
-        "nl": "3e graad (zware overtreding, -5 punten op het examen)"
+        "nl": "3e graad (zware overtreding, -5 punten op het examen)",
+        "de": "3. Grades (schwerer Verstoß, -5 Punkte bei der Prüfung)"
       },
       {
         "id": "d",
         "fr": "Simple avertissement s'il n'y a pas d'autre véhicule",
-        "nl": "Gewone waarschuwing als er geen ander voertuig is"
+        "nl": "Gewone waarschuwing als er geen ander voertuig is",
+        "de": "Einfache Verwarnung, wenn kein anderes Fahrzeug in der Nähe ist"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Le non-respect d'un feu rouge fixe est une infraction du 3e degré (amende lourde / retrait possible et -5 points à l'examen théorique). L'arrêt doit se faire avant la ligne d'arrêt ou avant le feu.",
-      "nl": "Een vast rood licht negeren is een overtreding van de 3e graad (zware boete / mogelijk rijverbod en -5 punten op het theorie-examen). U moet stoppen vóór de stopstreep of vóór het licht."
+      "nl": "Een vast rood licht negeren is een overtreding van de 3e graad (zware boete / mogelijk rijverbod en -5 punten op het theorie-examen). U moet stoppen vóór de stopstreep of vóór het licht.",
+      "de": "Das Missachten einer festen roten Ampel ist ein Verstoß 3. Grades (hohe Geldstrafe / mögliches Fahrverbot und -5 Punkte bei der Theorieprüfung). Gehalten werden muss vor der Haltelinie oder vor der Ampel."
     },
     "ruleRef": "Art. 61.1, 1° & AR 30/09/2005 (3e degré)"
   },
@@ -378,34 +432,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En approchant d'un carrefour, le feu passe au jaune-orange fixe. Quelle est la règle exacte ?",
-      "nl": "Bij het naderen van een kruispunt springt het licht op vast oranjegeel. Wat is de juiste regel?"
+      "nl": "Bij het naderen van een kruispunt springt het licht op vast oranjegeel. Wat is de juiste regel?",
+      "de": "Beim Heranfahren an eine Kreuzung schaltet die Ampel auf festes Gelb-Orange. Wie lautet die genaue Regel?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Vous devez accélérer pour passer avant le rouge",
-        "nl": "U moet versnellen om nog voor rood over te steken"
+        "nl": "U moet versnellen om nog voor rood over te steken",
+        "de": "Sie müssen beschleunigen, um noch vor Rot hinüberzufahren"
       },
       {
         "id": "b",
         "fr": "Vous pouvez toujours passer librement tant que le feu n'est pas rouge",
-        "nl": "U mag altijd vrij doorrijden zolang het licht niet rood is"
+        "nl": "U mag altijd vrij doorrijden zolang het licht niet rood is",
+        "de": "Sie dürfen immer frei weiterfahren, solange das Licht nicht rot ist"
       },
       {
         "id": "c",
         "fr": "Vous devez freiner brusquement quelle que soit la distance du véhicule derrière vous",
-        "nl": "U moet bruusk remmen ongeacht de afstand tot de achterligger"
+        "nl": "U moet bruusk remmen ongeacht de afstand tot de achterligger",
+        "de": "Sie müssen abrupt bremsen, unabhängig vom Abstand zum nachfolgenden Fahrzeug"
       },
       {
         "id": "d",
         "fr": "Il est interdit de franchir la ligne d'arrêt, sauf si vous êtes si proche que vous ne pouvez plus vous arrêter en sécurité",
-        "nl": "Het is verboden de stopstreep voorbij te rijden, tenzij u al zo dichtbij bent dat u niet meer veilig kunt stoppen"
+        "nl": "Het is verboden de stopstreep voorbij te rijden, tenzij u al zo dichtbij bent dat u niet meer veilig kunt stoppen",
+        "de": "Es ist verboten, die Haltelinie zu überfahren, außer Sie sind bereits so nahe, dass ein sicheres Anhalten nicht mehr möglich ist"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Le feu jaune-orange fixe interdit de franchir la ligne d'arrêt (ou le signal), à moins que vous en soyez déjà si proche que l'arrêt dans des conditions de sécurité suffisantes soit impossible ; dans ce cas, dégagez le carrefour sans mettre autrui en danger.",
-      "nl": "Het vast oranjegele licht verbiedt de stopstreep (of het licht) voorbij te rijden, tenzij u zo dichtbij bent dat veilig stoppen niet meer mogelijk is; dan mag u doorrijden zonder anderen in gevaar te brengen."
+      "nl": "Het vast oranjegele licht verbiedt de stopstreep (of het licht) voorbij te rijden, tenzij u zo dichtbij bent dat veilig stoppen niet meer mogelijk is; dan mag u doorrijden zonder anderen in gevaar te brengen.",
+      "de": "Das feste gelb-orange Licht verbietet das Überfahren der Haltelinie (oder des Signals), es sei denn, Sie sind bereits so nahe, dass ein ausreichend sicheres Anhalten nicht mehr möglich ist; in diesem Fall räumen Sie die Kreuzung, ohne andere zu gefährden."
     },
     "ruleRef": "Art. 61.1, 2°"
   },
@@ -421,34 +481,40 @@
     },
     "question": {
       "fr": "À un carrefour, les feux clignotent au jaune-orange et un panneau B1 (cédez le passage) est fixé sous votre feu. Quelle règle s'applique ?",
-      "nl": "Op een kruispunt knipperen de lichten oranjegeel en onder uw licht staat een bord B1 (voorrang verlenen). Welke regel geldt?"
+      "nl": "Op een kruispunt knipperen de lichten oranjegeel en onder uw licht staat een bord B1 (voorrang verlenen). Welke regel geldt?",
+      "de": "An einer Kreuzung blinken die Ampeln gelb-orange und unter Ihrer Ampel ist ein Schild B1 (Vorrang gewähren) angebracht. Welche Regel gilt?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Redoubler de prudence et respecter le panneau B1 (céder le passage)",
-        "nl": "Dubbel voorzichtig zijn en het bord B1 (voorrang verlenen) naleven"
+        "nl": "Dubbel voorzichtig zijn en het bord B1 (voorrang verlenen) naleven",
+        "de": "Besondere Vorsicht walten lassen und das Schild B1 (Vorrang gewähren) beachten"
       },
       {
         "id": "b",
         "fr": "Appliquer uniquement la priorité de droite en ignorant B1",
-        "nl": "Enkel voorrang van rechts toepassen en B1 negeren"
+        "nl": "Enkel voorrang van rechts toepassen en B1 negeren",
+        "de": "Nur die Rechtsvorrang anwenden und B1 ignorieren"
       },
       {
         "id": "c",
         "fr": "S'arrêter obligatoirement 3 secondes comme à un STOP",
-        "nl": "Verplicht 3 seconden stoppen zoals bij een STOP-bord"
+        "nl": "Verplicht 3 seconden stoppen zoals bij een STOP-bord",
+        "de": "Verbindlich 3 Sekunden wie an einem STOP-Schild anhalten"
       },
       {
         "id": "d",
         "fr": "Vous avez priorité car le feu clignote",
-        "nl": "U hebt voorrang omdat het licht knippert"
+        "nl": "U hebt voorrang omdat het licht knippert",
+        "de": "Sie haben Vorrang, weil die Ampel blinkt"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Un feu jaune-orange clignotant impose une double prudence sans modifier les règles de priorité : les panneaux de priorité (ici B1) reprennent donc tout leur effet.",
-      "nl": "Een knipperend oranjegeel licht verplicht tot dubbele voorzichtigheid zonder de voorrangsregels te wijzigen: de voorrangsborden (hier B1) gelden dus opnieuw."
+      "nl": "Een knipperend oranjegeel licht verplicht tot dubbele voorzichtigheid zonder de voorrangsregels te wijzigen: de voorrangsborden (hier B1) gelden dus opnieuw.",
+      "de": "Ein gelb-orangefarbenes Blinklicht verpflichtet zu doppelter Vorsicht, ohne die Vorrangregeln zu ändern: Die Vorrangsschilder (hier B1) gelten somit wieder uneingeschränkt."
     },
     "ruleRef": "Art. 6.3 & Art. 64.1"
   },
@@ -464,34 +530,40 @@
     },
     "question": {
       "fr": "À un passage à niveau sans barrières (A47), les deux feux rouges clignotent en alternance et le signal sonore retentit, mais aucun train n'est encore visible. Que faites-vous ?",
-      "nl": "Aan een overweg zonder slagbomen (A47) knipperen de twee rode lichten afwisselend en klinkt het belsignaal, maar u ziet nog geen trein. Wat doet u?"
+      "nl": "Aan een overweg zonder slagbomen (A47) knipperen de twee rode lichten afwisselend en klinkt het belsignaal, maar u ziet nog geen trein. Wat doet u?",
+      "de": "An einem Bahnübergang ohne Schranken (A47) blinken die beiden roten Lichter abwechselnd und das akustische Signal ertönt, aber es ist noch kein Zug zu sehen. Was tun Sie?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Traverser rapidement tant qu'aucun train n'est en vue",
-        "nl": "Snel oversteken zolang er geen trein te zien is"
+        "nl": "Snel oversteken zolang er geen trein te zien is",
+        "de": "Schnell überqueren, solange noch kein Zug in Sicht ist"
       },
       {
         "id": "b",
         "fr": "Vous arrêter immédiatement avant le signal : passer maintenant est une infraction du 4e degré",
-        "nl": "Onmiddellijk stoppen vóór het licht: nu doorrijden is een overtreding van de 4e graad"
+        "nl": "Onmiddellijk stoppen vóór het licht: nu doorrijden is een overtreding van de 4e graad",
+        "de": "Sofort vor dem Signal anhalten: Jetzt zu überqueren ist ein Verstoß 4. Grades"
       },
       {
         "id": "c",
         "fr": "Avancer jusqu'aux rails puis vérifier",
-        "nl": "Tot op de sporen rijden en dan kijken"
+        "nl": "Tot op de sporen rijden en dan kijken",
+        "de": "Bis zu den Gleisen vorfahren und dann nachsehen"
       },
       {
         "id": "d",
         "fr": "Uniquement ralentir à 20 km/h",
-        "nl": "Enkel vertragen tot 20 km/u"
+        "nl": "Enkel vertragen tot 20 km/u",
+        "de": "Nur auf 20 km/h verlangsamen"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Deux feux rouges clignotants alternatifs ou un signal sonore à un passage à niveau imposent l'arrêt absolu. S'y engager constitue une infraction du 4e degré (danger mortel).",
-      "nl": "Twee afwisselend knipperende rode lichten of een geluidsignaal aan een overweg verplichten absoluut tot stoppen. Toch doorrijden is een overtreding van de 4e graad (levensgevaarlijk)."
+      "nl": "Twee afwisselend knipperende rode lichten of een geluidsignaal aan een overweg verplichten absoluut tot stoppen. Toch doorrijden is een overtreding van de 4e graad (levensgevaarlijk).",
+      "de": "Zwei abwechselnd blinkende rote Lichter oder ein akustisches Signal an einem Bahnübergang schreiben absolutes Anhalten vor. Den Übergang dennoch zu befahren ist ein Verstoß 4. Grades (Lebensgefahr)."
     },
     "ruleRef": "Art. 20.2 & Art. 64.2 (4e degré)"
   },
@@ -507,34 +579,40 @@
     },
     "question": {
       "fr": "À un passage à niveau, un feu blanc lunaire clignote. Que vous indique ce feu ?",
-      "nl": "Aan een overweg knippert een maanwit licht. Wat geeft dit licht aan?"
+      "nl": "Aan een overweg knippert een maanwit licht. Wat geeft dit licht aan?",
+      "de": "An einem Bahnübergang blinkt ein mondweißes Licht. Was zeigt Ihnen dieses Licht an?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Un train arrive dans moins de 30 secondes",
-        "nl": "Er nadert binnen 30 seconden een trein"
+        "nl": "Er nadert binnen 30 seconden een trein",
+        "de": "Ein Zug nähert sich in weniger als 30 Sekunden"
       },
       {
         "id": "b",
         "fr": "Le passage à niveau est en panne, arrêt obligatoire",
-        "nl": "De overweg is defect, verplicht stoppen"
+        "nl": "De overweg is defect, verplicht stoppen",
+        "de": "Der Bahnübergang ist defekt, Anhalten ist Pflicht"
       },
       {
         "id": "c",
         "fr": "La signalisation fonctionne et vous pouvez franchir le passage à niveau avec prudence",
-        "nl": "De beveiliging werkt en u mag de overweg voorzichtig oversteken"
+        "nl": "De beveiliging werkt en u mag de overweg voorzichtig oversteken",
+        "de": "Die Sicherungsanlage funktioniert und Sie dürfen den Bahnübergang vorsichtig überqueren"
       },
       {
         "id": "d",
         "fr": "Priorité réservée aux transports en commun",
-        "nl": "Voorrang voorbehouden aan het openbaar vervoer"
+        "nl": "Voorrang voorbehouden aan het openbaar vervoer",
+        "de": "Vorrang nur für den öffentlichen Nahverkehr"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Le feu blanc lunaire clignotant indique que l'installation fonctionne normalement et que vous pouvez traverser le passage à niveau, tout en restant vigilant.",
-      "nl": "Het maanwit knipperlicht duidt aan dat de installatie normaal werkt en dat u de overweg mag oversteken, maar u moet steeds waakzaam blijven."
+      "nl": "Het maanwit knipperlicht duidt aan dat de installatie normaal werkt en dat u de overweg mag oversteken, maar u moet steeds waakzaam blijven.",
+      "de": "Das mondweiße Blinklicht zeigt an, dass die Anlage normal funktioniert und Sie den Bahnübergang unter Beachtung der nötigen Wachsamkeit überqueren dürfen."
     },
     "ruleRef": "Art. 64.2, 2°"
   },
@@ -550,34 +628,40 @@
     },
     "question": {
       "fr": "Au-dessus de votre bande de circulation sur autoroute, un panneau lumineux affiche une flèche oblique jaune-orange vers la droite. Que devez-vous faire ?",
-      "nl": "Boven uw rijstrook op de autosnelweg toont een lichtbord een schuine oranjegele pijl naar rechts. Wat moet u doen?"
+      "nl": "Boven uw rijstrook op de autosnelweg toont een lichtbord een schuine oranjegele pijl naar rechts. Wat moet u doen?",
+      "de": "Über Ihrem Fahrstreifen auf der Autobahn zeigt eine Leuchttafel einen schrägen gelb-orangen Pfeil nach rechts. Was müssen Sie tun?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Emprunter obligatoirement la prochaine sortie d'autoroute",
-        "nl": "Verplicht de volgende afrit van de autosnelweg nemen"
+        "nl": "Verplicht de volgende afrit van de autosnelweg nemen",
+        "de": "Zwingend die nächste Autobahnausfahrt nehmen"
       },
       {
         "id": "b",
         "fr": "Continuer sur la même bande jusqu'au feu rouge",
-        "nl": "Op dezelfde rijstrook blijven rijden tot aan een rood licht"
+        "nl": "Op dezelfde rijstrook blijven rijden tot aan een rood licht",
+        "de": "Auf demselben Fahrstreifen weiterfahren bis zu einem roten Licht"
       },
       {
         "id": "c",
         "fr": "Réduire votre vitesse à 30 km/h sur place",
-        "nl": "Ter plaatse vertragen tot 30 km/u"
+        "nl": "Ter plaatse vertragen tot 30 km/u",
+        "de": "Sofort auf 30 km/h abbremsen"
       },
       {
         "id": "d",
         "fr": "Quitter votre bande vers la droite dès que possible, car la bande va être fermée (croix rouge plus loin)",
-        "nl": "Uw rijstrook zo snel mogelijk naar rechts verlaten, want de strook wordt verderop afgesloten (rood kruis)"
+        "nl": "Uw rijstrook zo snel mogelijk naar rechts verlaten, want de strook wordt verderop afgesloten (rood kruis)",
+        "de": "Ihren Fahrstreifen so bald wie möglich nach rechts verlassen, da er weiter vorne gesperrt wird (rotes Kreuz)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Une flèche oblique jaune-orange au-dessus d'une bande annonce la fermeture prochaine de cette bande et oblige à la quitter dans la direction indiquée (la croix rouge interdit ensuite totalement d'y rouler).",
-      "nl": "Een schuine oranjegele pijl boven een rijstrook kondigt de afsluiting van die strook aan en verplicht u om in de aangeduide richting van rijstrook te veranderen."
+      "nl": "Een schuine oranjegele pijl boven een rijstrook kondigt de afsluiting van die strook aan en verplicht u om in de aangeduide richting van rijstrook te veranderen.",
+      "de": "Ein schräger gelb-oranger Pfeil über einem Fahrstreifen kündigt die bevorstehende Sperrung dieses Streifens an und verpflichtet dazu, ihn in die angezeigte Richtung zu verlassen (das rote Kreuz untersagt die Weiterfahrt vollständig)."
     },
     "ruleRef": "Art. 62bis"
   },
@@ -593,34 +677,40 @@
     },
     "question": {
       "fr": "À un carrefour muni de feux tricolores en fonctionnement normal ET de panneaux B9/B1, quel est le rôle des panneaux de priorité ?",
-      "nl": "Op een kruispunt met normaal werkende verkeerslichten én voorrangsborden B9/B1: welke rol spelen de voorrangsborden?"
+      "nl": "Op een kruispunt met normaal werkende verkeerslichten én voorrangsborden B9/B1: welke rol spelen de voorrangsborden?",
+      "de": "An einer Kreuzung mit normal funktionierenden Ampeln UND Vorrangsschildern B9/B1: Welche Rolle spielen die Vorrangsschilder?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Ils ne s'appliquent pas tant que les feux fonctionnent normalement (ils ne servent qu'en cas de panne ou feu jaune clignotant)",
-        "nl": "Ze gelden niet zolang de verkeerslichten normaal werken (ze gelden pas bij defect of knipperend geel licht)"
+        "nl": "Ze gelden niet zolang de verkeerslichten normaal werken (ze gelden pas bij defect of knipperend geel licht)",
+        "de": "Sie gelten nicht, solange die Ampeln normal funktionieren (sie gelten erst bei Ausfall oder gelbem Blinklicht)"
       },
       {
         "id": "b",
         "fr": "Ils priment toujours sur les feux tricolores",
-        "nl": "Ze gaan altijd boven de verkeerslichten"
+        "nl": "Ze gaan altijd boven de verkeerslichten",
+        "de": "Sie gehen den Ampeln immer vor"
       },
       {
         "id": "c",
         "fr": "Ils s'appliquent uniquement aux camions",
-        "nl": "Ze gelden enkel voor vrachtwagens"
+        "nl": "Ze gelden enkel voor vrachtwagens",
+        "de": "Sie gelten nur für Lastkraftwagen"
       },
       {
         "id": "d",
         "fr": "Ils doublent la durée du feu vert",
-        "nl": "Ze verdubbelen de duur van het groene licht"
+        "nl": "Ze verdubbelen de duur van het groene licht",
+        "de": "Sie verdoppeln die Dauer der Grünphase"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Selon l'article 6.3, les signaux lumineux de circulation prévalent sur les signaux routiers réglant la priorité. Les panneaux B1, B5, B9 ou B17 ne s'appliquent que lorsque les feux sont éteints ou clignotent au jaune-orange.",
-      "nl": "Volgens artikel 6.3 gaan verkeerslichten boven voorrangsborden. De borden B1, B5, B9 of B17 gelden pas wanneer de lichten gedoofd zijn of oranjegeel knipperen."
+      "nl": "Volgens artikel 6.3 gaan verkeerslichten boven voorrangsborden. De borden B1, B5, B9 of B17 gelden pas wanneer de lichten gedoofd zijn of oranjegeel knipperen.",
+      "de": "Gemäß Artikel 6.3 gehen Verkehrslichtzeichen den Verkehrszeichen zur Vorrang vor. Die Schilder B1, B5, B9 oder B17 gelten erst, wenn die Ampeln ausgeschaltet sind oder gelb-orange blinken."
     },
     "ruleRef": "Art. 6.3"
   },
@@ -636,34 +726,40 @@
     },
     "question": {
       "fr": "Devant une école, un surveillant habilité (portant brassard réglementaire) lève un disque représentant le signal C3 pour faire traverser des enfants. Devez-vous vous arrêter ?",
-      "nl": "Voor een school steekt een gemachtigd opzichter (met reglementaire armband) een bordje C3 omhoog om kinderen te laten oversteken. Moet u stoppen?"
+      "nl": "Voor een school steekt een gemachtigd opzichter (met reglementaire armband) een bordje C3 omhoog om kinderen te laten oversteken. Moet u stoppen?",
+      "de": "Vor einer Schule hebt ein ermächtigter Aufseher (mit vorschriftsmäßiger Armbinde) eine Scheibe mit dem Zeichen C3, um Kinder über die Straße gehen zu lassen. Müssen Sie anhalten?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Non, seuls les policiers peuvent vous arrêter",
-        "nl": "Nee, enkel politieagenten mogen u doen stoppen"
+        "nl": "Nee, enkel politieagenten mogen u doen stoppen",
+        "de": "Nein, nur Polizeibeamte dürfen Sie anhalten"
       },
       {
         "id": "b",
         "fr": "Oui, obligatoirement : ne pas respecter ses indications constitue une infraction du 3e degré",
-        "nl": "Ja, verplicht: zijn aanwijzingen negeren is een overtreding van de 3e graad"
+        "nl": "Ja, verplicht: zijn aanwijzingen negeren is een overtreding van de 3e graad",
+        "de": "Ja, zwingend: Seine Anweisungen zu missachten ist ein Verstoß 3. Grades"
       },
       {
         "id": "c",
         "fr": "Seulement si un feu rouge est allumé en même temps",
-        "nl": "Enkel als tegelijk een rood verkeerslicht brandt"
+        "nl": "Enkel als tegelijk een rood verkeerslicht brandt",
+        "de": "Nur wenn gleichzeitig eine rote Ampel leuchtet"
       },
       {
         "id": "d",
         "fr": "Seulement si vous roulez à plus de 30 km/h",
-        "nl": "Enkel als u sneller dan 30 km/u rijdt"
+        "nl": "Enkel als u sneller dan 30 km/u rijdt",
+        "de": "Nur wenn Sie schneller als 30 km/h fahren"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Les surveillants habilités (écoles, groupes de cyclistes, signaleurs) peuvent arrêter la circulation à l'aide du disque C3. Ne pas respecter leurs indications est une infraction du 3e degré.",
-      "nl": "Gemachtigde opzichters (scholen, groepen) en wegkapiteins mogen het verkeer stilleggen met het bordje C3. Hun aanwijzingen negeren is een overtreding van de 3e graad."
+      "nl": "Gemachtigde opzichters (scholen, groepen) en wegkapiteins mogen het verkeer stilleggen met het bordje C3. Hun aanwijzingen negeren is een overtreding van de 3e graad.",
+      "de": "Ermächtigte Aufseher (Schulen, Gruppen) und Straßenkapitäne dürfen den Verkehr mithilfe der Scheibe C3 anhalten. Ihre Anweisungen zu missachten ist ein Verstoß 3. Grades."
     },
     "ruleRef": "Art. 41.3.2 & AR 30/09/2005 (3e degré)"
   },
@@ -679,34 +775,40 @@
     },
     "question": {
       "fr": "À un carrefour, le feu tricolore devant vous est VERT, mais un panneau STOP (B5) se trouve sur le même poteau. Devez-vous marquer l'arrêt ?",
-      "nl": "Op een kruispunt staat het verkeerslicht op GROEN, maar op dezelfde paal hangt een STOP-bord (B5). Moet u stoppen?"
+      "nl": "Op een kruispunt staat het verkeerslicht op GROEN, maar op dezelfde paal hangt een STOP-bord (B5). Moet u stoppen?",
+      "de": "An einer Kreuzung zeigt die Ampel GRÜN, aber am selben Mast hängt ein STOP-Schild (B5). Müssen Sie anhalten?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Oui, il faut toujours marquer l'arrêt devant un B5",
-        "nl": "Ja, u moet altijd stoppen bij een bord B5"
+        "nl": "Ja, u moet altijd stoppen bij een bord B5",
+        "de": "Ja, vor einem B5-Schild muss man immer anhalten"
       },
       {
         "id": "b",
         "fr": "Oui, sauf si aucun véhicule n'approche",
-        "nl": "Ja, behalve als er geen enkel voertuig nadert"
+        "nl": "Ja, behalve als er geen enkel voertuig nadert",
+        "de": "Ja, außer wenn sich kein Fahrzeug nähert"
       },
       {
         "id": "c",
         "fr": "Non, le feu vert en fonctionnement prévaut sur le panneau B5",
-        "nl": "Nee, het werkende groene licht gaat boven het bord B5"
+        "nl": "Nee, het werkende groene licht gaat boven het bord B5",
+        "de": "Nein, das funktionierende grüne Licht geht dem Schild B5 vor"
       },
       {
         "id": "d",
         "fr": "Oui, uniquement en dehors des agglomérations",
-        "nl": "Ja, enkel buiten de bebouwde kom"
+        "nl": "Ja, enkel buiten de bebouwde kom",
+        "de": "Ja, nur außerhalb geschlossener Ortschaften"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Lorsque les feux lumineux fonctionnent normalement, ils neutralisent les panneaux de priorité (B1, B5, B9, B15, B17). Le B5 ne redevient actif que si les feux sont éteints ou au jaune clignotant.",
-      "nl": "Wanneer de verkeerslichten normaal werken, heffen zij de voorrangsborden (B1, B5, B9, B15, B17) op. Het bord B5 geldt pas opnieuw bij gedoofde of knipperende lichten."
+      "nl": "Wanneer de verkeerslichten normaal werken, heffen zij de voorrangsborden (B1, B5, B9, B15, B17) op. Het bord B5 geldt pas opnieuw bij gedoofde of knipperende lichten.",
+      "de": "Funktionieren die Ampeln normal, setzen sie die Vorrangsschilder (B1, B5, B9, B15, B17) außer Kraft. Das Schild B5 gilt erst wieder, wenn die Ampeln aus sind oder gelb blinken."
     },
     "ruleRef": "Art. 6.3"
   },
@@ -722,35 +824,1181 @@
     },
     "question": {
       "fr": "Vous avez un feu vert plein et tournez à droite. Des piétons traversent au vert sur le passage pour piétons (F49) de la rue dans laquelle vous entrez. Que faites-vous ?",
-      "nl": "U hebt vol groen licht en slaat rechtsaf. Voetgangers steken bij groen licht over op het zebrapad (F49) van de straat die u inrijdt. Wat doet u?"
+      "nl": "U hebt vol groen licht en slaat rechtsaf. Voetgangers steken bij groen licht over op het zebrapad (F49) van de straat die u inrijdt. Wat doet u?",
+      "de": "Sie haben volles grünes Licht und biegen nach rechts ab. Fußgänger überqueren bei Grün den Fußgängerüberweg (F49) der Straße, in die Sie einbiegen. Was tun Sie?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Vous avez priorité car votre feu est vert",
-        "nl": "U hebt voorrang omdat uw licht groen is"
+        "nl": "U hebt voorrang omdat uw licht groen is",
+        "de": "Sie haben Vorrang, weil Ihre Ampel grün ist"
       },
       {
         "id": "b",
         "fr": "Vous klaxonnez pour passer avant eux",
-        "nl": "U claxonneert om vóór hen door te rijden"
+        "nl": "U claxonneert om vóór hen door te rijden",
+        "de": "Sie hupen, um vor ihnen durchzufahren"
       },
       {
         "id": "c",
         "fr": "Vous passez uniquement s'il s'agit d'un seul piéton",
-        "nl": "U rijdt door als er slechts één voetganger is"
+        "nl": "U rijdt door als er slechts één voetganger is",
+        "de": "Sie fahren nur weiter, wenn es sich um einen einzelnen Fußgänger handelt"
       },
       {
         "id": "d",
         "fr": "Vous devez céder le passage aux piétons qui traversent cette chaussée",
-        "nl": "U moet voorrang verlenen aan de voetgangers die die rijbaan oversteken"
+        "nl": "U moet voorrang verlenen aan de voetgangers die die rijbaan oversteken",
+        "de": "Sie müssen den Fußgängern, die diese Fahrbahn überqueren, Vorrang gewähren"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Tout conducteur qui change de direction doit céder le passage aux piétons (et cyclistes) qui traversent la chaussée dans laquelle il s'engage, même avec un feu vert plein (Art. 19.4 — infraction du 3e degré en cas de non-respect).",
-      "nl": "Elke bestuurder die van richting verandert, moet voorrang verlenen aan voetgangers (en fietsers) die de rijbaan oversteken die hij oprijdt, ook bij vol groen licht (Art. 19.4 — overtreding van de 3e graad)."
+      "nl": "Elke bestuurder die van richting verandert, moet voorrang verlenen aan voetgangers (en fietsers) die de rijbaan oversteken die hij oprijdt, ook bij vol groen licht (Art. 19.4 — overtreding van de 3e graad).",
+      "de": "Jeder Fahrer, der die Richtung wechselt, muss Fußgängern (und Radfahrern), die die Fahrbahn überqueren, in die er einbiegt, Vorrang gewähren, auch bei vollem grünen Licht (Art. 19.4 — Verstoß 3. Grades)."
     },
-    "ruleRef": "Art. 19.4 & AR 30/09/2005 (3e degré)"
+    "ruleRef": "Art. 19.5 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_019",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_stop_front"
+    },
+    "question": {
+      "fr": "Vous arrivez dans le DOS d'un agent qualifié qui tend les deux bras horizontalement. Est-il vrai que seul le conducteur qui lui fait face doit s'arrêter ?",
+      "nl": "U nadert een bevoegd persoon langs de ACHTERZIJDE terwijl hij beide armen horizontaal uitstrekt. Klopt het dat enkel de bestuurder die recht voor hem staat moet stoppen?",
+      "de": "Sie nähern sich einer befugten Person von HINTEN, während sie beide Arme waagerecht ausstreckt. Stimmt es, dass nur der Fahrer vor ihr anhalten muss?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, l'arrêt ne concerne que la circulation face à son torse",
+        "nl": "Ja, het stopbevel geldt enkel voor het verkeer recht voor zijn borst",
+        "de": "Ja, das Haltegebot gilt nur für den Verkehr vor ihrer Brust"
+      },
+      {
+        "id": "b",
+        "fr": "Non, l'arrêt s'impose autant aux usagers venant de dos que de face (ignorer ce signe est une infraction du 4e degré)",
+        "nl": "Nee, het stopbevel geldt zowel voor weggebruikers langs achter als langs voren (negeren is een overtreding van de 4e graad)",
+        "de": "Nein, das Haltegebot gilt sowohl für Verkehrsteilnehmer von hinten als auch von vorne (Missachtung ist ein Verstoß 4. Grades)"
+      },
+      {
+        "id": "c",
+        "fr": "Non, seuls les véhicules venant de dos doivent s'arrêter",
+        "nl": "Nee, enkel voertuigen langs achter moeten stoppen",
+        "de": "Nein, nur Fahrzeuge von hinten müssen anhalten"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, mais vous devez klaxonner pour signaler votre présence",
+        "nl": "Ja, maar u moet claxonneren om uzelf aan te kondigen",
+        "de": "Ja, aber Sie müssen hupen, um auf sich aufmerksam zu machen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Les bras tendus horizontalement imposent l'arrêt à tous les usagers venant des directions qui coupent celle des bras : tant de face que de dos de l'agent. Ne pas s'arrêter est une infraction du 4e degré.",
+      "nl": "Horizontaal uitgestrekte armen verplichten alle weggebruikers die dwars op de armen naderen tot stoppen: zowel aan de voor- als de achterzijde van de agent. Niet stoppen is een overtreding van de 4e graad.",
+      "de": "Waagerecht ausgestreckte Arme verpflichten alle Verkehrsteilnehmer, die quer zur Armrichtung herannahen, zum Anhalten – sowohl vor als auch hinter der befugten Person. Nicht anzuhalten ist ein Verstoß 4. Grades."
+    },
+    "ruleRef": "Art. 4.2, 2° & AR 30/09/2005 (4e degré)"
+  },
+  {
+    "id": "sig_020",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_proceed"
+    },
+    "question": {
+      "fr": "Votre feu tricolore est ROUGE, mais un agent qualifié se tient de profil par rapport à vous et tend les bras parallèlement à votre trajectoire (voiture rouge). Que devez-vous faire ?",
+      "nl": "Uw verkeerslicht staat op ROOD, maar een bevoegd persoon staat zijdelings ten opzichte van u met de armen evenwijdig aan uw rijrichting (rode auto). Wat moet u doen?",
+      "de": "Ihre Ampel steht auf ROT, aber eine befugte Person steht seitlich zu Ihnen mit den Armen parallel zu Ihrer Fahrtrichtung (rotes Auto). Was müssen Sie tun?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Avancer prudemment : l'injonction de l'agent prime sur le feu rouge",
+        "nl": "Voorzichtig doorrijden: het bevel van de agent gaat boven het rode licht",
+        "de": "Vorsichtig weiterfahren: Die Anweisung der befugten Person geht dem roten Licht vor"
+      },
+      {
+        "id": "b",
+        "fr": "Rester arrêté jusqu'à ce que le feu passe au vert",
+        "nl": "Blijven staan tot het licht op groen springt",
+        "de": "Stehen bleiben, bis die Ampel auf Grün schaltet"
+      },
+      {
+        "id": "c",
+        "fr": "Appliquer uniquement le panneau B1 s'il est présent",
+        "nl": "Enkel het bord B1 naleven als dat aanwezig is",
+        "de": "Nur das Schild B1 beachten, falls vorhanden"
+      },
+      {
+        "id": "d",
+        "fr": "Faire demi-tour pour éviter de franchir le feu rouge",
+        "nl": "Rechtsomkeer maken om het rode licht te vermijden",
+        "de": "Umkehren, um das rote Licht nicht zu überfahren"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Les injonctions d'un agent qualifié priment toujours sur les signaux lumineux (Art. 6.1). Lorsqu'il vous autorise à passer, vous devez avancer même si le feu est rouge, sans gêner les autres usagers.",
+      "nl": "Bevelen van een bevoegd persoon gaan altijd boven verkeerslichten (Art. 6.1). Wanneer hij u teken geeft om door te rijden, moet u dat doen zelfs als het licht op rood staat, zonder anderen in gevaar te brengen.",
+      "de": "Anweisungen einer befugten Person haben stets Vorrang vor Verkehrslichtzeichen (Art. 6.1). Wenn sie Ihnen die Weiterfahrt freigibt, dürfen und müssen Sie auch bei Rot weiterfahren, ohne andere zu gefährden."
+    },
+    "ruleRef": "Art. 4.2, 2° & Art. 6.1"
+  },
+  {
+    "id": "sig_021",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_stop_all"
+    },
+    "question": {
+      "fr": "Vous êtes DÉJÀ engagé au milieu d'un carrefour lorsqu'un agent qualifié lève soudainement un bras verticalement. Quelle est la bonne réaction ?",
+      "nl": "U bevindt zich AL midden op een kruispunt wanneer een bevoegd persoon plots één arm verticaal omhoog steekt. Wat is de juiste reactie?",
+      "de": "Sie befinden sich BEREITS mitten auf einer Kreuzung, als eine befugte Person plötzlich einen Arm senkrecht hebt. Was ist die richtige Reaktion?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Freiner brusquement et immobiliser le véhicule sur place",
+        "nl": "Bruusk remmen en het voertuig ter plaatse stilleggen",
+        "de": "Abrupt bremsen und das Fahrzeug an Ort und Stelle anhalten"
+      },
+      {
+        "id": "b",
+        "fr": "Faire marche arrière jusqu'à la ligne d'arrêt",
+        "nl": "Achteruitrijden tot aan de stopstreep",
+        "de": "Bis zur Haltelinie zurücksetzen"
+      },
+      {
+        "id": "c",
+        "fr": "Allumer vos feux de détresse et attendre un geste de l'agent",
+        "nl": "Uw vier knipperlichten aanzetten en wachten op een teken van de agent",
+        "de": "Die Warnblinkanlage einschalten und auf ein Zeichen warten"
+      },
+      {
+        "id": "d",
+        "fr": "Dégager le carrefour prudemment sans vous y arrêter",
+        "nl": "Het kruispunt voorzichtig ontruimen zonder er te stoppen",
+        "de": "Die Kreuzung vorsichtig räumen, ohne darin anzuhalten"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le bras levé verticalement impose l'arrêt à tous les usagers, à l'exception expresse de ceux qui se trouvent déjà à l'intérieur du carrefour et qui doivent le dégager pour libérer le passage.",
+      "nl": "De verticaal opgeheven arm verplicht alle weggebruikers tot stoppen, met uitdrukkelijke uitzondering van wie zich al op het kruispunt bevindt en dit moet ontruimen.",
+      "de": "Der senkrecht gehobene Arm verpflichtet alle Verkehrsteilnehmer zum Anhalten, mit ausdrücklicher Ausnahme derjenigen, die sich bereits auf der Kreuzung befinden und diese räumen müssen."
+    },
+    "ruleRef": "Art. 4.2, 1°"
+  },
+  {
+    "id": "sig_022",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_stop_front"
+    },
+    "question": {
+      "fr": "Un feu affiche une flèche VERTE tout droit, mais un agent qualifié vous fait face en tendant les bras horizontalement. Vous passez malgré tout tout droit. Commettez-vous une infraction ?",
+      "nl": "Een verkeerslicht toont een GROENE pijl rechtdoor, maar een bevoegd persoon staat recht voor u met horizontaal uitgestrekte armen. U rijdt toch rechtdoor. Begaat u een overtreding?",
+      "de": "Eine Ampel zeigt einen GRÜNEN Pfeil geradeaus, aber eine befugte Person steht vor Ihnen mit waagerecht ausgestreckten Armen. Sie fahren trotzdem geradeaus. Begehen Sie einen Verstoß?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, une infraction du 4e degré : l'agent qualifié prime aussi sur une flèche verte",
+        "nl": "Ja, een overtreding van de 4e graad: de bevoegde persoon gaat ook boven een groene pijl",
+        "de": "Ja, einen Verstoß 4. Grades: Die befugte Person geht auch einem grünen Pfeil vor"
+      },
+      {
+        "id": "b",
+        "fr": "Non, une flèche verte remplace l'injonction de l'agent",
+        "nl": "Nee, een groene pijl vervangt het bevel van de agent",
+        "de": "Nein, ein grüner Pfeil ersetzt die Anweisung der befugten Person"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, mais seulement une infraction du 1er degré",
+        "nl": "Ja, maar enkel een overtreding van de 1e graad",
+        "de": "Ja, aber nur einen Verstoß 1. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Non, si vous roulez à moins de 30 km/h",
+        "nl": "Nee, als u trager dan 30 km/u rijdt",
+        "de": "Nein, wenn Sie langsamer als 30 km/h fahren"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Aucun signal lumineux — ni feu vert plein ni flèche verte — ne peut prévaloir sur l'injonction d'un agent qualifié. Refuser de s'arrêter est une infraction du 4e degré.",
+      "nl": "Geen enkel verkeerslicht — noch vol groen, noch een groene pijl — gaat boven het bevel van een bevoegd persoon. Niet stoppen is een overtreding van de 4e graad.",
+      "de": "Kein Verkehrslichtzeichen – weder volles Grün noch ein grüner Pfeil – steht über der Anweisung einer befugten Person. Nicht anzuhalten ist ein Verstoß 4. Grades."
+    },
+    "ruleRef": "Art. 4.2, 2° & Art. 6.1 (4e degré)"
+  },
+  {
+    "id": "sig_023",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "À un carrefour, vous entendez le coup de sifflet d'un policier sans le voir encore faire de geste. Que signifie généralement ce coup de sifflet ?",
+      "nl": "Op een kruispunt hoort u het fluitsignaal van een politieagent zonder dat u al een armgebaar ziet. Wat betekent dit fluitsignaal doorgaans?",
+      "de": "An einer Kreuzung hören Sie den Pfiff eines Polizeibeamten, ohne schon eine Handbewegung zu sehen. Was bedeutet dieser Pfiff im Allgemeinen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous avez l'autorisation immédiate d'accélérer",
+        "nl": "U mag onmiddellijk versnellen",
+        "de": "Sie dürfen sofort beschleunigen"
+      },
+      {
+        "id": "b",
+        "fr": "Vous devez obligatoirement couper le moteur",
+        "nl": "U moet verplicht de motor stilleggen",
+        "de": "Sie müssen den Motor zwingend abstellen"
+      },
+      {
+        "id": "c",
+        "fr": "Il attire l'attention des usagers sur l'agent et son injonction gestuelle",
+        "nl": "Het trekt de aandacht van de weggebruikers op de agent en zijn armbevel",
+        "de": "Er lenkt die Aufmerksamkeit der Verkehrsteilnehmer auf den Beamten und sein Handzeichen"
+      },
+      {
+        "id": "d",
+        "fr": "Il annonce un passage à niveau à moins de 50 m",
+        "nl": "Het kondigt een overweg op minder dan 50 m aan",
+        "de": "Er kündigt einen Bahnübergang in weniger als 50 m Entfernung an"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le coup de sifflet sert à attirer l'attention des conducteurs et des piétons sur l'agent qualifié afin qu'ils observent et respectent son geste (bras levé, bras tendus, mouvement de ralentissement).",
+      "nl": "Het fluitsignaal dient om de aandacht van bestuurders en voetgangers op de bevoegde persoon te vestigen zodat zij zijn gebaar opvolgen.",
+      "de": "Der Pfiff dient dazu, die Aufmerksamkeit von Fahrern und Fußgängern auf die befugte Person zu lenken, damit sie deren Handzeichen wahrnehmen und befolgen."
+    },
+    "ruleRef": "Art. 4.2"
+  },
+  {
+    "id": "sig_024",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "traffic_light_green_arrow"
+    },
+    "question": {
+      "fr": "Au feu rouge plein accompagné d'une flèche verte pointant uniquement vers la DROITE, vous décidez de continuer tout droit. Quelle est la règle ?",
+      "nl": "Bij een vol rood licht met een groene pijl die enkel naar RECHTS wijst, beslist u toch rechtdoor te rijden. Wat is de regel?",
+      "de": "Bei einem vollen roten Licht zusammen mit einem grünen Pfeil nur nach RECHTS fahren Sie dennoch geradeaus weiter. Was gilt rechtlich?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "C'est autorisé s'il n'y a aucun véhicule venant des côtés",
+        "nl": "Dat mag als er geen voertuigen uit de zijstraten komen",
+        "de": "Das ist erlaubt, wenn kein Fahrzeug von der Seite kommt"
+      },
+      {
+        "id": "b",
+        "fr": "C'est interdit : vous franchissez le feu rouge (infraction du 3e degré)",
+        "nl": "Dat is verboden: u rijdt door het rode licht (overtreding van de 3e graad)",
+        "de": "Das ist verboten: Sie überfahren das rote Licht (Verstoß 3. Grades)"
+      },
+      {
+        "id": "c",
+        "fr": "C'est autorisé à vitesse réduite (maximum 20 km/h)",
+        "nl": "Dat mag met verlaagde snelheid (maximaal 20 km/u)",
+        "de": "Das ist bei verringerter Geschwindigkeit (höchstens 20 km/h) erlaubt"
+      },
+      {
+        "id": "d",
+        "fr": "C'est interdit uniquement pour les camions",
+        "nl": "Dat is enkel verboden voor vrachtwagens",
+        "de": "Das ist nur für Lastkraftwagen verboten"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "La flèche verte d'évacuation allumée avec un feu rouge plein n'autorise à avancer QUE dans la direction indiquée par la flèche. Aller tout droit constitue le franchissement d'un feu rouge (infraction du 3e degré).",
+      "nl": "Een groene ontruimingspijl samen met een vol rood licht laat u ENKEL toe in de richting van de pijl te rijden. Rechtdoor rijden is door het rode licht rijden (overtreding van de 3e graad).",
+      "de": "Der grüne Räumpfeil neben einem vollen roten Licht erlaubt die Weiterfahrt NUR in Pfeilrichtung. Geradeaus weiterzufahren gilt als Überfahren einer roten Ampel (Verstoß 3. Grades)."
+    },
+    "ruleRef": "Art. 61.1, 1° & 5° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_025",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelle est la différence principale entre tourner à gauche avec une flèche VERTE (seule) et tourner à gauche avec un cercle VERT plein ?",
+      "nl": "Wat is het belangrijkste verschil tussen links afslaan bij een GROENE pijl (alleen) en links afslaan bij een vol GROEN licht?",
+      "de": "Was ist der wichtigste Unterschied zwischen dem Linksabbiegen bei einem GRÜNEN Pfeil (allein) und bei einem vollen GRÜNEN Licht?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Avec la flèche verte seule, la circulation en sens inverse est arrêtée au rouge ; avec le cercle vert plein, vous devez céder le passage au trafic en face et aux piétons",
+        "nl": "Bij enkel een groene pijl heeft het tegenverkeer rood; bij vol groen moet u voorrang verlenen aan tegenliggers en voetgangers",
+        "de": "Beim grünen Pfeil allein hat der Gegenverkehr Rot; beim vollen grünen Licht müssen Sie Gegenverkehr und Fußgängern Vorrang gewähren"
+      },
+      {
+        "id": "b",
+        "fr": "Avec la flèche verte seule, vous devez toujours vous arrêter d'abord",
+        "nl": "Bij enkel een groene pijl moet u altijd eerst stoppen",
+        "de": "Beim grünen Pfeil allein müssen Sie immer zuerst anhalten"
+      },
+      {
+        "id": "c",
+        "fr": "Il n'y a aucune différence : les deux donnent la même priorité absolue",
+        "nl": "Er is geen verschil: beide geven dezelfde absolute voorrang",
+        "de": "Es gibt keinen Unterschied: Beide gewähren denselben absoluten Vorrang"
+      },
+      {
+        "id": "d",
+        "fr": "Le cercle vert plein interdit de tourner à gauche",
+        "nl": "Het volle groene licht verbiedt links af te slaan",
+        "de": "Das volle grüne Licht verbietet das Linksabbiegen"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Une flèche verte seule indique qu'un itinéraire protégé vous est ouvert (les flux conflictuels ont le rouge). Un cercle vert plein autorise toutes les directions, mais en tournant vous devez céder le passage aux usagers venant en face et aux piétons/cyclistes qui traversent la chaussée dans laquelle vous entrez.",
+      "nl": "Een groene pijl alleen geeft een conflictvrije fase aan (tegenverkeer heeft rood). Vol groen laat alle richtingen toe, maar bij het afslaan moet u voorrang verlenen aan tegenliggers en overstekende voetgangers/fietsers.",
+      "de": "Ein grüner Pfeil allein zeigt eine konfliktfreie Phase an (Gegenverkehr hat Rot). Volles Grün erlaubt alle Richtungen, doch beim Abbiegen müssen Sie Gegenverkehr sowie querenden Fußgängern und Radfahrern Vorrang gewähren."
+    },
+    "ruleRef": "Art. 61.1, 3° & Art. 19.3-19.4"
+  },
+  {
+    "id": "sig_026",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous conduisez une voiture à côté d'une voie de tram. Le signal spécial du tram passe à la barre blanche verticale, mais votre feu tricolore reste ROUGE. Que faites-vous ?",
+      "nl": "U rijdt met de auto naast een tramspoor. Het bijzondere tramlicht springt op een verticale witte balk, maar uw verkeerslicht blijft ROOD. Wat doet u?",
+      "de": "Sie fahren mit dem Auto neben einem Straßenbahngleis. Das besondere Straßenbahnsignal wechselt auf einen senkrechten weißen Balken, Ihre Ampel bleibt jedoch ROT. Was tun Sie?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous démarrez en même temps que le tram",
+        "nl": "U vertrekt tegelijk met de tram",
+        "de": "Sie fahren gleichzeitig mit der Straßenbahn los"
+      },
+      {
+        "id": "b",
+        "fr": "Vous suivez la barre blanche car elle annule le feu rouge",
+        "nl": "U volgt de witte balk omdat die het rode licht opheft",
+        "de": "Sie folgen dem weißen Balken, da er das rote Licht aufhebt"
+      },
+      {
+        "id": "c",
+        "fr": "Vous restez arrêté au feu rouge : les signaux lumineux spéciaux (Art. 62ter) ne s'adressent qu'aux transports en commun et véhicules autorisés",
+        "nl": "U blijft wachten voor het rode licht: de bijzondere lichten (Art. 62ter) gelden enkel voor openbaar vervoer en gemachtigde voertuigen",
+        "de": "Sie bleiben bei Rot stehen: Die Sonderlichtzeichen (Art. 62ter) richten sich nur an öffentliche Verkehrsmittel und berechtigte Fahrzeuge"
+      },
+      {
+        "id": "d",
+        "fr": "Vous passez uniquement si vous tournez à droite",
+        "nl": "U rijdt enkel door als u rechts afslaat",
+        "de": "Sie fahren nur weiter, wenn Sie rechts abbiegen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Les signaux lumineux blancs (barres, cercle, triangle) prévus par l'article 62ter règlent la circulation des véhicules des services réguliers de transport en commun (trams et bus). En voiture ordinaire, vous devez obéir uniquement aux feux tricolores qui vous concernent.",
+      "nl": "De witte lichttekens (balken, cirkel, driehoek) van artikel 62ter regelen het verkeer van het openbaar vervoer (trams en bussen). Als gewone automobilist volgt u uitsluitend de gewone verkeerslichten.",
+      "de": "Die weißen Lichtzeichen (Balken, Kreis, Dreieck) gemäß Artikel 62ter regeln den Verkehr von Linienfahrzeugen des öffentlichen Nahverkehrs (Straßenbahnen und Busse). Als normaler Pkw-Fahrer befolgen Sie ausschließlich die für Sie geltenden Ampeln."
+    },
+    "ruleRef": "Art. 62ter & Art. 61.1, 1°"
+  },
+  {
+    "id": "sig_027",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Sur un site spécial réservé aux transports en commun réglé par des signaux lumineux spéciaux (Art. 62ter), que signifie la barre HORIZONTALE blanche ?",
+      "nl": "Op een bijzondere overrijdbare bedding voor openbaar vervoer met speciale verkeerslichten (Art. 62ter): wat betekent de HORIZONTALE witte balk?",
+      "de": "Auf einer besonderen Fahrspur für öffentliche Verkehrsmittel mit Sonderlichtzeichen (Art. 62ter): Was bedeutet der WAAGERECHTE weiße Balken?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Passage autorisé tout droit",
+        "nl": "Doorrijden rechtdoor toegestaan",
+        "de": "Weiterfahrt geradeaus erlaubt"
+      },
+      {
+        "id": "b",
+        "fr": "Autorisation de tourner à gauche",
+        "nl": "Toelating om links af te slaan",
+        "de": "Erlaubnis zum Linksabbiegen"
+      },
+      {
+        "id": "c",
+        "fr": "Ralentissement conseillé uniquement",
+        "nl": "Enkel aangeraden om te vertragen",
+        "de": "Nur empfohlene Geschwindigkeitsverringerung"
+      },
+      {
+        "id": "d",
+        "fr": "Interdiction de franchir le signal (équivalent du feu rouge ; infraction du 3e degré)",
+        "nl": "Verbod om voorbij het licht te rijden (gelijkwaardig aan rood licht; overtreding van de 3e graad)",
+        "de": "Verbot, das Signal zu überfahren (entspricht dem roten Licht; Verstoß 3. Grades)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Pour les conducteurs tenus de respecter les feux de l'article 62ter, la barre horizontale blanche interdit de franchir le signal, exactement comme un feu rouge (infraction du 3e degré). Le cercle blanc équivaut au jaune-orange fixe et le triangle sur la pointe au vert.",
+      "nl": "Voor bestuurders die de lichten van artikel 62ter moeten naleven, verbiedt de horizontale witte balk door te rijden, net zoals een rood licht (overtreding van de 3e graad). De witte cirkel stemt overeen met oranjegeel.",
+      "de": "Für Fahrer, die den Lichtzeichen nach Artikel 62ter unterliegen, verbietet der waagerechte weiße Balken die Weiterfahrt genau wie ein rotes Licht (Verstoß 3. Grades). Der weiße Kreis entspricht Gelb-Orange, das Dreieck auf der Spitze Grün."
+    },
+    "ruleRef": "Art. 62ter & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_028",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Vous circulez à vélo. Le feu de circulation pour cyclistes (silhouette de vélo) est ROUGE et aucun panneau B22 ou B23 n'est présent. Pouvez-vous tourner à droite ?",
+      "nl": "U rijdt met de fiets. Het fietserslicht (fietssilhouet) staat op ROOD en er hangt geen bord B22 of B23. Mag u rechts afslaan?",
+      "de": "Sie fahren Fahrrad. Die Fahrradampel (Fahrradsymbol) steht auf ROT und es ist kein Schild B22 oder B23 angebracht. Dürfen Sie rechts abbiegen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, les cyclistes peuvent toujours tourner à droite au rouge",
+        "nl": "Ja, fietsers mogen altijd rechts afslaan bij rood",
+        "de": "Ja, Radfahrer dürfen bei Rot immer rechts abbiegen"
+      },
+      {
+        "id": "b",
+        "fr": "Non, le feu rouge s'impose aussi aux cyclistes sans panneau B22/B23 (infraction du 3e degré)",
+        "nl": "Nee, het rode licht geldt ook voor fietsers zonder bord B22/B23 (overtreding van de 3e graad)",
+        "de": "Nein, das rote Licht gilt ohne Schild B22/B23 auch für Radfahrer (Verstoß 3. Grades)"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, uniquement après 22 heures",
+        "nl": "Ja, enkel na 22 uur",
+        "de": "Ja, aber erst nach 22 Uhr"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, s'il n'y a pas de piétons",
+        "nl": "Ja, als er geen voetgangers zijn",
+        "de": "Ja, wenn keine Fußgänger da sind"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "L'article 61.1 s'applique à tous les usagers, y compris les cyclistes. Sans panneau additionnel B22 (tourner à droite) ou B23 (tout droit), franchir un feu rouge à vélo est une infraction du 3e degré.",
+      "nl": "Artikel 61.1 geldt voor alle weggebruikers, ook fietsers. Zonder onderbord B22 (rechtsaf) of B23 (rechtdoor) is door rood fietsen een overtreding van de 3e graad.",
+      "de": "Artikel 61.1 gilt für alle Verkehrsteilnehmer, einschließlich Radfahrer. Ohne Zusatzschild B22 (rechts abbiegen) oder B23 (geradeaus) ist das Überfahren einer roten Ampel mit dem Fahrrad ein Verstoß 3. Grades."
+    },
+    "ruleRef": "Art. 61.1, 1° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_029",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Région de Bruxelles-Capitale, vous franchissez un panneau F1a (début d'agglomération) et aucun panneau de limitation de vitesse (C43) n'est placé. Quelle vitesse maximale s'applique ?",
+      "nl": "In het Brussels Hoofdstedelijk Gewest rijdt u een bord F1a (begin bebouwde kom) voorbij zonder snelheidsbord C43. Welke maximumsnelheid geldt?",
+      "de": "In der Region Brüssel-Hauptstadt passieren Sie ein Schild F1a (Beginn der geschlossenen Ortschaft) ohne Geschwindigkeitsbegrenzungsschild C43. Welche Höchstgeschwindigkeit gilt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "30 km/h",
+        "nl": "30 km/u",
+        "de": "30 km/h"
+      },
+      {
+        "id": "b",
+        "fr": "50 km/h",
+        "nl": "50 km/u",
+        "de": "50 km/h"
+      },
+      {
+        "id": "c",
+        "fr": "70 km/h",
+        "nl": "70 km/u",
+        "de": "70 km/h"
+      },
+      {
+        "id": "d",
+        "fr": "20 km/h",
+        "nl": "20 km/u",
+        "de": "20 km/h"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Depuis le 1er janvier 2021, la vitesse générale par défaut dans l'ensemble de l'agglomération de la Région de Bruxelles-Capitale (à partir du signal F1a) est de 30 km/h, sauf si un panneau C43 indique une autre limite (ex. 50 km/h sur les grands axes).",
+      "nl": "Sinds 1 januari 2021 is de algemene standaardsnelheid binnen de hele bebouwde kom van het Brussels Hoofdstedelijk Gewest (vanaf bord F1a) 30 km/u, tenzij een bord C43 een andere limiet oplegt.",
+      "de": "Seit dem 1. Januar 2021 gilt in der gesamten geschlossenen Ortschaft der Region Brüssel-Hauptstadt (ab Schild F1a) standardmäßig Tempo 30 km/h, sofern ein Schild C43 nichts anderes vorschreibt (z. B. 50 km/h auf Hauptachsen)."
+    },
+    "ruleRef": "Art. 11.1 (Région de Bruxelles-Capitale)"
+  },
+  {
+    "id": "sig_030",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "wallonia",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F3a"
+    },
+    "question": {
+      "fr": "En Wallonie, vous quittez une agglomération en passant devant le panneau F3a sur une route ordinaire sans berme centrale ni panneau C43. Quelle limite de vitesse entre en vigueur ?",
+      "nl": "In Wallonië verlaat u een bebouwde kom voorbij het bord F3a op een gewone weg zonder middenberm en zonder bord C43. Welke snelheidslimiet geldt er dan?",
+      "de": "In Wallonien verlassen Sie eine geschlossene Ortschaft hinter dem Schild F3a auf einer gewöhnlichen Straße ohne Mittelstreifen und ohne Schild C43. Welche Höchstgeschwindigkeit gilt nun?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "50 km/h",
+        "nl": "50 km/u",
+        "de": "50 km/h"
+      },
+      {
+        "id": "b",
+        "fr": "70 km/h",
+        "nl": "70 km/u",
+        "de": "70 km/h"
+      },
+      {
+        "id": "c",
+        "fr": "90 km/h",
+        "nl": "90 km/u",
+        "de": "90 km/h"
+      },
+      {
+        "id": "d",
+        "fr": "120 km/h",
+        "nl": "120 km/u",
+        "de": "120 km/h"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En Wallonie, en dehors des agglomérations (après le panneau F3a), la limite générale sur les routes ordinaires reste de 90 km/h (alors qu'elle est de 70 km/h en Flandre et en Région de Bruxelles-Capitale).",
+      "nl": "In Wallonië blijft de algemene snelheidslimiet buiten de bebouwde kom (voorbij bord F3a) op gewone wegen 90 km/u (terwijl die in Vlaanderen en Brussel 70 km/u bedraagt).",
+      "de": "In Wallonien gilt außerhalb geschlossener Ortschaften (hinter dem Schild F3a) auf gewöhnlichen Straßen weiterhin generell Tempo 90 km/h (während in Flandern und Brüssel 70 km/h gelten)."
+    },
+    "ruleRef": "Art. 11.2 (Région wallonne)"
+  },
+  {
+    "id": "sig_031",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B17"
+    },
+    "question": {
+      "fr": "À un carrefour, les feux lumineux sont totalement ÉTEINTS (panne). Laquelle des affirmations suivantes est FAUSSE ?",
+      "nl": "Op een kruispunt zijn de verkeerslichten volledig GEDOOFD (defect). Welke van de volgende beweringen is FOUT?",
+      "de": "An einer Kreuzung sind die Ampeln vollständig AUS (Ausfall). Welche der folgenden Aussagen ist FALSCH?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Les panneaux de priorité (B1, B5, B9, B17) reprennent toute leur valeur",
+        "nl": "De voorrangsborden (B1, B5, B9, B17) gelden opnieuw volledig",
+        "de": "Die Vorrangsschilder (B1, B5, B9, B17) gelten wieder uneingeschränkt"
+      },
+      {
+        "id": "b",
+        "fr": "En l'absence de panneau de priorité, la priorité de droite s'applique",
+        "nl": "Zonder voorrangsbord geldt de voorrang van rechts",
+        "de": "Ohne Vorrangsschild gilt die Rechtsvorrang"
+      },
+      {
+        "id": "c",
+        "fr": "Si un agent qualifié règle la circulation, ses gestes priment sur les panneaux",
+        "nl": "Als een bevoegd persoon het verkeer regelt, gaan zijn gebaren boven de borden",
+        "de": "Regelt eine befugte Person den Verkehr, haben ihre Zeichen Vorrang vor den Schildern"
+      },
+      {
+        "id": "d",
+        "fr": "Les panneaux de priorité restent annulés même si les feux sont hors service",
+        "nl": "De voorrangsborden blijven ongeldig zelfs wanneer de lichten buiten dienst zijn",
+        "de": "Die Vorrangsschilder bleiben auch bei ausgefallenen Ampeln ungültig"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Faux : les panneaux de priorité ne sont neutralisés que lorsque les feux fonctionnent normalement (vert/jaune/rouge). Dès que les feux sont éteints ou clignotent au jaune-orange, les panneaux de priorité (B1, B5, B9, B15, B17) redeviennent pleinement applicables.",
+      "nl": "Fout: voorrangsborden worden enkel opgeheven wanneer de lichten normaal werken. Zodra ze gedoofd zijn of oranjegeel knipperen, gelden de voorrangsborden opnieuw volledig.",
+      "de": "Falsch: Vorrangsschilder werden nur außer Kraft gesetzt, wenn die Ampeln normal funktionieren. Sobald sie aus sind oder gelb-orange blinken, gelten die Vorrangsschilder wieder uneingeschränkt."
+    },
+    "ruleRef": "Art. 6.1, 6.2 & 6.3"
+  },
+  {
+    "id": "sig_032",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Sur autoroute, une CROIX ROUGE s'affiche sur le portique lumineux au-dessus de votre bande de circulation. Que signifie ce signal si vous continuez à rouler sur cette bande ?",
+      "nl": "Op de autosnelweg brandt een ROOD KRUIS op het portaal boven uw rijstrook. Wat betekent dit teken als u toch op deze strook blijft rijden?",
+      "de": "Auf der Autobahn leuchtet über Ihrem Fahrstreifen ein ROTES KREUZ auf der Schilderbrücke. Was bedeutet das, wenn Sie trotzdem auf diesem Streifen weiterfahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Sens interdit sur cette bande : vous commettez une infraction du 3e degré",
+        "nl": "Verboden rijrichting op deze strook: u begaat een overtreding van de 3e graad",
+        "de": "Einfahrt verboten auf diesem Fahrstreifen: Sie begehen einen Verstoß 3. Grades"
+      },
+      {
+        "id": "b",
+        "fr": "La bande est réservée aux voitures électriques",
+        "nl": "De strook is voorbehouden aan elektrische auto's",
+        "de": "Der Fahrstreifen ist Elektroautos vorbehalten"
+      },
+      {
+        "id": "c",
+        "fr": "Vous pouvez continuer jusqu'au prochain panneau de sortie",
+        "nl": "U mag doorrijden tot aan het volgende afritbord",
+        "de": "Sie dürfen bis zum nächsten Ausfahrtsschild weiterfahren"
+      },
+      {
+        "id": "d",
+        "fr": "Simplement réduire votre vitesse à 70 km/h",
+        "nl": "Gewoon uw snelheid verlagen tot 70 km/u",
+        "de": "Lediglich Ihre Geschwindigkeit auf 70 km/h verringern"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En vertu de l'article 62bis, 1°, le feu rouge en forme de croix placé au-dessus d'une bande signifie sens interdit sur cette bande. Ignorer ce signal constitue une infraction grave du 3e degré.",
+      "nl": "Krachtens artikel 62bis, 1° betekent het rode kruis boven een rijstrook verboden rijrichting op die strook. Dit negeren is een zware overtreding van de 3e graad.",
+      "de": "Gemäß Artikel 62bis, 1° bedeutet das rote Kreuz über einem Fahrstreifen ein Fahrverbot auf diesem Streifen. Dieses Signal zu missachten ist ein schwerer Verstoß 3. Grades."
+    },
+    "ruleRef": "Art. 62bis, 1° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_033",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "A45"
+    },
+    "question": {
+      "fr": "Le train vient de passer et les barrières du passage à niveau (A45) sont DÉJÀ en train de remonter, mais les deux feux rouges clignotent encore. Pouvez-vous démarrer ?",
+      "nl": "De trein is net voorbij en de slagbomen van de overweg (A45) gaan AL omhoog, maar de twee rode lichten knipperen nog. Mag u vertrekken?",
+      "de": "Der Zug ist gerade vorbeigefahren und die Schranken des Bahnübergangs (A45) heben sich BEREITS, doch die beiden roten Lichter blinken noch. Dürfen Sie losfahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, dès que les barrières sont à mi-hauteur",
+        "nl": "Ja, zodra de slagbomen halfopen staan",
+        "de": "Ja, sobald die Schranken halb geöffnet sind"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, s'il n'y a pas de deuxième voie ferrée",
+        "nl": "Ja, als er geen tweede spoor is",
+        "de": "Ja, wenn es kein zweites Gleis gibt"
+      },
+      {
+        "id": "c",
+        "fr": "Non, il est interdit de passer tant que les feux rouges clignotent ou que les barrières bougent (infraction du 4e degré)",
+        "nl": "Nee, het is verboden over te steken zolang de rode lichten knipperen of de slagbomen bewegen (overtreding van de 4e graad)",
+        "de": "Nein, die Überquerung ist verboten, solange die roten Lichter blinken oder sich die Schranken bewegen (Verstoß 4. Grades)"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, si vous regardez des deux côtés avant de passer",
+        "nl": "Ja, als u eerst naar beide kanten kijkt",
+        "de": "Ja, wenn Sie zuerst in beide Richtungen schauen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Tant que les barrières sont en mouvement (même en train de remonter) ou que les feux rouges clignotent encore, il est strictement interdit de s'engager sur le passage à niveau — un deuxième train peut arriver en sens inverse (infraction du 4e degré).",
+      "nl": "Zolang de slagbomen in beweging zijn (ook wanneer ze opengaan) of de rode lichten nog knipperen, is het streng verboden de overweg op te rijden — er kan een tweede trein uit de andere richting komen (overtreding van de 4e graad).",
+      "de": "Solange sich die Schranken bewegen (auch beim Öffnen) oder die roten Lichter noch blinken, ist das Befahren des Bahnübergangs streng verboten – es kann ein zweiter Zug aus der Gegenrichtung kommen (Verstoß 4. Grades)."
+    },
+    "ruleRef": "Art. 20.2 & AR 30/09/2005 (4e degré)"
+  },
+  {
+    "id": "sig_034",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "A45"
+    },
+    "question": {
+      "fr": "En approchant d'un passage à niveau (A45), le signal sonore retentit et les barrières commencent à s'abaisser. Quelle affirmation est exacte ?",
+      "nl": "Bij het naderen van een overweg (A45) weerklinkt het belsignaal en beginnen de slagbomen te dalen. Welke bewering is juist?",
+      "de": "Beim Heranfahren an einen Bahnübergang (A45) ertönt das akustische Signal und die Schranken beginnen sich zu senken. Welche Aussage ist richtig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous pouvez accélérer pour passer tant qu'il reste un espace suffisant",
+        "nl": "U mag versnellen om nog door te rijden zolang er plaats genoeg is",
+        "de": "Sie dürfen beschleunigen, um noch durchzufahren, solange genug Platz bleibt"
+      },
+      {
+        "id": "b",
+        "fr": "Vous devez vous arrêter avant le passage à niveau : s'y engager maintenant est une infraction du 4e degré",
+        "nl": "U moet stoppen vóór de overweg: nu oprijden is een overtreding van de 4e graad",
+        "de": "Sie müssen vor dem Bahnübergang anhalten: Jetzt einzufahren ist ein Verstoß 4. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Seules les motos ne peuvent plus passer",
+        "nl": "Enkel motorfietsen mogen niet meer oversteken",
+        "de": "Nur Motorräder dürfen nicht mehr überqueren"
+      },
+      {
+        "id": "d",
+        "fr": "Vous pouvez contourner une demi-barrière si la voie est libre",
+        "nl": "U mag om een halve slagboom heen rijden als het spoor vrij is",
+        "de": "Sie dürfen eine Halbschranke umfahren, wenn das Gleis frei ist"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Dès que le signal sonore retentit, que les feux rouges s'allument ou que les barrières sont en mouvement, il est interdit de s'engager sur le passage à niveau (Art. 20.2 — infraction du 4e degré).",
+      "nl": "Zodra het geluidssignaal weerklinkt, de rode lichten branden of de slagbomen bewegen, is het verboden de overweg op te rijden (Art. 20.2 — overtreding van de 4e graad).",
+      "de": "Sobald das akustische Signal ertönt, die roten Lichter aufleuchten oder sich die Schranken bewegen, ist es verboten, den Bahnübergang zu befahren (Art. 20.2 — Verstoß 4. Grades)."
+    },
+    "ruleRef": "Art. 20.2 & AR 30/09/2005 (4e degré)"
+  },
+  {
+    "id": "sig_035",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "overtake_solid_line"
+    },
+    "question": {
+      "fr": "Sur une route ordinaire droite, un véhicule lent roule devant vous à droite d'une ligne blanche continue qui sépare les deux sens de circulation. Franchir ou chevaucher cette ligne pour dépasser constitue :",
+      "nl": "Op een rechte gewone weg rijdt een traag voertuig voor u en scheidt een doorlopende witte streep beide rijrichtingen. Deze streep overschrijden of overschrijdend rijden om in te halen is:",
+      "de": "Auf einer geraden gewöhnlichen Straße fährt ein langsames Fahrzeug vor Ihnen, und eine durchgezogene weiße Linie trennt beide Fahrtrichtungen. Diese Linie zum Überholen zu überfahren oder zu berühren ist:"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Autorisé si aucun véhicule n'arrive en face",
+        "nl": "Toegestaan als er geen tegenligger aankomt",
+        "de": "Erlaubt, wenn kein Gegenverkehr kommt"
+      },
+      {
+        "id": "b",
+        "fr": "Une infraction du 1er degré",
+        "nl": "Een overtreding van de 1e graad",
+        "de": "Ein Verstoß 1. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Autorisé pour dépasser un tracteur ou un cycliste",
+        "nl": "Toegestaan om een tractor of fietser in te halen",
+        "de": "Erlaubt, um einen Traktor oder Radfahrer zu überholen"
+      },
+      {
+        "id": "d",
+        "fr": "Interdit : c'est une infraction du 3e degré",
+        "nl": "Verboden: het is een overtreding van de 3e graad",
+        "de": "Verboten: Es ist ein Verstoß 3. Grades"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Il est interdit à tout conducteur de franchir ou de chevaucher une ligne blanche continue (Art. 72.2). Lorsqu'elle sépare les sens de circulation, la franchir constitue une infraction du 3e degré.",
+      "nl": "Het is iedere bestuurder verboden een doorlopende witte streep te overschrijden of erover te rijden (Art. 72.2). Dit doen is een overtreding van de 3e graad.",
+      "de": "Es ist jedem Fahrer verboten, eine durchgezogene weiße Linie zu überfahren oder zu befahren (Art. 72.2). Trennt sie die Fahrtrichtungen, ist das Überfahren ein Verstoß 3. Grades."
+    },
+    "ruleRef": "Art. 72.2 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_036",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "overtake_solid_line"
+    },
+    "question": {
+      "fr": "La chaussée comporte une double ligne longitudinale : une ligne DISCONTINUE de votre côté et une ligne continue du côté inverse. Pouvez-vous la franchir pour dépasser ?",
+      "nl": "De rijbaan heeft een dubbele lengtestreep: een ONDERBROKEN streep aan uw kant en een doorlopende streep aan de overzijde. Mag u deze overschrijden om in te halen?",
+      "de": "Die Fahrbahn weist eine doppelte Längslinie auf: eine GESTRICHELTE Linie auf Ihrer Seite und eine durchgezogene Linie auf der Gegenseite. Dürfen Sie sie zum Überholen überfahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, une double ligne interdit toujours le dépassement des deux côtés",
+        "nl": "Nee, een dubbele streep verbiedt altijd inhalen aan beide kanten",
+        "de": "Nein, eine Doppellinie verbietet das Überholen immer auf beiden Seiten"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, si la manœuvre est sûre : vous ne tenez compte que de la ligne située de votre côté",
+        "nl": "Ja, als het veilig kan: u houdt enkel rekening met de streep aan uw kant",
+        "de": "Ja, wenn es sicher ist: Sie beachten nur die Linie auf Ihrer Seite"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, mais uniquement pour dépasser un cycliste",
+        "nl": "Ja, maar enkel om een fietser in te halen",
+        "de": "Ja, aber nur, um einen Radfahrer zu überholen"
+      },
+      {
+        "id": "d",
+        "fr": "Non, sauf si vous roulez sur une route à 90 km/h",
+        "nl": "Nee, behalve op een weg van 90 km/u",
+        "de": "Nein, außer auf einer Straße mit Tempo 90 km/h"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Selon l'article 72.4, lorsqu'une ligne continue et une ligne discontinue sont juxtaposées, le conducteur ne doit tenir compte que de celle qui se trouve de son côté (et peut également franchir la ligne continue pour reprendre sa place après le dépassement).",
+      "nl": "Volgens artikel 72.4 moet de bestuurder bij een combinatie van een doorlopende en een onderbroken streep enkel rekening houden met de streep aan zijn kant (hij mag na het inhalen ook weer over de lijn naar rechts invoegen).",
+      "de": "Gemäß Artikel 72.4 muss der Fahrer bei einer Kombination aus durchgezogener und gestrichelter Linie nur die Linie auf seiner Seite beachten (und darf nach dem Überholen wieder nach rechts einscheren)."
+    },
+    "ruleRef": "Art. 72.4"
+  },
+  {
+    "id": "sig_037",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous avez manqué votre sortie d'autoroute et souhaitez traverser une zone d'évitement (lignes blanches obliques parallèles / hachures). Que dit le Code de la route ?",
+      "nl": "U hebt uw afrit op de autosnelweg gemist en wilt over een verdrijvingsvlak (witte schuine evenwijdige strepen / gearceerde zone) rijden. Wat zegt de wegcode?",
+      "de": "Sie haben Ihre Autobahnausfahrt verpasst und möchten eine Sperrfläche (weiße parallele Schräglinien / schraffierte Fläche) überfahren. Was sagt die Straßenverkehrsordnung?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Il est strictement interdit de circuler, de s'arrêter et de stationner sur une zone d'évitement",
+        "nl": "Het is streng verboden te rijden, stil te staan en te parkeren op een verdrijvingsvlak",
+        "de": "Es ist streng verboten, eine Sperrfläche zu befahren, darauf anzuhalten oder zu parken"
+      },
+      {
+        "id": "b",
+        "fr": "Il est permis de la traverser rapidement s'il n'y a personne derrière",
+        "nl": "U mag er snel overheen rijden als er niemand achter u zit",
+        "de": "Sie dürfen sie schnell überfahren, wenn niemand hinter Ihnen ist"
+      },
+      {
+        "id": "c",
+        "fr": "Il est permis de s'y arrêter brièvement avec les feux de détresse",
+        "nl": "U mag er kort stilstaan met de vier knipperlichten aan",
+        "de": "Sie dürfen dort kurz mit Warnblinkanlage anhalten"
+      },
+      {
+        "id": "d",
+        "fr": "Seul le stationnement prolongé y est interdit",
+        "nl": "Enkel langdurig parkeren is er verboden",
+        "de": "Nur längeres Parken ist dort verboten"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Selon l'article 77.4, les conducteurs ne peuvent ni circuler, ni s'arrêter, ni stationner sur les zones d'évitement et îlots directionnels marqués par des lignes parallèles obliques blanches (infraction du 1er degré).",
+      "nl": "Volgens artikel 77.4 mogen bestuurders niet rijden, stilstaan of parkeren op verdrijvingsvlakken en verkeersgeleiders met schuine witte lijnen (overtreding van de 1e graad).",
+      "de": "Gemäß Artikel 77.4 dürfen Fahrer Sperrflächen und Verkehrsinseln, die mit weißen parallelen Schräglinien markiert sind, weder befahren noch darauf anhalten oder parken (Verstoß 1. Grades)."
+    },
+    "ruleRef": "Art. 77.4"
+  },
+  {
+    "id": "sig_038",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B5"
+    },
+    "question": {
+      "fr": "Quelle marque transversale sur la chaussée impose un ARRÊT complet des roues même si aucun autre véhicule n'est visible ?",
+      "nl": "Welke dwarse wegmarkering verplicht u om VOLLEDIG te stoppen, zelfs als er geen enkel ander voertuig te zien is?",
+      "de": "Welche Quermarkierung auf der Fahrbahn schreibt einen VOLLSTÄNDIGEN Halt vor, auch wenn kein anderes Fahrzeug zu sehen ist?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une rangée de triangles pointant vers vous (dents de requin)",
+        "nl": "Een rij driehoeken met de punt naar u toe (haaientanden)",
+        "de": "Eine Reihe von Dreiecken mit der Spitze zu Ihnen (Haifischzähne / Wartelinie)"
+      },
+      {
+        "id": "b",
+        "fr": "Une ligne blanche discontinue transversale",
+        "nl": "Een onderbroken witte dwarsstreep",
+        "de": "Eine gestrichelte weiße Querlinie"
+      },
+      {
+        "id": "c",
+        "fr": "Une bande jaune en zigzag",
+        "nl": "Een gele zigzaglijn",
+        "de": "Eine gelbe Zickzacklinie"
+      },
+      {
+        "id": "d",
+        "fr": "La ligne d'arrêt blanche continue (Art. 76.1) associée au panneau STOP (B5)",
+        "nl": "De doorlopende witte stopstreep (Art. 76.1) in combinatie met het bord STOP (B5)",
+        "de": "Die durchgezogene weiße Haltelinie (Art. 76.1) in Verbindung mit dem STOP-Schild (B5)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "La ligne d'arrêt blanche continue (Art. 76.1) indique l'endroit où l'arrêt complet est obligatoire (feu rouge ou panneau B5). Les triangles blancs (Art. 76.2) signifient céder le passage (panneau B1) sans obliger à s'arrêter si la voie est libre.",
+      "nl": "De doorlopende witte stopstreep (Art. 76.1) duidt aan waar u volledig moet stoppen (rood licht of bord B5). De witte driehoeken (Art. 76.2) betekenen voorrang verlenen (bord B1) zonder verplichte stop als de weg vrij is.",
+      "de": "Die durchgezogene weiße Haltelinie (Art. 76.1) kennzeichnet den Ort, an dem vollständig angehalten werden muss (rotes Licht oder Schild B5). Die weißen Dreiecke (Art. 76.2) bedeuten Vorrang gewähren (Schild B1) ohne Anhaltepflicht bei freier Strecke."
+    },
+    "ruleRef": "Art. 76.1, Art. 76.2 & Art. 67.3"
+  },
+  {
+    "id": "sig_039",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F17"
+    },
+    "question": {
+      "fr": "En voiture ordinaire, quand êtes-vous autorisé à emprunter une bande réservée aux bus (F17) délimitée par de larges traits discontinus ?",
+      "nl": "Wanneer mag u met een gewone personenauto een busstrook (F17) oprijden die afgebakend is door brede onderbroken strepen?",
+      "de": "Wann dürfen Sie mit einem gewöhnlichen Pkw eine durch breite gestrichelte Linien abgegrenzte Busspur (F17) befahren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Pour dépasser une file de voitures à l'arrêt",
+        "nl": "Om een file stilstaande auto's voorbij te rijden",
+        "de": "Um an einer stehenden Fahrzeugschlange vorbeizufahren"
+      },
+      {
+        "id": "b",
+        "fr": "Entre 20 h et 6 h uniquement",
+        "nl": "Enkel tussen 20 u en 6 u",
+        "de": "Nur zwischen 20 Uhr und 6 Uhr"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement à l'approche immédiate d'un carrefour pour changer de direction (ou accéder à une propriété riveraine)",
+        "nl": "Enkel vlak voor een kruispunt om van richting te veranderen (of om een aanpalend eigendom te bereiken)",
+        "de": "Nur unmittelbar vor einer Kreuzung, um die Richtung zu wechseln (oder ein angrenzendes Grundstück zu erreichen)"
+      },
+      {
+        "id": "d",
+        "fr": "Jamais, même pour tourner à droite à un carrefour",
+        "nl": "Nooit, zelfs niet om rechts af te slaan op een kruispunt",
+        "de": "Niemals, nicht einmal zum Rechtsabbiegen an einer Kreuzung"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Selon l'article 72.5, les autres véhicules ne peuvent pas circuler dans la bande réservée aux bus, mais peuvent l'emprunter à l'approche immédiate d'un carrefour pour changer de direction ou la traverser pour accéder à une propriété riveraine.",
+      "nl": "Volgens artikel 72.5 mogen andere voertuigen niet op de busstrook rijden, maar mogen ze die wel vlak voor een kruispunt volgen om van richting te veranderen of dwarsen om een aanpalend eigendom in of uit te rijden.",
+      "de": "Gemäß Artikel 72.5 dürfen andere Fahrzeuge nicht auf der Busspur fahren, sie jedoch unmittelbar vor einer Kreuzung zum Richtungswechsel nutzen oder sie queren, um ein angrenzendes Grundstück anzufahren."
+    },
+    "ruleRef": "Art. 72.5"
+  },
+  {
+    "id": "sig_040",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "À un feu rouge muni d'un sas vélo (zone avancée pour cyclistes délimitée par deux lignes d'arrêt), où devez-vous immobiliser votre voiture ?",
+      "nl": "Aan een rood verkeerslicht met een fietsopstelvak tussen twee stopstrepen: waar moet u uw auto tot stilstand brengen?",
+      "de": "An einer roten Ampel mit einem vorgezogenen Radaufstellbereich zwischen zwei Haltelinien: Wo müssen Sie Ihr Auto anhalten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Dans le sas vélo s'il n'y a aucun cycliste visible",
+        "nl": "In het fietsopstelvak als er geen fietser te zien is",
+        "de": "Im Radaufstellbereich, wenn kein Radfahrer zu sehen ist"
+      },
+      {
+        "id": "b",
+        "fr": "Avant la première ligne d'arrêt, en laissant tout le sas libre pour les cyclistes et cyclomoteurs à deux roues",
+        "nl": "Vóór de eerste stopstreep, zodat het volledige vak vrij blijft voor fietsers en tweewielige bromfietsen",
+        "de": "Vor der ersten Haltelinie, sodass der gesamte Bereich für Radfahrer und zweirädrige Kleinkrafträder frei bleibt"
+      },
+      {
+        "id": "c",
+        "fr": "Juste devant la deuxième ligne d'arrêt, près du feu",
+        "nl": "Vlak vóór de tweede stopstreep, dicht bij het licht",
+        "de": "Direkt vor der zweiten Haltelinie, nahe der Ampel"
+      },
+      {
+        "id": "d",
+        "fr": "Sur la bande de gauche uniquement",
+        "nl": "Enkel op de linkerrijstrook",
+        "de": "Nur auf dem linken Fahrstreifen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Au feu rouge, les automobilistes doivent obligatoirement s'arrêter en amont de la première ligne d'arrêt (Art. 76.1). S'arrêter dans le sas vélo est interdit même s'il est vide : il permet aux cyclistes et cyclomoteurs à deux roues de démarrer devant les voitures en sécurité.",
+      "nl": "Bij rood licht moeten automobilisten verplicht vóór de eerste stopstreep stoppen (Art. 76.1). Stoppen in het opstelvak is verboden, zelfs als het leeg is.",
+      "de": "Bei Rot müssen Autofahrer zwingend vor der ersten Haltelinie anhalten (Art. 76.1). Das Anhalten im Radaufstellbereich ist auch dann verboten, wenn er leer ist."
+    },
+    "ruleRef": "Art. 76.1 & Art. 2.47"
+  },
+  {
+    "id": "sig_041",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Une ambulance approche derrière vous avec ses feux BLEUS clignotants ET son avertisseur sonore spécial (sirène) activés. Ne pas lui dégager immédiatement le passage constitue :",
+      "nl": "Een ziekenwagen nadert achter u met zwaailichten (BLAUWE knipperlichten) ÉN speciaal geluidstoestel (sirene) aan. De doorgang niet onmiddellijk vrijmaken is:",
+      "de": "Ein Krankenwagen nähert sich hinter Ihnen mit eingeschaltetem BLAULICHT UND Sondersignal (Sirene). Die Durchfahrt nicht sofort freizumachen ist:"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une infraction du 3e degré : tout usager doit dégager et céder le passage, et s'arrêter au besoin",
+        "nl": "Een overtreding van de 3e graad: elke weggebruiker moet de doorgang vrijmaken, voorrang verlenen en zo nodig stoppen",
+        "de": "Ein Verstoß 3. Grades: Jeder Verkehrsteilnehmer muss Platz machen, Vorrang gewähren und nötigenfalls anhalten"
+      },
+      {
+        "id": "b",
+        "fr": "Autorisé tant que votre feu est vert",
+        "nl": "Toegestaan zolang uw licht op groen staat",
+        "de": "Erlaubt, solange Ihre Ampel grün ist"
+      },
+      {
+        "id": "c",
+        "fr": "Une simple infraction du 1er degré",
+        "nl": "Een gewone overtreding van de 1e graad",
+        "de": "Ein einfacher Verstoß 1. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Obligatoire uniquement sur autoroute",
+        "nl": "Enkel verplicht op de autosnelweg",
+        "de": "Nur auf der Autobahn verpflichtend"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Selon l'article 38, dès que l'approche d'un véhicule prioritaire est signalée par l'avertisseur sonore spécial (combiné aux feux bleus clignotants), tout usager doit immédiatement dégager et céder le passage, au besoin en s'arrêtant. Ne pas respecter cette obligation est une infraction du 3e degré.",
+      "nl": "Volgens artikel 38 moet elke weggebruiker zodra een prioritair voertuig met speciaal geluidstoestel (en blauwe knipperlichten) nadert, onmiddellijk doorgang verlenen en zo nodig stoppen (overtreding van de 3e graad).",
+      "de": "Gemäß Artikel 38 muss jeder Verkehrsteilnehmer, sobald sich ein Einsatzfahrzeug mit Sondersignal (und Blaulicht) nähert, sofort die Fahrbahn freimachen, Vorrang gewähren und nötigenfalls anhalten (Verstoß 3. Grades)."
+    },
+    "ruleRef": "Art. 38 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_042",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "A1a"
+    },
+    "question": {
+      "fr": "Dans un virage sans visibilité (A1a), vous dépassez une voiture par la gauche en franchissant la ligne blanche continue. De quel degré est cette infraction en Belgique ?",
+      "nl": "In een bocht met onvoldoende zicht (A1a) haalt u een auto links in waarbij u de doorlopende witte streep overschrijdt. Van welke graad is deze overtreding in België?",
+      "de": "In einer unübersichtlichen Kurve (A1a) überholen Sie ein Auto links und überfahren dabei die durchgezogene weiße Linie. Welchen Grades ist dieser Verstoß in Belgien?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "2e degré",
+        "nl": "2e graad",
+        "de": "2. Grades"
+      },
+      {
+        "id": "b",
+        "fr": "4e degré (danger mortel de collision frontale)",
+        "nl": "4e graad (levensgevaar op frontale aanrijding)",
+        "de": "4. Grades (Lebensgefahr durch Frontalzusammenstoß)"
+      },
+      {
+        "id": "c",
+        "fr": "1er degré",
+        "nl": "1e graad",
+        "de": "1. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Simple avertissement si vous utilisez votre clignotant",
+        "nl": "Gewone waarschuwing als u uw richtingaanwijzer gebruikt",
+        "de": "Einfache Verwarnung, wenn Sie den Blinker setzen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "L'article 4 de l'AR du 30 septembre 2005 classe expressément parmi les infractions du 4e degré le dépassement par la gauche d'un véhicule à plus de deux roues dans un virage ou à l'approche du sommet d'une côte sans visibilité lorsqu'il oblige à franchir la ligne blanche continue.",
+      "nl": "Artikel 4 van het KB van 30 september 2005 deelt links inhalen van een voertuig met meer dan twee wielen in een bocht of bij een hellingtop met onvoldoende zicht waarbij de doorlopende witte streep wordt overschreden, uitdrukkelijk in als een overtreding van de 4e graad.",
+      "de": "Artikel 4 des Königlichen Erlasses vom 30. September 2005 stuft das Linksüberholen eines mehr als zweirädrigen Fahrzeugs in einer Kurve oder vor einer Kuppe bei unzureichender Sicht, wenn dabei die durchgezogene weiße Linie überfahren wird, ausdrücklich als Verstoß 4. Grades ein."
+    },
+    "ruleRef": "Art. 17.2, 3° & AR 30/09/2005 Art. 4 (4e degré)"
   }
 ]

@@ -7,34 +7,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Vous êtes arrêté à un feu rouge et saisissez votre smartphone en main pour répondre à un message. Quelle est la règle actuelle en Belgique ?",
-      "nl": "U staat stil voor een rood verkeerslicht en neemt uw smartphone in de hand om een bericht te beantwoorden. Wat is de huidige regel in België?"
+      "nl": "U staat stil voor een rood verkeerslicht en neemt uw smartphone in de hand om een bericht te beantwoorden. Wat is de huidige regel in België?",
+      "de": "Sie halten an einer roten Ampel und nehmen Ihr Smartphone in die Hand, um eine Nachricht zu beantworten. Welche Regel gilt derzeit in Belgien?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Autorisé tant que la voiture ne roule pas",
-        "nl": "Toegelaten zolang de auto niet rijdt"
+        "nl": "Toegelaten zolang de auto niet rijdt",
+        "de": "Erlaubt, solange das Auto nicht fährt"
       },
       {
         "id": "b",
         "fr": "Infraction du 1er degré uniquement",
-        "nl": "Enkel een overtreding van de 1e graad"
+        "nl": "Enkel een overtreding van de 1e graad",
+        "de": "Nur ein Verkehrsverstoß 1. Grades"
       },
       {
         "id": "c",
         "fr": "Interdit : tenir ou manipuler un appareil électronique mobile avec écran hors support fixe est une infraction du 3e degré (sauf véhicule à l'arrêt ou en stationnement)",
-        "nl": "Verboden: een mobiel elektronisch apparaat met scherm vasthouden of bedienen buiten een vaste houder is een overtreding van de 3e graad (behalve bij stilstaand of geparkeerd voertuig)"
+        "nl": "Verboden: een mobiel elektronisch apparaat met scherm vasthouden of bedienen buiten een vaste houder is een overtreding van de 3e graad (behalve bij stilstaand of geparkeerd voertuig)",
+        "de": "Verboten: Das Halten oder Bedienen eines mobilen elektronischen Geräts mit Bildschirm außerhalb einer festen Halterung ist ein Verstoß 3. Grades (außer wenn das Fahrzeug hält oder parkt)"
       },
       {
         "id": "d",
         "fr": "Autorisé si la boîte de vitesses est au point mort",
-        "nl": "Toegelaten als de versnellingsbak in neutraal staat"
+        "nl": "Toegelaten als de versnellingsbak in neutraal staat",
+        "de": "Erlaubt, wenn sich das Getriebe im Leerlauf befindet"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Depuis le 3 mars 2022 (Art. 8.4), il est interdit d'utiliser, de tenir en main ou de manipuler tout appareil électronique mobile doté d'un écran (smartphone, tablette...) sauf s'il est fixé dans un support adapté ou si le véhicule est à l'arrêt/en stationnement. Attendre au feu rouge ou dans un bouchon fait partie de la conduite : infraction du 3e degré (-5 points).",
-      "nl": "Sinds 3 maart 2022 (Art. 8.4) is het verboden een mobiel elektronisch apparaat met scherm te gebruiken, vast te houden of te bedienen, tenzij in een daartoe bestemde houder of wanneer het voertuig stilstaat of geparkeerd is. Wachten voor een rood licht of in de file telt als rijden: overtreding van de 3e graad (-5 punten)."
+      "nl": "Sinds 3 maart 2022 (Art. 8.4) is het verboden een mobiel elektronisch apparaat met scherm te gebruiken, vast te houden of te bedienen, tenzij in een daartoe bestemde houder of wanneer het voertuig stilstaat of geparkeerd is. Wachten voor een rood licht of in de file telt als rijden: overtreding van de 3e graad (-5 punten).",
+      "de": "Seit dem 3. März 2022 (Art. 8.4) ist es verboten, ein mobiles elektronisches Gerät mit Bildschirm (Smartphone, Tablet usw.) zu verwenden, in der Hand zu halten oder zu bedienen, es sei denn, es befindet sich in einer dafür vorgesehenen festen Halterung oder das Fahrzeug hält bzw. parkt. Das Warten an einer roten Ampel oder im Stau gilt als Fahren: Verstoß 3. Grades (-5 Punkte)."
     },
     "ruleRef": "Art. 8.4 & AR 30/09/2005 (3e degré)"
   },
@@ -46,34 +52,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "En conduisant, votre téléphone est posé sur vos genoux (ou sur le siège passager) et vous tapez une adresse dans le GPS sans le soulever. Commettez-vous une infraction ?",
-      "nl": "Tijdens het rijden ligt uw smartphone op uw schoot (of op de passagierszetel) en typt u een adres in de gps zonder hem op te tillen. Begaat u een overtreding?"
+      "nl": "Tijdens het rijden ligt uw smartphone op uw schoot (of op de passagierszetel) en typt u een adres in de gps zonder hem op te tillen. Begaat u een overtreding?",
+      "de": "Während der Fahrt liegt Ihr Telefon auf Ihrem Schoß (oder auf dem Beifahrersitz) und Sie geben eine Adresse ins GPS ein, ohne es hochzuheben. Begehen Sie einen Verstoß?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Non, car vous ne le tenez pas en main",
-        "nl": "Nee, want u houdt hem niet in de hand"
+        "nl": "Nee, want u houdt hem niet in de hand",
+        "de": "Nein, weil Sie es nicht in der Hand halten"
       },
       {
         "id": "b",
         "fr": "Non, s'il s'agit uniquement d'une application de navigation",
-        "nl": "Nee, als het enkel een navigatie-app is"
+        "nl": "Nee, als het enkel een navigatie-app is",
+        "de": "Nein, wenn es sich nur um eine Navigations-App handelt"
       },
       {
         "id": "c",
         "fr": "Uniquement sur autoroute",
-        "nl": "Enkel op de autosnelweg"
+        "nl": "Enkel op de autosnelweg",
+        "de": "Nur auf der Autobahn"
       },
       {
         "id": "d",
         "fr": "Oui, c'est une infraction du 3e degré : un appareil mobile utilisé en conduisant doit impérativement être fixé dans un support dédié",
-        "nl": "Ja, een overtreding van de 3e graad: een mobiel apparaat dat u tijdens het rijden gebruikt moet verplicht in een vaste houder zitten"
+        "nl": "Ja, een overtreding van de 3e graad: een mobiel apparaat dat u tijdens het rijden gebruikt moet verplicht in een vaste houder zitten",
+        "de": "Ja, das ist ein Verstoß 3. Grades: Ein während der Fahrt verwendetes mobiles Gerät muss zwingend in einer festen Halterung befestigt sein"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "L'article 8.4 interdit toute utilisation ou manipulation d'un appareil électronique mobile avec écran qui n'est pas fixé au véhicule dans un support prévu à cet effet (même posé sur les genoux, la console ou le siège passager) : infraction du 3e degré.",
-      "nl": "Artikel 8.4 verbiedt elk gebruik of bediening van een mobiel apparaat met scherm dat niet in een vaste houder aan het voertuig bevestigd is (zelfs op de schoot of passagierszetel): overtreding van de 3e graad."
+      "nl": "Artikel 8.4 verbiedt elk gebruik of bediening van een mobiel apparaat met scherm dat niet in een vaste houder aan het voertuig bevestigd is (zelfs op de schoot of passagierszetel): overtreding van de 3e graad.",
+      "de": "Artikel 8.4 verbietet jede Nutzung oder Bedienung eines mobilen elektronischen Geräts mit Bildschirm, das nicht in einer dafür vorgesehenen Halterung am Fahrzeug befestigt ist (selbst wenn es auf dem Schoß, der Konsole oder dem Beifahrersitz liegt): Verstoß 3. Grades."
     },
     "ruleRef": "Art. 8.4 (3e degré)"
   },
@@ -85,34 +97,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Pour un conducteur non professionnel (permis B ordinaire), à partir de quel taux d'alcoolémie êtes-vous en infraction en Belgique ?",
-      "nl": "Vanaf welk alcoholgehalte bent u in België als niet-professioneel bestuurder (gewoon rijbewijs B) in overtreding?"
+      "nl": "Vanaf welk alcoholgehalte bent u in België als niet-professioneel bestuurder (gewoon rijbewijs B) in overtreding?",
+      "de": "Ab welchem Alkoholwert begeht ein nicht-professioneller Fahrer (normaler Führerschein B) in Belgien einen Verstoß?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "0,5 g/l dans le sang (0,22 mg/l d'air alvéolaire expiré)",
-        "nl": "0,5 g/l in het bloed (0,22 mg/l uitgeademde alveolaire lucht)"
+        "nl": "0,5 g/l in het bloed (0,22 mg/l uitgeademde alveolaire lucht)",
+        "de": "0,5 g/l im Blut (0,22 mg/l ausgeatmete Alveolarluft)"
       },
       {
         "id": "b",
         "fr": "0,2 g/l dans le sang (0,09 mg/l d'air alvéolaire expiré)",
-        "nl": "0,2 g/l in het bloed (0,09 mg/l uitgeademde alveolaire lucht)"
+        "nl": "0,2 g/l in het bloed (0,09 mg/l uitgeademde alveolaire lucht)",
+        "de": "0,2 g/l im Blut (0,09 mg/l ausgeatmete Alveolarluft)"
       },
       {
         "id": "c",
         "fr": "0,8 g/l dans le sang (0,35 mg/l d'air alvéolaire expiré)",
-        "nl": "0,8 g/l in het bloed (0,35 mg/l uitgeademde alveolaire lucht)"
+        "nl": "0,8 g/l in het bloed (0,35 mg/l uitgeademde alveolaire lucht)",
+        "de": "0,8 g/l im Blut (0,35 mg/l ausgeatmete Alveolarluft)"
       },
       {
         "id": "d",
         "fr": "1,0 g/l dans le sang (0,44 mg/l d'air alvéolaire expiré)",
-        "nl": "1,0 g/l in het bloed (0,44 mg/l uitgeademde alveolaire lucht)"
+        "nl": "1,0 g/l in het bloed (0,44 mg/l uitgeademde alveolaire lucht)",
+        "de": "1,0 g/l im Blut (0,44 mg/l ausgeatmete Alveolarluft)"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "En Belgique, le seuil légal d'imprégnation alcoolique punissable pour un conducteur ordinaire de catégorie B est de 0,5 g/l de sang, ce qui correspond à 0,22 mg par litre d'air alvéolaire expiré.",
-      "nl": "In België ligt de strafbare grens voor een gewone bestuurder categorie B op 0,5 g/l (promille) in het bloed, wat overeenkomt met 0,22 mg per liter uitgeademde alveolaire lucht."
+      "nl": "In België ligt de strafbare grens voor een gewone bestuurder categorie B op 0,5 g/l (promille) in het bloed, wat overeenkomt met 0,22 mg per liter uitgeademde alveolaire lucht.",
+      "de": "In Belgien liegt der strafbare Grenzwert für einen normalen Fahrer der Klasse B bei 0,5 g/l (Promille) im Blut, was 0,22 mg pro Liter ausgeatmeter Alveolarluft entspricht."
     },
     "ruleRef": "Loi 16/03/1968 Art. 34 §1"
   },
@@ -124,34 +142,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Quel est le seuil légal d'alcoolémie maximal autorisé en Belgique pour les conducteurs professionnels (taxi, bus, poids lourd, moniteur en leçon) ?",
-      "nl": "Wat is in België de strengere wettelijke alcohollimiet voor professionele bestuurders (taxi, bus, vrachtwagen, rijinstructeur tijdens les)?"
+      "nl": "Wat is in België de strengere wettelijke alcohollimiet voor professionele bestuurders (taxi, bus, vrachtwagen, rijinstructeur tijdens les)?",
+      "de": "Wie hoch ist der strengere gesetzliche Alkoholgrenzwert in Belgien für Berufsfahrer (Taxi, Bus, Lkw, Fahrlehrer während einer Fahrstunde)?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Moins de 0,5 g/l de sang (0,22 mg/l d'air expiré)",
-        "nl": "Minder dan 0,5 g/l bloed (0,22 mg/l uitgeademde lucht)"
+        "nl": "Minder dan 0,5 g/l bloed (0,22 mg/l uitgeademde lucht)",
+        "de": "Weniger als 0,5 g/l Blut (0,22 mg/l Atemluft)"
       },
       {
         "id": "b",
         "fr": "Moins de 0,2 g/l de sang (0,09 mg/l d'air expiré)",
-        "nl": "Minder dan 0,2 g/l bloed (0,09 mg/l uitgeademde lucht)"
+        "nl": "Minder dan 0,2 g/l bloed (0,09 mg/l uitgeademde lucht)",
+        "de": "Weniger als 0,2 g/l Blut (0,09 mg/l Atemluft)"
       },
       {
         "id": "c",
         "fr": "Moins de 0,8 g/l de sang",
-        "nl": "Minder dan 0,8 g/l bloed"
+        "nl": "Minder dan 0,8 g/l bloed",
+        "de": "Weniger als 0,8 g/l Blut"
       },
       {
         "id": "d",
         "fr": "Il n'existe aucune limite spécifique pour les professionnels",
-        "nl": "Er bestaat geen specifieke limiet voor professionele bestuurders"
+        "nl": "Er bestaat geen specifieke limiet voor professionele bestuurders",
+        "de": "Es gibt keinen besonderen Grenzwert für Berufsfahrer"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Pour les conducteurs professionnels (transports rémunérés de personnes, permis C/D, etc.), la limite est abaissée à 0,2 g/l de sang (0,09 mg/l d'air expiré).",
-      "nl": "Voor professionele bestuurders (bezoldigd personenvervoer, rijbewijs C/D enz.) is de limiet verlaagd tot 0,2 g/l bloed (0,09 mg/l uitgeademde lucht)."
+      "nl": "Voor professionele bestuurders (bezoldigd personenvervoer, rijbewijs C/D enz.) is de limiet verlaagd tot 0,2 g/l bloed (0,09 mg/l uitgeademde lucht).",
+      "de": "Für Berufsfahrer (entgeltliche Personenbeförderung, Führerscheine C/D usw.) ist der Grenzwert auf 0,2 g/l Blut (0,09 mg/l ausgeatmete Atemluft) gesenkt."
     },
     "ruleRef": "Loi 16/03/1968 Art. 34 §3"
   },
@@ -163,34 +187,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Depuis le 1er juillet 2026 en Belgique, quelle est la durée harmonisée de l'interdiction temporaire de conduire imposée sur place à un conducteur testé positif à l'alcool (dès 0,5 g/l / 0,22 mg/l) ?",
-      "nl": "Hoe lang duurt sinds 1 juli 2026 in België het geharmoniseerde tijdelijke rijverbod dat ter plaatse wordt opgelegd bij een positieve alcoholtest (vanaf 0,5 g/l / 0,22 mg/l)?"
+      "nl": "Hoe lang duurt sinds 1 juli 2026 in België het geharmoniseerde tijdelijke rijverbod dat ter plaatse wordt opgelegd bij een positieve alcoholtest (vanaf 0,5 g/l / 0,22 mg/l)?",
+      "de": "Wie lange dauert seit dem 1. Juli 2026 in Belgien das harmonisierte vorübergehende Fahrverbot, das vor Ort bei einem positiven Alkoholtest (ab 0,5 g/l / 0,22 mg/l) verhängt wird?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "3 heures uniquement",
-        "nl": "Enkel 3 uur"
+        "nl": "Enkel 3 uur",
+        "de": "Nur 3 Stunden"
       },
       {
         "id": "b",
         "fr": "6 heures uniquement",
-        "nl": "Enkel 6 uur"
+        "nl": "Enkel 6 uur",
+        "de": "Nur 6 Stunden"
       },
       {
         "id": "c",
         "fr": "12 heures (durée harmonisée remplaçant l'ancien régime 3 h / 6 h)",
-        "nl": "12 uur (geharmoniseerde duur ter vervanging van het vroegere 3u/6u-regime)"
+        "nl": "12 uur (geharmoniseerde duur ter vervanging van het vroegere 3u/6u-regime)",
+        "de": "12 Stunden (harmonisierte Dauer als Ersatz für die frühere 3-Std.-/6-Std.-Regelung)"
       },
       {
         "id": "d",
         "fr": "1 heure avant un nouveau contrôle",
-        "nl": "1 uur voor een nieuwe controle"
+        "nl": "1 uur voor een nieuwe controle",
+        "de": "1 Stunde vor einer erneuten Kontrolle"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Depuis le 1er juillet 2026, l'interdiction temporaire de conduire liée à l'alcool est harmonisée à 12 heures en Belgique dès le dépassement du seuil légal (avec en outre un retrait immédiat de 15 jours en cas de taux élevé). Conduire malgré cette interdiction est une infraction grave.",
-      "nl": "Sinds 1 juli 2026 is het tijdelijke rijverbod bij alcohol in België geharmoniseerd op 12 uur zodra de wettelijke grens wordt overschreden (bovenop een onmiddellijke intrekking van 15 dagen bij een hoog promillage). Toch rijden is een zware overtreding."
+      "nl": "Sinds 1 juli 2026 is het tijdelijke rijverbod bij alcohol in België geharmoniseerd op 12 uur zodra de wettelijke grens wordt overschreden (bovenop een onmiddellijke intrekking van 15 dagen bij een hoog promillage). Toch rijden is een zware overtreding.",
+      "de": "Seit dem 1. Juli 2026 ist das vorübergehende Fahrverbot wegen Alkohols in Belgien ab Überschreiten des gesetzlichen Grenzwerts einheitlich auf 12 Stunden festgelegt (zusätzlich zu einem sofortigen Führerscheinentzug von 15 Tagen bei einem hohen Promillewert). Trotz dieses Verbots zu fahren ist ein schwerer Verstoß."
     },
     "ruleRef": "Loi 16/03/1968 Art. 60 (Réforme 1er juillet 2026)"
   },
@@ -202,34 +232,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Lors d'un contrôle routier, vous refusez sans motif médical légitime de souffler dans l'éthylotest ou de subir le test salivaire. Que risquez-vous ?",
-      "nl": "Bij een wegcontrole weigert u zonder geldige medische reden om te blazen of een speekseltest af te leggen. Wat riskeert u?"
+      "nl": "Bij een wegcontrole weigert u zonder geldige medische reden om te blazen of een speekseltest af te leggen. Wat riskeert u?",
+      "de": "Bei einer Verkehrskontrolle verweigern Sie ohne legitimen medizinischen Grund den Atemalkoholtest oder den Speicheltest. Was riskieren Sie?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Une simple amende administrative de 58 €",
-        "nl": "Een gewone administratieve boete van € 58"
+        "nl": "Een gewone administratieve boete van € 58",
+        "de": "Eine einfache Geldbuße von 58 €"
       },
       {
         "id": "b",
         "fr": "Rien : vous avez le droit de refuser un contrôle préventif",
-        "nl": "Niets: u hebt het recht een preventieve controle te weigeren"
+        "nl": "Niets: u hebt het recht een preventieve controle te weigeren",
+        "de": "Nichts: Sie haben das Recht, eine vorbeugende Kontrolle abzulehnen"
       },
       {
         "id": "c",
         "fr": "Seulement 3 heures d'attente sur place",
-        "nl": "Enkel 3 uur ter plaatse wachten"
+        "nl": "Enkel 3 uur ter plaatse wachten",
+        "de": "Lediglich 3 Stunden Wartezeit vor Ort"
       },
       {
         "id": "d",
         "fr": "Les mêmes lourdes sanctions qu'une forte alcoolémie ou conduite sous stupéfiants (retrait immédiat, tribunal, déchéance)",
-        "nl": "Dezelfde zware sancties als bij een hoog alcoholpromillage of rijden onder invloed van drugs (onmiddellijke intrekking, rechtbank, rijverbod)"
+        "nl": "Dezelfde zware sancties als bij een hoog alcoholpromillage of rijden onder invloed van drugs (onmiddellijke intrekking, rechtbank, rijverbod)",
+        "de": "Dieselben schweren Strafen wie bei starker Alkoholisierung oder Fahren unter Drogeneinfluss (sofortiger Entzug, Gericht, Fahrverbot)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Refuser sans motif légitime un test d'haleine, une analyse d'haleine, un test salivaire ou une prise de sang expose à un retrait immédiat du permis et aux lourdes sanctions pénales prévues par la loi sur la police de la circulation routière.",
-      "nl": "Zonder wettige reden een ademtest, ademanalyse, speekseltest of bloedproef weigeren leidt tot een onmiddellijke intrekking van het rijbewijs en zware strafrechtelijke sancties."
+      "nl": "Zonder wettige reden een ademtest, ademanalyse, speekseltest of bloedproef weigeren leidt tot een onmiddellijke intrekking van het rijbewijs en zware strafrechtelijke sancties.",
+      "de": "Wer ohne triftigen Grund einen Atemtest, eine Atemalkoholanalyse, einen Speicheltest oder eine Blutprobe verweigert, riskiert den sofortigen Führerscheinentzug sowie die im Straßenverkehrsgesetz vorgesehenen schweren strafrechtlichen Sanktionen."
     },
     "ruleRef": "Loi 16/03/1968 Art. 34 §2 & Art. 37bis"
   },
@@ -241,34 +277,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Jusqu'à quelle taille un enfant doit-il obligatoirement être transporté dans un dispositif de retenue homologué adapté (siège enfant ou rehausseur) ?",
-      "nl": "Tot welke lichaamslengte moet een kind verplicht worden vervoerd in een goedgekeurd en aangepast kinderbeveiligingssysteem (kinderzitje of verhogingskussen)?"
+      "nl": "Tot welke lichaamslengte moet een kind verplicht worden vervoerd in een goedgekeurd en aangepast kinderbeveiligingssysteem (kinderzitje of verhogingskussen)?",
+      "de": "Bis zu welcher Körpergröße muss ein Kind verpflichtend in einem zugelassenen und geeigneten Kinderrückhaltesystem (Kindersitz oder Sitzerhöhung) befördert werden?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Moins de 1,35 mètre (ne pas l'utiliser est une infraction du 3e degré)",
-        "nl": "Kleiner dan 1,35 meter (dit nalaten is een overtreding van de 3e graad)"
+        "nl": "Kleiner dan 1,35 meter (dit nalaten is een overtreding van de 3e graad)",
+        "de": "Kleiner als 1,35 Meter (ein Verstoß dagegen ist ein Verstoß 3. Grades)"
       },
       {
         "id": "b",
         "fr": "Moins de 1,00 mètre",
-        "nl": "Kleiner dan 1,00 meter"
+        "nl": "Kleiner dan 1,00 meter",
+        "de": "Kleiner als 1,00 Meter"
       },
       {
         "id": "c",
         "fr": "Moins de 1,20 mètre",
-        "nl": "Kleiner dan 1,20 meter"
+        "nl": "Kleiner dan 1,20 meter",
+        "de": "Kleiner als 1,20 Meter"
       },
       {
         "id": "d",
         "fr": "Uniquement jusqu'à l'âge de 6 ans, quelle que soit la taille",
-        "nl": "Enkel tot de leeftijd van 6 jaar, ongeacht de lengte"
+        "nl": "Enkel tot de leeftijd van 6 jaar, ongeacht de lengte",
+        "de": "Nur bis zum Alter von 6 Jahren, unabhängig von der Größe"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Tout enfant mesurant moins de 1,35 m doit être attaché dans un dispositif de retenue homologué adapté à sa taille et à son poids (Art. 35.1.1). Ne pas respecter cette obligation constitue une infraction du 3e degré.",
-      "nl": "Elk kind kleiner dan 1,35 m moet vastgegespt zitten in een goedgekeurd kinderbeveiligingssysteem aangepast aan lengte en gewicht (Art. 35.1.1). Dit niet naleven is een overtreding van de 3e graad."
+      "nl": "Elk kind kleiner dan 1,35 m moet vastgegespt zitten in een goedgekeurd kinderbeveiligingssysteem aangepast aan lengte en gewicht (Art. 35.1.1). Dit niet naleven is een overtreding van de 3e graad.",
+      "de": "Jedes Kind unter 1,35 m Körpergröße muss in einem zugelassenen, an Größe und Gewicht angepassten Kinderrückhaltesystem angeschnallt sein (Art. 35.1.1). Die Missachtung dieser Pflicht stellt einen Verstoß 3. Grades dar."
     },
     "ruleRef": "Art. 35.1.1 & AR 30/09/2005 (3e degré)"
   },
@@ -280,34 +322,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "À quelle condition pouvez-vous installer un siège bébé dos à la route sur le siège passager avant ?",
-      "nl": "Onder welke voorwaarde mag u een babyzitje tegen de rijrichting op de voorste passagierszetel plaatsen?"
+      "nl": "Onder welke voorwaarde mag u een babyzitje tegen de rijrichting op de voorste passagierszetel plaatsen?",
+      "de": "Unter welcher Bedingung dürfen Sie eine Babyschale rückwärtsgerichtet auf dem Beifahrersitz anbringen?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Toujours, même avec l'airbag frontal actif",
-        "nl": "Altijd, ook met een ingeschakelde frontale airbag"
+        "nl": "Altijd, ook met een ingeschakelde frontale airbag",
+        "de": "Immer, auch bei aktiviertem Frontairbag"
       },
       {
         "id": "b",
         "fr": "Uniquement si l'airbag frontal passager est désactivé (ou inexistant)",
-        "nl": "Enkel als de frontale passagiersairbag uitgeschakeld (of afwezig) is"
+        "nl": "Enkel als de frontale passagiersairbag uitgeschakeld (of afwezig) is",
+        "de": "Nur wenn der Beifahrer-Frontairbag deaktiviert (oder nicht vorhanden) ist"
       },
       {
         "id": "c",
         "fr": "C'est strictement interdit dans tous les cas",
-        "nl": "Dat is in alle gevallen strikt verboden"
+        "nl": "Dat is in alle gevallen strikt verboden",
+        "de": "Das ist in allen Fällen streng verboten"
       },
       {
         "id": "d",
         "fr": "Uniquement sur les trajets de moins de 5 km",
-        "nl": "Enkel voor ritten korter dan 5 km"
+        "nl": "Enkel voor ritten korter dan 5 km",
+        "de": "Nur bei Fahrten unter 5 km"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Il est strictement interdit de placer un dispositif de retenue pour enfant dos à la route sur une place protégée par un coussin gonflable frontal actif : l'airbag doit impérativement être désactivé.",
-      "nl": "Het is strikt verboden een kinderzitje met de rug naar de rijrichting op een zitplaats met actieve frontale airbag te plaatsen: de airbag moet altijd uitgeschakeld zijn."
+      "nl": "Het is strikt verboden een kinderzitje met de rug naar de rijrichting op een zitplaats met actieve frontale airbag te plaatsen: de airbag moet altijd uitgeschakeld zijn.",
+      "de": "Es ist streng verboten, ein Kinderrückhaltesystem entgegen der Fahrtrichtung auf einem Sitzplatz mit aktivem Frontairbag anzubringen: Der Airbag muss zwingend deaktiviert sein."
     },
     "ruleRef": "Art. 35.1.1"
   },
@@ -319,34 +367,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Dans quel cas le conducteur est-il dispensé du port de la ceinture de sécurité ?",
-      "nl": "In welk geval is de bestuurder vrijgesteld van het dragen van de veiligheidsgordel?"
+      "nl": "In welk geval is de bestuurder vrijgesteld van het dragen van de veiligheidsgordel?",
+      "de": "In welchem Fall ist der Fahrer von der Gurtpflicht befreit?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "En zone 30 uniquement",
-        "nl": "Enkel in een zone 30"
+        "nl": "Enkel in een zone 30",
+        "de": "Nur in einer Tempo-30-Zone"
       },
       {
         "id": "b",
         "fr": "Lorsqu'il effectue un trajet de moins de 2 km",
-        "nl": "Wanneer hij een rit van minder dan 2 km maakt"
+        "nl": "Wanneer hij een rit van minder dan 2 km maakt",
+        "de": "Wenn die Fahrt kürzer als 2 km ist"
       },
       {
         "id": "c",
         "fr": "Lorsqu'il effectue une marche arrière",
-        "nl": "Wanneer hij achteruitrijdt"
+        "nl": "Wanneer hij achteruitrijdt",
+        "de": "Beim Rückwärtsfahren"
       },
       {
         "id": "d",
         "fr": "Lorsqu'il conduit une voiture équipée d'airbags",
-        "nl": "Wanneer hij met een auto met airbags rijdt"
+        "nl": "Wanneer hij met een auto met airbags rijdt",
+        "de": "Wenn er ein Auto mit Airbags fährt"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Le port de la ceinture est obligatoire à l'avant comme à l'arrière ; parmi les rares exemptions légales figurent le conducteur qui fait marche arrière, les chauffeurs de taxi transportant un client et les personnes titulaires d'une dispense médicale officielle.",
-      "nl": "De gordelplicht geldt vooraan en achteraan; zeldzame wettelijke uitzonderingen zijn onder meer bestuurders die achteruitrijden, taxichauffeurs met een klant en houders van een officiële medische vrijstelling."
+      "nl": "De gordelplicht geldt vooraan en achteraan; zeldzame wettelijke uitzonderingen zijn onder meer bestuurders die achteruitrijden, taxichauffeurs met een klant en houders van een officiële medische vrijstelling.",
+      "de": "Die Gurtpflicht gilt sowohl vorne als auch hinten; zu den wenigen gesetzlichen Ausnahmen gehören Fahrer beim Rückwärtsfahren, Taxifahrer bei der Beförderung eines Fahrgasts und Personen mit einer offiziellen medizinischen Befreiung."
     },
     "ruleRef": "Art. 35.2"
   },
@@ -358,34 +412,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Lors d'un contrôle routier, un conducteur est testé positif au cannabis (THC) au test salivaire. Quelle mesure immédiate la police impose-t-elle ?",
-      "nl": "Bij een wegcontrole test een bestuurder positief op cannabis (THC) met een speekseltest. Welke onmiddellijke maatregel legt de politie op?"
+      "nl": "Bij een wegcontrole test een bestuurder positief op cannabis (THC) met een speekseltest. Welke onmiddellijke maatregel legt de politie op?",
+      "de": "Bei einer Verkehrskontrolle wird ein Fahrer im Speicheltest positiv auf Cannabis (THC) getestet. Welche Sofortmaßnahme verhängt die Polizei?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Une interdiction de 2 heures uniquement",
-        "nl": "Enkel een rijverbod van 2 uur"
+        "nl": "Enkel een rijverbod van 2 uur",
+        "de": "Nur ein 2-stündiges Fahrverbot"
       },
       {
         "id": "b",
         "fr": "Aucun retrait si le conducteur semble lucide",
-        "nl": "Geen maatregel als de bestuurder nuchter lijkt"
+        "nl": "Geen maatregel als de bestuurder nuchter lijkt",
+        "de": "Keinen Entzug, wenn der Fahrer klar wirkt"
       },
       {
         "id": "c",
         "fr": "Uniquement une perception immédiate de 116 €",
-        "nl": "Enkel een onmiddellijke inning van € 116"
+        "nl": "Enkel een onmiddellijke inning van € 116",
+        "de": "Nur eine sofortige Geldbuße von 116 €"
       },
       {
         "id": "d",
         "fr": "Une interdiction temporaire de conduire immédiate de 12 heures (et possibilité de retrait immédiat de 15 jours + poursuites)",
-        "nl": "Een onmiddellijk tijdelijk rijverbod van 12 uur (met mogelijke onmiddellijke intrekking van 15 dagen + vervolging)"
+        "nl": "Een onmiddellijk tijdelijk rijverbod van 12 uur (met mogelijke onmiddellijke intrekking van 15 dagen + vervolging)",
+        "de": "Ein sofortiges vorübergehendes Fahrverbot von 12 Stunden (und möglicher sofortiger Führerscheinentzug von 15 Tagen + Strafverfolgung)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "La conduite sous l'influence de drogues (THC, cocaïne, amphétamines, MDMA, opiacés) entraîne au minimum une interdiction immédiate de conduire de 12 heures, une analyse salivaire et de lourdes sanctions judiciaires.",
-      "nl": "Rijden onder invloed van drugs (THC, cocaïne, amfetamines, MDMA, opiaten) leidt minstens tot een onmiddellijk rijverbod van 12 uur, een speekselanalyse en zware gerechtelijke sancties."
+      "nl": "Rijden onder invloed van drugs (THC, cocaïne, amfetamines, MDMA, opiaten) leidt minstens tot een onmiddellijk rijverbod van 12 uur, een speekselanalyse en zware gerechtelijke sancties.",
+      "de": "Das Fahren unter Drogeneinfluss (THC, Kokain, Amphetamine, MDMA, Opiate) zieht mindestens ein sofortiges Fahrverbot von 12 Stunden, eine Speichelanalyse und schwere gerichtliche Sanktionen nach sich."
     },
     "ruleRef": "Loi 16/03/1968 Art. 37bis & Art. 61ter"
   },
@@ -397,34 +457,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Vous accrochez le rétroviseur d'une voiture garée, ne causez aucun blessé, et quittez les lieux sans laisser vos coordonnées ni prévenir la police. Quelle infraction commettez-vous ?",
-      "nl": "U raakt de spiegel van een geparkeerde auto, er zijn geen gewonden, en u rijdt weg zonder uw gegevens achter te laten of de politie te verwittigen. Welke overtreding begaat u?"
+      "nl": "U raakt de spiegel van een geparkeerde auto, er zijn geen gewonden, en u rijdt weg zonder uw gegevens achter te laten of de politie te verwittigen. Welke overtreding begaat u?",
+      "de": "Sie streifen den Außenspiegel eines geparkten Autos, es gibt keine Verletzten, und Sie verlassen den Unfallort, ohne Ihre Daten zu hinterlassen oder die Polizei zu verständigen. Welchen Verstoß begehen Sie?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Un délit de fuite (infraction pénale grave passible d'amende lourde, déchéance et peine de prison)",
-        "nl": "Vluchtmisdrijf (zwaar misdrijf met hoge geldboete, rijverbod en mogelijke gevangenisstraf)"
+        "nl": "Vluchtmisdrijf (zwaar misdrijf met hoge geldboete, rijverbod en mogelijke gevangenisstraf)",
+        "de": "Fahrerflucht (schwere Straftat, geahndet mit hoher Geldstrafe, Fahrverbot und möglicher Gefängnisstrafe)"
       },
       {
         "id": "b",
         "fr": "Aucune infraction puisqu'il n'y a pas de blessé",
-        "nl": "Geen overtreding omdat er geen gewonden zijn"
+        "nl": "Geen overtreding omdat er geen gewonden zijn",
+        "de": "Keinen Verstoß, da niemand verletzt wurde"
       },
       {
         "id": "c",
         "fr": "Une simple infraction du 1er degré",
-        "nl": "Een gewone overtreding van de 1e graad"
+        "nl": "Een gewone overtreding van de 1e graad",
+        "de": "Einen einfachen Verstoß 1. Grades"
       },
       {
         "id": "d",
         "fr": "Uniquement un litige civil d'assurance sans sanction pénale",
-        "nl": "Enkel een burgerlijk verzekeringsgeschil zonder straf"
+        "nl": "Enkel een burgerlijk verzekeringsgeschil zonder straf",
+        "de": "Lediglich einen zivilrechtlichen Versicherungsstreit ohne Strafe"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Quitter les lieux d'un accident — même purement matériel — pour se soustraire aux constatations utiles constitue un délit de fuite (Art. 33 de la loi du 16 mars 1968), lourdement sanctionné par le tribunal de police.",
-      "nl": "De plaats van een ongeval verlaten — zelfs bij uitsluitend stoffelijke schade — om zich aan de dienstige vaststellingen te onttrekken, is vluchtmisdrijf (Art. 33 Wegverkeerswet) en wordt zwaar bestraft."
+      "nl": "De plaats van een ongeval verlaten — zelfs bij uitsluitend stoffelijke schade — om zich aan de dienstige vaststellingen te onttrekken, is vluchtmisdrijf (Art. 33 Wegverkeerswet) en wordt zwaar bestraft.",
+      "de": "Das Verlassen eines Unfallorts – selbst bei reinem Sachschaden –, um sich den zweckdienlichen Feststellungen zu entziehen, gilt als Fahrerflucht (Art. 33 des Gesetzes vom 16. März 1968) und wird vom Polizeigericht schwer bestraft."
     },
     "ruleRef": "Loi 16/03/1968 Art. 33 (Délit de fuite)"
   },
@@ -436,34 +502,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En Belgique, quel est l'âge minimal requis pour circuler sur la voie publique au guidon d'une trottinette électrique (engin de déplacement motorisé) ?",
-      "nl": "Wat is in België de minimumleeftijd om met een elektrische step (gemotoriseerd voortbewegingstoestel) op de openbare weg te rijden?"
+      "nl": "Wat is in België de minimumleeftijd om met een elektrische step (gemotoriseerd voortbewegingstoestel) op de openbare weg te rijden?",
+      "de": "Wie hoch ist in Belgien das Mindestalter, um mit einem E-Scooter (motorisiertes Fortbewegungsmittel) im öffentlichen Straßenverkehr zu fahren?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "12 ans",
-        "nl": "12 jaar"
+        "nl": "12 jaar",
+        "de": "12 Jahre"
       },
       {
         "id": "b",
         "fr": "16 ans (sauf exceptions limitées telles que zones résidentielles ou rues réservées au jeu)",
-        "nl": "16 jaar (behoudens beperkte uitzonderingen zoals woonerven of speelstraten)"
+        "nl": "16 jaar (behoudens beperkte uitzonderingen zoals woonerven of speelstraten)",
+        "de": "16 Jahre (vorbehaltlich begrenzter Ausnahmen wie Wohngebiete oder Spielstraßen)"
       },
       {
         "id": "c",
         "fr": "14 ans",
-        "nl": "14 jaar"
+        "nl": "14 jaar",
+        "de": "14 Jahre"
       },
       {
         "id": "d",
         "fr": "18 ans avec permis AM obligatoire",
-        "nl": "18 jaar met verplicht rijbewijs AM"
+        "nl": "18 jaar met verplicht rijbewijs AM",
+        "de": "18 Jahre mit verpflichtendem AM-Führerschein"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "Depuis le 1er juillet 2022, il faut avoir au moins 16 ans pour conduire un engin de déplacement motorisé (trottinette électrique) sur la voie publique (sauf zones résidentielles, rues réservées au jeu ou chemins réservés).",
-      "nl": "Sinds 1 juli 2022 moet men minstens 16 jaar oud zijn om met een gemotoriseerd voortbewegingstoestel (elektrische step) op de openbare weg te rijden (behalve in woonerven, speelstraten of voorbehouden wegen)."
+      "nl": "Sinds 1 juli 2022 moet men minstens 16 jaar oud zijn om met een gemotoriseerd voortbewegingstoestel (elektrische step) op de openbare weg te rijden (behalve in woonerven, speelstraten of voorbehouden wegen).",
+      "de": "Seit dem 1. Juli 2022 muss man mindestens 16 Jahre alt sein, um ein motorisiertes Fortbewegungsmittel (E-Scooter) auf öffentlichen Straßen zu führen (außer in Wohngebieten, Spielstraßen oder reservierten Wegen)."
     },
     "ruleRef": "Art. 8.2, 5° (Engins de déplacement motorisés)"
   },
@@ -475,34 +547,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Quelles règles actives s'appliquent aux utilisateurs de trottinettes électriques (engins de déplacement motorisés) en Belgique ?",
-      "nl": "Welke actieve regels gelden voor bestuurders van elektrische steps (gemotoriseerde voortbewegingstoestellen) in België?"
+      "nl": "Welke actieve regels gelden voor bestuurders van elektrische steps (gemotoriseerde voortbewegingstoestellen) in België?",
+      "de": "Welche Regeln gelten in Belgien für Fahrer von E-Scootern (motorisierten Fortbewegungsmitteln)?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Vitesse maximale 45 km/h et circulation libre sur les trottoirs",
-        "nl": "Maximumsnelheid 45 km/u en vrij rijden op trottoirs"
+        "nl": "Maximumsnelheid 45 km/u en vrij rijden op trottoirs",
+        "de": "Höchstgeschwindigkeit 45 km/h und freies Fahren auf Gehwegen"
       },
       {
         "id": "b",
         "fr": "Transport d'un passager autorisé à moins de 15 km/h",
-        "nl": "Vervoer van één passagier toegelaten onder 15 km/u"
+        "nl": "Vervoer van één passagier toegelaten onder 15 km/u",
+        "de": "Beförderung eines Fahrgasts unter 15 km/h erlaubt"
       },
       {
         "id": "c",
         "fr": "Vitesse maximale par construction 25 km/h, interdiction de rouler sur le trottoir et interdiction de transporter un passager",
-        "nl": "Maximumsnelheid door constructie 25 km/u, verbod op het trottoir te rijden en verbod een passagier te vervoeren"
+        "nl": "Maximumsnelheid door constructie 25 km/u, verbod op het trottoir te rijden en verbod een passagier te vervoeren",
+        "de": "Bauartbedingte Höchstgeschwindigkeit 25 km/h, Fahrverbot auf dem Gehweg und Verbot der Mitnahme eines Fahrgasts"
       },
       {
         "id": "d",
         "fr": "Circulation autorisée sur les routes pour automobiles (F9)",
-        "nl": "Toegelaten op autowegen (F9)"
+        "nl": "Toegelaten op autowegen (F9)",
+        "de": "Zugelassen auf Kraftfahrstraßen (F9)"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "Les trottinettes électriques sont limitées à 25 km/h par construction, assimilées aux cycles pour leur place sur la voirie (piste cyclable ou chaussée, jamais sur le trottoir) et ne peuvent transporter aucun passager.",
-      "nl": "Elektrische steps zijn begrensd op 25 km/u, volgen de plaatsregels van fietsers (fietspad of rijbaan, nooit op het trottoir) en mogen geen enkele passagier vervoeren."
+      "nl": "Elektrische steps zijn begrensd op 25 km/u, volgen de plaatsregels van fietsers (fietspad of rijbaan, nooit op het trottoir) en mogen geen enkele passagier vervoeren.",
+      "de": "E-Scooter sind bauartbedingt auf 25 km/h begrenzt, folgen bezüglich ihrer Position auf der Straße den Regeln für Radfahrer (Radweg oder Fahrbahn, niemals Gehweg) und dürfen keinen Fahrgast befördern."
     },
     "ruleRef": "Art. 2.15.2, Art. 7bis & Art. 44.4"
   },
@@ -514,34 +592,40 @@
     "isMajorInfraction": true,
     "question": {
       "fr": "Vous circulez de nuit (entre la tombée et le lever du jour) sans aucun feu allumé sur votre voiture. Quelle est la gravité de cette infraction ?",
-      "nl": "U rijdt 's nachts (tussen het vallen van de avond en het aanbreken van de dag) zonder enige verlichting op uw auto. Hoe zwaar is deze overtreding?"
+      "nl": "U rijdt 's nachts (tussen het vallen van de avond en het aanbreken van de dag) zonder enige verlichting op uw auto. Hoe zwaar is deze overtreding?",
+      "de": "Sie fahren nachts (zwischen Einbruch der Dunkelheit und Tagesanbruch) ganz ohne eingeschaltete Beleuchtung. Wie schwer wiegt dieser Verstoß?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Infraction du 1er degré",
-        "nl": "Overtreding van de 1e graad"
+        "nl": "Overtreding van de 1e graad",
+        "de": "Verstoß 1. Grades"
       },
       {
         "id": "b",
         "fr": "Infraction du 2e degré",
-        "nl": "Overtreding van de 2e graad"
+        "nl": "Overtreding van de 2e graad",
+        "de": "Verstoß 2. Grades"
       },
       {
         "id": "c",
         "fr": "Toléré en agglomération si l'éclairage public fonctionne",
-        "nl": "Toegelaten binnen de bebouwde kom als de straatverlichting brandt"
+        "nl": "Toegelaten binnen de bebouwde kom als de straatverlichting brandt",
+        "de": "Innerorts toleriert, wenn die Straßenbeleuchtung eingeschaltet ist"
       },
       {
         "id": "d",
         "fr": "Infraction du 3e degré (danger grave pour la sécurité routière)",
-        "nl": "Overtreding van de 3e graad (ernstig gevaar voor de verkeersveiligheid)"
+        "nl": "Overtreding van de 3e graad (ernstig gevaar voor de verkeersveiligheid)",
+        "de": "Verstoß 3. Grades (ernsthafte Gefahr für die Verkehrssicherheit)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
       "fr": "Entre la tombée et le lever du jour (ou dès que la visibilité tombe sous 200 m), les feux de croisement (ou de route) doivent être utilisés, même si la rue est éclairée. Rouler sans feux la nuit est une infraction du 3e degré.",
-      "nl": "Tussen valavond en dageraad (of wanneer het zicht minder dan 200 m bedraagt) moet u uw dimlichten (of grootlichten) gebruiken, ook bij brandende straatverlichting. 's Nachts zonder lichten rijden is een overtreding van de 3e graad."
+      "nl": "Tussen valavond en dageraad (of wanneer het zicht minder dan 200 m bedraagt) moet u uw dimlichten (of grootlichten) gebruiken, ook bij brandende straatverlichting. 's Nachts zonder lichten rijden is een overtreding van de 3e graad.",
+      "de": "Zwischen Einbruch der Dunkelheit und Tagesanbruch (oder sobald die Sichtweite unter 200 m sinkt) müssen Abblend- oder Fernlicht eingeschaltet sein, selbst bei beleuchteter Straße. Nachts ohne Licht zu fahren ist ein Verstoß 3. Grades."
     },
     "ruleRef": "Art. 30.1, 1° & AR 30/09/2005 (3e degré)"
   },
@@ -557,34 +641,40 @@
     },
     "question": {
       "fr": "Dans quelles conditions météorologiques l'utilisation du feu antibrouillard ARRIÈRE est-elle obligatoire en Belgique ?",
-      "nl": "In welke weersomstandigheden is het gebruik van het ACHTERMISTLICHT verplicht in België?"
+      "nl": "In welke weersomstandigheden is het gebruik van het ACHTERMISTLICHT verplicht in België?",
+      "de": "Bei welchen Wetterbedingungen ist die Verwendung der NEBELSCHLUSSLEUCHTE in Belgien verpflichtend?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "En cas de brouillard ou de chute de neige réduisant la visibilité à moins de 100 mètres, ainsi qu'en cas de forte pluie",
-        "nl": "Bij mist of sneeuwval die het zicht beperken tot minder dan 100 meter, en bij felle regen"
+        "nl": "Bij mist of sneeuwval die het zicht beperken tot minder dan 100 meter, en bij felle regen",
+        "de": "Bei Nebel oder Schneefall mit einer Sichtweite unter 100 Metern sowie bei starkem Regen"
       },
       {
         "id": "b",
         "fr": "Dès qu'il pleut légèrement ou à la tombée du jour",
-        "nl": "Zodra het lichtjes regent of bij schemering"
+        "nl": "Zodra het lichtjes regent of bij schemering",
+        "de": "Sobald es leicht regnet oder bei Dämmerung"
       },
       {
         "id": "c",
         "fr": "Uniquement lorsque la visibilité tombe sous 30 mètres",
-        "nl": "Enkel wanneer het zicht minder dan 30 meter bedraagt"
+        "nl": "Enkel wanneer het zicht minder dan 30 meter bedraagt",
+        "de": "Nur wenn die Sichtweite unter 30 Meter sinkt"
       },
       {
         "id": "d",
         "fr": "Son utilisation est toujours facultative",
-        "nl": "Het gebruik ervan is altijd facultatief"
+        "nl": "Het gebruik ervan is altijd facultatief",
+        "de": "Ihre Verwendung ist immer freiwillig"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "Le feu antibrouillard arrière est OBLIGATOIRE en cas de brouillard ou de neige réduisant la visibilité à moins de 100 m ET en cas de forte pluie (Art. 30.1, 2°). En dehors de ces cas, il doit être éteint pour éviter d'éblouir.",
-      "nl": "Het achtermistlicht is VERPLICHT bij mist of sneeuwval met zichtbaarheid minder dan 100 m ÉN bij felle regen (Art. 30.1, 2°). In andere omstandigheden moet het uit om verblinding te voorkomen."
+      "nl": "Het achtermistlicht is VERPLICHT bij mist of sneeuwval met zichtbaarheid minder dan 100 m ÉN bij felle regen (Art. 30.1, 2°). In andere omstandigheden moet het uit om verblinding te voorkomen.",
+      "de": "Die Nebelschlussleuchte ist PFLICHT bei Nebel oder Schneefall, wenn die Sichtweite unter 100 m liegt, UND bei starkem Regen (Art. 30.1, 2°). In allen anderen Fällen muss sie ausgeschaltet bleiben, um niemanden zu blenden."
     },
     "ruleRef": "Art. 30.1, 2° (Feu antibrouillard arrière)"
   },
@@ -596,34 +686,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "Si vous doublez votre vitesse (par exemple en passant de 50 km/h à 100 km/h) sur une chaussée identique, par combien votre distance de FREINAGE est-elle multipliée ?",
-      "nl": "Als u uw snelheid verdubbelt (bijvoorbeeld van 50 km/u naar 100 km/u) op eenzelfde wegdek, met hoeveel wordt uw REMAFSTAND vermenigvuldigd?"
+      "nl": "Als u uw snelheid verdubbelt (bijvoorbeeld van 50 km/u naar 100 km/u) op eenzelfde wegdek, met hoeveel wordt uw REMAFSTAND vermenigvuldigd?",
+      "de": "Wenn Sie Ihre Geschwindigkeit verdoppeln (z. B. von 50 km/h auf 100 km/h) auf gleicher Fahrbahn, um welchen Faktor vergrößert sich Ihr BREMSWEG?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Par 2",
-        "nl": "Met 2"
+        "nl": "Met 2",
+        "de": "Um den Faktor 2"
       },
       {
         "id": "b",
         "fr": "Par 4 (elle augmente avec le carré de la vitesse)",
-        "nl": "Met 4 (ze neemt kwadratisch toe met de snelheid)"
+        "nl": "Met 4 (ze neemt kwadratisch toe met de snelheid)",
+        "de": "Um den Faktor 4 (er wächst mit dem Quadrat der Geschwindigkeit)"
       },
       {
         "id": "c",
         "fr": "Par 3",
-        "nl": "Met 3"
+        "nl": "Met 3",
+        "de": "Um den Faktor 3"
       },
       {
         "id": "d",
         "fr": "Par 8",
-        "nl": "Met 8"
+        "nl": "Met 8",
+        "de": "Um den Faktor 8"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "L'énergie cinétique dépend du carré de la vitesse : doubler la vitesse multiplie la distance de freinage par 4 (et sur chaussée mouillée, la distance de freinage s'allonge encore fortement).",
-      "nl": "De kinetische energie is evenredig met het kwadraat van de snelheid: uw snelheid verdubbelen maakt de remafstand 4 keer langer (en op een nat wegdek nog veel langer)."
+      "nl": "De kinetische energie is evenredig met het kwadraat van de snelheid: uw snelheid verdubbelen maakt de remafstand 4 keer langer (en op een nat wegdek nog veel langer).",
+      "de": "Die kinetische Energie hängt vom Quadrat der Geschwindigkeit ab: Eine Verdoppelung der Geschwindigkeit vervierfacht den Bremsweg (und auf nasser Fahrbahn verlängert er sich noch deutlich stärker)."
     },
     "ruleRef": "Art. 10.1 (Maîtrise de la vitesse)"
   },
@@ -639,34 +735,40 @@
     },
     "question": {
       "fr": "Vous approchez d'un passage pour piétons (A21) sans feux ni agent. Un piéton se tient sur le bord du trottoir et s'apprête clairement à traverser. Que devez-vous faire ?",
-      "nl": "U nadert een oversteekplaats voor voetgangers (A21) zonder lichten of agent. Een voetganger staat op de rand van het trottoir op het punt over te steken. Wat moet u doen?"
+      "nl": "U nadert een oversteekplaats voor voetgangers (A21) zonder lichten of agent. Een voetganger staat op de rand van het trottoir op het punt over te steken. Wat moet u doen?",
+      "de": "Sie nähern sich einem Fußgängerüberweg (A21) ohne Ampel und ohne Polizei. Ein Fußgänger steht am Rand des Gehwegs und will sichtlich die Straße überqueren. Was müssen Sie tun?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Continuer tant qu'il n'a pas commencé à marcher sur la chaussée",
-        "nl": "Doorrijden zolang hij nog geen voet op de rijbaan heeft gezet"
+        "nl": "Doorrijden zolang hij nog geen voet op de rijbaan heeft gezet",
+        "de": "Weiterfahren, solange er die Fahrbahn noch nicht betreten hat"
       },
       {
         "id": "b",
         "fr": "Klaxonner pour lui signaler votre arrivée",
-        "nl": "Claxonneren om uw aankomst aan te kondigen"
+        "nl": "Claxonneren om uw aankomst aan te kondigen",
+        "de": "Hupen, um Ihr Herannahen anzukündigen"
       },
       {
         "id": "c",
         "fr": "Modérer votre vitesse et lui céder le passage, même s'il n'a pas encore posé le pied sur les bandes blanches",
-        "nl": "Uw snelheid matigen en hem voorrang verlenen, ook al staat hij nog net niet op het zebrapad"
+        "nl": "Uw snelheid matigen en hem voorrang verlenen, ook al staat hij nog net niet op het zebrapad",
+        "de": "Ihre Geschwindigkeit mäßigen und ihm Vorrang gewähren, auch wenn er den Zebrastreifen noch nicht betreten hat"
       },
       {
         "id": "d",
         "fr": "Uniquement ralentir s'il s'agit d'un enfant ou d'une personne âgée",
-        "nl": "Enkel vertragen als het om een kind of oudere gaat"
+        "nl": "Enkel vertragen als het om een kind of oudere gaat",
+        "de": "Nur abbremsen, wenn es sich um ein Kind oder eine ältere Person handelt"
       }
     ],
     "correctChoiceId": "c",
     "explanation": {
       "fr": "L'article 40.4.2 impose de ne s'approcher d'un passage pour piétons qu'à allure modérée et de céder le passage aux piétons qui y sont engagés OU sont sur le point de s'y engager (infraction du 3e degré en cas de refus de priorité).",
-      "nl": "Artikel 40.4.2 verplicht een zebrapad slechts met matige snelheid te naderen en voorrang te verlenen aan voetgangers die zich erop bevinden OF op het punt staan zich erop te begeven (overtreding van de 3e graad)."
+      "nl": "Artikel 40.4.2 verplicht een zebrapad slechts met matige snelheid te naderen en voorrang te verlenen aan voetgangers die zich erop bevinden OF op het punt staan zich erop te begeven (overtreding van de 3e graad).",
+      "de": "Artikel 40.4.2 verpflichtet dazu, sich einem Fußgängerüberweg nur mit mäßiger Geschwindigkeit zu nähern und Fußgängern, die sich darauf befinden ODER im Begriff sind, ihn zu betreten, Vorrang zu gewähren (Verstoß 3. Grades bei Missachtung)."
     },
     "ruleRef": "Art. 40.4.2 & AR 30/09/2005 (3e degré)"
   },
@@ -682,34 +784,40 @@
     },
     "question": {
       "fr": "En Région de Bruxelles-Capitale, que risque le conducteur d'un véhicule ne répondant pas aux normes d'accès qui circule dans la LEZ (F117) sans pass journalier ni dérogation ?",
-      "nl": "Wat riskeert in het Brussels Hoofdstedelijk Gewest de bestuurder van een voertuig dat niet voldoet aan de toegangsnormen en zonder dagpas of vrijstelling de LEZ (F117) binnenrijdt?"
+      "nl": "Wat riskeert in het Brussels Hoofdstedelijk Gewest de bestuurder van een voertuig dat niet voldoet aan de toegangsnormen en zonder dagpas of vrijstelling de LEZ (F117) binnenrijdt?",
+      "de": "In der Region Brüssel-Hauptstadt: Was riskiert der Fahrer eines Fahrzeugs, das die Zugangsstandards nicht erfüllt und ohne Tagespass oder Ausnahmegenehmigung in die Umweltzone LEZ (F117) einfährt?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Un retrait immédiat du permis de conduire pour 15 jours",
-        "nl": "Een onmiddellijke intrekking van het rijbewijs voor 15 dagen"
+        "nl": "Een onmiddellijke intrekking van het rijbewijs voor 15 dagen",
+        "de": "Sofortiger Führerscheinentzug für 15 Tage"
       },
       {
         "id": "b",
         "fr": "Aucune sanction pour les véhicules immatriculés en Belgique",
-        "nl": "Geen sanctie voor in België ingeschreven voertuigen"
+        "nl": "Geen sanctie voor in België ingeschreven voertuigen",
+        "de": "Keine Strafe für in Belgien zugelassene Fahrzeuge"
       },
       {
         "id": "c",
         "fr": "Uniquement un avertissement écrit la première année",
-        "nl": "Enkel een schriftelijke waarschuwing het eerste jaar"
+        "nl": "Enkel een schriftelijke waarschuwing het eerste jaar",
+        "de": "Im ersten Jahr lediglich eine schriftliche Verwarnung"
       },
       {
         "id": "d",
         "fr": "Une amende administrative régionale de 350 € (constatée par caméras ANPR)",
-        "nl": "Een gewestelijke administratieve boete van € 350 (vastgesteld via ANPR-camera's)"
+        "nl": "Een gewestelijke administratieve boete van € 350 (vastgesteld via ANPR-camera's)",
+        "de": "Eine regionale Verwaltungsstrafe von 350 € (festgestellt durch ANPR-Kameras)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
-      "fr": "Dans la LEZ de la Région de Bruxelles-Capitale, des caméras ANPR contrôlent automatiquement les plaques ; circuler avec un véhicule non autorisé sans pass journalier (achetable à l'avance ou jusqu'au lendemain minuit) entraîne une amende régionale de 350 €.",
-      "nl": "In de Brusselse LEZ controleren ANPR-camera's automatisch de nummerplaten; binnenrijden met een niet-toegelaten voertuig zonder geldige dagpas leidt tot een gewestelijke boete van € 350."
+      "fr": "Dans la LEZ de la Région de Bruxelles-Capitale, des caméras ANPR contrôlent automatiquement les plaques ; circuler avec un véhicule non autorisé sans pass journalier (achetable à l'avance ou dans les 5 jours calendriers suivant l'entrée (jusqu'à minuit)) entraîne une amende régionale de 350 €.",
+      "nl": "In de Brusselse LEZ controleren ANPR-camera's automatisch de nummerplaten; binnenrijden met een niet-toegelaten voertuig zonder geldige dagpas leidt tot een gewestelijke boete van € 350.",
+      "de": "In der Umweltzone (LEZ) der Region Brüssel-Hauptstadt überwachen ANPR-Kameras automatisch die Kennzeichen; die Einfahrt mit einem nicht zugelassenen Fahrzeug ohne Tagespass (im Voraus oder bis zum folgenden Tag um Mitternacht erhältlich) zieht eine regionale Geldbuße von 350 € nach sich."
     },
     "ruleRef": "Arrêté Gouv. RBC LEZ (Bruxelles)"
   },
@@ -721,34 +829,40 @@
     "isMajorInfraction": false,
     "question": {
       "fr": "En Flandre, après avoir obtenu votre permis de conduire définitif de catégorie B, quelle obligation de formation complémentaire à la sécurité routière devez-vous remplir ?",
-      "nl": "Welke verplichte aanvullende verkeersveiligheidsopleiding moet u in Vlaanderen volgen nadat u uw definitief rijbewijs categorie B hebt behaald?"
+      "nl": "Welke verplichte aanvullende verkeersveiligheidsopleiding moet u in Vlaanderen volgen nadat u uw definitief rijbewijs categorie B hebt behaald?",
+      "de": "In Flandern: Welche verpflichtende Weiterbildung zur Verkehrssicherheit müssen Sie nach Erhalt Ihres endgültigen Führerscheins der Klasse B absolvieren?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Suivre le moment de retour obligatoire (« terugkommoment » de 4 heures) entre 6 et 9 mois après l'obtention du permis",
-        "nl": "Het verplichte terugkommoment (4 uur) volgen tussen 6 en 9 maanden na het behalen van het rijbewijs"
+        "nl": "Het verplichte terugkommoment (4 uur) volgen tussen 6 en 9 maanden na het behalen van het rijbewijs",
+        "de": "Das verpflichtende Rückkehrmoment („terugkommoment“, 4 Stunden) zwischen 6 und 9 Monaten nach Erhalt des Führerscheins absolvieren"
       },
       {
         "id": "b",
         "fr": "Repasser l'examen théorique au bout de 2 ans",
-        "nl": "Het theorie-examen opnieuw afleggen na 2 jaar"
+        "nl": "Het theorie-examen opnieuw afleggen na 2 jaar",
+        "de": "Nach 2 Jahren die Theorieprüfung wiederholen"
       },
       {
         "id": "c",
         "fr": "Aucune formation complémentaire n'existe en Flandre",
-        "nl": "In Vlaanderen bestaat geen verplichte vervolgopleiding"
+        "nl": "In Vlaanderen bestaat geen verplichte vervolgopleiding",
+        "de": "In Flandern gibt es keine verpflichtende Weiterbildung"
       },
       {
         "id": "d",
         "fr": "Suivre 20 heures de conduite sur circuit",
-        "nl": "20 uur op een circuit rijden"
+        "nl": "20 uur op een circuit rijden",
+        "de": "20 Stunden Fahrtraining auf einer Rennstrecke absolvieren"
       }
     ],
     "correctChoiceId": "a",
     "explanation": {
       "fr": "En Région flamande, tout nouveau titulaire d'un permis B doit suivre le « terugkommoment » (4 heures de sensibilisation aux risques et exercices pratiques) entre 6 et 9 mois après la délivrance du permis.",
-      "nl": "In het Vlaams Gewest moet elke nieuwe houder van een rijbewijs B tussen 6 en 9 maanden na het behalen van het rijbewijs het verplichte terugkommoment (4 uur risico-inschatting en praktijkoefeningen) volgen."
+      "nl": "In het Vlaams Gewest moet elke nieuwe houder van een rijbewijs B tussen 6 en 9 maanden na het behalen van het rijbewijs het verplichte terugkommoment (4 uur risico-inschatting en praktijkoefeningen) volgen.",
+      "de": "In der Flämischen Region muss jeder neue Inhaber eines Führerscheins der Klasse B zwischen 6 und 9 Monaten nach Ausstellung das „terugkommoment“ (4 Stunden Risikobewusstsein und praktische Übungen) absolvieren."
     },
     "ruleRef": "Décret flamand — Terugkommoment (Vlaanderen)"
   },
@@ -764,35 +878,1238 @@
     },
     "question": {
       "fr": "En Wallonie, un conducteur titulaire d'un permis B depuis moins de 2 ans (jeune conducteur) commet une infraction du 3e ou 4e degré (par exemple téléphone en main ou feu rouge). Quelle conséquence particulière la loi belge prévoit-elle ?",
-      "nl": "In Wallonië begaat een beginnend bestuurder (minder dan 2 jaar houder van rijbewijs B) een overtreding van de 3e of 4e graad (bijvoorbeeld gsm in de hand of rood licht). Welk bijzonder gevolg voorziet de wet?"
+      "nl": "In Wallonië begaat een beginnend bestuurder (minder dan 2 jaar houder van rijbewijs B) een overtreding van de 3e of 4e graad (bijvoorbeeld gsm in de hand of rood licht). Welk bijzonder gevolg voorziet de wet?",
+      "de": "In Wallonien: Ein Fahrer, der seinen Führerschein B seit weniger als 2 Jahren besitzt (Fahranfänger), begeht einen Verstoß 3. oder 4. Grades (z. B. Handy in der Hand oder rote Ampel). Welche besondere Folge sieht das belgische Gesetz vor?"
     },
     "choices": [
       {
         "id": "a",
         "fr": "Le jeune conducteur bénéficie d'une demi-amende pour sa première faute",
-        "nl": "De beginnende bestuurder krijgt een halve boete voor zijn eerste fout"
+        "nl": "De beginnende bestuurder krijgt een halve boete voor zijn eerste fout",
+        "de": "Der Fahranfänger zahlt beim ersten Verstoß nur die halbe Geldstrafe"
       },
       {
         "id": "b",
         "fr": "Le juge doit en principe prononcer une déchéance du droit de conduire et imposer la réussite d'au moins un examen (théorique ou pratique) pour récupérer le permis",
-        "nl": "De rechter moet in principe een rijverbod uitspreken en het herstel afhankelijk maken van het slagen voor minstens een theoretisch of praktisch examen"
+        "nl": "De rechter moet in principe een rijverbod uitspreken en het herstel afhankelijk maken van het slagen voor minstens een theoretisch of praktisch examen",
+        "de": "Der Richter muss grundsätzlich ein Fahrverbot verhängen und die Rückgabe des Führerscheins vom Bestehen mindestens einer Prüfung (Theorie oder Praxis) abhängig machen"
       },
       {
         "id": "c",
         "fr": "Uniquement un courrier d'avertissement de la Région wallonne",
-        "nl": "Enkel een waarschuwingsbrief van het Waals Gewest"
+        "nl": "Enkel een waarschuwingsbrief van het Waals Gewest",
+        "de": "Nur ein Verwarnungsschreiben der Wallonischen Region"
       },
       {
         "id": "d",
         "fr": "Aucune règle plus stricte ne s'applique aux jeunes conducteurs",
-        "nl": "Er gelden geen strengere regels voor beginnende bestuurders"
+        "nl": "Er gelden geen strengere regels voor beginnende bestuurders",
+        "de": "Für Fahranfänger gelten keine strengeren Regeln"
       }
     ],
     "correctChoiceId": "b",
     "explanation": {
       "fr": "En Wallonie comme ailleurs en Belgique (Art. 38 §5 de la loi du 16 mars 1968), les jeunes conducteurs (< 2 ans de permis B) sont soumis à un régime plus sévère : pour une infraction du 3e ou 4e degré, le tribunal prononce en principe une déchéance assortie de la réussite obligatoire d'un examen théorique ou pratique.",
-      "nl": "In Wallonië (net als in de rest van België, Art. 38 §5 Wegverkeerswet) geldt voor beginnende bestuurders (< 2 jaar rijbewijs B) een strengere regeling: bij een overtreding van de 3e of 4e graad legt de rechter in principe een rijverbod op met verplicht herexamen."
+      "nl": "In Wallonië (net als in de rest van België, Art. 38 §5 Wegverkeerswet) geldt voor beginnende bestuurders (< 2 jaar rijbewijs B) een strengere regeling: bij een overtreding van de 3e of 4e graad legt de rechter in principe een rijverbod op met verplicht herexamen.",
+      "de": "In Wallonien wie im übrigen Belgien (Art. 38 §5 des Gesetzes vom 16. März 1968) gilt für Fahranfänger (< 2 Jahre Führerschein B) eine strengere Regelung: Bei einem Verstoß 3. oder 4. Grades verhängt das Gericht grundsätzlich ein Fahrverbot mit verpflichtender Wiederholungsprüfung in Theorie oder Praxis."
     },
     "ruleRef": "Loi 16/03/1968 Art. 38 §5 (Wallonie — Jeunes conducteurs)"
+  },
+  {
+    "id": "saf_021",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Lors d'un contrôle d'haleine, le résultat affiche au moins 0,35 mg/l d'air alvéolaire expiré (soit 0,8 g/l ou 0,8 ‰ dans le sang). Quelle mesure supplémentaire la police ou le parquet impose-t-il en Belgique ?",
+      "nl": "Bij een ademanalyse wordt minstens 0,35 mg/l uitgeademde alveolaire lucht gemeten (0,8 g/l of 0,8 ‰ in het bloed). Welke bijkomende maatregel leggen politie of parket in België op?",
+      "de": "Bei einer Atemalkoholanalyse werden mindestens 0,35 mg/l ausgeatmete Alveolarluft gemessen (0,8 g/l bzw. 0,8 ‰ im Blut). Welche zusätzliche Maßnahme verhängen Polizei oder Staatsanwaltschaft in Belgien?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un retrait immédiat du permis de conduire pour 15 jours (en plus de l'interdiction temporaire de 12 heures et des poursuites pénales)",
+        "nl": "Een onmiddellijke intrekking van het rijbewijs voor 15 dagen (bovenop het tijdelijke rijverbod van 12 uur en strafrechtelijke vervolging)",
+        "de": "Ein sofortiger Führerscheinentzug für 15 Tage (zusätzlich zum 12-stündigen vorübergehenden Fahrverbot und der Strafverfolgung)"
+      },
+      {
+        "id": "b",
+        "fr": "Une simple perception immédiate sans convocation au tribunal",
+        "nl": "Een eenvoudige onmiddellijke inning zonder dagvaarding voor de rechtbank",
+        "de": "Eine einfache sofortige Geldbuße ohne Vorladung vor Gericht"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement une amende réduite si c'est la première infraction",
+        "nl": "Enkel een verlaagde boete bij een eerste overtreding",
+        "de": "Nur eine ermäßigte Geldbuße beim ersten Verstoß"
+      },
+      {
+        "id": "d",
+        "fr": "Une immobilisation du véhicule limitée à 3 heures",
+        "nl": "Een immobilisatie van het voertuig beperkt tot 3 uur",
+        "de": "Eine auf 3 Stunden begrenzte Stilllegung des Fahrzeugs"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "À partir de 0,8 g/l dans le sang (0,35 mg/l d'air expiré), l'infraction est lourdement sanctionnée (intoxication alcoolique forte) : outre l'interdiction temporaire de conduire harmonisée de 12 heures, le permis fait l'objet d'un retrait immédiat de 15 jours (Art. 55) et le conducteur est cité devant le tribunal de police.",
+      "nl": "Vanaf 0,8 g/l in het bloed (0,35 mg/l uitgeademde lucht) gelden zwaardere sancties (sterke alcoholintoxicatie): naast het geharmoniseerde tijdelijke rijverbod van 12 uur wordt het rijbewijs onmiddellijk ingetrokken voor 15 dagen (Art. 55) en volgt dagvaarding voor de politierechtbank.",
+      "de": "Ab 0,8 g/l im Blut (0,35 mg/l Atemluft) drohen schärfere Strafen (schwere Alkoholintoxikation): Zusätzlich zum harmonisierten vorübergehenden Fahrverbot von 12 Stunden wird der Führerschein sofort für 15 Tage entzogen (Art. 55) und der Fahrer vor das Polizeigericht geladen."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 34 §2 & Art. 55"
+  },
+  {
+    "id": "saf_022",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Un contrôle révèle un taux d'alcoolémie de 0,3 g/l dans le sang (0,13 mg/l d'air expiré). Lequel de ces conducteurs est DÉJÀ en infraction en Belgique ?",
+      "nl": "Een controle wijst op een alcoholgehalte van 0,3 g/l in het bloed (0,13 mg/l uitgeademde lucht). Welke van deze bestuurders is in België AL in overtreding?",
+      "de": "Eine Kontrolle ergibt einen Blutalkoholwert von 0,3 g/l (0,13 mg/l Atemluft). Welcher dieser Fahrer begeht in Belgien BEREITS einen Verstoß?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un conducteur privé titulaire du permis B depuis 5 ans",
+        "nl": "Een privébestuurder met 5 jaar rijbewijs B",
+        "de": "Ein Privatfahrer mit 5 Jahren Führerschein B"
+      },
+      {
+        "id": "b",
+        "fr": "Un chauffeur de bus ou de taxi en service (seuil abaissé à 0,2 g/l / 0,09 mg/l)",
+        "nl": "Een bus- of taxichauffeur in dienst (verlaagde grens van 0,2 g/l / 0,09 mg/l)",
+        "de": "Ein Bus- oder Taxifahrer im Dienst (gesenkter Grenzwert von 0,2 g/l / 0,09 mg/l)"
+      },
+      {
+        "id": "c",
+        "fr": "Aucun conducteur : la limite est de 0,5 g/l pour absolument tout le monde",
+        "nl": "Geen enkele bestuurder: de limiet is 0,5 g/l voor absoluut iedereen",
+        "de": "Kein Fahrer: Der Grenzwert liegt ausnahmslos für alle bei 0,5 g/l"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement un cycliste roulant hors agglomération",
+        "nl": "Enkel een fietser buiten de bebouwde kom",
+        "de": "Nur ein Radfahrer außerorts"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Un taux de 0,3 g/l reste sous le seuil général de 0,5 g/l (0,22 mg/l), mais dépasse le seuil réduit de 0,2 g/l (0,09 mg/l) applicable aux conducteurs professionnels (taxi, bus, camion, moniteur en fonction). Ils sont donc déjà punissables.",
+      "nl": "0,3 g/l blijft onder de algemene grens van 0,5 g/l (0,22 mg/l), maar overschrijdt de verlaagde grens van 0,2 g/l (0,09 mg/l) voor professionele bestuurders (taxi, bus, vrachtwagen, rijinstructeur in functie). Zij zijn dus al strafbaar.",
+      "de": "Ein Wert von 0,3 g/l liegt unter dem allgemeinen Grenzwert von 0,5 g/l (0,22 mg/l), überschreitet aber den gesenkten Grenzwert von 0,2 g/l (0,09 mg/l) für Berufsfahrer (Taxi, Bus, Lkw, Fahrlehrer im Dienst). Sie sind daher bereits strafbar."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 34 §3"
+  },
+  {
+    "id": "saf_023",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous prenez un médicament prescrit par un médecin portant un pictogramme d'avertissement (somnolence) et vous vous sentez fortement fatigué avant de prendre le volant. Quelle est la règle légale ?",
+      "nl": "U neemt een door een arts voorgeschreven geneesmiddel met een waarschuwingspictogram (slaperigheid) en u voelt zich erg vermoeid voor u wilt vertrekken. Wat zegt de wet?",
+      "de": "Sie nehmen ein ärztlich verschriebenes Medikament mit Warnpiktogramm (Schläfrigkeit) ein und fühlen sich vor Fahrtantritt sehr müde. Was besagt das Gesetz?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "C'est autorisé dès lors que vous disposez d'une ordonnance médicale",
+        "nl": "Dat is toegelaten zodra u een medisch voorschrift hebt",
+        "de": "Das ist erlaubt, sobald Sie ein ärztliches Rezept haben"
+      },
+      {
+        "id": "b",
+        "fr": "C'est autorisé sur les trajets de moins de 15 minutes",
+        "nl": "Dat is toegelaten voor ritten korter dan 15 minuten",
+        "de": "Das ist bei Fahrten unter 15 Minuten erlaubt"
+      },
+      {
+        "id": "c",
+        "fr": "Vous devez renoncer à conduire : tout conducteur doit être en état de conduire, présenter les qualités physiques requises et rester constamment maître de son véhicule",
+        "nl": "U mag niet rijden: elke bestuurder moet in staat zijn te sturen, de vereiste lichaamsgeschiktheid bezitten en voortdurend zijn voertuig onder controle houden",
+        "de": "Sie müssen aufs Fahren verzichten: Jeder Fahrer muss fahrtüchtig sein, die erforderliche körperliche Eignung besitzen und sein Fahrzeug ständig beherrschen"
+      },
+      {
+        "id": "d",
+        "fr": "Il suffit de rouler 10 km/h sous la limite autorisée",
+        "nl": "Het volstaat om 10 km/u onder de limiet te rijden",
+        "de": "Es genügt, 10 km/h unter dem Tempolimit zu fahren"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'article 8.3 exige que tout conducteur soit en état de conduire et possède les connaissances et qualités physiques nécessaires (une fatigue extrême ou des médicaments sédatifs, même prescrits légalement, rendent la conduite interdite et punissable).",
+      "nl": "Artikel 8.3 eist dat elke bestuurder in staat is te sturen en over de nodige lichaamsgeschiktheid beschikt (zware vermoeidheid of kalmerende geneesmiddelen, zelfs wettelijk voorgeschreven, maken rijden verboden en strafbaar).",
+      "de": "Artikel 8.3 verlangt, dass jeder Fahrer fahrtüchtig ist und über die nötige körperliche Eignung verfügt (starke Müdigkeit oder beruhigende Medikamente – auch auf Rezept – machen das Fahren unzulässig und strafbar)."
+    },
+    "ruleRef": "Art. 8.3 (État et aptitude à conduire)"
+  },
+  {
+    "id": "saf_024",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Dans un bouchon sur l'autoroute où les voitures avancent par à-coups, vous saisissez brièvement votre smartphone juste pour refuser un appel entrant sans répondre. Est-ce toléré ?",
+      "nl": "In een file op de autosnelweg waar het verkeer schoksgewijs vooruitgaat, neemt u kort uw smartphone vast om alleen een inkomend gesprek te weigeren. Is dat toegelaten?",
+      "de": "In einem Autobahnstau, in dem die Fahrzeuge stockend vorwärtsrollen, greifen Sie kurz nach Ihrem Smartphone, nur um einen eingehenden Anruf abzulehnen. Ist das erlaubt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, si le contact de l'écran dure moins de 2 secondes",
+        "nl": "Ja, als u het scherm minder dan 2 seconden aanraakt",
+        "de": "Ja, wenn Sie den Bildschirm weniger als 2 Sekunden berühren"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, car refuser un appel augmente la sécurité",
+        "nl": "Ja, want een gesprek weigeren verhoogt de veiligheid",
+        "de": "Ja, weil das Ablehnen eines Anrufs die Sicherheit erhöht"
+      },
+      {
+        "id": "c",
+        "fr": "Non, mais c'est seulement une infraction du 1er degré",
+        "nl": "Nee, maar het is enkel een overtreding van de 1e graad",
+        "de": "Nein, aber es ist nur ein Verstoß 1. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Non : c'est une infraction du 3e degré, car même dans un embouteillage, vous ne pouvez pas tenir ou manipuler un appareil mobile hors support fixe",
+        "nl": "Nee: het is een overtreding van de 3e graad, want zelfs in een file mag u geen mobiel apparaat buiten een vaste houder vasthouden of bedienen",
+        "de": "Nein: Es ist ein Verstoß 3. Grades, denn selbst im Stau dürfen Sie kein mobiles Gerät außerhalb einer festen Halterung halten oder bedienen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Même pour un geste bref (lire une notification, refuser un appel), saisir ou manipuler un smartphone non fixé dans un support pendant la conduite — y compris dans un bouchon — constitue une infraction du 3e degré (Art. 8.4).",
+      "nl": "Zelfs voor een kort gebaar (een melding lezen, een oproep weigeren) is het vasthouden of bedienen van een niet in een vaste houder geplaatste smartphone tijdens het rijden — ook in een file — een overtreding van de 3e graad (Art. 8.4).",
+      "de": "Selbst für eine kurze Handlung (Benachrichtigung lesen, Anruf ablehnen) ist das Greifen oder Bedienen eines nicht fest montierten Smartphones während der Fahrt – auch im Stau – ein Verstoß 3. Grades (Art. 8.4)."
+    },
+    "ruleRef": "Art. 8.4 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "saf_025",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Dans laquelle de ces situations êtes-vous LÉGALEMENT autorisé à tenir votre smartphone en main et à taper un message (hors support fixe) ?",
+      "nl": "In welke van deze situaties mag u uw smartphone WETTELIJK in de hand houden en een bericht typen (buiten een vaste houder)?",
+      "de": "In welcher dieser Situationen dürfen Sie Ihr Smartphone GESETZLICH in der Hand halten und eine Nachricht tippen (außerhalb einer festen Halterung)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Lorsque votre véhicule est régulièrement à l'arrêt ou en stationnement (pas simplement immobilisé dans le flux de la circulation)",
+        "nl": "Wanneer uw voertuig reglementair stilstaat of geparkeerd is (niet louter gestopt in de verkeersstroom)",
+        "de": "Wenn Ihr Fahrzeug ordnungsgemäß hält oder parkt (nicht bloß verkehrsbedingt im fließenden Verkehr zum Stillstand gekommen ist)"
+      },
+      {
+        "id": "b",
+        "fr": "À un feu rouge si le système start-stop a coupé le moteur",
+        "nl": "Voor een rood licht als het start-stopsysteem de motor heeft uitgeschakeld",
+        "de": "An einer roten Ampel, wenn die Start-Stopp-Automatik den Motor ausgeschaltet hat"
+      },
+      {
+        "id": "c",
+        "fr": "En attendant derrière un passage à niveau fermé",
+        "nl": "Al wachtend voor een gesloten overweg",
+        "de": "Beim Warten vor einem geschlossenen Bahnübergang"
+      },
+      {
+        "id": "d",
+        "fr": "Dans une file immobile sur la bande de droite d'une autoroute",
+        "nl": "In een stilstaande file op de rechterrijstrook van een autosnelweg",
+        "de": "In einem stehenden Stau auf dem rechten Fahrstreifen einer Autobahn"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "L'exception de l'article 8.4 ne vaut QUE lorsque le véhicule est réellement à l'arrêt ou en stationnement au sens du Code (par ex. garé sur une place de parking). Être arrêté à un feu rouge (même moteur coupé par start-stop), dans une file ou devant une barrière fermée fait toujours partie de la circulation.",
+      "nl": "De uitzondering van artikel 8.4 geldt ENKEL wanneer het voertuig echt stilstaat of geparkeerd is in de zin van de wegcode (bv. in een parkeervak). Wachten aan een rood licht (zelfs met uitgeschakelde motor via start-stop), in een file of voor een gesloten overweg hoort nog steeds bij het verkeer.",
+      "de": "Die Ausnahme in Artikel 8.4 gilt NUR, wenn das Fahrzeug im Sinne der Straßenverkehrsordnung tatsächlich hält oder parkt (z. B. auf einem Parkplatz). Das Warten vor einer roten Ampel (selbst bei abgestelltem Motor durch Start-Stopp), im Stau oder vor einer geschlossenen Schranke zählt weiterhin zum Fahren."
+    },
+    "ruleRef": "Art. 8.4 (Exception : arrêt / stationnement)"
+  },
+  {
+    "id": "saf_026",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelle affirmation concernant les exceptions légales au siège enfant (enfants de moins de 1,35 m) en Belgique est EXACTE ?",
+      "nl": "Welke bewering over de wettelijke uitzonderingen op het kinderzitje (kinderen kleiner dan 1,35 m) in België is JUIST?",
+      "de": "Welche Aussage über die gesetzlichen Ausnahmen von der Kindersitzpflicht (Kinder unter 1,35 m) in Belgien ist RICHTIG?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un parent peut transporter son propre enfant de 4 ans sans siège auto sur tout trajet en agglomération",
+        "nl": "Een ouder mag zijn eigen kind van 4 jaar zonder kinderzitje vervoeren op elke rit binnen de bebouwde kom",
+        "de": "Ein Elternteil darf das eigene 4-jährige Kind auf jeder Fahrt innerorts ohne Kindersitz befördern"
+      },
+      {
+        "id": "b",
+        "fr": "Les taxis en service sont dispensés de siège enfant ; et lors d'un transport occasionnel de courte distance, l'enfant d'autrui âgé d'au moins 3 ans peut utiliser la ceinture arrière",
+        "nl": "Taxi's in dienst zijn vrijgesteld van het kinderzitje; bij occasioneel vervoer over korte afstand mag een kind van iemand anders van minstens 3 jaar de achtergordel gebruiken",
+        "de": "Taxis im Dienst sind von der Kindersitzpflicht befreit; bei gelegentlichen Kurzstreckenfahrten darf ein fremdes Kind ab 3 Jahren den hinteren Sicherheitsgurt nutzen"
+      },
+      {
+        "id": "c",
+        "fr": "La ceinture avant suffit dès que l'enfant a 5 ans",
+        "nl": "De voorgordel volstaat zodra het kind 5 jaar oud is",
+        "de": "Der vordere Sicherheitsgurt genügt, sobald das Kind 5 Jahre alt ist"
+      },
+      {
+        "id": "d",
+        "fr": "Aucune exception n'existe, même pour les taxis",
+        "nl": "Er bestaat geen enkele uitzondering, zelfs niet voor taxi's",
+        "de": "Es gibt keinerlei Ausnahme, auch nicht für Taxis"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "L'article 35.1.1 prévoit des exceptions strictes : les taxis en service transportant un client ne doivent pas disposer d'un siège enfant, et pour un transport occasionnel de courte distance, un enfant d'autrui d'au moins 3 ans peut prendre place à l'arrière avec la ceinture adulte (ceci ne vaut pas pour vos propres enfants).",
+      "nl": "Artikel 35.1.1 voorziet strikte uitzonderingen: taxi's in dienst met een klant zijn vrijgesteld van een kinderzitje, en bij occasioneel vervoer over korte afstand mag een kind van derden van minstens 3 jaar achteraan de gewone gordel dragen (niet voor eigen kinderen).",
+      "de": "Artikel 35.1.1 sieht enge Ausnahmen vor: Taxis im Dienst mit Fahrgast sind vom Kindersitz befreit, und bei gelegentlicher Kurzstreckenbeförderung darf ein fremdes Kind ab 3 Jahren hinten mit dem Erwachsenengurt gesichert werden (dies gilt nicht für eigene Kinder)."
+    },
+    "ruleRef": "Art. 35.1.1 (Exceptions siège enfant)"
+  },
+  {
+    "id": "saf_027",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Un passager adulte ne porte pas sa ceinture de sécurité (non-exempté). De quel degré d'infraction s'agit-il en Belgique — contrairement à l'absence de siège enfant (< 1,35 m) qui est du 3e degré ?",
+      "nl": "Een volwassen passagier draagt zijn veiligheidsgordel niet (zonder vrijstelling). Van welke graad is deze overtreding in België — in tegenstelling tot het ontbreken van een kinderzitje (< 1,35 m), dat 3e graad is?",
+      "de": "Ein erwachsener Fahrgast trägt keinen Sicherheitsgurt (ohne Befreiung). Welchen Grad hat dieser Verstoß in Belgien – im Gegensatz zum fehlenden Kindersitz (< 1,35 m), der 3. Grades ist?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 1er degré",
+        "nl": "Overtreding van de 1e graad",
+        "de": "Verstoß 1. Grades"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 4e degré",
+        "nl": "Overtreding van de 4e graad",
+        "de": "Verstoß 4. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad",
+        "de": "Verstoß 2. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement un avertissement oral",
+        "nl": "Enkel een mondelinge waarschuwing",
+        "de": "Nur eine mündliche Verwarnung"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le non-port de la ceinture de sécurité par un adulte (Art. 35.1.1) est classé comme infraction du 2e degré. En revanche, transporter un enfant de moins de 1,35 m sans dispositif de retenue adapté constitue une infraction du 3e degré, plus sévère.",
+      "nl": "Het niet dragen van de veiligheidsgordel door een volwassene (Art. 35.1.1) is een overtreding van de 2e graad. Een kind kleiner dan 1,35 m zonder aangepast kinderbeveiligingssysteem vervoeren is daarentegen een zwaardere overtreding van de 3e graad.",
+      "de": "Das Nichtanlegen des Sicherheitsgurts durch einen Erwachsenen (Art. 35.1.1) ist ein Verstoß 2. Grades. Ein Kind unter 1,35 m ohne geeignetes Kinderrückhaltesystem zu befördern stellt hingegen einen schwereren Verstoß 3. Grades dar."
+    },
+    "ruleRef": "Art. 35.1.1 & AR 30/09/2005 (2e degré)"
+  },
+  {
+    "id": "saf_028",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous roulez à 90 km/h et votre temps de réaction est d'environ 1 seconde. Quelle distance approximative parcourez-vous AVANT même de commencer à freiner (distance de réaction) ?",
+      "nl": "U rijdt 90 km/u en uw reactietijd bedraagt ongeveer 1 seconde. Welke afstand legt u bij benadering af VOORDAT u zelfs begint te remmen (reactieafstand)?",
+      "de": "Sie fahren 90 km/h und Ihre Reaktionszeit beträgt etwa 1 Sekunde. Welche Strecke legen Sie ungefähr zurück, BEVOR Sie überhaupt zu bremsen beginnen (Reaktionsweg)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Environ 9 mètres",
+        "nl": "Ongeveer 9 meter",
+        "de": "Etwa 9 Meter"
+      },
+      {
+        "id": "b",
+        "fr": "Environ 18 mètres",
+        "nl": "Ongeveer 18 meter",
+        "de": "Etwa 18 Meter"
+      },
+      {
+        "id": "c",
+        "fr": "Environ 45 mètres",
+        "nl": "Ongeveer 45 meter",
+        "de": "Etwa 45 Meter"
+      },
+      {
+        "id": "d",
+        "fr": "Environ 27 mètres (formule : vitesse ÷ 10 × 3)",
+        "nl": "Ongeveer 27 meter (formule: snelheid ÷ 10 × 3)",
+        "de": "Etwa 27 Meter (Faustformel: Geschwindigkeit ÷ 10 × 3)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "La règle pratique de la distance de réaction (pour 1 seconde) est (vitesse ÷ 10) × 3 : à 90 km/h, 9 × 3 = 27 m (en valeur exacte : 90 ÷ 3,6 = 25 m parcourus en 1 seconde avant tout freinage).",
+      "nl": "De vuistregel voor de reactieafstand (bij 1 seconde) is (snelheid ÷ 10) × 3: bij 90 km/u geeft dit 9 × 3 = 27 m (exacte waarde: 90 ÷ 3,6 = 25 m afgelegd in 1 seconde voor het remmen).",
+      "de": "Die Faustformel für den Reaktionsweg (bei 1 Sekunde) lautet (Geschwindigkeit ÷ 10) × 3: Bei 90 km/h ergibt das 9 × 3 = 27 m (exakter Wert: 90 ÷ 3,6 = 25 m vor Beginn des Bremsens)."
+    },
+    "ruleRef": "Art. 10.1 (Distance de réaction)"
+  },
+  {
+    "id": "saf_029",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Sur chaussée SÈCHE et en bon état, quelle est approximativement la distance de FREINAGE seule à 70 km/h (selon la règle pratique) ?",
+      "nl": "Hoe groot is op een DROOG en goed wegdek bij benadering de REMAFSTAND alleen bij 70 km/u (volgens de vuistregel)?",
+      "de": "Wie lang ist auf TROCKENER, guter Fahrbahn nach der Faustformel ungefähr der reine BREMSWEG bei 70 km/h?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Environ 24,5 à 25 mètres ((70 ÷ 10)² ÷ 2)",
+        "nl": "Ongeveer 24,5 à 25 meter ((70 ÷ 10)² ÷ 2)",
+        "de": "Etwa 24,5 bis 25 Meter ((70 ÷ 10)² ÷ 2)"
+      },
+      {
+        "id": "b",
+        "fr": "Environ 14 mètres",
+        "nl": "Ongeveer 14 meter",
+        "de": "Etwa 14 Meter"
+      },
+      {
+        "id": "c",
+        "fr": "Environ 49 mètres",
+        "nl": "Ongeveer 49 meter",
+        "de": "Etwa 49 Meter"
+      },
+      {
+        "id": "d",
+        "fr": "Environ 70 mètres",
+        "nl": "Ongeveer 70 meter",
+        "de": "Etwa 70 Meter"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Pour estimer la distance de freinage sur route sèche, on applique la formule ((vitesse ÷ 10)²) ÷ 2 : à 70 km/h, 7² = 49, divisé par 2 = 24,5 m (environ 25 m). À cela s'ajoute encore la distance de réaction (~21 m) pour obtenir la distance d'arrêt totale.",
+      "nl": "Om de remafstand op droog wegdek te schatten gebruikt men ((snelheid ÷ 10)²) ÷ 2: bij 70 km/u is 7² = 49, gedeeld door 2 = 24,5 m (ongeveer 25 m). Daarbij komt nog de reactieafstand (~21 m) voor de totale stopafstand.",
+      "de": "Zur Schätzung des Bremswegs auf trockener Straße gilt ((Geschwindigkeit ÷ 10)²) ÷ 2: Bei 70 km/h ergibt 7² = 49, geteilt durch 2 = 24,5 m (etwa 25 m). Hinzu kommt noch der Reaktionsweg (~21 m) für den gesamten Anhalteweg."
+    },
+    "ruleRef": "Art. 10.1 (Distance de freinage sur sol sec)"
+  },
+  {
+    "id": "saf_030",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "À 50 km/h sur chaussée MOUILLÉE (distance de freinage doublée par rapport au sec), quelle est environ la distance d'ARRÊT totale (réaction + freinage) ?",
+      "nl": "Hoe groot is bij 50 km/u op een NAT wegdek (remafstand verdubbeld ten opzichte van droog) bij benadering de totale STOPAFSTAND (reactie + remmen)?",
+      "de": "Wie lang ist bei 50 km/h auf NASSER Fahrbahn (Bremsweg gegenüber trockener Straße verdoppelt) ungefähr der gesamte ANHALTEWEG (Reaktion + Bremsen)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Environ 15 mètres",
+        "nl": "Ongeveer 15 meter",
+        "de": "Etwa 15 Meter"
+      },
+      {
+        "id": "b",
+        "fr": "Environ 40 mètres (15 m de réaction + ~25 m de freinage sur sol mouillé)",
+        "nl": "Ongeveer 40 meter (15 m reactie + ~25 m remmen op nat wegdek)",
+        "de": "Etwa 40 Meter (15 m Reaktion + ~25 m Bremsweg auf nasser Fahrbahn)"
+      },
+      {
+        "id": "c",
+        "fr": "Environ 27,5 mètres (identique à la route sèche)",
+        "nl": "Ongeveer 27,5 meter (hetzelfde als op droog wegdek)",
+        "de": "Etwa 27,5 Meter (wie auf trockener Straße)"
+      },
+      {
+        "id": "d",
+        "fr": "Environ 65 mètres",
+        "nl": "Ongeveer 65 meter",
+        "de": "Etwa 65 Meter"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "À 50 km/h : distance de réaction ≈ 5 × 3 = 15 m. Sur route sèche, le freinage vaut ≈ 5² ÷ 2 = 12,5 m (arrêt sec ≈ 27,5 m). Sur route mouillée, le freinage double environ (≈ 25 m), donnant un arrêt total d'environ 40 m !",
+      "nl": "Bij 50 km/u: reactieafstand ≈ 5 × 3 = 15 m. Op droog wegdek is de remafstand ≈ 5² ÷ 2 = 12,5 m (droge stopafstand ≈ 27,5 m). Op nat wegdek verdubbelt de remafstand ongeveer (≈ 25 m), wat neerkomt op ongeveer 40 m totale stopafstand!",
+      "de": "Bei 50 km/h: Reaktionsweg ≈ 5 × 3 = 15 m. Auf trockener Fahrbahn beträgt der Bremsweg ≈ 5² ÷ 2 = 12,5 m (Anhalteweg trocken ≈ 27,5 m). Auf nasser Fahrbahn verdoppelt sich der Bremsweg ungefähr (≈ 25 m), sodass der gesamte Anhalteweg etwa 40 m beträgt!"
+    },
+    "ruleRef": "Art. 10.1 (Distance d'arrêt sur sol mouillé)"
+  },
+  {
+    "id": "saf_031",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Sur l'autoroute à 120 km/h, vous appliquez la règle des 2 secondes pour garder une distance de sécurité suffisante derrière le véhicule précédent. Quelle distance minimale cela représente-t-il ?",
+      "nl": "Op de autosnelweg bij 120 km/u past u de 2-secondenregel toe om voldoende veiligheidsafstand te bewaren achter uw voorligger. Met welke minimumafstand komt dit overeen?",
+      "de": "Auf der Autobahn bei 120 km/h wenden Sie die Zwei-Sekunden-Regel an, um ausreichend Sicherheitsabstand zum vorausfahrenden Fahrzeug zu halten. Welchem Mindestabstand entspricht dies?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Environ 24 mètres",
+        "nl": "Ongeveer 24 meter",
+        "de": "Etwa 24 Meter"
+      },
+      {
+        "id": "b",
+        "fr": "Environ 33 mètres",
+        "nl": "Ongeveer 33 meter",
+        "de": "Etwa 33 Meter"
+      },
+      {
+        "id": "c",
+        "fr": "Environ 67 mètres (au moins 66 m en calcul exact, ~72 m en règle rapide 6 × 12)",
+        "nl": "Ongeveer 67 meter (minstens 66 m exact berekend, ~72 m met vuistregel 6 × 12)",
+        "de": "Etwa 67 Meter (exakt über 66 m, ~72 m nach der Faustformel 6 × 12)"
+      },
+      {
+        "id": "d",
+        "fr": "Environ 150 mètres",
+        "nl": "Ongeveer 150 meter",
+        "de": "Etwa 150 Meter"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "À 120 km/h, un véhicule parcourt 120 ÷ 3,6 = 33,3 m par seconde. Sur 2 secondes, la distance de sécurité recommandée est donc d'environ 67 m (la règle rapide « vitesse ÷ 10 × 6 » donne 72 m par sécurité).",
+      "nl": "Bij 120 km/u legt een voertuig 120 ÷ 3,6 = 33,3 m per seconde af. Over 2 seconden bedraagt de aanbevolen veiligheidsafstand dus ongeveer 67 m (de vuistregel 'snelheid ÷ 10 × 6' geeft 72 m als veilige marge).",
+      "de": "Bei 120 km/h legt ein Fahrzeug 120 ÷ 3,6 = 33,3 m pro Sekunde zurück. In 2 Sekunden ergibt sich daraus ein empfohlener Sicherheitsabstand von etwa 67 m (die Faustformel „Geschwindigkeit ÷ 10 × 6“ liefert sicherheitshalber 72 m)."
+    },
+    "ruleRef": "Art. 10.1 & Recommandation sécurité (Règle des 2 secondes)"
+  },
+  {
+    "id": "saf_032",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En plein jour, vous traversez une averse qui réduit la visibilité à 150 m (moins de 200 m) ou vous entrez dans un tunnel. Quels feux devez-vous obligatoirement allumer ?",
+      "nl": "Overdag rijdt u door een regenbui waardoor het zicht terugvalt tot 150 m (minder dan 200 m) of rijdt u een tunnel binnen. Welke lichten moet u verplicht inschakelen?",
+      "de": "Tagsüber fahren Sie durch einen Regenschauer, der die Sicht auf 150 m (unter 200 m) einschränkt, oder Sie fahren in einen Tunnel ein. Welche Lichter müssen Sie verpflichtend einschalten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Les feux de jour uniquement",
+        "nl": "Enkel de dagrijlichten",
+        "de": "Nur das Tagfahrlicht"
+      },
+      {
+        "id": "b",
+        "fr": "Les feux de position seuls",
+        "nl": "Enkel de standlichten",
+        "de": "Nur das Standlicht"
+      },
+      {
+        "id": "c",
+        "fr": "Les feux de détresse (warning)",
+        "nl": "De vier richtingaanwijzers (waarschuwingslichten)",
+        "de": "Die Warnblinkanlage"
+      },
+      {
+        "id": "d",
+        "fr": "Les feux de croisement (ou éventuellement de route si les conditions le permettent)",
+        "nl": "De dimlichten (of eventueel grootlichten indien de omstandigheden dit toelaten)",
+        "de": "Das Abblendlicht (oder gegebenenfalls das Fernlicht, sofern die Bedingungen es zulassen)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Dès que les conditions atmosphériques limitent la visibilité à environ 200 m ou moins (pluie, brouillard, neige), ainsi que dans les tunnels non éclairés de manière suffisante, les feux de croisement doivent être allumés. Les feux de jour ne suffisent pas car ils n'éclairent généralement pas l'arrière du véhicule.",
+      "nl": "Zodra weersomstandigheden het zicht beperken tot ongeveer 200 m of minder (regen, mist, sneeuw), moeten de dimlichten aan (evenals in tunnels). Dagrijlichten volstaan niet omdat ze meestal geen achterlichten inschakelen.",
+      "de": "Sobald Witterungsbedingungen die Sicht auf etwa 200 m oder weniger begrenzen (Regen, Nebel, Schnee) sowie in Tunneln, muss das Abblendlicht eingeschaltet werden. Tagfahrlicht genügt nicht, da es meist die Rückleuchten nicht einschaltet."
+    },
+    "ruleRef": "Art. 30.1, 1° (Feux de croisement)"
+  },
+  {
+    "id": "saf_033",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelle affirmation concernant les feux antibrouillard AVANT en Belgique est EXACTE ?",
+      "nl": "Welke bewering over de MISTLICHTEN VOORAAN in België is JUIST?",
+      "de": "Welche Aussage über die VORDEREN NEBELSCHEINWERFER in Belgien ist RICHTIG?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Leur équipement et leur usage sont facultatifs ; ils ne peuvent être allumés qu'en cas de brouillard, de chute de neige ou de forte pluie",
+        "nl": "Ze zijn facultatief; ze mogen enkel gebruikt worden bij mist, sneeuwval of felle regen",
+        "de": "Sie sind freiwillig; sie dürfen nur bei Nebel, Schneefall oder starkem Regen eingeschaltet werden"
+      },
+      {
+        "id": "b",
+        "fr": "Ils sont obligatoires dès que la visibilité descend sous 200 mètres",
+        "nl": "Ze zijn verplicht zodra het zicht onder 200 meter zakt",
+        "de": "Sie sind vorgeschrieben, sobald die Sicht unter 200 Meter sinkt"
+      },
+      {
+        "id": "c",
+        "fr": "Ils peuvent être allumés en permanence de nuit pour mieux voir les bords de route par temps sec",
+        "nl": "Ze mogen 's nachts bij droog weer altijd aan om de berm beter te zien",
+        "de": "Sie dürfen nachts bei trockenem Wetter dauerhaft an bleiben, um den Fahrbahnrand besser zu sehen"
+      },
+      {
+        "id": "d",
+        "fr": "Ils ne peuvent jamais fonctionner en même temps que les feux de croisement",
+        "nl": "Ze mogen nooit tegelijk met de dimlichten branden",
+        "de": "Sie dürfen niemals gleichzeitig mit dem Abblendlicht leuchten"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Contrairement au feu antibrouillard arrière (obligatoire par visibilité < 100 m ou forte pluie), les feux antibrouillard avant sont facultatifs (Art. 30.1, 2°). Ils ne peuvent être utilisés qu'en cas de brouillard, de chute de neige ou de forte pluie, en complément ou en remplacement des feux de croisement/route.",
+      "nl": "In tegenstelling tot het achtermistlicht (verplicht bij zicht < 100 m of felle regen) zijn mistlichten vooraan facultatief (Art. 30.1, 2°). Ze mogen enkel bij mist, sneeuwval of felle regen worden gebruikt, samen met of ter vervanging van de dim- of grootlichten.",
+      "de": "Im Gegensatz zur Nebelschlussleuchte (Pflicht bei Sicht < 100 m oder starkem Regen) sind vordere Nebelscheinwerfer freiwillig (Art. 30.1, 2°). Sie dürfen nur bei Nebel, Schneefall oder starkem Regen zusammen mit oder anstelle von Abblend-/Fernlicht benutzt werden."
+    },
+    "ruleRef": "Art. 30.1, 2° (Feux antibrouillard avant)"
+  },
+  {
+    "id": "saf_034",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "De nuit hors agglomération, vous circulez avec les feux de route (grands phares) allumés. Dans quel cas devez-vous repasser en feux de croisement ?",
+      "nl": "Buiten de bebouwde kom rijdt u 's nachts met de grootlichten aan. In welk geval moet u terugschakelen naar de dimlichten?",
+      "de": "Sie fahren nachts außerorts mit eingeschaltetem Fernlicht. In welchem Fall müssen Sie auf Abblendlicht zurückschalten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Uniquement à l'entrée d'une agglomération",
+        "nl": "Enkel bij het binnenrijden van een bebouwde kom",
+        "de": "Nur bei der Einfahrt in eine geschlossene Ortschaft"
+      },
+      {
+        "id": "b",
+        "fr": "À l'approche d'un usager venant en sens inverse OU lorsque vous suivez un véhicule à moins d'environ 50 m (ou si la chaussée est éclairée en continu sur 100 m)",
+        "nl": "Bij het naderen van een tegenligger OF wanneer u een voertuig op minder dan ongeveer 50 m volgt (of als de rijbaan continu verlicht is over 100 m)",
+        "de": "Bei entgegenkommenden Verkehrsteilnehmern ODER wenn Sie einem Fahrzeug im Abstand von weniger als etwa 50 m folgen (oder wenn die Fahrbahn auf 100 m durchgehend beleuchtet ist)"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement si le conducteur d'en face fait des appels de phares",
+        "nl": "Enkel als de tegenligger knippert met zijn lichten",
+        "de": "Nur wenn der entgegenkommende Fahrer aufblendet"
+      },
+      {
+        "id": "d",
+        "fr": "Jamais sur autoroute équipée d'une berme centrale",
+        "nl": "Nooit op een autosnelweg met middenberm",
+        "de": "Niemals auf einer Autobahn mit Mitteltrennstreifen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "L'article 30.1, 1° impose d'éteindre les feux de route pour ne pas éblouir les usagers venant en sens inverse, lorsqu'on suit un véhicule à moins d'environ 50 m, ou lorsque l'éclairage public permet de voir distinctement à environ 100 m.",
+      "nl": "Artikel 30.1, 1° verplicht de grootlichten uit te schakelen om tegenliggers niet te verblinden, wanneer u een voertuig op minder dan ongeveer 50 m volgt, of wanneer de straatverlichting een duidelijk zicht op ongeveer 100 m biedt.",
+      "de": "Artikel 30.1, 1° schreibt vor, das Fernlicht auszuschalten, um den Gegenverkehr nicht zu blenden, wenn man einem Fahrzeug in weniger als etwa 50 m Abstand folgt oder wenn die Straßenbeleuchtung eine klare Sicht auf rund 100 m ermöglicht."
+    },
+    "ruleRef": "Art. 30.1, 1° (Feux de route)"
+  },
+  {
+    "id": "saf_035",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Votre voiture tombe en panne sur une autoroute (F5) où l'arrêt est interdit. À quelle distance minimale EN AMONT (avant) de votre véhicule devez-vous placer le triangle de danger (vs 30 m sur route ordinaire) ?",
+      "nl": "Uw auto valt stil door pech op een autosnelweg (F5) waar stilstaan verboden is. Op welke minimumafstand VOOR uw voertuig moet u de gevarendriehoek plaatsen (tegenover 30 m op een gewone weg)?",
+      "de": "Ihr Auto hat auf einer Autobahn (F5), auf der Halten verboten ist, eine Panne. In welchem Mindestabstand VOR Ihrem Fahrzeug müssen Sie das Warndreieck aufstellen (im Vergleich zu 30 m auf gewöhnlichen Straßen)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "À 30 mètres",
+        "nl": "Op 30 meter",
+        "de": "In 30 Metern Entfernung"
+      },
+      {
+        "id": "b",
+        "fr": "À 50 mètres",
+        "nl": "Op 50 meter",
+        "de": "In 50 Metern Entfernung"
+      },
+      {
+        "id": "c",
+        "fr": "À au moins 100 mètres",
+        "nl": "Op minstens 100 meter",
+        "de": "In etwa 100 Metern Entfernung"
+      },
+      {
+        "id": "d",
+        "fr": "Juste derrière le pare-chocs arrière (5 mètres)",
+        "nl": "Vlak achter de achterbumper (5 meter)",
+        "de": "Direkt hinter der hinteren Stoßstange (5 Meter)"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Selon l'article 51.2, le triangle de danger doit être placé de manière visible à au moins 30 m avant le véhicule sur une route ordinaire, et à au moins 100 m avant le véhicule sur une autoroute (ainsi que les feux de détresse allumés).",
+      "nl": "Volgens artikel 51.2 moet de gevarendriehoek duidelijk zichtbaar op minstens 30 m voor het voertuig worden geplaatst op een gewone weg, en op minstens 100 m voor het voertuig op een autosnelweg (samen met de waarschuwingslichten).",
+      "de": "Nach Artikel 51.2 muss das Warndreieck auf einer gewöhnlichen Straße mindestens 30 m vor dem Fahrzeug und auf einer Autobahn mindestens 100 m vor dem Fahrzeug gut sichtbar aufgestellt werden (zusammen mit der Warnblinkanlage)."
+    },
+    "ruleRef": "Art. 51.2 (Triangle de danger)"
+  },
+  {
+    "id": "saf_036",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En cas de panne sur une autoroute ou une route pour automobiles à un endroit où l'arrêt et le stationnement sont interdits, que devez-vous obligatoirement faire lorsque vous sortez de votre véhicule ?",
+      "nl": "Bij pech op een autosnelweg of autoweg op een plaats waar stilstaan en parkeren verboden zijn, wat moet u verplicht doen zodra u uit uw voertuig stapt?",
+      "de": "Bei einer Panne auf einer Autobahn oder Kraftfahrstraße an einer Stelle, an der Halten und Parken verboten sind: Was müssen Sie verpflichtend tun, wenn Sie aus Ihrem Fahrzeug aussteigen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Attendre assis sur la bande d'arrêt d'urgence sans équipement",
+        "nl": "Op de pechstrook gaan zitten wachten zonder uitrusting",
+        "de": "Ohne Schutzausrüstung auf dem Pannenstreifen warten"
+      },
+      {
+        "id": "b",
+        "fr": "Placer uniquement votre triangle dans le coffre ouvert",
+        "nl": "Enkel uw gevarendriehoek in de open koffer plaatsen",
+        "de": "Lediglich Ihr Warndreieck in den offenen Kofferraum legen"
+      },
+      {
+        "id": "c",
+        "fr": "Allumer les feux de route pour alerter la circulation derrière vous",
+        "nl": "De grootlichten aanzetten om het achteropkomend verkeer te waarschuwen",
+        "de": "Das Fernlicht einschalten, um den nachfolgenden Verkehr zu warnen"
+      },
+      {
+        "id": "d",
+        "fr": "Porter une veste de sécurité rétro-réfléchissante (gilet fluo) avant de sortir sur la voie publique",
+        "nl": "Een retroreflecterende veiligheidsvest (fluohesje) aantrekken voor u de openbare weg betreedt",
+        "de": "Eine retroreflektierende Warnweste anziehen, bevor Sie die Fahrbahn betreten"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "L'article 51.4 impose au conducteur qui quitte son véhicule immobilisé par une panne ou un accident sur une autoroute ou une route pour automobiles (où l'arrêt et le stationnement sont interdits) de porter une veste de sécurité rétro-réfléchissante (et il est recommandé de la garder à portée de main dans l'habitacle).",
+      "nl": "Artikel 51.4 verplicht de bestuurder die zijn door pech of ongeval geïmmobiliseerde voertuig verlaat op een autosnelweg of autoweg (waar stilstaan en parkeren verboden zijn) een retroreflecterende veiligheidsvest te dragen (bewaar ze bij voorkeur binnen handbereik in de auto).",
+      "de": "Artikel 51.4 verpflichtet den Fahrer, der sein nach einer Panne oder einem Unfall auf einer Autobahn oder Kraftfahrstraße (Halte-/Parkverbot) liegengebliebenes Fahrzeug verlässt, eine retroreflektierende Warnweste zu tragen (am besten griffbereit im Innenraum aufbewahren)."
+    },
+    "ruleRef": "Art. 51.4 (Veste de sécurité rétro-réfléchissante)"
+  },
+  {
+    "id": "saf_037",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B5"
+    },
+    "question": {
+      "fr": "Vous ne marquez pas l'arrêt complet obligatoire devant un panneau STOP (B5). Attention au piège : à quel degré d'infraction cette faute est-elle classée en Belgique ?",
+      "nl": "U stopt niet volledig voor een STOP-bord (B5). Opgelet voor de valkuil: tot welke graad behoort deze overtreding in België?",
+      "de": "Sie halten an einem STOP-Schild (B5) nicht vollständig an. Achtung, Fangfrage: Welchem Grad wird dieser Verstoß in Belgien zugeordnet?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 2e degré (et non du 3e degré comme le feu rouge)",
+        "nl": "Overtreding van de 2e graad (en niet van de 3e graad zoals een rood licht)",
+        "de": "Verstoß 2. Grades (und nicht 3. Grades wie eine rote Ampel)"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 1er degré uniquement",
+        "nl": "Enkel een overtreding van de 1e graad",
+        "de": "Nur ein Verstoß 1. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 3e degré systématique",
+        "nl": "Systematisch een overtreding van de 3e graad",
+        "de": "Grundsätzlich ein Verstoß 3. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Infraction du 4e degré avec déchéance obligatoire",
+        "nl": "Overtreding van de 4e graad met verplicht rijverbod",
+        "de": "Verstoß 4. Grades mit verpflichtendem Fahrverbot"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Piège classique d'examen : selon l'AR du 30 septembre 2005, le non-respect du signal B5 (STOP) ou B1 (céder le passage) est classé comme infraction du 2e degré (mise en danger indirecte), tandis que le franchissement d'un feu rouge est du 3e degré (danger direct).",
+      "nl": "Klassieke examenvraag: volgens het KB van 30 september 2005 is het negeren van het bord B5 (STOP) of B1 (voorrang verlenen) een overtreding van de 2e graad (indirect gevaar), terwijl door rood rijden van de 3e graad is (direct gevaar).",
+      "de": "Klassische Prüfungsfalle: Laut Königlichem Erlass vom 30. September 2005 ist das Missachten des Zeichens B5 (STOP) oder B1 (Vorrang gewähren) ein Verstoß 2. Grades (indirekte Gefährdung), während das Überfahren einer roten Ampel 3. Grades ist (direkte Gefahr)."
+    },
+    "ruleRef": "AR 30/09/2005 Art. 2 (B5 = 2e degré)"
+  },
+  {
+    "id": "saf_038",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign_group",
+      "refs": [
+        "A45",
+        "Xa_150m"
+      ]
+    },
+    "question": {
+      "fr": "Vous vous engagez sur un passage à niveau alors que les barrières descendent ou que les feux rouges clignotent (signal sonore actif). Quel est le degré de cette infraction ?",
+      "nl": "U rijdt een overweg op terwijl de slagbomen dalen of de rode lichten knipperen (met geluidssignaal). Van welke graad is deze overtreding?",
+      "de": "Sie fahren auf einen Bahnübergang ein, während sich die Schranken senken oder die roten Lichter blinken (Warnsignal aktiv). Welchen Grad hat dieser Verstoß?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad",
+        "de": "Verstoß 2. Grades"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 4e degré (la plus grave : citation directe au tribunal, lourde amende et déchéance obligatoire)",
+        "nl": "Overtreding van de 4e graad (de zwaarste: rechtstreekse dagvaarding, zware boete en verplicht rijverbod)",
+        "de": "Verstoß 4. Grades (schwerster Grad: direkte Gerichtsvorladung, hohe Geldstrafe und verpflichtendes Fahrverbot)"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 3e degré",
+        "nl": "Overtreding van de 3e graad",
+        "de": "Verstoß 3. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Infraction du 1er degré si aucun train n'est encore visible",
+        "nl": "Overtreding van de 1e graad als er nog geen trein te zien is",
+        "de": "Verstoß 1. Grades, solange noch kein Zug zu sehen ist"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Franchir un passage à niveau lorsque les barrières sont en mouvement ou fermées, ou lorsque les signaux lumineux rouges ou sonores fonctionnent (Art. 20.2), est une infraction du 4e degré : danger mortel, comparution au tribunal et déchéance du droit de conduire.",
+      "nl": "Een overweg oprijden wanneer de slagbomen bewegen of gesloten zijn, of wanneer de rode knipperlichten of het geluidssignaal werken (Art. 20.2), is een overtreding van de 4e graad: levensgevaarlijk, rechtbank en rijverbod.",
+      "de": "Das Befahren eines Bahnübergangs, wenn sich die Schranken bewegen oder geschlossen sind oder rote Blinklichter bzw. akustische Warnsignale aktiv sind (Art. 20.2), ist ein Verstoß 4. Grades: Lebensgefahr, Gerichtsvorladung und Fahrverbot."
+    },
+    "ruleRef": "Art. 20.2 & AR 30/09/2005 Art. 4 (4e degré)"
+  },
+  {
+    "id": "saf_039",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Vous venez de manquer votre sortie sur l'autoroute. Vous faites demi-tour ou une marche arrière sur la bande d'arrêt d'urgence pour la reprendre. Quelle infraction commettez-vous ?",
+      "nl": "U hebt uw afrit op de autosnelweg gemist. U keert rechtsomkeer of rijdt achteruit op de pechstrook om de afrit alsnog te nemen. Welke overtreding begaat u?",
+      "de": "Sie haben Ihre Autobahnausfahrt verpasst. Sie wenden oder fahren auf dem Pannenstreifen rückwärts, um sie doch noch zu nehmen. Welchen Verstoß begehen Sie?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad",
+        "de": "Verstoß 2. Grades"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 3e degré",
+        "nl": "Overtreding van de 3e graad",
+        "de": "Verstoß 3. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 4e degré (tout demi-tour, marche arrière ou conduite à contresens sur autoroute)",
+        "nl": "Overtreding van de 4e graad (elk keren, achteruitrijden of spookrijden op de autosnelweg)",
+        "de": "Verstoß 4. Grades (jedes Wenden, Rückwärtsfahren oder Geisterfahren auf der Autobahn)"
+      },
+      {
+        "id": "d",
+        "fr": "Toléré si vous allumez vos feux de détresse",
+        "nl": "Toegelaten als u de waarschuwingslichten aanzet",
+        "de": "Erlaubt, wenn Sie die Warnblinkanlage einschalten"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Sur autoroute et route pour automobiles, faire demi-tour, reculer ou circuler en sens inverse (Art. 21.4) figure parmi les infractions du 4e degré les plus lourdement punies en Belgique : tribunal de police, très forte amende et déchéance du droit de conduire.",
+      "nl": "Op autosnelwegen en autowegen behoren keren, achteruitrijden en tegen de richting in rijden (Art. 21.4) tot de zwaarst bestrafte overtredingen van de 4e graad in België: politierechtbank, zware geldboete en rijverbod.",
+      "de": "Auf Autobahnen und Kraftfahrstraßen zählen Wenden, Rückwärtsfahren und Geisterfahren (Art. 21.4) zu den schwersten Verstößen 4. Grades in Belgien: Polizeigericht, sehr hohe Geldstrafe und Fahrverbot."
+    },
+    "ruleRef": "Art. 21.4, 2° et 3° & AR 30/09/2005 Art. 4 (4e degré)"
+  },
+  {
+    "id": "saf_040",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Quel comportement ci-dessous est classé comme une infraction du 4e degré en Belgique, même sans accident ?",
+      "nl": "Welk gedrag hieronder is in België geclassificeerd als een overtreding van de 4e graad, zelfs zonder ongeval?",
+      "de": "Welches der folgenden Verhaltensweisen gilt in Belgien auch ohne Unfall als Verstoß 4. Grades?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Ne pas mettre son clignotant lors d'un changement de bande",
+        "nl": "Geen richtingaanwijzer gebruiken bij het wisselen van rijstrook",
+        "de": "Beim Spurwechsel nicht blinken"
+      },
+      {
+        "id": "b",
+        "fr": "Oublier d'allumer son feu antibrouillard arrière par forte pluie",
+        "nl": "Vergeten het achtermistlicht aan te zetten bij felle regen",
+        "de": "Bei starkem Regen vergessen, die Nebelschlussleuchte einzuschalten"
+      },
+      {
+        "id": "c",
+        "fr": "Dépasser le temps de stationnement en zone bleue",
+        "nl": "De parkeertijd in een blauwe zone overschrijden",
+        "de": "Die Parkzeit in einer blauen Zone überschreiten"
+      },
+      {
+        "id": "d",
+        "fr": "Inciter ou provoquer un conducteur à circuler à une vitesse excessive (ex. course de rue)",
+        "nl": "Een bestuurder aanzetten of uitdagen om overdreven snel te rijden (bv. straatrace)",
+        "de": "Einen Fahrer dazu anstiften oder herausfordern, überhöhte Geschwindigkeit zu fahren (z. B. illegales Straßenrennen)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Selon l'article 4 de l'AR du 30 septembre 2005, inciter ou provoquer un conducteur à rouler à une vitesse excessive (courses de rue sauvages) est une infraction du 4e degré au même titre que le demi-tour sur autoroute ou le franchissement d'un passage à niveau fermé.",
+      "nl": "Volgens artikel 4 van het KB van 30 september 2005 is een bestuurder aanzetten of uitdagen om overdreven snel te rijden (straatrace) een overtreding van de 4e graad, net zoals keren op de autosnelweg of een gesloten overweg oprijden.",
+      "de": "Gemäß Artikel 4 des Königlichen Erlasses vom 30. September 2005 ist das Anstiften oder Herausfordern eines Fahrers zu überhöhter Geschwindigkeit (illegales Straßenrennen) ein Verstoß 4. Grades – ebenso wie Wenden auf der Autobahn oder das Missachten eines geschlossenen Bahnübergangs."
+    },
+    "ruleRef": "AR 30/09/2005 Art. 4, 1° (4e degré)"
+  },
+  {
+    "id": "saf_041",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Parmi ces deux comportements aux feux de signalisation, lequel constitue une infraction du 3e degré (danger direct) par opposition au 2e degré ?",
+      "nl": "Welke van deze twee gedragingen aan verkeerslichten is een overtreding van de 3e graad (direct gevaar) in tegenstelling tot de 2e graad?",
+      "de": "Welches dieser beiden Verhalten an einer Ampel ist ein Verstoß 3. Grades (direkte Gefahr) im Gegensatz zum 2. Grad?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Franchir un feu ROUGE fixe (le feu orange fixe franchi alors qu'on pouvait s'arrêter en sécurité est du 2e degré)",
+        "nl": "Een vast ROOD licht voorbijrijden (een vast oranje licht voorbijrijden terwijl u veilig kon stoppen is 2e graad)",
+        "de": "Eine durchgehend ROTE Ampel überfahren (das Überfahren einer durchgehend gelben/orangen Ampel trotz sicherer Haltemöglichkeit ist 2. Grades)"
+      },
+      {
+        "id": "b",
+        "fr": "Franchir un feu orange fixe alors que vous pouviez vous arrêter en sécurité",
+        "nl": "Een vast oranje licht voorbijrijden terwijl u veilig kon stoppen",
+        "de": "Eine durchgehend orange/gelbe Ampel überfahren, obwohl Sie sicher hätten anhalten können"
+      },
+      {
+        "id": "c",
+        "fr": "Les deux sont des infractions du 4e degré",
+        "nl": "Beide zijn overtredingen van de 4e graad",
+        "de": "Beide sind Verstöße 4. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Les deux sont de simples infractions du 1er degré",
+        "nl": "Beide zijn gewone overtredingen van de 1e graad",
+        "de": "Beide sind einfache Verstöße 1. Grades"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "La distinction entre les degrés est très testée : ne pas s'arrêter à un feu orange fixe (quand on peut s'arrêter dans des conditions de sécurité suffisantes) est une infraction du 2e degré, tandis que brûler un feu ROUGE fixe est une infraction du 3e degré.",
+      "nl": "Het onderscheid tussen graden komt vaak voor: niet stoppen voor een vast oranje licht (wanneer dat veilig kan) is een overtreding van de 2e graad, terwijl door een vast ROOD licht rijden een overtreding van de 3e graad is.",
+      "de": "Die Unterscheidung der Grade wird häufig geprüft: Das Nichtanhalten bei durchgehend orangem/gelbem Licht (obwohl es sicher möglich war) ist ein Verstoß 2. Grades, während das Überfahren einer durchgehend ROTEN Ampel ein Verstoß 3. Grades ist."
+    },
+    "ruleRef": "Art. 61.1 & AR 30/09/2005 (2e vs 3e degré)"
+  },
+  {
+    "id": "saf_042",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "overtake_solid_line"
+    },
+    "question": {
+      "fr": "Comme illustré sur le schéma, un conducteur franchit une ligne blanche continue pour dépasser par la gauche. Quelle règle viole-t-il et quelle est la gravité de l'infraction ?",
+      "nl": "Zoals op het schema te zien is, overschrijdt een bestuurder een doorlopende witte lijn om links in te halen. Welke regel overtreedt hij en hoe zwaar is de overtreding?",
+      "de": "Wie in der Grafik dargestellt, überfährt ein Fahrer eine durchgezogene weiße Linie, um links zu überholen. Gegen welche Regel verstößt er und wie schwer wiegt der Verstoß?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Autorisé si aucun véhicule n'arrive en face : aucune infraction",
+        "nl": "Toegelaten als er geen tegenligger aankomt: geen overtreding",
+        "de": "Erlaubt, wenn kein Gegenverkehr kommt: kein Verstoß"
+      },
+      {
+        "id": "b",
+        "fr": "Interdit : franchir une ligne continue ou effectuer un dépassement dangereux par la gauche constitue une infraction du 3e degré",
+        "nl": "Verboden: een doorlopende lijn overschrijden of gevaarlijk links inhalen is een overtreding van de 3e graad",
+        "de": "Verboten: Das Überfahren einer durchgezogenen Linie oder gefährliches Überholen links ist ein Verstoß 3. Grades"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 1er degré uniquement",
+        "nl": "Enkel een overtreding van de 1e graad",
+        "de": "Nur ein Verstoß 1. Grades"
+      },
+      {
+        "id": "d",
+        "fr": "Autorisé uniquement pour dépasser un tracteur ou un vélo",
+        "nl": "Enkel toegelaten om een tractor of fiets in te halen",
+        "de": "Nur erlaubt, um einen Traktor oder ein Fahrrad zu überholen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Il est strictement interdit de franchir ou de chevaucher une ligne blanche continue (Art. 72.2), y compris pour dépasser un cycliste ou un véhicule lent. Enfreindre une ligne continue ou effectuer un dépassement interdit par la gauche (attention : à l'approche d'un sommet ou d'un virage sans visibilité, Art. 17.2, 3°, c'est le 4e degré) est une infraction du 3e degré.",
+      "nl": "Het is strikt verboden een doorlopende witte lijn te overschrijden of erover te rijden (Art. 72.2), ook om een fietser of traag voertuig in te halen. Een doorlopende lijn negeren of verboden links inhalen (bv. bij een helling of bocht zonder zicht) is een overtreding van de 3e graad.",
+      "de": "Es ist streng verboten, eine durchgezogene weiße Linie zu überfahren oder zu berühren (Art. 72.2) – auch zum Überholen eines Radfahrers oder langsamen Fahrzeugs. Das Missachten einer durchgezogenen Linie oder ein verbotenes Linksüberholen (Achtung: vor Kuppen oder unübersichtlichen Kurven, Art. 17.2, 3°, ist es der 4. Grad) ist ein Verstoß 3. Grades."
+    },
+    "ruleRef": "Art. 72.2, Art. 17.2 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "saf_043",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "A23"
+    },
+    "question": {
+      "fr": "À la sortie de l'école, vous rencontrez ce panneau (A23). Un enfant s'élance soudainement sur un passage pour piétons tandis que d'autres longent le trottoir. Quelle attitude la loi vous impose-t-elle ?",
+      "nl": "Aan de uitgang van een school ziet u dit bord (A23). Een kind stapt plots op een zebrapad terwijl anderen langs het trottoir lopen. Welk gedrag legt de wet u op?",
+      "de": "Vor einer Schule sehen Sie dieses Schild (A23). Ein Kind betritt plötzlich einen Fußgängerüberweg, während andere am Gehweg entlanggehen. Welches Verhalten schreibt das Gesetz vor?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Maintenir votre vitesse de croisière mais klaxonner brièvement",
+        "nl": "Uw kruissnelheid aanhouden maar kort claxonneren",
+        "de": "Ihre Geschwindigkeit beibehalten, aber kurz hupen"
+      },
+      {
+        "id": "b",
+        "fr": "Contourner le passage pour piétons par la bande opposée sans ralentir",
+        "nl": "Het zebrapad zonder vertragen langs de andere rijstrook ontwijken",
+        "de": "Den Fußgängerüberweg ohne abzubremsen über die Gegenspur umfahren"
+      },
+      {
+        "id": "c",
+        "fr": "Redoubler de prudence, modérer fortement votre vitesse et vous arrêter pour céder le passage (refuser la priorité sur un passage pour piétons est du 3e degré)",
+        "nl": "Dubbel voorzichtig zijn, uw snelheid sterk matigen en stoppen om voorrang te verlenen (voorrang weigeren op een zebrapad is 3e graad)",
+        "de": "Doppelt vorsichtig sein, die Geschwindigkeit stark mäßigen und anhalten, um Vorrang zu gewähren (Vorrangsverletzung am Fußgängerüberweg ist 3. Grades)"
+      },
+      {
+        "id": "d",
+        "fr": "Ralentir uniquement si un surveillant habilité (brigadier scolaire) fait signe",
+        "nl": "Enkel vertragen als een gemachtigd opzichter (klaarover) een teken geeft",
+        "de": "Nur langsamer fahren, wenn ein befugter Schülerlotse ein Zeichen gibt"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'article 40.5 impose aux conducteurs de redoubler de prudence en présence d'enfants (ainsi que de personnes âgées ou handicapées), et l'article 40.4.2 impose de céder le passage sur le passage pour piétons (infraction du 3e degré en cas de refus). À proximité des écoles, une zone 30 s'applique également souvent.",
+      "nl": "Artikel 40.5 verplicht bestuurders tot dubbele voorzichtigheid bij kinderen (en ouderen of personen met een handicap), en artikel 40.4.2 verplicht voorrang te verlenen op een zebrapad (overtreding van de 3e graad). Bij scholen geldt bovendien vaak een zone 30.",
+      "de": "Artikel 40.5 verpflichtet Fahrer zu doppelter Vorsicht in Gegenwart von Kindern (sowie älteren oder behinderten Personen), und Artikel 40.4.2 schreibt vor, am Fußgängerüberweg Vorrang zu gewähren (Verstoß 3. Grades bei Missachtung). In Schulnähe gilt zudem oft eine Tempo-30-Zone."
+    },
+    "ruleRef": "Art. 40.4.2 & Art. 40.5 (A23 — 3e degré)"
+  },
+  {
+    "id": "saf_044",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "En voiture, vous souhaitez dépasser un cycliste. Quelle distance latérale minimale devez-vous impérativement laisser entre votre véhicule et lui (Art. 40ter) ?",
+      "nl": "Met de auto wilt u een fietser inhalen. Welke minimale zijdelingse afstand moet u verplicht laten tussen uw voertuig en de fietser (Art. 40ter)?",
+      "de": "Sie möchten mit dem Auto einen Radfahrer überholen. Welchen seitlichen Mindestabstand müssen Sie zwingend zwischen Ihrem Fahrzeug und ihm einhalten (Art. 40ter)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "50 cm en agglomération et 1 mètre hors agglomération",
+        "nl": "50 cm binnen de bebouwde kom en 1 meter erbuiten",
+        "de": "50 cm innerorts und 1 Meter außerorts"
+      },
+      {
+        "id": "b",
+        "fr": "1 mètre partout en Belgique",
+        "nl": "1 meter overal in België",
+        "de": "Überall in Belgien 1 Meter"
+      },
+      {
+        "id": "c",
+        "fr": "2 mètres en agglomération et 3 mètres hors agglomération",
+        "nl": "2 meter binnen de bebouwde kom en 3 meter erbuiten",
+        "de": "2 Meter innerorts und 3 Meter außerorts"
+      },
+      {
+        "id": "d",
+        "fr": "Au moins 1 mètre en agglomération et au moins 1,5 mètre hors agglomération (sinon, interdiction de dépasser)",
+        "nl": "Minstens 1 meter binnen de bebouwde kom en minstens 1,5 meter erbuiten (anders mag u niet inhalen)",
+        "de": "Mindestens 1 Meter innerorts und mindestens 1,5 Meter außerorts (andernfalls gilt Überholverbot)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "L'article 40ter impose une distance latérale minimale d'au moins 1 m en agglomération et d'au moins 1,5 m hors agglomération lors du dépassement d'un cycliste (ou d'un cyclomoteur à deux roues). Si la largeur de la chaussée ou la circulation ne permet pas de respecter cet écart, vous devez rester derrière lui.",
+      "nl": "Artikel 40ter legt bij het inhalen van een fietser (of tweewielige bromfiets) een minimale zijdelingse afstand op van minstens 1 m binnen de bebouwde kom en minstens 1,5 m erbuiten. Kan die afstand niet veilig worden gehouden, dan moet u achter de fietser blijven.",
+      "de": "Artikel 40ter schreibt beim Überholen eines Radfahrers (oder zweirädrigen Kleinkraftrads) einen seitlichen Mindestabstand von mindestens 1 m innerorts und mindestens 1,5 m außerorts vor. Lässt die Straßenbreite oder der Verkehr diesen Abstand nicht zu, müssen Sie dahinter bleiben."
+    },
+    "ruleRef": "Art. 40ter, 2° (Distance latérale cyclistes) & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "saf_045",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Un utilisateur de trottinette électrique (ou de vélo) tient son smartphone en main tout en roulant pour suivre son itinéraire. Que prévoit le Code de la route belge ?",
+      "nl": "Een bestuurder van een elektrische step (of fiets) houdt zijn smartphone in de hand tijdens het rijden om zijn route te volgen. Wat zegt de Belgische wegcode?",
+      "de": "Ein Fahrer eines E-Scooters (oder Fahrrads) hält während der Fahrt sein Smartphone in der Hand, um seiner Route zu folgen. Was besagt die belgische Straßenverkehrsordnung?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "C'est interdit : l'article 8.4 s'applique aussi aux cyclistes et trottinettes électriques (infraction du 3e degré si l'appareil n'est pas fixé dans un support)",
+        "nl": "Verboden: artikel 8.4 geldt ook voor fietsers en elektrische steps (overtreding van de 3e graad als het toestel niet in een houder zit)",
+        "de": "Verboten: Artikel 8.4 gilt auch für Radfahrer und E-Scooter (Verstoß 3. Grades, wenn das Gerät nicht in einer Halterung befestigt ist)"
+      },
+      {
+        "id": "b",
+        "fr": "C'est autorisé sur les pistes cyclables car il n'y a pas de voitures",
+        "nl": "Toegelaten op fietspaden omdat er geen auto's rijden",
+        "de": "Auf Radwegen erlaubt, da dort keine Autos fahren"
+      },
+      {
+        "id": "c",
+        "fr": "C'est autorisé tant que l'engin ne dépasse pas 25 km/h",
+        "nl": "Toegelaten zolang het toestel niet sneller dan 25 km/u rijdt",
+        "de": "Erlaubt, solange das Fahrzeug nicht schneller als 25 km/h fährt"
+      },
+      {
+        "id": "d",
+        "fr": "L'article 8.4 ne s'applique qu'aux véhicules à moteur immatriculés",
+        "nl": "Artikel 8.4 geldt enkel voor ingeschreven motorvoertuigen",
+        "de": "Artikel 8.4 gilt nur für zugelassene Kraftfahrzeuge"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Piège fréquent : en droit belge, le cycliste et le conducteur d'une trottinette électrique sont des « conducteurs ». L'article 8.4 leur est donc pleinement applicable : tenir ou manipuler un smartphone hors support fixé au guidon constitue une infraction du 3e degré.",
+      "nl": "Veelgemaakte fout: volgens het Belgisch recht zijn fietsers en steppers 'bestuurders'. Artikel 8.4 geldt dus volledig voor hen: een smartphone vasthouden of bedienen buiten een vaste stuurhouder is een overtreding van de 3e graad.",
+      "de": "Häufige Falle: Im belgischen Recht gelten Radfahrer und E-Scooter-Fahrer als „Fahrer“. Artikel 8.4 gilt daher uneingeschränkt für sie: Das Halten oder Bedienen eines Smartphones außerhalb einer festen Lenkerhalterung ist ein Verstoß 3. Grades."
+    },
+    "ruleRef": "Art. 8.4 (Applicable aux cycles et EDPM — 3e degré)"
+  },
+  {
+    "id": "saf_046",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "emergency_corridor"
+    },
+    "question": {
+      "fr": "Comme montré sur le schéma (couloir de secours / Art. 9.8), un embouteillage se forme sur une chaussée comptant 3 bandes de circulation dans le même sens. Où doivent se ranger les véhicules, même avant d'entendre une sirène ?",
+      "nl": "Zoals op het schema (reddingsstrook / Art. 9.8) vormt zich een file op een rijbaan met 3 rijstroken in dezelfde richting. Waar moeten de voertuigen zich opstellen, zelfs nog vóór u een sirene hoort?",
+      "de": "Wie in der Grafik gezeigt (Rettungsgasse / Art. 9.8), bildet sich auf einer Fahrbahn mit 3 Fahrstreifen in derselben Richtung ein Stau. Wo müssen sich die Fahrzeuge einordnen, noch bevor eine Sirene zu hören ist?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Attendre de voir un gyrophare bleu pour se décaler au hasard sur la bande d'arrêt d'urgence",
+        "nl": "Wachten tot een blauw zwaailicht te zien is om willekeurig naar de pechstrook uit te wijken",
+        "de": "Warten, bis ein Blaulicht erscheint, und dann beliebig auf den Pannenstreifen ausweichen"
+      },
+      {
+        "id": "b",
+        "fr": "Les véhicules de la bande la plus à gauche serrent à gauche ; ceux de toutes les autres bandes (centrale et droite) serrent à droite",
+        "nl": "Voertuigen op de meest linkse rijstrook houden links aan; alle andere rijstroken (midden en rechts) houden rechts aan",
+        "de": "Fahrzeuge auf dem ganz linken Fahrstreifen halten sich links; alle übrigen Fahrstreifen (Mitte und rechts) halten sich rechts"
+      },
+      {
+        "id": "c",
+        "fr": "Le couloir de secours s'ouvre toujours entre la bande centrale et la bande de droite",
+        "nl": "De reddingsstrook wordt altijd gevormd tussen de middelste en de rechterrijstrook",
+        "de": "Die Rettungsgasse wird immer zwischen dem mittleren und dem rechten Fahrstreifen gebildet"
+      },
+      {
+        "id": "d",
+        "fr": "Le couloir de secours n'est obligatoire que sur les autoroutes, jamais sur les routes ordinaires à 2×2 bandes",
+        "nl": "De reddingsstrook is enkel verplicht op autosnelwegen, nooit op gewone wegen met 2×2 rijstroken",
+        "de": "Die Rettungsgasse ist nur auf Autobahnen Pflicht, niemals auf gewöhnlichen Straßen mit 2×2 Fahrstreifen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Depuis le 1er octobre 2020 (Art. 9.8), former un couloir de secours est obligatoire dès qu'un ralentissement ou un embouteillage se crée sur TOUTE chaussée comportant au moins 2 bandes dans le même sens (pas seulement les autoroutes) : la bande de gauche serre à gauche, toutes les autres bandes serrent à droite.",
+      "nl": "Sinds 1 oktober 2020 (Art. 9.8) is een reddingsstrook verplicht zodra zich een file vormt op ELKE rijbaan met minstens 2 rijstroken in dezelfde richting (niet alleen autosnelwegen): links houdt links aan, alle andere rijstroken houden rechts aan.",
+      "de": "Seit dem 1. Oktober 2020 (Art. 9.8) ist die Bildung einer Rettungsgasse Pflicht, sobald sich auf IRGENDEINER Fahrbahn mit mindestens 2 Fahrstreifen in derselben Richtung (nicht nur Autobahnen) ein Stau bildet: Der linke Fahrstreifen hält sich links, alle anderen Fahrstreifen halten sich rechts."
+    },
+    "ruleRef": "Art. 9.8 (1er degré)"
   }
 ]

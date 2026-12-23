@@ -77,9 +77,16 @@ void main() {
       expect(await repo.loadSoundEnabled(), isTrue);
       expect(await repo.loadProgress(), equals(UserProgress.initial()));
 
-      // Unknown locale code falls back safely to AppLocale.fr.
+      // Belgian German ('de') is a supported national locale.
       SharedPreferences.setMockInitialValues(<String, Object>{
         ProgressRepository.localeKey: 'de',
+      });
+      final deRepo = ProgressRepository();
+      expect(await deRepo.loadLocale(), AppLocale.de);
+
+      // Unknown locale code falls back safely to AppLocale.fr.
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        ProgressRepository.localeKey: 'es',
       });
       final fallbackRepo = ProgressRepository();
       expect(await fallbackRepo.loadLocale(), AppLocale.fr);
@@ -270,12 +277,21 @@ void main() {
         expect(notifications, 3);
         expect(await ProgressRepository().loadSoundEnabled(), isFalse);
 
-        // Switch NL -> FR live: progress still intact.
+        // Switch NL -> DE live: strings update, progress intact, persisted.
+        await appState.setLocale(AppLocale.de);
+        expect(appState.locale, AppLocale.de);
+        expect(appState.strings.locale, AppLocale.de);
+        expect(appState.strings.navProgress, 'Fortschritt');
+        expect(appState.progress, equals(seededProgress));
+        expect(notifications, 4);
+        expect(await ProgressRepository().loadLocale(), AppLocale.de);
+
+        // Switch DE -> FR live: progress still intact.
         await appState.setLocale(AppLocale.fr);
         expect(appState.locale, AppLocale.fr);
         expect(appState.strings.navProgress, 'Progrès');
         expect(appState.progress, equals(seededProgress));
-        expect(notifications, 4);
+        expect(notifications, 5);
       },
     );
 

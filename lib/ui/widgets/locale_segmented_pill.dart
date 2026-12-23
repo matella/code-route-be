@@ -5,7 +5,7 @@ import '../../data/models/question.dart';
 import '../theme/app_theme.dart';
 import '../theme/platform_adaptive.dart';
 
-/// Shared theme-aware `FR | NL` segmented toggle used across the app shell,
+/// Shared theme-aware `FR | NL | DE` segmented toggle used across the app shell,
 /// flashcards gameplay/summary, and exam gameplay/review headers.
 class LocaleSegmentedPill extends StatelessWidget {
   const LocaleSegmentedPill({
@@ -22,7 +22,7 @@ class LocaleSegmentedPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    if (PlatformAdaptive.isCupertino(context)) {
+    if (PlatformAdaptive.isCupertino(context) && !compact) {
       return CupertinoSlidingSegmentedControl<AppLocale>(
         groupValue: currentLocale,
         backgroundColor: colors.cardElevated,
@@ -34,44 +34,9 @@ class LocaleSegmentedPill extends StatelessWidget {
           }
         },
         children: <AppLocale, Widget>{
-          AppLocale.fr: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: compact ? 6 : 10,
-              vertical: compact ? 2 : 4,
-            ),
-            child: Text(
-              'FR',
-              style: TextStyle(
-                fontFamily: AppTheme.fontFamily,
-                fontSize: compact ? 11.5 : 12.5,
-                fontWeight: currentLocale == AppLocale.fr
-                    ? FontWeight.w700
-                    : FontWeight.w600,
-                color: currentLocale == AppLocale.fr
-                    ? colors.ink
-                    : colors.inkMuted,
-              ),
-            ),
-          ),
-          AppLocale.nl: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: compact ? 6 : 10,
-              vertical: compact ? 2 : 4,
-            ),
-            child: Text(
-              'NL',
-              style: TextStyle(
-                fontFamily: AppTheme.fontFamily,
-                fontSize: compact ? 11.5 : 12.5,
-                fontWeight: currentLocale == AppLocale.nl
-                    ? FontWeight.w700
-                    : FontWeight.w600,
-                color: currentLocale == AppLocale.nl
-                    ? colors.ink
-                    : colors.inkMuted,
-              ),
-            ),
-          ),
+          AppLocale.fr: _buildCupertinoSegment('FR', AppLocale.fr, colors),
+          AppLocale.nl: _buildCupertinoSegment('NL', AppLocale.nl, colors),
+          AppLocale.de: _buildCupertinoSegment('DE', AppLocale.de, colors),
         },
       );
     }
@@ -98,7 +63,36 @@ class LocaleSegmentedPill extends StatelessWidget {
             compact: compact,
             onTap: () => onSelect(AppLocale.nl),
           ),
+          _LocaleSegmentOption(
+            code: 'DE',
+            isSelected: currentLocale == AppLocale.de,
+            compact: compact,
+            onTap: () => onSelect(AppLocale.de),
+          ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildCupertinoSegment(
+    String code,
+    AppLocale locale,
+    AppColors colors,
+  ) {
+    final isSelected = currentLocale == locale;
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: compact ? 4.5 : 9,
+        vertical: compact ? 2 : 4,
+      ),
+      child: Text(
+        code,
+        style: TextStyle(
+          fontFamily: AppTheme.fontFamily,
+          fontSize: compact ? 10.5 : 12.0,
+          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+          color: isSelected ? colors.ink : colors.inkMuted,
+        ),
       ),
     );
   }
@@ -137,13 +131,13 @@ class _LocaleSegmentOption extends StatelessWidget {
             onTap: onTap,
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: compact ? 8 : 10,
-                vertical: compact ? 3.5 : 5,
+                horizontal: compact ? 6.0 : 9.0,
+                vertical: compact ? 3.5 : 5.0,
               ),
               child: Text(
                 code,
                 style: TextStyle(
-                  fontSize: compact ? 11 : 12,
+                  fontSize: compact ? 10.5 : 11.5,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.2,
                   color: isSelected ? Colors.white : colors.inkMuted,

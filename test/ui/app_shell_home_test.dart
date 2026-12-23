@@ -362,6 +362,18 @@ void main() {
         expect(find.text('Home'), findsOneWidget);
         expect(find.text('Voortgang'), findsOneWidget);
 
+        // Tap DE in top-bar FR | NL | DE segmented toggle pill
+        await tester.tap(find.text('DE'));
+        await tester.pumpAndSettle();
+
+        expect(appState.locale, AppLocale.de);
+        expect(appState.progress.xp, 300);
+        expect(find.text('Fahrschüler'), findsOneWidget);
+        expect(find.text('Start'), findsOneWidget);
+        expect(find.text('Lernkarten'), findsOneWidget);
+        expect(find.text('Prüfung'), findsOneWidget);
+        expect(find.text('Fortschritt'), findsOneWidget);
+
         // Toggle sound button
         await tester.tap(find.byIcon(Icons.volume_up_rounded));
         await tester.pumpAndSettle();
@@ -917,10 +929,9 @@ void main() {
 
         expect(find.byType(CupertinoTabBar), findsOneWidget);
         expect(find.byType(NavigationBar), findsNothing);
-        expect(
-          find.byType(CupertinoSlidingSegmentedControl<AppLocale>),
-          findsOneWidget,
-        );
+        expect(find.text('FR'), findsOneWidget);
+        expect(find.text('NL'), findsOneWidget);
+        expect(find.text('DE'), findsOneWidget);
         final appBar = tester.widget<AppBar>(find.byType(AppBar));
         expect(appBar.centerTitle, isTrue);
 

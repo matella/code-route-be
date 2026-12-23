@@ -5,131 +5,211 @@ class AppStrings {
 
   static const AppStrings _fr = AppStrings._(AppLocale.fr);
   static const AppStrings _nl = AppStrings._(AppLocale.nl);
+  static const AppStrings _de = AppStrings._(AppLocale.de);
 
-  static AppStrings of(AppLocale locale) => locale == AppLocale.nl ? _nl : _fr;
+  static AppStrings of(AppLocale locale) => switch (locale) {
+    AppLocale.nl => _nl,
+    AppLocale.de => _de,
+    AppLocale.fr => _fr,
+  };
 
   static const String supportUrl = 'https://buymeacoffee.com/matella';
   static const String activeRulesetVersion = Question.defaultRulesetVersion;
 
   static const List<LocalizedText> bilingualRankTitles = <LocalizedText>[
-    LocalizedText(fr: 'Piéton Curieux', nl: 'Nieuwsgierige Voetganger'),
-    LocalizedText(fr: 'Apprenti Conducteur', nl: 'Leerling-Bestuurder'),
-    LocalizedText(fr: 'Pilote Urbain', nl: 'Stadsbestuurder'),
-    LocalizedText(fr: 'As de la Priorité', nl: 'Voorrangskampioen'),
+    LocalizedText(
+      fr: 'Piéton Curieux',
+      nl: 'Nieuwsgierige Voetganger',
+      de: 'Neugieriger Fußgänger',
+    ),
+    LocalizedText(
+      fr: 'Apprenti Conducteur',
+      nl: 'Leerling-Bestuurder',
+      de: 'Fahrschüler',
+    ),
+    LocalizedText(
+      fr: 'Pilote Urbain',
+      nl: 'Stadsbestuurder',
+      de: 'Stadtfahrer',
+    ),
+    LocalizedText(
+      fr: 'As de la Priorité',
+      nl: 'Voorrangskampioen',
+      de: 'Vorrangprofi',
+    ),
     LocalizedText(
       fr: 'Maître des Trois Régions',
       nl: 'Meester van de Drie Gewesten',
+      de: 'Meister der drei Regionen',
     ),
-    LocalizedText(fr: 'Permis en Poche', nl: 'Rijbewijs op Zak'),
+    LocalizedText(
+      fr: 'Permis en Poche',
+      nl: 'Rijbewijs op Zak',
+      de: 'Führerschein sicher',
+    ),
   ];
 
   final AppLocale locale;
 
-  bool get _isNl => locale == AppLocale.nl;
+  T _t<T>({required T fr, required T nl, required T de}) => switch (locale) {
+    AppLocale.nl => nl,
+    AppLocale.de => de,
+    AppLocale.fr => fr,
+  };
 
   // --- App & Navigation ---
 
   String get appName => 'CodeRoute BE';
 
-  String get appTagline => _isNl
-      ? 'Theoretisch rijbewijs B • België'
-      : 'Permis théorique B • Belgique';
+  String get appTagline => _t(
+    fr: 'Permis théorique B • Belgique',
+    nl: 'Theoretisch rijbewijs B • België',
+    de: 'Theoretischer Führerschein B • Belgien',
+  );
 
-  String get sidebarTagline =>
-      _isNl ? 'Rijbewijs B • België' : 'Permis B • Belgique';
+  String get sidebarTagline => _t(
+    fr: 'Permis B • Belgique',
+    nl: 'Rijbewijs B • België',
+    de: 'Führerschein B • Belgien',
+  );
 
-  String get flashcardsTopicsChip => _isNl ? '8 thema’s' : '8 thèmes';
+  String get flashcardsTopicsChip =>
+      _t(fr: '8 thèmes', nl: '8 thema’s', de: '8 Themen');
 
-  String get navHome => _isNl ? 'Home' : 'Accueil';
+  String get navHome => _t(fr: 'Accueil', nl: 'Home', de: 'Start');
 
-  String get navFlashcards => 'Flashcards';
+  String get navFlashcards =>
+      _t(fr: 'Flashcards', nl: 'Flashcards', de: 'Lernkarten');
 
-  String get navExam => 'Examen';
+  String get navExam => _t(fr: 'Examen', nl: 'Examen', de: 'Prüfung');
 
-  String get navProgress => _isNl ? 'Voortgang' : 'Progrès';
+  String get navProgress =>
+      _t(fr: 'Progrès', nl: 'Voortgang', de: 'Fortschritt');
 
-  String get languageToggleTooltip =>
-      _isNl ? 'Taal wijzigen (FR / NL)' : 'Changer de langue (FR / NL)';
+  String get languageToggleTooltip => _t(
+    fr: 'Changer de langue (FR / NL / DE)',
+    nl: 'Taal wijzigen (FR / NL / DE)',
+    de: 'Sprache wechseln (FR / NL / DE)',
+  );
 
-  String get soundEnabledTooltip =>
-      _isNl ? 'Geluid en trillingen aan' : 'Son et vibrations activés';
+  String get soundEnabledTooltip => _t(
+    fr: 'Son et vibrations activés',
+    nl: 'Geluid en trillingen aan',
+    de: 'Ton und Vibration an',
+  );
 
-  String get soundDisabledTooltip =>
-      _isNl ? 'Geluid en trillingen uit' : 'Son et vibrations désactivés';
+  String get soundDisabledTooltip => _t(
+    fr: 'Son et vibrations désactivés',
+    nl: 'Geluid en trillingen uit',
+    de: 'Ton und Vibration aus',
+  );
 
   // --- Topics, Regions & Ranks ---
 
   String topicTitle(TopicId topic) {
     return switch (topic) {
-      TopicId.speedRegions =>
-        _isNl ? 'Snelheid & Gewesten' : 'Vitesses & Régions',
-      TopicId.roadSigns => _isNl ? 'Verkeersborden' : 'Signalisation routière',
-      TopicId.signalsAgents =>
-        _isNl
-            ? 'Lichten, Tekens & Bevoegde personen'
-            : 'Signaux, Feux & Agents',
-      TopicId.priority =>
-        _isNl ? 'Voorrang & Kruispunten' : 'Priorité & Carrefours',
-      TopicId.parking =>
-        _isNl ? 'Stilstaan & Parkeren' : 'Arrêt & Stationnement',
-      TopicId.maneuversMotorway =>
-        _isNl
-            ? 'Plaats op de weg, Inhalen & Autosnelwegen'
-            : 'Position, Dépassement & Autoroutes',
-      TopicId.safetyInfractions =>
-        _isNl
-            ? 'Veiligheid, Weggebruikers & Zware overtredingen'
-            : 'Sécurité, Usagers & Fautes graves',
-      TopicId.vehicleDocs =>
-        _isNl
-            ? 'Voertuig, Documenten & Ecodriving'
-            : 'Véhicule, Documents & Éco-conduite',
+      TopicId.speedRegions => _t(
+        fr: 'Vitesses & Régions',
+        nl: 'Snelheid & Gewesten',
+        de: 'Tempo & Regionen',
+      ),
+      TopicId.roadSigns => _t(
+        fr: 'Signalisation routière',
+        nl: 'Verkeersborden',
+        de: 'Verkehrszeichen',
+      ),
+      TopicId.signalsAgents => _t(
+        fr: 'Signaux, Feux & Agents',
+        nl: 'Lichten, Tekens & Bevoegde personen',
+        de: 'Ampeln, Zeichen & Polizei',
+      ),
+      TopicId.priority => _t(
+        fr: 'Priorité & Carrefours',
+        nl: 'Voorrang & Kruispunten',
+        de: 'Vorrang & Kreuzungen',
+      ),
+      TopicId.parking => _t(
+        fr: 'Arrêt & Stationnement',
+        nl: 'Stilstaan & Parkeren',
+        de: 'Halten & Parken',
+      ),
+      TopicId.maneuversMotorway => _t(
+        fr: 'Position, Dépassement & Autoroutes',
+        nl: 'Plaats op de weg, Inhalen & Autosnelwegen',
+        de: 'Überholen & Autobahn',
+      ),
+      TopicId.safetyInfractions => _t(
+        fr: 'Sécurité, Usagers & Fautes graves',
+        nl: 'Veiligheid, Weggebruikers & Zware overtredingen',
+        de: 'Sicherheit & Schwere Verstöße',
+      ),
+      TopicId.vehicleDocs => _t(
+        fr: 'Véhicule, Documents & Éco-conduite',
+        nl: 'Voertuig, Documenten & Ecodriving',
+        de: 'Fahrzeug, Papiere & Eco-Driving',
+      ),
     };
   }
 
   String topicDescription(TopicId topic) {
     return switch (topic) {
-      TopicId.speedRegions =>
-        _isNl
-            ? 'Brussel (30/70), Vlaanderen (50/70), Wallonië (50/90) en speciale zones.'
-            : 'Bruxelles (30/70), Flandre (50/70), Wallonie (50/90) et zones spéciales.',
-      TopicId.roadSigns =>
-        _isNl
-            ? 'Borden A t.e.m. F en onderborden (gevaar, voorrang, verbod, parkeren).'
-            : 'Signaux A à F et panneaux additionnels (danger, priorité, interdiction).',
-      TopicId.signalsAgents =>
-        _isNl
-            ? 'Hiërarchie van verkeersregels, bevelen van agenten, verkeerslichten en wegmarkeringen.'
-            : 'Hiérarchie des règles, injonctions des agents, feux lumineux et marques routières.',
-      TopicId.priority =>
-        _isNl
-            ? 'Voorrang van rechts, rotondes, trams, zwakke weggebruikers en uitritten.'
-            : 'Priorité de droite, ronds-points, trams, usagers faibles et sorties privées.',
-      TopicId.parking =>
-        _isNl
-            ? 'Verschil stilstaan en parkeren, afstanden (5 m/15 m/20 m), gele streep en parkeerschijf.'
-            : 'Arrêt vs stationnement, distances (5 m/15 m/20 m), ligne jaune et disque bleu.',
-      TopicId.maneuversMotorway =>
-        _isNl
-            ? 'Inhaalverboden, ritsen, reddingsstrook, tunnels en regels op de autosnelweg.'
-            : 'Interdictions de dépasser, tirette, couloir de secours, tunnels et autoroutes.',
-      TopicId.safetyInfractions =>
-        _isNl
-            ? 'Alcohol (0,5‰), gsm achter het stuur, gordel, remafstand en 3e/4e graad overtredingen.'
-            : 'Alcool (0,5‰), GSM au volant, ceinture, distances d’arrêt et infractions 3e/4e degré.',
-      TopicId.vehicleDocs =>
-        _isNl
-            ? 'Boorddocumenten, verplichte uitrusting, bandenprofiel (1,6 mm), lading en LEZ.'
-            : 'Documents de bord, équipements obligatoires, pneus (1,6 mm), chargement et LEZ.',
+      TopicId.speedRegions => _t(
+        fr: 'Bruxelles (30/70), Flandre (50/70), Wallonie (50/90) et zones spéciales.',
+        nl: 'Brussel (30/70), Vlaanderen (50/70), Wallonië (50/90) en speciale zones.',
+        de: 'Brüssel (30/70), Flandern (50/70), Wallonien (50/90) und Sonderzonen.',
+      ),
+      TopicId.roadSigns => _t(
+        fr: 'Signaux A à F et panneaux additionnels (danger, priorité, interdiction).',
+        nl: 'Borden A t.e.m. F en onderborden (gevaar, voorrang, verbod, parkeren).',
+        de: 'Zeichen A bis F und Zusatzschilder (Gefahr, Vorrang, Verbot, Parken).',
+      ),
+      TopicId.signalsAgents => _t(
+        fr: 'Hiérarchie des règles, injonctions des agents, feux lumineux et marques routières.',
+        nl: 'Hiërarchie van verkeersregels, bevelen van agenten, verkeerslichten en wegmarkeringen.',
+        de: 'Rangfolge der Regeln, Weisungen der Polizei, Ampeln und Fahrbahnmarkierungen.',
+      ),
+      TopicId.priority => _t(
+        fr: 'Priorité de droite, ronds-points, trams, usagers faibles et sorties privées.',
+        nl: 'Voorrang van rechts, rotondes, trams, zwakke weggebruikers en uitritten.',
+        de: 'Rechtsvorrang, Kreisverkehr, Straßenbahn, schwache Verkehrsteilnehmer und Ausfahrten.',
+      ),
+      TopicId.parking => _t(
+        fr: 'Arrêt vs stationnement, distances (5 m/15 m/20 m), ligne jaune et disque bleu.',
+        nl: 'Verschil stilstaan en parkeren, afstanden (5 m/15 m/20 m), gele streep en parkeerschijf.',
+        de: 'Halten vs. Parken, Abstände (5 m/15 m/20 m), gelbe Linie und Parkscheibe.',
+      ),
+      TopicId.maneuversMotorway => _t(
+        fr: 'Interdictions de dépasser, tirette, couloir de secours, tunnels et autoroutes.',
+        nl: 'Inhaalverboden, ritsen, reddingsstrook, tunnels en regels op de autosnelweg.',
+        de: 'Überholverbote, Reißverschluss, Rettungsgasse, Tunnel und Autobahnregeln.',
+      ),
+      TopicId.safetyInfractions => _t(
+        fr: 'Alcool (0,5‰), GSM au volant, ceinture, distances d’arrêt et infractions 3e/4e degré.',
+        nl: 'Alcohol (0,5‰), gsm achter het stuur, gordel, remafstand en 3e/4e graad overtredingen.',
+        de: 'Alkohol (0,5 ‰), Handy am Steuer, Gurt, Anhalteweg und Verstöße 3./4. Grades.',
+      ),
+      TopicId.vehicleDocs => _t(
+        fr: 'Documents de bord, équipements obligatoires, pneus (1,6 mm), chargement et LEZ.',
+        nl: 'Boorddocumenten, verplichte uitrusting, bandenprofiel (1,6 mm), lading en LEZ.',
+        de: 'Bordpapiere, Pflichtausrüstung, Reifenprofil (1,6 mm), Ladung und Umweltzone (LEZ).',
+      ),
     };
   }
 
   String regionLabel(RegionCode region) {
     return switch (region) {
-      RegionCode.all => _isNl ? 'België' : 'Belgique',
-      RegionCode.brussels => _isNl ? 'Brussel' : 'Bruxelles',
-      RegionCode.wallonia => _isNl ? 'Wallonië' : 'Wallonie',
-      RegionCode.flanders => _isNl ? 'Vlaanderen' : 'Flandre',
+      RegionCode.all => _t(fr: 'Belgique', nl: 'België', de: 'Belgien'),
+      RegionCode.brussels => _t(fr: 'Bruxelles', nl: 'Brussel', de: 'Brüssel'),
+      RegionCode.wallonia => _t(
+        fr: 'Wallonie',
+        nl: 'Wallonië',
+        de: 'Wallonien',
+      ),
+      RegionCode.flanders => _t(
+        fr: 'Flandre',
+        nl: 'Vlaanderen',
+        de: 'Flandern',
+      ),
     };
   }
 
@@ -148,105 +228,152 @@ class AppStrings {
 
   String xpAmount(int xp) => '$xp XP';
 
-  String levelBadge(int level) => 'Niv. $level';
+  String levelBadge(int level) =>
+      _t(fr: 'Niv. $level', nl: 'Niv. $level', de: 'Stufe $level');
 
-  String xpToNextRank(int remainingXp) => _isNl
-      ? '$remainingXp XP tot volgende rang'
-      : '$remainingXp XP avant le prochain rang';
+  String xpToNextRank(int remainingXp) => _t(
+    fr: '$remainingXp XP avant le prochain rang',
+    nl: '$remainingXp XP tot volgende rang',
+    de: '$remainingXp XP bis zum nächsten Rang',
+  );
 
-  String get maxRankReached =>
-      _isNl ? 'Maximale rang bereikt!' : 'Rang maximum atteint !';
+  String get maxRankReached => _t(
+    fr: 'Rang maximum atteint !',
+    nl: 'Maximale rang bereikt!',
+    de: 'Höchster Rang erreicht!',
+  );
 
-  String streakDays(int days) {
-    if (_isNl) {
-      return days == 1 ? 'Reeks: 1 dag' : 'Reeks: $days dagen';
-    }
-    return days == 1 ? 'Série : 1 jour' : 'Série : $days jours';
-  }
+  String streakDays(int days) => _t(
+    fr: days == 1 ? 'Série : 1 jour' : 'Série : $days jours',
+    nl: days == 1 ? 'Reeks: 1 dag' : 'Reeks: $days dagen',
+    de: days == 1 ? 'Serie: 1 Tag' : 'Serie: $days Tage',
+  );
 
-  String bestStreakDays(int days) {
-    if (_isNl) {
-      return days == 1 ? 'Record: 1 dag' : 'Record: $days dagen';
-    }
-    return days == 1 ? 'Record : 1 jour' : 'Record : $days jours';
-  }
+  String bestStreakDays(int days) => _t(
+    fr: days == 1 ? 'Record : 1 jour' : 'Record : $days jours',
+    nl: days == 1 ? 'Record: 1 dag' : 'Record: $days dagen',
+    de: days == 1 ? 'Rekord: 1 Tag' : 'Rekord: $days Tage',
+  );
 
-  String masteryPercent(int percent) =>
-      _isNl ? 'Beheersing: $percent%' : 'Maîtrise : $percent%';
+  String masteryPercent(int percent) => _t(
+    fr: 'Maîtrise : $percent%',
+    nl: 'Beheersing: $percent%',
+    de: 'Beherrschung: $percent%',
+  );
 
-  String masteredRatio(int mastered, int total) =>
-      _isNl ? '$mastered / $total beheerst' : '$mastered / $total maîtrisées';
+  String masteredRatio(int mastered, int total) => _t(
+    fr: '$mastered / $total maîtrisées',
+    nl: '$mastered / $total beheerst',
+    de: '$mastered / $total gemeistert',
+  );
 
   // --- Home Hub ---
 
-  String get homeFlashcardsTitle =>
-      _isNl ? 'Flashcards Minigame' : 'Flashcards Mini-Jeu';
+  String get homeFlashcardsTitle => _t(
+    fr: 'Flashcards Mini-Jeu',
+    nl: 'Flashcards Minigame',
+    de: 'Lernkarten-Minispiel',
+  );
 
-  String get homeFlashcardsSubtitle => _isNl
-      ? 'Sprints met 4 keuzes • Combo’s, XP & directe uitleg'
-      : 'Sprints à 4 choix • Combos, XP & explications immédiates';
+  String get homeFlashcardsSubtitle => _t(
+    fr: 'Sprints à 4 choix • Combos, XP & explications immédiates',
+    nl: 'Sprints met 4 keuzes • Combo’s, XP & directe uitleg',
+    de: 'Sprints mit 4 Optionen • Kombos, XP & direkte Erklärung',
+  );
 
   String get playQuickMixButton =>
-      _isNl ? 'Snelle Mix (10)' : 'Sprint Mix (10)';
+      _t(fr: 'Sprint Mix (10)', nl: 'Snelle Mix (10)', de: 'Schnell-Mix (10)');
 
-  String get pickTopicButton => _isNl ? 'Kies een thema' : 'Choisir un thème';
+  String get pickTopicButton =>
+      _t(fr: 'Choisir un thème', nl: 'Kies een thema', de: 'Thema wählen');
 
-  String get homeExamTitle =>
-      _isNl ? 'Proefexamen (50 vragen)' : 'Examen Blanc (50 questions)';
+  String get homeExamTitle => _t(
+    fr: 'Examen Blanc (50 questions)',
+    nl: 'Proefexamen (50 vragen)',
+    de: 'Probeprüfung (50 Fragen)',
+  );
 
-  String get homeExamSubtitle => _isNl
-      ? '15 s/vraag • 41/50 nodig • Zware fout -5'
-      : '15 s/question • 41/50 requis • Faute grave -5';
+  String get homeExamSubtitle => _t(
+    fr: '15 s/question • 41/50 requis • Faute grave -5',
+    nl: '15 s/vraag • 41/50 nodig • Zware fout -5',
+    de: '15 s/Frage • 41/50 nötig • Schwerer Verstoß -5',
+  );
 
-  String get startExamButton => _isNl ? 'Start examen' : 'Lancer l’examen';
+  String get startExamButton =>
+      _t(fr: 'Lancer l’examen', nl: 'Start examen', de: 'Prüfung starten');
 
   String lastExamSummary(int score, bool passed) {
     final badge = passed ? examPassedBadge : examFailedBadge;
-    return _isNl
-        ? 'Laatste: $score/50 ($badge)'
-        : 'Dernier : $score/50 ($badge)';
+    return _t(
+      fr: 'Dernier : $score/50 ($badge)',
+      nl: 'Laatste: $score/50 ($badge)',
+      de: 'Letzte: $score/50 ($badge)',
+    );
   }
 
-  String get noExamYet =>
-      _isNl ? 'Nog geen proefexamen afgelegd' : 'Aucun examen blanc terminé';
+  String get noExamYet => _t(
+    fr: 'Aucun examen blanc terminé',
+    nl: 'Nog geen proefexamen afgelegd',
+    de: 'Noch keine Probeprüfung beendet',
+  );
 
-  String reviewMissedBannerTitle(int count) => _isNl
-      ? 'Fouten herhalen ($count te oefenen)'
-      : 'Réviser mes erreurs ($count à revoir)';
+  String reviewMissedBannerTitle(int count) => _t(
+    fr: 'Réviser mes erreurs ($count à revoir)',
+    nl: 'Fouten herhalen ($count te oefenen)',
+    de: 'Fehler wiederholen ($count offen)',
+  );
 
-  String get reviewMissedBannerSubtitle => _isNl
-      ? '2 juiste antwoorden op rij om een kaart te beheersen'
-      : '2 bonnes réponses d’affilée pour valider une carte';
+  String get reviewMissedBannerSubtitle => _t(
+    fr: '2 bonnes réponses d’affilée pour valider une carte',
+    nl: '2 juiste antwoorden op rij om een kaart te beheersen',
+    de: '2 richtige Antworten in Folge meistern eine Karte',
+  );
 
   // --- Flashcards Hub, Gameplay & Summary ---
 
-  String get flashcardsHubTitle =>
-      _isNl ? 'Flashcards Training' : 'Entraînement Flashcards';
+  String get flashcardsHubTitle => _t(
+    fr: 'Entraînement Flashcards',
+    nl: 'Flashcards Training',
+    de: 'Lernkarten-Training',
+  );
 
-  String get quickMixDeckTitle =>
-      _isNl ? 'Snelle Mix (10 kaarten)' : 'Mix Rapide (10 cartes)';
+  String get quickMixDeckTitle => _t(
+    fr: 'Mix Rapide (10 cartes)',
+    nl: 'Snelle Mix (10 kaarten)',
+    de: 'Schnell-Mix (10 Karten)',
+  );
 
-  String get quickMixDeckSubtitle => _isNl
-      ? 'Gevarieerde vragen over de 3 gewesten en je werkpunten'
-      : 'Questions variées sur les 3 régions et vos points faibles';
+  String get quickMixDeckSubtitle => _t(
+    fr: 'Questions variées sur les 3 régions et vos points faibles',
+    nl: 'Gevarieerde vragen over de 3 gewesten en je werkpunten',
+    de: 'Gemischte Fragen zu den 3 Regionen und deinen Schwächen',
+  );
 
-  String missedDeckTitle(int count) =>
-      _isNl ? 'Fouten oefenen ($count)' : 'Révision des erreurs ($count)';
+  String missedDeckTitle(int count) => _t(
+    fr: 'Révision des erreurs ($count)',
+    nl: 'Fouten oefenen ($count)',
+    de: 'Fehler üben ($count)',
+  );
 
-  String get missedDeckEmpty => _isNl
-      ? 'Geen openstaande fouten — goed bezig!'
-      : 'Aucune erreur en attente — bravo !';
+  String get missedDeckEmpty => _t(
+    fr: 'Aucune erreur en attente — bravo !',
+    nl: 'Geen openstaande fouten — goed bezig!',
+    de: 'Keine offenen Fehler — weiter so!',
+  );
 
-  String get topicsSectionTitle => _isNl
-      ? 'Officiële thema’s (Categorie B)'
-      : 'Thèmes officiels (Catégorie B)';
+  String get topicsSectionTitle => _t(
+    fr: 'Thèmes officiels (Catégorie B)',
+    nl: 'Officiële thema’s (Categorie B)',
+    de: 'Offizielle Themen (Klasse B)',
+  );
 
   String get sprint10Button => 'Sprint 10';
 
-  String get fullDeckModeLabel => _isNl ? 'Volledig' : 'Complet';
+  String get fullDeckModeLabel =>
+      _t(fr: 'Complet', nl: 'Volledig', de: 'Komplett');
 
   String fullDeckButton(int count) =>
-      _isNl ? 'Alles ($count)' : 'Tout ($count)';
+      _t(fr: 'Tout ($count)', nl: 'Alles ($count)', de: 'Alle ($count)');
 
   String cardCounter(int current, int total) => '$current / $total';
 
@@ -258,294 +385,460 @@ class AppStrings {
   }
 
   String get correctAnswerHeading =>
-      _isNl ? 'Juist antwoord!' : 'Bonne réponse !';
+      _t(fr: 'Bonne réponse !', nl: 'Juist antwoord!', de: 'Richtige Antwort!');
 
-  String get wrongAnswerHeading => _isNl ? 'Fout antwoord' : 'Mauvaise réponse';
+  String get wrongAnswerHeading =>
+      _t(fr: 'Mauvaise réponse', nl: 'Fout antwoord', de: 'Falsche Antwort');
 
-  String get addedToMissedNote => _isNl
-      ? 'Toegevoegd aan te oefenen fouten'
-      : 'Ajoutée aux erreurs à revoir';
+  String get addedToMissedNote => _t(
+    fr: 'Ajoutée aux erreurs à revoir',
+    nl: 'Toegevoegd aan te oefenen fouten',
+    de: 'Zu den offenen Fehlern hinzugefügt',
+  );
 
   String get closeFlashcardsTooltip =>
-      _isNl ? 'Reeks sluiten' : 'Quitter la série';
+      _t(fr: 'Quitter la série', nl: 'Reeks sluiten', de: 'Runde beenden');
 
-  String get majorInfractionBadge => _isNl
-      ? 'Zware overtreding (-5 op examen)'
-      : 'Faute grave (-5 à l’examen)';
+  String get majorInfractionBadge => _t(
+    fr: 'Faute grave (-5 à l’examen)',
+    nl: 'Zware overtreding (-5 op examen)',
+    de: 'Schwerer Verstoß (-5 in der Prüfung)',
+  );
 
-  String ruleReferenceLabel(String ref) => _isNl ? 'Ref.: $ref' : 'Réf. : $ref';
+  String ruleReferenceLabel(String ref) =>
+      _t(fr: 'Réf. : $ref', nl: 'Ref.: $ref', de: 'Ref.: $ref');
 
-  String get nextQuestionButton => _isNl ? 'Volgende' : 'Suivant';
+  String get nextQuestionButton =>
+      _t(fr: 'Suivant', nl: 'Volgende', de: 'Weiter');
 
   String get viewRoundSummaryButton =>
-      _isNl ? 'Bekijk resultaat' : 'Voir le bilan';
+      _t(fr: 'Voir le bilan', nl: 'Bekijk resultaat', de: 'Ergebnis ansehen');
 
   String get roundSummaryTitle =>
-      _isNl ? 'Resultaat van de reeks' : 'Bilan de la série';
+      _t(fr: 'Bilan de la série', nl: 'Resultaat van de reeks', de: 'Rundenfazit');
 
-  String get accuracyLabel => _isNl ? 'Nauwkeurigheid' : 'Précision';
+  String get accuracyLabel =>
+      _t(fr: 'Précision', nl: 'Nauwkeurigheid', de: 'Trefferquote');
 
-  String get xpEarnedLabel => _isNl ? 'Verdiende XP' : 'XP gagnés';
+  String get xpEarnedLabel =>
+      _t(fr: 'XP gagnés', nl: 'Verdiende XP', de: 'Verdiente XP');
 
-  String roundCompletionBonusLabel(int bonusXp) =>
-      _isNl ? 'Reeksbonus: +$bonusXp XP' : 'Bonus de série : +$bonusXp XP';
+  String roundCompletionBonusLabel(int bonusXp) => _t(
+    fr: 'Bonus de série : +$bonusXp XP',
+    nl: 'Reeksbonus: +$bonusXp XP',
+    de: 'Rundenbonus: +$bonusXp XP',
+  );
 
-  String get perfectRoundBadge =>
-      _isNl ? 'Foutloze reeks! Perfecte bonus' : 'Sans faute ! Bonus parfait';
+  String get perfectRoundBadge => _t(
+    fr: 'Sans faute ! Bonus parfait',
+    nl: 'Foutloze reeks! Perfecte bonus',
+    de: 'Fehlerfrei! Perfekter Bonus',
+  );
 
-  String get maxComboLabel => _isNl ? 'Beste combo' : 'Meilleur combo';
+  String get maxComboLabel =>
+      _t(fr: 'Meilleur combo', nl: 'Beste combo', de: 'Beste Kombo');
 
-  String rankUpCelebration(String newRankTitle) => _isNl
-      ? 'Nieuwe rang vrijgespeeld: $newRankTitle!'
-      : 'Nouveau rang débloqué : $newRankTitle !';
+  String rankUpCelebration(String newRankTitle) => _t(
+    fr: 'Nouveau rang débloqué : $newRankTitle !',
+    nl: 'Nieuwe rang vrijgespeeld: $newRankTitle!',
+    de: 'Neuer Rang freigeschaltet: $newRankTitle!',
+  );
 
-  String drillMissedCardsButton(int count) =>
-      _isNl ? 'Oefen mijn fouten ($count)' : 'Travailler mes erreurs ($count)';
+  String drillMissedCardsButton(int count) => _t(
+    fr: 'Travailler mes erreurs ($count)',
+    nl: 'Oefen mijn fouten ($count)',
+    de: 'Meine Fehler üben ($count)',
+  );
 
-  String get playAgainButton => _isNl ? 'Opnieuw spelen' : 'Rejouer';
+  String get playAgainButton =>
+      _t(fr: 'Rejouer', nl: 'Opnieuw spelen', de: 'Nochmal spielen');
 
   String get backToDecksButton =>
-      _isNl ? 'Terug naar thema’s' : 'Retour aux thèmes';
+      _t(fr: 'Retour aux thèmes', nl: 'Terug naar thema’s', de: 'Zu den Themen');
 
   // --- 50-Question Exam Intro, HUD & Results ---
 
-  String get examIntroTitle => _isNl
-      ? 'Theoretisch Proefexamen — Rijbewijs B'
-      : 'Examen Théorique Blanc — Permis B';
+  String get examIntroTitle => _t(
+    fr: 'Examen Théorique Blanc — Permis B',
+    nl: 'Theoretisch Proefexamen — Rijbewijs B',
+    de: 'Theoretische Probeprüfung — Klasse B',
+  );
 
-  String get examIntroSubtitle => _isNl
-      ? 'Officiële Belgische voorwaarden (Brussel, Wallonië, Vlaanderen)'
-      : 'Conditions officielles belges (Bruxelles, Wallonie, Flandre)';
+  String get examIntroSubtitle => _t(
+    fr: 'Conditions officielles belges (Bruxelles, Wallonie, Flandre)',
+    nl: 'Officiële Belgische voorwaarden (Brussel, Wallonië, Vlaanderen)',
+    de: 'Offizielle belgische Regeln (Brüssel, Wallonien, Flandern)',
+  );
 
-  String get examRule50Questions => _isNl
-      ? '50 unieke vragen over alle 8 thema’s en de 3 gewesten.'
-      : '50 questions uniques couvrant les 8 thèmes et les 3 régions.';
+  String get examRule50Questions => _t(
+    fr: '50 questions uniques couvrant les 8 thèmes et les 3 régions.',
+    nl: '50 unieke vragen over alle 8 thema’s en de 3 gewesten.',
+    de: '50 verschiedene Fragen zu allen 8 Themen und den 3 Regionen.',
+  );
 
-  String get examRule15Seconds => _isNl
-      ? 'Maximaal 15 seconden per vraag.'
-      : '15 secondes maximum par question.';
+  String get examRule15Seconds => _t(
+    fr: '15 secondes maximum par question.',
+    nl: 'Maximaal 15 seconden per vraag.',
+    de: 'Maximal 15 Sekunden pro Frage.',
+  );
 
-  String get examRulePenalties => _isNl
-      ? 'Start op 50/50: gewone fout of tijd op = -1 pt, zware overtreding = -5 ptn.'
-      : 'Départ à 50/50 : erreur standard ou temps écoulé = -1 pt, faute grave = -5 pts.';
+  String get examRulePenalties => _t(
+    fr: 'Départ à 50/50 : erreur standard ou temps écoulé = -1 pt, faute grave = -5 pts.',
+    nl: 'Start op 50/50: gewone fout of tijd op = -1 pt, zware overtreding = -5 ptn.',
+    de: 'Start bei 50/50: normaler Fehler oder Zeit abgelaufen = -1 Pkt., schwerer Verstoß = -5 Pkt.',
+  );
 
-  String get examRulePassMark => _isNl
-      ? 'Geslaagd vanaf 41/50 (2 zware overtredingen = gezakt met 40/50).'
-      : 'Réussite à partir de 41/50 (2 fautes graves = échec à 40/50).';
+  String get examRulePassMark => _t(
+    fr: 'Réussite à partir de 41/50 (2 fautes graves = échec à 40/50).',
+    nl: 'Geslaagd vanaf 41/50 (2 zware overtredingen = gezakt met 40/50).',
+    de: 'Bestanden ab 41/50 (2 schwere Verstöße = durchgefallen mit 40/50).',
+  );
 
-  String get examRuleNoMidExamReveal => _isNl
-      ? 'Geen verbetering of aanduiding van zware overtredingen tijdens het examen.'
-      : 'Aucune correction ni indication de faute grave pendant l’épreuve.';
+  String get examRuleNoMidExamReveal => _t(
+    fr: 'Aucune correction ni indication de faute grave pendant l’épreuve.',
+    nl: 'Geen verbetering of aanduiding van zware overtredingen tijdens het examen.',
+    de: 'Keine Korrektur oder Warnung zu schweren Verstößen während der Prüfung.',
+  );
 
-  String examQuestionCounter(int current, int total) =>
-      _isNl ? 'Vraag $current / $total' : 'Question $current / $total';
+  String examQuestionCounter(int current, int total) => _t(
+    fr: 'Question $current / $total',
+    nl: 'Vraag $current / $total',
+    de: 'Frage $current / $total',
+  );
 
   String secondsRemaining(int seconds) => '${seconds}s';
 
-  String get timeExpiredNotice => _isNl ? 'Tijd op' : 'Temps écoulé';
+  String get timeExpiredNotice =>
+      _t(fr: 'Temps écoulé', nl: 'Tijd op', de: 'Zeit abgelaufen');
 
-  String get exitExamDialogTitle =>
-      _isNl ? 'Huidig examen verlaten?' : 'Quitter l’examen en cours ?';
+  String get exitExamDialogTitle => _t(
+    fr: 'Quitter l’examen en cours ?',
+    nl: 'Huidig examen verlaten?',
+    de: 'Laufende Prüfung abbrechen?',
+  );
 
-  String get exitExamDialogMessage => _isNl
-      ? 'Je voortgang in dit proefexamen van 50 vragen gaat verloren.'
-      : 'Votre progression sur cet examen blanc de 50 questions sera perdue.';
+  String get exitExamDialogMessage => _t(
+    fr: 'Votre progression sur cet examen blanc de 50 questions sera perdue.',
+    nl: 'Je voortgang in dit proefexamen van 50 vragen gaat verloren.',
+    de: 'Dein Fortschritt in dieser Probeprüfung geht verloren.',
+  );
 
-  String get keepPlayingButton => _isNl ? 'Verdergaan' : 'Continuer';
+  String get keepPlayingButton =>
+      _t(fr: 'Continuer', nl: 'Verdergaan', de: 'Weitermachen');
 
-  String get confirmExitExamButton =>
-      _isNl ? 'Examen verlaten' : 'Quitter l’examen';
+  String get confirmExitExamButton => _t(
+    fr: 'Quitter l’examen',
+    nl: 'Examen verlaten',
+    de: 'Prüfung abbrechen',
+  );
 
-  String get examPassedHero => _isNl ? 'GESLAAGD' : 'RÉUSSI';
+  String get examPassedHero =>
+      _t(fr: 'RÉUSSI', nl: 'GESLAAGD', de: 'BESTANDEN');
 
-  String get examFailedHero => _isNl ? 'GEZAKT' : 'ÉCHOUÉ';
+  String get examFailedHero =>
+      _t(fr: 'ÉCHOUÉ', nl: 'GEZAKT', de: 'DURCHGEFALLEN');
 
-  String get examPassedBadge => _isNl ? 'Geslaagd' : 'Réussi';
+  String get examPassedBadge =>
+      _t(fr: 'Réussi', nl: 'Geslaagd', de: 'Bestanden');
 
-  String get examFailedBadge => _isNl ? 'Gezakt' : 'Échoué';
+  String get examFailedBadge =>
+      _t(fr: 'Échoué', nl: 'Gezakt', de: 'Durchgefallen');
 
-  String get examPassThresholdLabel =>
-      _isNl ? 'Officiële slaaggrens: 41 / 50' : 'Seuil officiel : 41 / 50';
+  String get examPassThresholdLabel => _t(
+    fr: 'Seuil officiel : 41 / 50',
+    nl: 'Officiële slaaggrens: 41 / 50',
+    de: 'Bestehensgrenze: 41 / 50',
+  );
 
-  String get correctCountLabel => _isNl ? 'Juist' : 'Correctes';
+  String get correctCountLabel =>
+      _t(fr: 'Correctes', nl: 'Juist', de: 'Richtig');
 
-  String get standardMistakesLabel => _isNl ? 'Fouten (-1)' : 'Erreurs (-1)';
+  String get standardMistakesLabel =>
+      _t(fr: 'Erreurs (-1)', nl: 'Fouten (-1)', de: 'Fehler (-1)');
 
-  String get majorInfractionsLabel =>
-      _isNl ? 'Zware overtredingen (-5)' : 'Fautes graves (-5)';
+  String get majorInfractionsLabel => _t(
+    fr: 'Fautes graves (-5)',
+    nl: 'Zware overtredingen (-5)',
+    de: 'Schwere Verstöße (-5)',
+  );
 
-  String get timeoutsCountLabel => _isNl ? 'Tijd op' : 'Temps écoulé';
+  String get timeoutsCountLabel =>
+      _t(fr: 'Temps écoulé', nl: 'Tijd op', de: 'Zeit um');
 
-  String get breakdownByTopicTitle =>
-      _isNl ? 'Resultaat per thema' : 'Résultats par thème';
+  String get breakdownByTopicTitle => _t(
+    fr: 'Résultats par thème',
+    nl: 'Resultaat per thema',
+    de: 'Ergebnis pro Thema',
+  );
 
-  String get breakdownByRegionTitle =>
-      _isNl ? 'Resultaat per gewest' : 'Résultats par région';
+  String get breakdownByRegionTitle => _t(
+    fr: 'Résultats par région',
+    nl: 'Resultaat per gewest',
+    de: 'Ergebnis pro Region',
+  );
 
-  String get examReviewTitle =>
-      _isNl ? 'Gedetailleerde verbetering' : 'Correction détaillée';
+  String get examReviewTitle => _t(
+    fr: 'Correction détaillée',
+    nl: 'Gedetailleerde verbetering',
+    de: 'Detaillierte Auswertung',
+  );
 
-  String get filterMistakes => _isNl ? 'Fouten' : 'Erreurs';
+  String get filterMistakes => _t(fr: 'Erreurs', nl: 'Fouten', de: 'Fehler');
 
-  String get filterMajorInfractions =>
-      _isNl ? 'Zware overtredingen' : 'Fautes graves';
+  String get filterMajorInfractions => _t(
+    fr: 'Fautes graves',
+    nl: 'Zware overtredingen',
+    de: 'Schwere Verstöße',
+  );
 
-  String get filterAllQuestions => _isNl ? 'Alle' : 'Toutes';
+  String get filterAllQuestions => _t(fr: 'Toutes', nl: 'Alle', de: 'Alle');
 
-  String get yourAnswerLabel => _isNl ? 'Jouw antwoord' : 'Votre réponse';
+  String get yourAnswerLabel =>
+      _t(fr: 'Votre réponse', nl: 'Jouw antwoord', de: 'Deine Antwort');
 
-  String get unansweredTimeoutLabel =>
-      _isNl ? 'Geen antwoord (tijd op)' : 'Aucune réponse (temps écoulé)';
+  String get unansweredTimeoutLabel => _t(
+    fr: 'Aucune réponse (temps écoulé)',
+    nl: 'Geen antwoord (tijd op)',
+    de: 'Keine Antwort (Zeit abgelaufen)',
+  );
 
-  String get correctAnswerLabel => _isNl ? 'Juist antwoord' : 'Bonne réponse';
+  String get correctAnswerLabel =>
+      _t(fr: 'Bonne réponse', nl: 'Juist antwoord', de: 'Richtige Antwort');
 
-  String get practiceMistakesInFlashcardsButton => _isNl
-      ? 'Oefen mijn fouten in Flashcards'
-      : 'Réviser mes erreurs en Flashcards';
+  String get practiceMistakesInFlashcardsButton => _t(
+    fr: 'Réviser mes erreurs en Flashcards',
+    nl: 'Oefen mijn fouten in Flashcards',
+    de: 'Fehler als Lernkarten üben',
+  );
 
-  String get newExamButton => _isNl ? 'Nieuw examen' : 'Nouvel examen';
+  String get newExamButton =>
+      _t(fr: 'Nouvel examen', nl: 'Nieuw examen', de: 'Neue Prüfung');
 
-  String get backButton => _isNl ? 'Terug' : 'Retour';
+  String get backButton => _t(fr: 'Retour', nl: 'Terug', de: 'Zurück');
 
-  String get examRulesCardTitle => _isNl
-      ? 'Officiële examenregels (Categorie B)'
-      : 'Règles officielles (Catégorie B)';
+  String get examRulesCardTitle => _t(
+    fr: 'Règles officielles (Catégorie B)',
+    nl: 'Officiële examenregels (Categorie B)',
+    de: 'Offizielle Prüfungsregeln (Klasse B)',
+  );
 
-  String get reviewMajorPenaltyChip =>
-      _isNl ? 'Zware overtreding -5' : 'Faute grave -5';
+  String get reviewMajorPenaltyChip => _t(
+    fr: 'Faute grave -5',
+    nl: 'Zware overtreding -5',
+    de: 'Schwerer Verstoß -5',
+  );
 
-  String get reviewMajorInfoChip => _isNl ? 'Zware overtreding' : 'Faute grave';
+  String get reviewMajorInfoChip => _t(
+    fr: 'Faute grave',
+    nl: 'Zware overtreding',
+    de: 'Schwerer Verstoß',
+  );
 
   String get reviewStandardPenaltyChip => '-1';
 
-  String get reviewCorrectChip => _isNl ? 'Juist' : 'Correct';
+  String get reviewCorrectChip => _t(fr: 'Correct', nl: 'Juist', de: 'Richtig');
 
-  String get noMatchingReviewItems =>
-      _isNl ? 'Geen vragen in dit filter.' : 'Aucune question dans ce filtre.';
+  String get noMatchingReviewItems => _t(
+    fr: 'Aucune question dans ce filtre.',
+    nl: 'Geen vragen in dit filter.',
+    de: 'Keine Fragen in diesem Filter.',
+  );
 
   // --- Progress, History, Reset & About/Support ---
 
-  String get progressScreenTitle =>
-      _isNl ? 'Voortgang & Geschiedenis' : 'Progression & Historique';
+  String get progressScreenTitle => _t(
+    fr: 'Progression & Historique',
+    nl: 'Voortgang & Geschiedenis',
+    de: 'Fortschritt & Verlauf',
+  );
 
-  String get overallStatsTitle =>
-      _isNl ? 'Algemene statistieken' : 'Statistiques globales';
+  String get overallStatsTitle => _t(
+    fr: 'Statistiques globales',
+    nl: 'Algemene statistieken',
+    de: 'Gesamtstatistik',
+  );
 
-  String get rankLadderTitle =>
-      _isNl ? 'Rangenladder (6 niveaus)' : 'Échelle des rangs (6 niveaux)';
+  String get rankLadderTitle => _t(
+    fr: 'Échelle des rangs (6 niveaux)',
+    nl: 'Rangenladder (6 niveaus)',
+    de: 'Rangleiter (6 Stufen)',
+  );
 
-  String get currentRankBadge => _isNl ? 'Huidige rang' : 'Rang actuel';
+  String get currentRankBadge =>
+      _t(fr: 'Rang actuel', nl: 'Huidige rang', de: 'Aktueller Rang');
 
-  String get topicMasteryTitle =>
-      _isNl ? 'Beheersing per thema' : 'Maîtrise par thème';
+  String get topicMasteryTitle => _t(
+    fr: 'Maîtrise par thème',
+    nl: 'Beheersing per thema',
+    de: 'Beherrschung pro Thema',
+  );
 
-  String get examHistoryTitle =>
-      _isNl ? 'Geschiedenis van proefexamens' : 'Historique des examens blancs';
+  String get examHistoryTitle => _t(
+    fr: 'Historique des examens blancs',
+    nl: 'Geschiedenis van proefexamens',
+    de: 'Verlauf der Probeprüfungen',
+  );
 
-  String get examHistoryEmpty => _isNl
-      ? 'Leg je eerste proefexamen van 50 vragen af om je scores hier te volgen.'
-      : 'Passez votre premier examen blanc de 50 questions pour suivre vos scores ici.';
+  String get examHistoryEmpty => _t(
+    fr: 'Passez votre premier examen blanc de 50 questions pour suivre vos scores ici.',
+    nl: 'Leg je eerste proefexamen van 50 vragen af om je scores hier te volgen.',
+    de: 'Starte deine erste Probeprüfung (50 Fragen), um hier deine Ergebnisse zu sehen.',
+  );
 
-  String examHistoryRowSubtitle(int majorCount, int standardCount) => _isNl
-      ? 'Zware overtredingen: $majorCount • Fouten: $standardCount'
-      : 'Fautes graves : $majorCount • Erreurs : $standardCount';
+  String examHistoryRowSubtitle(int majorCount, int standardCount) => _t(
+    fr: 'Fautes graves : $majorCount • Erreurs : $standardCount',
+    nl: 'Zware overtredingen: $majorCount • Fouten: $standardCount',
+    de: 'Schwere Verstöße: $majorCount • Fehler: $standardCount',
+  );
 
-  String get resetProgressButton =>
-      _isNl ? 'Voortgang wissen' : 'Réinitialiser la progression';
+  String get resetProgressButton => _t(
+    fr: 'Réinitialiser la progression',
+    nl: 'Voortgang wissen',
+    de: 'Fortschritt zurücksetzen',
+  );
 
-  String get resetConfirmFirstTitle =>
-      _isNl ? 'Je statistieken wissen?' : 'Réinitialiser vos statistiques ?';
+  String get resetConfirmFirstTitle => _t(
+    fr: 'Réinitialiser vos statistiques ?',
+    nl: 'Je statistieken wissen?',
+    de: 'Statistiken wirklich löschen?',
+  );
 
-  String get resetConfirmFirstMessage => _isNl
-      ? 'Dit wist je XP, je reeks, je beheerste kaarten en je examengeschiedenis.'
-      : 'Cela effacera vos XP, votre série, vos cartes maîtrisées et votre historique d’examens.';
+  String get resetConfirmFirstMessage => _t(
+    fr: 'Cela effacera vos XP, votre série, vos cartes maîtrisées et votre historique d’examens.',
+    nl: 'Dit wist je XP, je reeks, je beheerste kaarten en je examengeschiedenis.',
+    de: 'Dabei werden XP, Serie, gemeisterte Karten und Prüfungsverlauf gelöscht.',
+  );
 
-  String get resetConfirmFirstAction => _isNl ? 'Doorgaan' : 'Continuer';
+  String get resetConfirmFirstAction =>
+      _t(fr: 'Continuer', nl: 'Doorgaan', de: 'Weiter');
 
-  String get resetConfirmSecondTitle =>
-      _isNl ? 'Definitieve bevestiging' : 'Confirmation définitive';
+  String get resetConfirmSecondTitle => _t(
+    fr: 'Confirmation définitive',
+    nl: 'Definitieve bevestiging',
+    de: 'Endgültige Bestätigung',
+  );
 
-  String get resetConfirmSecondMessage => _isNl
-      ? 'Deze actie is onomkeerbaar. Wil je echt helemaal opnieuw beginnen?'
-      : 'Cette action est irréversible. Voulez-vous vraiment repartir à zéro ?';
+  String get resetConfirmSecondMessage => _t(
+    fr: 'Cette action est irréversible. Voulez-vous vraiment repartir à zéro ?',
+    nl: 'Deze actie is onomkeerbaar. Wil je echt helemaal opnieuw beginnen?',
+    de: 'Dies kann nicht rückgängig gemacht werden. Wirklich neu starten?',
+  );
 
   String get resetConfirmSecondAction =>
-      _isNl ? 'Alles wissen' : 'Tout effacer';
+      _t(fr: 'Tout effacer', nl: 'Alles wissen', de: 'Alles löschen');
 
-  String get cancelAction => _isNl ? 'Annuleren' : 'Annuler';
+  String get cancelAction =>
+      _t(fr: 'Annuler', nl: 'Annuleren', de: 'Abbrechen');
 
-  String get aboutSectionTitle =>
-      _isNl ? 'Over & Wettelijke basis' : 'À propos & Base légale';
+  String get aboutSectionTitle => _t(
+    fr: 'À propos & Base légale',
+    nl: 'Over & Wettelijke basis',
+    de: 'Info & Rechtsgrundlage',
+  );
 
-  String rulesetBadgeLabel(String version) =>
-      _isNl ? 'Actieve wegcode: $version' : 'Code de la route actif : $version';
+  String rulesetBadgeLabel(String version) => _t(
+    fr: 'Code de la route actif : $version',
+    nl: 'Actieve wegcode: $version',
+    de: 'Aktive Straßenverkehrsordnung: $version',
+  );
 
-  String get legalBaselineNote => _isNl
-      ? 'Gebaseerd op de Belgische Wegcode (KB 1 dec. 1975 geconsolideerd 2023–2026) en de actieve gewestelijke regels in Brussel, Wallonië en Vlaanderen.'
-      : 'Basé sur le Code de la route belge (AR 1 déc. 1975 consolidé 2023–2026) et les règles régionales actives à Bruxelles, en Wallonie et en Flandre.';
+  String get legalBaselineNote => _t(
+    fr: 'Basé sur le Code de la route belge (AR 1 déc. 1975 consolidé 2023–2026) et les règles régionales actives à Bruxelles, en Wallonie et en Flandre.',
+    nl: 'Gebaseerd op de Belgische Wegcode (KB 1 dec. 1975 geconsolideerd 2023–2026) en de actieve gewestelijke regels in Brussel, Wallonië en Vlaanderen.',
+    de: 'Basierend auf der belgischen Straßenverkehrsordnung (KE 1. Dez. 1975, konsolidiert 2023–2026) und den regionalen Regeln in Brüssel, Wallonien und Flandern.',
+  );
 
   String get supportCardTitle =>
-      _isNl ? 'Steun het project' : 'Soutenir le projet';
+      _t(fr: 'Soutenir le projet', nl: 'Steun het project', de: 'Projekt unterstützen');
 
-  String get supportCardMessage => _isNl
-      ? 'CodeRoute BE is 100% gratis, offline en reclamevrij. Helpt deze app je slagen voor je rijbewijs B, dan kan je de ontwikkelaar trakteren op een koffie!'
-      : 'CodeRoute BE est 100 % gratuit, hors-ligne et sans publicité. Si l’application vous aide à décrocher votre permis B, vous pouvez offrir un café au développeur !';
+  String get supportCardMessage => _t(
+    fr: 'CodeRoute BE est 100 % gratuit, hors-ligne et sans publicité. Si l’application vous aide à décrocher votre permis B, vous pouvez offrir un café au développeur !',
+    nl: 'CodeRoute BE is 100% gratis, offline en reclamevrij. Helpt deze app je slagen voor je rijbewijs B, dan kan je de ontwikkelaar trakteren op een koffie!',
+    de: 'CodeRoute BE ist 100 % kostenlos, offline und werbefrei. Wenn dir die App beim Führerschein B hilft, spendiere dem Entwickler gern einen Kaffee!',
+  );
 
-  String get buyMeACoffeeButton => _isNl ? 'Koop een koffie' : 'Offrir un café';
+  String get buyMeACoffeeButton =>
+      _t(fr: 'Offrir un café', nl: 'Koop een koffie', de: 'Kaffee spendieren');
 
-  String get visualFallbackLabel =>
-      _isNl ? 'Verkeersillustratie' : 'Illustration routière';
+  String get visualFallbackLabel => _t(
+    fr: 'Illustration routière',
+    nl: 'Verkeersillustratie',
+    de: 'Verkehrsgrafik',
+  );
 
   // --- Theme & Appearance ---
 
-  String get appearanceSectionTitle => _isNl ? 'Weergave' : 'Apparence';
+  String get appearanceSectionTitle =>
+      _t(fr: 'Apparence', nl: 'Weergave', de: 'Darstellung');
 
-  String get themeSystem => _isNl ? 'Systeem' : 'Système';
+  String get themeSystem => _t(fr: 'Système', nl: 'Systeem', de: 'System');
 
-  String get themeLight => _isNl ? 'Licht' : 'Clair';
+  String get themeLight => _t(fr: 'Clair', nl: 'Licht', de: 'Hell');
 
-  String get themeDark => _isNl ? 'Donker' : 'Sombre';
+  String get themeDark => _t(fr: 'Sombre', nl: 'Donker', de: 'Dunkel');
 
   String get toggleThemeTooltip =>
-      _isNl ? 'Thema wisselen' : 'Changer le thème';
+      _t(fr: 'Changer le thème', nl: 'Thema wisselen', de: 'Design wechseln');
 
   // --- UX Heuristics: Feedback, Guards, Accessibility & Desktop Hints ---
 
-  String missedCardProgressNote(int consecutive, int target) => _isNl
-      ? 'Herhaalkaart: $consecutive/$target juist'
-      : 'Carte à revoir : $consecutive/$target réussies';
+  String missedCardProgressNote(int consecutive, int target) => _t(
+    fr: 'Carte à revoir : $consecutive/$target réussies',
+    nl: 'Herhaalkaart: $consecutive/$target juist',
+    de: 'Wiederholkarte: $consecutive/$target richtig',
+  );
 
-  String get missedCardGraduatedNote => _isNl
-      ? 'Kaart onder de knie! Uit fouten verwijderd'
-      : 'Carte maîtrisée ! Retirée des erreurs';
+  String get missedCardGraduatedNote => _t(
+    fr: 'Carte maîtrisée ! Retirée des erreurs',
+    nl: 'Kaart onder de knie! Uit fouten verwijderd',
+    de: 'Gemeistert! Aus den Fehlern entfernt',
+  );
 
-  String get exitFlashcardsDialogTitle =>
-      _isNl ? 'Sessie verlaten?' : 'Quitter la série ?';
+  String get exitFlashcardsDialogTitle => _t(
+    fr: 'Quitter la série ?',
+    nl: 'Sessie verlaten?',
+    de: 'Runde abbrechen?',
+  );
 
-  String get exitFlashcardsDialogMessage => _isNl
-      ? 'Je verdiende XP blijft bewaard, maar de rondebonus wordt niet toegekend.'
-      : 'Votre XP déjà gagnée est sauvegardée, mais le bonus de fin de série ne sera pas attribué.';
+  String get exitFlashcardsDialogMessage => _t(
+    fr: 'Votre XP déjà gagnée est sauvegardée, mais le bonus de fin de série ne sera pas attribué.',
+    nl: 'Je verdiende XP blijft bewaard, maar de rondebonus wordt niet toegekend.',
+    de: 'Deine bisherigen XP bleiben gespeichert, der Rundenbonus entfällt jedoch.',
+  );
 
-  String get confirmExitFlashcardsButton => _isNl ? 'Verlaten' : 'Quitter';
+  String get confirmExitFlashcardsButton =>
+      _t(fr: 'Quitter', nl: 'Verlaten', de: 'Beenden');
 
-  String get keyboardShortcutsHint => _isNl
-      ? 'Sneltoetsen: 1–4 of A–D om te antwoorden • Enter om verder te gaan'
-      : 'Raccourcis : 1–4 ou A–D pour répondre • Entrée pour continuer';
+  String get keyboardShortcutsHint => _t(
+    fr: 'Raccourcis : 1–4 ou A–D pour répondre • Entrée pour continuer',
+    nl: 'Sneltoetsen: 1–4 of A–D om te antwoorden • Enter om verder te gaan',
+    de: 'Tasten: 1–4 oder A–D zum Antworten • Enter für Weiter',
+  );
 
-  String get examKeyboardHint => _isNl
-      ? 'Sneltoetsen: 1–4 of A–D om te antwoorden'
-      : 'Raccourcis : 1–4 ou A–D pour répondre';
+  String get examKeyboardHint => _t(
+    fr: 'Raccourcis : 1–4 ou A–D pour répondre',
+    nl: 'Sneltoetsen: 1–4 of A–D om te antwoorden',
+    de: 'Tasten: 1–4 oder A–D zum Antworten',
+  );
 
-  String get progressResetSnackBar =>
-      _isNl ? 'Voortgang gereset.' : 'Progression réinitialisée.';
+  String get progressResetSnackBar => _t(
+    fr: 'Progression réinitialisée.',
+    nl: 'Voortgang gereset.',
+    de: 'Fortschritt zurückgesetzt.',
+  );
 
-  String weakestTopicCallout(String topicName, int correct, int total) => _isNl
-      ? 'Focus voor herhaling: $topicName ($correct/$total)'
-      : 'Priorité de révision : $topicName ($correct/$total)';
+  String weakestTopicCallout(String topicName, int correct, int total) => _t(
+    fr: 'Priorité de révision : $topicName ($correct/$total)',
+    nl: 'Focus voor herhaling: $topicName ($correct/$total)',
+    de: 'Übungsschwerpunkt: $topicName ($correct/$total)',
+  );
 
-  String get choiceSemanticSelected => _isNl ? 'geselecteerd' : 'sélectionné';
+  String get choiceSemanticSelected =>
+      _t(fr: 'sélectionné', nl: 'geselecteerd', de: 'ausgewählt');
 
-  String get choiceSemanticCorrect => _isNl ? 'juist' : 'correct';
+  String get choiceSemanticCorrect =>
+      _t(fr: 'correct', nl: 'juist', de: 'richtig');
 
-  String get choiceSemanticWrong => _isNl ? 'fout' : 'incorrect';
+  String get choiceSemanticWrong =>
+      _t(fr: 'incorrect', nl: 'fout', de: 'falsch');
 }

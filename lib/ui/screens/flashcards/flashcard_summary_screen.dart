@@ -102,11 +102,10 @@ class FlashcardSummaryScreen extends StatelessWidget {
         final isWide = windowWidth >= 840;
         final contentWidth =
             isWide ? AppTheme.maxStudyWidth : AppTheme.maxContentWidth;
-        final isCupertino = PlatformAdaptive.isCupertino(context);
 
         return Scaffold(
           appBar: AppBar(
-            centerTitle: isCupertino,
+            centerTitle: false,
             bottom: const BelgianTricolorBar(height: 3),
             leading: IconButton(
               icon: Icon(PlatformAdaptive.backIcon(context)),

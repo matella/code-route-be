@@ -21,6 +21,7 @@ class FlashcardEngine {
       title: LocalizedText(
         fr: 'Piéton Curieux',
         nl: 'Nieuwsgierige Voetganger',
+        de: 'Neugieriger Fußgänger',
       ),
     ),
     PlayerRank(
@@ -29,17 +30,26 @@ class FlashcardEngine {
       title: LocalizedText(
         fr: 'Apprenti Conducteur',
         nl: 'Leerling-Bestuurder',
+        de: 'Fahrschüler',
       ),
     ),
     PlayerRank(
       level: 3,
       minXp: 750,
-      title: LocalizedText(fr: 'Pilote Urbain', nl: 'Stadsbestuurder'),
+      title: LocalizedText(
+        fr: 'Pilote Urbain',
+        nl: 'Stadsbestuurder',
+        de: 'Stadtfahrer',
+      ),
     ),
     PlayerRank(
       level: 4,
       minXp: 1500,
-      title: LocalizedText(fr: 'As de la Priorité', nl: 'Voorrangskampioen'),
+      title: LocalizedText(
+        fr: 'As de la Priorité',
+        nl: 'Voorrangskampioen',
+        de: 'Vorrangprofi',
+      ),
     ),
     PlayerRank(
       level: 5,
@@ -47,12 +57,17 @@ class FlashcardEngine {
       title: LocalizedText(
         fr: 'Maître des Trois Régions',
         nl: 'Meester van de Drie Gewesten',
+        de: 'Meister der drei Regionen',
       ),
     ),
     PlayerRank(
       level: 6,
       minXp: 5000,
-      title: LocalizedText(fr: 'Permis en Poche', nl: 'Rijbewijs op Zak'),
+      title: LocalizedText(
+        fr: 'Permis en Poche',
+        nl: 'Rijbewijs op Zak',
+        de: 'Führerschein sicher',
+      ),
     ),
   ];
 

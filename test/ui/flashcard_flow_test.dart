@@ -227,11 +227,15 @@ void main() {
         expect(find.byType(ChoiceTile), findsNWidgets(4));
         expect(find.textContaining('Art. 11.2 (Vlaanderen)'), findsNothing);
 
-        // Live mid-study FR | NL toggle preserves card progress
+        // Live mid-study FR | NL | DE toggle preserves card progress
         await tester.tap(find.text('NL'));
         await tester.pumpAndSettle();
         expect(find.text('Vraag fl_70 in het Nederlands?'), findsOneWidget);
         expect(find.text('Vlaanderen'), findsOneWidget);
+
+        await tester.tap(find.text('DE'));
+        await tester.pumpAndSettle();
+        expect(find.text('Flandern'), findsOneWidget);
 
         await tester.tap(find.text('FR'));
         await tester.pumpAndSettle();

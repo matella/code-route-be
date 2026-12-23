@@ -8,14 +8,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('Enums & LocalizedText', () {
-    test('LocalizedText.of returns French for fr and Dutch for nl', () {
+    test('LocalizedText.of returns French, Dutch, and German', () {
       const text = LocalizedText(
         fr: 'Vitesse maximale autorisée',
         nl: 'Toegestane maximumsnelheid',
+        de: 'Zulässige Höchstgeschwindigkeit',
       );
 
       expect(text.of(AppLocale.fr), 'Vitesse maximale autorisée');
       expect(text.of(AppLocale.nl), 'Toegestane maximumsnelheid');
+      expect(text.of(AppLocale.de), 'Zulässige Höchstgeschwindigkeit');
       expect(LocalizedText.fromJson(text.toJson()), equals(text));
     });
 
@@ -322,26 +324,35 @@ void main() {
   });
 
   group('AppStrings', () {
-    test('provides non-empty FR and NL labels for all 8 topics, 4 regions, and 6 ranks', () {
+    test('provides non-empty FR, NL, and DE labels for all 8 topics, 4 regions, and 6 ranks', () {
       final fr = AppStrings.of(AppLocale.fr);
       final nl = AppStrings.of(AppLocale.nl);
+      final de = AppStrings.of(AppLocale.de);
 
       for (final topic in TopicId.values) {
         expect(fr.topicTitle(topic).trim(), isNotEmpty);
         expect(nl.topicTitle(topic).trim(), isNotEmpty);
+        expect(de.topicTitle(topic).trim(), isNotEmpty);
         expect(fr.topicTitle(topic), isNot(equals(nl.topicTitle(topic))));
+        expect(de.topicTitle(topic), isNot(equals(fr.topicTitle(topic))));
+        expect(de.topicTitle(topic), isNot(equals(nl.topicTitle(topic))));
         expect(fr.topicDescription(topic).trim(), isNotEmpty);
         expect(nl.topicDescription(topic).trim(), isNotEmpty);
+        expect(de.topicDescription(topic).trim(), isNotEmpty);
       }
 
       expect(fr.regionLabel(RegionCode.all), 'Belgique');
       expect(nl.regionLabel(RegionCode.all), 'België');
+      expect(de.regionLabel(RegionCode.all), 'Belgien');
       expect(fr.regionLabel(RegionCode.brussels), 'Bruxelles');
       expect(nl.regionLabel(RegionCode.brussels), 'Brussel');
+      expect(de.regionLabel(RegionCode.brussels), 'Brüssel');
       expect(fr.regionLabel(RegionCode.wallonia), 'Wallonie');
       expect(nl.regionLabel(RegionCode.wallonia), 'Wallonië');
+      expect(de.regionLabel(RegionCode.wallonia), 'Wallonien');
       expect(fr.regionLabel(RegionCode.flanders), 'Flandre');
       expect(nl.regionLabel(RegionCode.flanders), 'Vlaanderen');
+      expect(de.regionLabel(RegionCode.flanders), 'Flandern');
 
       const expectedFrRanks = <String>[
         'Piéton Curieux',
@@ -359,24 +370,39 @@ void main() {
         'Meester van de Drie Gewesten',
         'Rijbewijs op Zak',
       ];
+      const expectedDeRanks = <String>[
+        'Neugieriger Fußgänger',
+        'Fahrschüler',
+        'Stadtfahrer',
+        'Vorrangprofi',
+        'Meister der drei Regionen',
+        'Führerschein sicher',
+      ];
 
       expect(fr.rankTitles, expectedFrRanks);
       expect(nl.rankTitles, expectedNlRanks);
+      expect(de.rankTitles, expectedDeRanks);
       for (var i = 0; i < 6; i++) {
         expect(fr.rankTitle(i), expectedFrRanks[i]);
         expect(nl.rankTitle(i), expectedNlRanks[i]);
+        expect(de.rankTitle(i), expectedDeRanks[i]);
       }
 
       expect(AppStrings.supportUrl, 'https://buymeacoffee.com/matella');
       expect(AppStrings.activeRulesetVersion, 'be-1975-2026');
       expect(fr.buyMeACoffeeButton, isNotEmpty);
       expect(nl.buyMeACoffeeButton, isNotEmpty);
+      expect(de.buyMeACoffeeButton, isNotEmpty);
       expect(
         fr.rulesetBadgeLabel(AppStrings.activeRulesetVersion),
         contains('be-1975-2026'),
       );
       expect(
         nl.rulesetBadgeLabel(AppStrings.activeRulesetVersion),
+        contains('be-1975-2026'),
+      );
+      expect(
+        de.rulesetBadgeLabel(AppStrings.activeRulesetVersion),
         contains('be-1975-2026'),
       );
     });
