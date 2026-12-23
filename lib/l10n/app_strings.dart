@@ -35,6 +35,11 @@ class AppStrings {
       ? 'Theoretisch rijbewijs B • België'
       : 'Permis théorique B • Belgique';
 
+  String get sidebarTagline =>
+      _isNl ? 'Rijbewijs B • België' : 'Permis B • Belgique';
+
+  String get flashcardsTopicsChip => _isNl ? '8 thema’s' : '8 thèmes';
+
   String get navHome => _isNl ? 'Home' : 'Accueil';
 
   String get navFlashcards => 'Flashcards';

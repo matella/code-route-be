@@ -73,6 +73,7 @@ class HomeScreen extends StatelessWidget {
           isDark: isDark,
           stackButtons: stackFlashcardButtons,
           equalHeight: isWide,
+          totalQuestions: appState.questions.length,
           onQuickMixTap: onQuickMixTap,
           onPickTopicTap: onPickTopicTap,
         );
@@ -252,6 +253,7 @@ class _FlashcardsPlayCard extends StatefulWidget {
     required this.isDark,
     required this.stackButtons,
     required this.equalHeight,
+    required this.totalQuestions,
     required this.onQuickMixTap,
     required this.onPickTopicTap,
   });
@@ -261,6 +263,7 @@ class _FlashcardsPlayCard extends StatefulWidget {
   final bool isDark;
   final bool stackButtons;
   final bool equalHeight;
+  final int totalQuestions;
   final VoidCallback? onQuickMixTap;
   final VoidCallback? onPickTopicTap;
 
@@ -353,6 +356,29 @@ class _FlashcardsPlayCardState extends State<_FlashcardsPlayCard> {
                       ),
                     ],
                   ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: <Widget>[
+                _ExamSpecChip(
+                  icon: Icons.quiz_outlined,
+                  label: '${widget.totalQuestions} Q',
+                ),
+                _ExamSpecChip(
+                  icon: Icons.grid_view_rounded,
+                  label: widget.strings.flashcardsTopicsChip,
+                ),
+                const _ExamSpecChip(
+                  icon: Icons.bolt_rounded,
+                  label: 'XP ×3',
+                ),
+                const _ExamSpecChip(
+                  icon: Icons.translate_rounded,
+                  label: 'FR / NL',
                 ),
               ],
             ),

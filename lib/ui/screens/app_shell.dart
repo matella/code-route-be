@@ -252,7 +252,7 @@ class AppShellState extends State<AppShell> {
                               ),
                               const SizedBox(height: 1),
                               Text(
-                                strings.appTagline,
+                                strings.sidebarTagline,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
