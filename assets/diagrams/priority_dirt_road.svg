@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Rural grass background -->
+  <rect x="0" y="0" width="320" height="200" fill="#BBF7D0" fill-opacity="0.65"/>
+  <!-- Small trees/hedges accent -->
+  <circle cx="42" cy="44" r="18" fill="#16A34A" fill-opacity="0.45"/>
+  <circle cx="38" cy="158" r="15" fill="#16A34A" fill-opacity="0.45"/>
+  <circle cx="282" cy="36" r="16" fill="#16A34A" fill-opacity="0.45"/>
+  <circle cx="290" cy="166" r="14" fill="#16A34A" fill-opacity="0.45"/>
+  <!-- Unpaved BROWN dirt road joining from RIGHT -->
+  <rect x="164" y="68" width="156" height="64" fill="#92400E"/>
+  <!-- Earthy track ruts & gravel dots -->
+  <line x1="168" y1="84" x2="320" y2="84" stroke="#78350F" stroke-width="5" stroke-dasharray="18,12" stroke-opacity="0.6"/>
+  <line x1="168" y1="116" x2="320" y2="116" stroke="#78350F" stroke-width="5" stroke-dasharray="14,10" stroke-opacity="0.6"/>
+  <g fill="#B45309">
+    <circle cx="192" cy="96" r="3"/><circle cx="222" cy="76" r="2.5"/><circle cx="250" cy="122" r="3"/>
+    <circle cx="278" cy="102" r="2.5"/><circle cx="304" cy="78" r="3"/><circle cx="206" cy="122" r="2"/>
+  </g>
+  <!-- Uneven dirt transition lip -->
+  <path d="M 164 68 L 164 132" stroke="#78350F" stroke-width="3" stroke-dasharray="6,4"/>
+  <!-- Main vertical dark ASPHALT road -->
+  <rect x="88" y="0" width="76" height="200" fill="#374151"/>
+  <line x1="92" y1="0" x2="92" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="160" y1="0" x2="160" y2="66" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="160" y1="134" x2="160" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="126" y1="0" x2="126" y2="200" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="14,10"/>
+  <!-- Red car on asphalt road driving UP -->
+  <g transform="translate(144,160) scale(0.92)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <line x1="144" y1="136" x2="144" y2="108" stroke="#F9FAFB" stroke-width="3"/>
+  <polygon points="144,98 138,110 150,110" fill="#F9FAFB"/>
+  <!-- Blue car emerging from brown dirt road on RIGHT heading LEFT -->
+  <g transform="translate(236,86) rotate(-90) scale(0.92)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#0055A4" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <line x1="210" y1="86" x2="178" y2="86" stroke="#F59E0B" stroke-width="3"/>
+  <polygon points="168,86 180,80 180,92" fill="#F59E0B"/>
+  <!-- Neutral ? badge at junction -->
+  <circle cx="148" cy="86" r="14" fill="#111827" stroke="#F59E0B" stroke-width="2"/>
+  <text x="148" y="91" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#F59E0B">?</text>
+</svg>

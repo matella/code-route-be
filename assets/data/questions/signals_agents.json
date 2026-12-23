@@ -201,6 +201,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "rules_hierarchy"
+    },
     "question": {
       "fr": "Quel est l'ordre exact de la hiérarchie des règles de circulation en Belgique, de la plus forte à la plus faible ?",
       "nl": "Wat is de juiste volgorde van de hiërarchie van de verkeersregels in België, van hoog naar laag?",
@@ -246,6 +250,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_slow_night"
+    },
     "question": {
       "fr": "Un policier placé sur la chaussée balance son bras de haut en bas (mouvement vertical) de votre côté. Que vous ordonne-t-il ?",
       "nl": "Een politieagent op de rijbaan beweegt zijn arm aan uw zijde op en neer. Wat beveelt hij u?",
@@ -291,6 +299,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_slow_night"
+    },
     "question": {
       "fr": "De nuit, un agent qualifié balance transversalement un feu rouge devant vous. Que signifie cette injonction ?",
       "nl": "'s Nachts zwaait een bevoegd persoon dwars met een rood licht voor u. Wat betekent dit teken?",
@@ -385,6 +397,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "traffic_light_red_amber"
+    },
     "question": {
       "fr": "Franchir un feu rouge fixe à un carrefour constitue en Belgique une infraction de quel degré ?",
       "nl": "Door een vast rood verkeerslicht rijden op een kruispunt is in België een overtreding van welke graad?",
@@ -430,6 +446,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "traffic_light_red_amber"
+    },
     "question": {
       "fr": "En approchant d'un carrefour, le feu passe au jaune-orange fixe. Quelle est la règle exacte ?",
       "nl": "Bij het naderen van een kruispunt springt het licht op vast oranjegeel. Wat is de juiste regel?",
@@ -1063,6 +1083,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_slow_night"
+    },
     "question": {
       "fr": "À un carrefour, vous entendez le coup de sifflet d'un policier sans le voir encore faire de geste. Que signifie généralement ce coup de sifflet ?",
       "nl": "Op een kruispunt hoort u het fluitsignaal van een politieagent zonder dat u al een armgebaar ziet. Wat betekent dit fluitsignaal doorgaans?",
@@ -1206,6 +1230,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "tram_white_bar_signal"
+    },
     "question": {
       "fr": "Vous conduisez une voiture à côté d'une voie de tram. Le signal spécial du tram passe à la barre blanche verticale, mais votre feu tricolore reste ROUGE. Que faites-vous ?",
       "nl": "U rijdt met de auto naast een tramspoor. Het bijzondere tramlicht springt op een verticale witte balk, maar uw verkeerslicht blijft ROOD. Wat doet u?",
@@ -1251,6 +1279,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "tram_white_bar_signal"
+    },
     "question": {
       "fr": "Sur un site spécial réservé aux transports en commun réglé par des signaux lumineux spéciaux (Art. 62ter), que signifie la barre HORIZONTALE blanche ?",
       "nl": "Op een bijzondere overrijdbare bedding voor openbaar vervoer met speciale verkeerslichten (Art. 62ter): wat betekent de HORIZONTALE witte balk?",
@@ -1296,6 +1328,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "cyclist_traffic_light"
+    },
     "question": {
       "fr": "Vous circulez à vélo. Le feu de circulation pour cyclistes (silhouette de vélo) est ROUGE et aucun panneau B22 ou B23 n'est présent. Pouvez-vous tourner à droite ?",
       "nl": "U rijdt met de fiets. Het fietserslicht (fietssilhouet) staat op ROOD en er hangt geen bord B22 of B23. Mag u rechts afslaan?",
@@ -1341,6 +1377,10 @@
     "topic": "signals_agents",
     "region": "brussels",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F1a"
+    },
     "question": {
       "fr": "En Région de Bruxelles-Capitale, vous franchissez un panneau F1a (début d'agglomération) et aucun panneau de limitation de vitesse (C43) n'est placé. Quelle vitesse maximale s'applique ?",
       "nl": "In het Brussels Hoofdstedelijk Gewest rijdt u een bord F1a (begin bebouwde kom) voorbij zonder snelheidsbord C43. Welke maximumsnelheid geldt?",
@@ -1729,6 +1769,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "painted_chevron_island"
+    },
     "question": {
       "fr": "Vous avez manqué votre sortie d'autoroute et souhaitez traverser une zone d'évitement (lignes blanches obliques parallèles / hachures). Que dit le Code de la route ?",
       "nl": "U hebt uw afrit op de autosnelweg gemist en wilt over een verdrijvingsvlak (witte schuine evenwijdige strepen / gearceerde zone) rijden. Wat zegt de wegcode?",
@@ -1921,6 +1965,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "emergency_vehicle_siren"
+    },
     "question": {
       "fr": "Une ambulance approche derrière vous avec ses feux BLEUS clignotants ET son avertisseur sonore spécial (sirène) activés. Ne pas lui dégager immédiatement le passage constitue :",
       "nl": "Een ziekenwagen nadert achter u met zwaailichten (BLAUWE knipperlichten) ÉN speciaal geluidstoestel (sirene) aan. De doorgang niet onmiddellijk vrijmaken is:",

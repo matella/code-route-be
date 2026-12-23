@@ -152,6 +152,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_curb_scenarios"
+    },
     "question": {
       "fr": "Vous immobilisez votre voiture 2 minutes devant une boulangerie pour aller acheter un pain. Selon le Code de la route, êtes-vous à l'arrêt ou en stationnement ?",
       "nl": "U zet uw auto 2 minuten stil voor een bakkerij om een brood te kopen. Staat u volgens de wegcode stil of geparkeerd?",
@@ -442,6 +446,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_distances_5m_15m"
+    },
     "question": {
       "fr": "À quelle distance d'un poteau d'arrêt d'autobus ou de tram le STATIONNEMENT est-il interdit (alors que l'arrêt reste permis) ?",
       "nl": "Op welke afstand van een haltebord van een bus of tram is PARKEREN verboden (terwijl stilstaan wel toegelaten blijft)?",
@@ -487,6 +495,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_driveway"
+    },
     "question": {
       "fr": "Devant l'accès carrossable d'un garage privé (sans panneau E3), que vous autorise le Code de la route ?",
       "nl": "Wat laat de wegcode toe vóór de inrij van een privégarage (zonder bord E3)?",
@@ -581,6 +593,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_curb_scenarios"
+    },
     "question": {
       "fr": "Dans une rue étroite à double sens, quelle largeur minimale de passage libre devez-vous laisser sur la chaussée pour avoir le droit de stationner ?",
       "nl": "Welke minimale vrije doorgangsbreedte moet u op de rijbaan overlaten om in een smalle straat met tweerichtingsverkeer te mogen parkeren?",
@@ -626,6 +642,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_distances_5m_15m"
+    },
     "question": {
       "fr": "À quelle distance minimale du prolongement du bord le plus rapproché de la chaussée transversale d'un carrefour l'arrêt et le stationnement sont-ils interdits ?",
       "nl": "Op welke minimumafstand van het verlengde van de dichtstbijzijnde rand van de dwarsrijbaan van een kruispunt is stilstaan en parkeren verboden?",
@@ -818,6 +838,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_curb_scenarios"
+    },
     "question": {
       "fr": "En créneau le long d'une rue, quelle distance minimale devez-vous laisser devant et derrière un autre véhicule à l'arrêt ou en stationnement ?",
       "nl": "Welke minimumafstand moet u bij het fileparkeren vóór en achter een ander stilstaand of geparkeerd voertuig vrijlaten?",
@@ -1157,6 +1181,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "E1"
+    },
     "question": {
       "fr": "Vous vous rangez le long du trottoir dans une zone marquée E1 pour répondre calmement à un SMS pendant 40 secondes, moteur allumé et mains sur le téléphone. Quelle est votre situation juridique ?",
       "nl": "U zet zich langs het trottoir in een zone met bord E1 om 40 seconden rustig een sms te beantwoorden, met draaiende motor. Wat is uw juridische situatie?",
@@ -1447,6 +1475,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_disabled_bay"
+    },
     "question": {
       "fr": "Vous ne possédez pas de carte de stationnement pour personnes handicapées. Pouvez-vous vous ARRÊTER brièvement sur un emplacement réservé aux personnes handicapées pour déposer un passager ?",
       "nl": "U bezit geen parkeerkaart voor personen met een handicap. Mag u kort STILSTAAN op een parkeerplaats voorbehouden aan personen met een handicap om een passagier af te zetten?",
@@ -1541,6 +1573,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_distances_5m_15m"
+    },
     "question": {
       "fr": "À quelle distance minimale de l'endroit où les cyclistes sont obligés de quitter une piste cyclable pour rejoindre la chaussée (ou inversement) l'arrêt et le stationnement sont-ils interdits ?",
       "nl": "Op welke minimumafstand van de plaats waar fietsers een fietspad moeten verlaten om de rijbaan op te rijden (of omgekeerd) is stilstaan en parkeren verboden?",
@@ -1635,6 +1671,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_traffic_light_height"
+    },
     "question": {
       "fr": "Hors carrefour, un feu de circulation a son bord inférieur à 2,20 m du sol. Votre voiture mesure 1,50 m de haut (sans chargement). Pouvez-vous stationner à 10 mètres en deçà de ce feu (en l'absence d'autre interdiction) ?",
       "nl": "Buiten een kruispunt hangt de onderrand van een verkeerslicht op 2,20 m boven de grond. Uw auto is 1,50 m hoog (zonder lading). Mag u op 10 meter vóór dat licht parkeren (zonder ander verbod)?",
@@ -1680,6 +1720,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_driveway"
+    },
     "question": {
       "fr": "Vous stationnez devant votre PROPRE porte de garage, mais aucune plaque d'immatriculation n'est reproduite sur la porte. Êtes-vous en règle ?",
       "nl": "U parkeert vóór uw EIGEN garagepoort, maar uw nummerplaat staat niet leesbaar op de poort aangebracht. Bent u in orde?",
@@ -1823,6 +1867,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_curb_scenarios"
+    },
     "question": {
       "fr": "Une voiture est garée le long du trottoir. Pouvez-vous vous arrêter en double file (à côté d'elle) pendant 30 secondes avec vos feux de détresse pour faire monter un passager ?",
       "nl": "Er staat een auto geparkeerd langs het trottoir. Mag u 30 seconden in dubbele file (ernaast) stilstaan met uw waarschuwingsknipperlichten om een passagier te laten instappen?",
@@ -1868,6 +1916,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_curb_scenarios"
+    },
     "question": {
       "fr": "En créneau, vous parvenez à insérer votre voiture dans un espace très étroit en laissant 40 cm devant le pare-chocs avant et 45 cm derrière le pare-chocs arrière. Est-ce conforme au Code de la route ?",
       "nl": "Bij het fileparkeren slaagt u erin uw auto in een zeer krappe ruimte te zetten met 40 cm voor de voorbumper en 45 cm achter de achterbumper. Is dat conform de wegcode?",
@@ -1913,6 +1965,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "tunnel_safety"
+    },
     "question": {
       "fr": "Dans un tunnel (sans panne ni embouteillage), pouvez-vous vous arrêter 20 secondes sur la chaussée pour changer de conducteur ?",
       "nl": "Mag u in een tunnel (zonder pech of file) 20 seconden stilstaan op de rijbaan om van bestuurder te wisselen?",
@@ -1958,6 +2014,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_stop_all"
+    },
     "question": {
       "fr": "Un agent qualifié (policier) vous ordonne de déplacer immédiatement votre véhicule stationné pour dégager un axe. Vous refusez en affirmant que vous êtes garé légalement. Quelle est la gravité de cette infraction ?",
       "nl": "Een bevoegd persoon (politieagent) beveelt u uw geparkeerde voertuig onmiddellijk te verplaatsen om een as vrij te maken. U weigert omdat u reglementair geparkeerd staat. Hoe zwaar is deze overtreding?",

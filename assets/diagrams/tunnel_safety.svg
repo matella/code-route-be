@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Concrete tunnel facade background -->
+  <rect x="0" y="0" width="320" height="200" fill="#64748B"/>
+  <rect x="0" y="0" width="320" height="24" fill="#94A3B8"/>
+  <!-- Outer stone/concrete arch ring -->
+  <path d="M 28 200 L 28 112 A 132 96 0 0 1 292 112 L 292 200 Z" fill="#475569" stroke="#CBD5E1" stroke-width="6"/>
+  <!-- Deep dark tunnel interior -->
+  <path d="M 48 200 L 48 116 A 112 78 0 0 1 272 116 L 272 200 Z" fill="#1E293B"/>
+  <!-- Inner distant tunnel vanishing glow -->
+  <path d="M 118 164 L 118 128 A 42 32 0 0 1 202 128 L 202 164 Z" fill="#0F172A"/>
+  <!-- Ceiling LED light strip bars curving into distance -->
+  <rect x="132" y="48" width="56" height="6" rx="3" fill="#FEF08A"/>
+  <rect x="140" y="68" width="40" height="5" rx="2.5" fill="#FEF08A" fill-opacity="0.85"/>
+  <rect x="146" y="86" width="28" height="4" rx="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <rect x="150" y="102" width="20" height="3" rx="1.5" fill="#FEF08A" fill-opacity="0.55"/>
+  <!-- Tunnel road perspective -->
+  <polygon points="48,200 272,200 202,158 118,158" fill="#374151"/>
+  <line x1="56" y1="200" x2="120" y2="158" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="264" y1="200" x2="200" y2="158" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="160" y1="200" x2="160" y2="186" stroke="#F9FAFB" stroke-width="3"/>
+  <line x1="160" y1="179" x2="160" y2="169" stroke="#F9FAFB" stroke-width="2.2"/>
+  <line x1="160" y1="164" x2="160" y2="159" stroke="#F9FAFB" stroke-width="1.5"/>
+  <!-- Right emergency bay recess with orange SOS box -->
+  <polygon points="222,172 252,188 252,118 222,126" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="234" y="142" width="14" height="22" rx="2" fill="#F59E0B" stroke="#111827" stroke-width="1"/>
+  <text x="241" y="156" font-family="sans-serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#111827">SOS</text>
+  <!-- Left green Emergency Exit sign (running-man pictogram + arrow) -->
+  <g transform="translate(86,126)">
+    <rect x="-24" y="-14" width="48" height="28" rx="3" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Left arrow -->
+    <polygon points="-19,0 -11,-6 -11,-2 -6,-2 -6,2 -11,2 -11,6" fill="#FFFFFF"/>
+    <!-- Door rectangle -->
+    <rect x="8" y="-10" width="11" height="20" fill="#FFFFFF" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="1"/>
+    <!-- Running person silhouette -->
+    <circle cx="1" cy="-6" r="2.8" fill="#FFFFFF"/>
+    <path d="M 1 -3 L -1 3 L -6 8 M -1 3 L 4 8 M -4 0 L 5 -1" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- Red car inside tunnel lane (rear/front lights glowing) -->
+  <g transform="translate(126,180)">
+    <path d="M -20 4 L -14 -9 L 14 -9 L 20 4 Z" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-22" y="3" width="44" height="12" rx="3" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <path d="M -11 -7 L 11 -7 L 15 2 L -15 2 Z" fill="#E0F2FE"/>
+    <rect x="-19" y="13" width="8" height="6" rx="2" fill="#111827"/>
+    <rect x="11" y="13" width="8" height="6" rx="2" fill="#111827"/>
+    <rect x="-20" y="6" width="7" height="3.5" fill="#FACC15"/>
+    <rect x="13" y="6" width="7" height="3.5" fill="#FACC15"/>
+  </g>
+  <!-- Neutral ? badge -->
+  <circle cx="192" cy="144" r="14" fill="#111827" stroke="#F59E0B" stroke-width="2"/>
+  <text x="192" y="149" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#F59E0B">?</text>
+</svg>

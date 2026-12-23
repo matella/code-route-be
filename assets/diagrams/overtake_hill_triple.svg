@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Sky -->
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Distant rolling hills -->
+  <path d="M 0 112 Q 80 62 160 68 Q 240 74 320 112 L 320 200 L 0 200 Z" fill="#86EFAC" fill-opacity="0.65"/>
+  <path d="M 0 124 Q 100 72 160 72 Q 220 72 320 124 L 320 200 L 0 200 Z" fill="#4ADE80" fill-opacity="0.5"/>
+  <!-- Trees along horizon -->
+  <circle cx="48" cy="86" r="14" fill="#16A34A" fill-opacity="0.8"/>
+  <circle cx="64" cy="92" r="11" fill="#15803D" fill-opacity="0.8"/>
+  <circle cx="264" cy="90" r="13" fill="#16A34A" fill-opacity="0.8"/>
+  <circle cx="282" cy="98" r="10" fill="#15803D" fill-opacity="0.8"/>
+  <!-- Road climbing up toward hill crest (perspective trapezoid) -->
+  <polygon points="18,200 302,200 198,74 122,74" fill="#374151"/>
+  <!-- Edge lines -->
+  <line x1="26" y1="200" x2="125" y2="74" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="294" y1="200" x2="195" y2="74" stroke="#F9FAFB" stroke-width="2.5"/>
+  <!-- Center dashed line converging at crest -->
+  <line x1="160" y1="200" x2="160" y2="168" stroke="#F9FAFB" stroke-width="3.5"/>
+  <line x1="160" y1="154" x2="160" y2="128" stroke="#F9FAFB" stroke-width="3"/>
+  <line x1="160" y1="116" x2="160" y2="96" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="160" y1="87" x2="160" y2="76" stroke="#F9FAFB" stroke-width="2"/>
+  <!-- Horizon visibility blind-spot cloud / ? right beyond crest -->
+  <ellipse cx="160" cy="64" rx="46" ry="11" fill="#F1F5F9" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <circle cx="160" cy="40" r="15" fill="#111827" stroke="#F59E0B" stroke-width="2"/>
+  <text x="160" y="45" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#F59E0B">?</text>
+  <!-- Rightmost lane: large truck climbing hill (rear view) -->
+  <g transform="translate(212,118)">
+    <rect x="-20" y="-26" width="40" height="36" rx="3" fill="#F1F5F9" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-18" y="10" width="36" height="6" rx="1" fill="#64748B" stroke="#111827" stroke-width="1"/>
+    <rect x="-17" y="14" width="7" height="6" rx="1.5" fill="#111827"/>
+    <rect x="10" y="14" width="7" height="6" rx="1.5" fill="#111827"/>
+    <rect x="-17" y="11" width="6" height="3" fill="#D92B2B"/>
+    <rect x="11" y="11" width="6" height="3" fill="#D92B2B"/>
+  </g>
+  <!-- Middle: blue van already overtaking the truck (rear view) -->
+  <g transform="translate(152,144)">
+    <rect x="-19" y="-22" width="38" height="28" rx="4" fill="#0055A4" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-14" y="-17" width="12" height="10" rx="1.5" fill="#E0F2FE"/>
+    <rect x="2" y="-17" width="12" height="10" rx="1.5" fill="#E0F2FE"/>
+    <rect x="-16" y="6" width="7" height="6" rx="1.5" fill="#111827"/>
+    <rect x="9" y="6" width="7" height="6" rx="1.5" fill="#111827"/>
+    <rect x="-17" y="0" width="6" height="3.5" fill="#D92B2B"/>
+    <rect x="11" y="0" width="6" height="3.5" fill="#D92B2B"/>
+  </g>
+  <!-- Leftmost lane: red car swinging out even further left to "triple" (rear view) -->
+  <g transform="translate(88,168)">
+    <path d="M -22 4 L -16 -10 L 16 -10 L 22 4 Z" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-24" y="3" width="48" height="14" rx="4" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <path d="M -13 -8 L 13 -8 L 17 2 L -17 2 Z" fill="#E0F2FE"/>
+    <rect x="-21" y="15" width="9" height="7" rx="2" fill="#111827"/>
+    <rect x="12" y="15" width="9" height="7" rx="2" fill="#111827"/>
+    <rect x="-22" y="7" width="8" height="4" rx="1" fill="#FACC15"/>
+    <rect x="14" y="7" width="8" height="4" rx="1" fill="#FACC15"/>
+  </g>
+  <!-- Curved dashed arrow showing attempted overtake path -->
+  <path d="M 88 152 Q 86 112 118 92" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6,4"/>
+  <polygon points="124,88 113,89 119,98" fill="#F59E0B"/>
+</svg>

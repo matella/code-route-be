@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Left card: Breathalyzer -->
+  <rect x="16" y="18" width="136" height="164" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Mouthpiece & air puffs -->
+  <path d="M 42 56 Q 52 48 62 56" fill="none" stroke="#0055A4" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 46 65 Q 55 59 64 65" fill="none" stroke="#0055A4" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7"/>
+  <!-- Tube -->
+  <rect x="66" y="54" width="22" height="10" rx="3" fill="#E2E8F0" stroke="#111827" stroke-width="1.8"/>
+  <!-- Device body -->
+  <rect x="54" y="64" width="60" height="96" rx="12" fill="#0055A4" stroke="#111827" stroke-width="2"/>
+  <!-- Screen -->
+  <rect x="62" y="76" width="44" height="32" rx="5" fill="#111827" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="84" y="98" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#FACC15">? ‰</text>
+  <!-- Device buttons -->
+  <circle cx="84" cy="126" r="8" fill="#16A34A" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="70" cy="144" r="4" fill="#E2E8F0"/>
+  <circle cx="98" cy="144" r="4" fill="#E2E8F0"/>
+  <!-- Wine glass icon hint at top-right of left card -->
+  <g transform="translate(128,44)">
+    <path d="M -7 -10 L 7 -10 L 6 1 C 5 6 -5 6 -6 1 Z" fill="#D92B2B" fill-opacity="0.2" stroke="#111827" stroke-width="1.5"/>
+    <path d="M -5 -2 L 5 -2 C 4 3 -4 3 -5 -2 Z" fill="#D92B2B"/>
+    <line x1="0" y1="5" x2="0" y2="14" stroke="#111827" stroke-width="1.6"/>
+    <line x1="-5" y1="14" x2="5" y2="14" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right card: Saliva test + warning triangle -->
+  <rect x="168" y="18" width="136" height="164" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Warning triangle (medication / impairment warning) -->
+  <g transform="translate(236,64)">
+    <polygon points="0,-30 30,22 -30,22" fill="#FFFFFF" stroke="#D92B2B" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="-3" y="-12" width="6" height="18" rx="3" fill="#111827"/>
+    <circle cx="0" cy="13" r="3.5" fill="#111827"/>
+  </g>
+  <!-- Saliva test cassette -->
+  <g transform="translate(236,136)">
+    <rect x="-44" y="-14" width="88" height="28" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+    <rect x="-30" y="-7" width="38" height="14" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+    <!-- Two faint neutral test bars -->
+    <rect x="-22" y="-5" width="4" height="10" rx="1" fill="#F59E0B"/>
+    <rect x="-10" y="-5" width="4" height="10" rx="1" fill="#94A3B8"/>
+    <!-- Sample pad -->
+    <circle cx="24" cy="0" r="7" fill="#BAE6FD" stroke="#0055A4" stroke-width="1.5"/>
+    <!-- Swab stick extending -->
+    <rect x="38" y="-3" width="16" height="6" rx="2" fill="#E2E8F0" stroke="#111827" stroke-width="1.4"/>
+  </g>
+  <!-- Small question badge top-right of right card -->
+  <circle cx="284" cy="38" r="12" fill="#F59E0B" stroke="#111827" stroke-width="1.6"/>
+  <text x="284" y="43" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+</svg>

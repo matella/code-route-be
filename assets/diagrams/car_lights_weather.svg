@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Upper scene: Car in rain and fog -->
+  <rect x="16" y="14" width="288" height="106" rx="12" fill="#1E293B" stroke="#111827" stroke-width="2"/>
+  <!-- Road strip -->
+  <rect x="16" y="96" width="288" height="24" rx="2" fill="#374151"/>
+  <line x1="22" y1="108" x2="298" y2="108" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="12,10"/>
+
+  <!-- Soft fog bands on right -->
+  <rect x="170" y="34" width="118" height="10" rx="5" fill="#CBD5E1" fill-opacity="0.32"/>
+  <rect x="190" y="52" width="102" height="10" rx="5" fill="#CBD5E1" fill-opacity="0.38"/>
+  <rect x="178" y="70" width="114" height="10" rx="5" fill="#CBD5E1" fill-opacity="0.28"/>
+
+  <!-- Rain streaks -->
+  <g stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.75">
+    <line x1="48" y1="24" x2="40" y2="38"/>
+    <line x1="86" y1="28" x2="78" y2="42"/>
+    <line x1="128" y1="22" x2="120" y2="36"/>
+    <line x1="168" y1="26" x2="160" y2="40"/>
+    <line x1="214" y1="22" x2="206" y2="36"/>
+    <line x1="258" y1="26" x2="250" y2="40"/>
+    <line x1="64" y1="48" x2="56" y2="62"/>
+    <line x1="146" y1="46" x2="138" y2="60"/>
+    <line x1="238" y1="44" x2="230" y2="58"/>
+  </g>
+
+  <!-- Headlamp light cones -->
+  <polygon points="150,76 286,58 286,98 150,84" fill="#FACC15" fill-opacity="0.32"/>
+  <polygon points="150,78 242,74 242,96 150,86" fill="#FEF08A" fill-opacity="0.28"/>
+
+  <!-- Car profile driving right -->
+  <g transform="translate(54,54)">
+    <path d="M 4 22 L 18 22 L 30 6 L 64 6 L 78 22 L 92 24 C 96 25 98 28 98 32 L 98 38 C 98 40 96 42 93 42 L 4 42 C 2 42 0 40 0 38 L 0 26 C 0 24 2 22 4 22 Z" fill="#0055A4" stroke="#F8FAFC" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="32,10 47,10 47,21 22,21" fill="#BAE6FD"/>
+    <polygon points="51,10 62,10 72,21 51,21" fill="#BAE6FD"/>
+    <rect x="0" y="27" width="4" height="7" rx="1" fill="#D92B2B"/>
+    <rect x="94" y="27" width="4" height="7" rx="1" fill="#FEF08A"/>
+    <circle cx="22" cy="42" r="9.5" fill="#111827" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="22" cy="42" r="4" fill="#94A3B8"/>
+    <circle cx="74" cy="42" r="9.5" fill="#111827" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="74" cy="42" r="4" fill="#94A3B8"/>
+  </g>
+
+  <!-- Lower dashboard icon strip (3 standard ISO beam icons) -->
+  <!-- Dipped beam (green) -->
+  <rect x="16" y="132" width="88" height="54" rx="10" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <g transform="translate(62,159)">
+    <path d="M 4 -12 C -8 -12 -14 -5 -14 0 C -14 5 -8 12 4 12 Z" fill="#16A34A"/>
+    <line x1="8" y1="-8" x2="22" y2="-3" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="0" x2="22" y2="5" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="8" x2="22" y2="13" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- High beam (blue) -->
+  <rect x="116" y="132" width="88" height="54" rx="10" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <g transform="translate(162,159)">
+    <path d="M 4 -12 C -8 -12 -14 -5 -14 0 C -14 5 -8 12 4 12 Z" fill="#3B82F6"/>
+    <line x1="8" y1="-9" x2="22" y2="-9" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="-3" x2="22" y2="-3" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="3" x2="22" y2="3" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="9" x2="22" y2="9" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Fog beam (amber/green with wavy line) -->
+  <rect x="216" y="132" width="88" height="54" rx="10" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <g transform="translate(262,159)">
+    <path d="M 4 -12 C -8 -12 -14 -5 -14 0 C -14 5 -8 12 4 12 Z" fill="#F59E0B"/>
+    <line x1="8" y1="-7" x2="22" y2="-3" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="8" y1="1" x2="22" y2="5" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="8" y1="9" x2="22" y2="13" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 14 -12 Q 11 -6 14 0 Q 17 6 14 14" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

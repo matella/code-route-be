@@ -789,6 +789,10 @@
     "topic": "speed_regions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "motorway_queue_lanes"
+    },
     "question": {
       "fr": "Dans toute la Belgique, hors agglomération, quelle est la vitesse maximale par défaut sur une chaussée divisée en 2×2 bandes séparées matériellement par une berme centrale (sans autre panneau) ?",
       "nl": "Wat is in heel België buiten de bebouwde kom de standaard maximumsnelheid op een weg met 2×2 rijstroken, fysiek gescheiden door een middenberm (zonder ander bord)?",
@@ -1033,6 +1037,10 @@
     "topic": "speed_regions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "street_racing_danger"
+    },
     "question": {
       "fr": "Deux conducteurs s'affrontent dans une course de vitesse improvisée la nuit sur une voie publique. De quelle catégorie d'infraction s'agit-il ?",
       "nl": "Twee bestuurders houden 's nachts een geïmproviseerde snelheidswedstrijd op de openbare weg. Tot welke graad van overtreding behoort dit?",
@@ -1473,6 +1481,10 @@
     "topic": "speed_regions",
     "region": "flanders",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "dual_carriageway_painted"
+    },
     "question": {
       "fr": "En Flandre, hors agglomération, vous circulez sur une chaussée à 2×2 bandes séparées uniquement par des lignes blanches continues (aucune berme centrale) et sans panneau C43. Quelle est la vitesse maximale ?",
       "nl": "In Vlaanderen rijdt u buiten de bebouwde kom op een weg met 2×2 rijstroken die enkel gescheiden zijn door doorlopende witte lijnen (geen middenberm) en zonder bord C43. Wat is de maximumsnelheid?",
@@ -1714,6 +1726,10 @@
     "topic": "speed_regions",
     "region": "wallonia",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "dual_carriageway_painted"
+    },
     "question": {
       "fr": "En Wallonie, hors agglomération, vous circulez sur une route à 2×2 bandes dont les deux sens ne sont séparés que par un marquage au sol (pas de berme centrale), sans panneau C43. Quelle limite s'applique ?",
       "nl": "In Wallonië rijdt u buiten de bebouwde kom op een weg met 2×2 rijstroken waarbij beide richtingen enkel door wegmarkeringen gescheiden zijn (geen middenberm), zonder bord C43. Welke limiet geldt?",
@@ -2157,6 +2173,10 @@
     "topic": "speed_regions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "pedestrian_zone_walk"
+    },
     "question": {
       "fr": "En Belgique, lorsqu'un véhicule est exceptionnellement autorisé à circuler dans une zone piétonne, à quelle vitesse doit-il rouler ?",
       "nl": "Hoe snel moet een voertuig rijden wanneer het uitzonderlijk toegelaten is in een voetgangerszone in België?",

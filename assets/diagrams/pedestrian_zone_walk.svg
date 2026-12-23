@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Cobblestone pedestrian plaza base -->
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Subtle brick/stone paver grid -->
+  <g stroke="#CBD5E1" stroke-width="1.2">
+    <line x1="0" y1="64" x2="320" y2="64"/><line x1="0" y1="86" x2="320" y2="86"/>
+    <line x1="0" y1="108" x2="320" y2="108"/><line x1="0" y1="130" x2="320" y2="130"/>
+    <line x1="0" y1="152" x2="320" y2="152"/><line x1="0" y1="174" x2="320" y2="174"/>
+    <line x1="40" y1="42" x2="40" y2="200"/><line x1="88" y1="42" x2="88" y2="200"/>
+    <line x1="136" y1="42" x2="136" y2="200"/><line x1="184" y1="42" x2="184" y2="200"/>
+    <line x1="232" y1="42" x2="232" y2="200"/><line x1="280" y1="42" x2="280" y2="200"/>
+  </g>
+  <!-- Storefront building strip along top -->
+  <rect x="0" y="0" width="320" height="42" fill="#94A3B8"/>
+  <rect x="18" y="8" width="54" height="34" fill="#E0F2FE" stroke="#475569" stroke-width="1.5"/>
+  <rect x="96" y="8" width="64" height="34" fill="#E0F2FE" stroke="#475569" stroke-width="1.5"/>
+  <rect x="186" y="8" width="52" height="34" fill="#E0F2FE" stroke="#475569" stroke-width="1.5"/>
+  <rect x="256" y="8" width="48" height="34" fill="#E0F2FE" stroke="#475569" stroke-width="1.5"/>
+  <!-- Belgian F103 Pedestrian Zone sign on pole (left) -->
+  <rect x="44" y="102" width="5" height="66" fill="#475569"/>
+  <g transform="translate(46,72)">
+    <rect x="-26" y="-32" width="52" height="64" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+    <rect x="-22" y="-28" width="44" height="44" rx="3" fill="#0055A4"/>
+    <!-- White pedestrian figure inside blue square -->
+    <circle cx="0" cy="-19" r="4" fill="#FFFFFF"/>
+    <path d="M 0 -14 L -2 -2 L -8 10 M -2 -2 L 6 10 M -7 -9 L 7 -6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <!-- Code label at bottom of sign -->
+    <text x="0" y="27" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#111827">F103</text>
+  </g>
+  <!-- Walking pedestrians on plaza -->
+  <!-- Pedestrian 1 (adult) -->
+  <g transform="translate(154,104)">
+    <circle cx="0" cy="-14" r="5" fill="#111827"/>
+    <path d="M 0 -8 L 0 7 L -7 22 M 0 7 L 7 22 M -8 -2 L 8 -2" stroke="#111827" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- Pedestrian 2 (adult + child silhouette) -->
+  <g transform="translate(268,96)">
+    <circle cx="-6" cy="-14" r="4.8" fill="#475569"/>
+    <path d="M -6 -8 L -6 6 L -12 20 M -6 6 L 0 20 M -13 -2 L 2 -2" stroke="#475569" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <circle cx="10" cy="-2" r="3.5" fill="#475569"/>
+    <path d="M 10 2 L 10 12 L 6 20 M 10 12 L 14 20 M 3 4 L 15 6" stroke="#475569" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- Red car entering pedestrian zone slowly (side profile facing right) -->
+  <g transform="translate(148,162)">
+    <path d="M -38 10 L -33 -5 L -16 -7 L -6 -20 L 18 -20 L 28 -5 L 40 -2 L 40 10 Z" fill="#D92B2B" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M -13 -5 L -4 -17 L 7 -17 L 7 -5 Z" fill="#E0F2FE" stroke="#111827" stroke-width="1.1"/>
+    <path d="M 10 -5 L 10 -17 L 17 -17 L 25 -5 Z" fill="#E0F2FE" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="-22" cy="12" r="9" fill="#111827"/><circle cx="-22" cy="12" r="4" fill="#CBD5E1"/>
+    <circle cx="24" cy="12" r="9" fill="#111827"/><circle cx="24" cy="12" r="4" fill="#CBD5E1"/>
+  </g>
+  <!-- Dashed forward arrow -->
+  <line x1="196" y1="164" x2="230" y2="164" stroke="#F59E0B" stroke-width="3" stroke-dasharray="5,4"/>
+  <polygon points="238,164 227,158 227,170" fill="#F59E0B"/>
+  <!-- Speed ? / km/h badge (NO number spoiler) -->
+  <circle cx="268" cy="158" r="18" fill="#FFFFFF" stroke="#D92B2B" stroke-width="4"/>
+  <text x="268" y="163" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+  <rect x="249" y="179" width="38" height="15" rx="7.5" fill="#111827"/>
+  <text x="268" y="190" font-family="sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#F9FAFB">km/h</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Background -->
+  <rect x="0" y="0" width="320" height="200" fill="#F1F5F9"/>
+  <!-- Flat road surface -->
+  <rect x="0" y="150" width="320" height="50" fill="#374151"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#94A3B8" stroke-width="3.5"/>
+  <!-- Sidewalk base beneath traffic light pole -->
+  <rect x="242" y="142" width="78" height="8" fill="#CBD5E1"/>
+  <!-- Tall traffic light pole -->
+  <rect x="258" y="34" width="6" height="110" fill="#1E293B"/>
+  <rect x="249" y="140" width="24" height="5" fill="#475569"/>
+  <!-- Belgian 3-lens vertical traffic light housing -->
+  <rect x="247" y="24" width="28" height="68" rx="6" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="261" cy="39" r="8" fill="#D92B2B"/>
+  <circle cx="261" cy="58" r="8" fill="#F59E0B"/>
+  <circle cx="261" cy="77" r="8" fill="#16A34A"/>
+  <!-- Red car profile parked on road facing right -->
+  <g transform="translate(86,126)">
+    <path d="M -46 12 L -40 -6 L -20 -8 L -8 -24 L 22 -24 L 34 -6 L 48 -2 L 48 12 Z" fill="#D92B2B" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M -16 -6 L -6 -20 L 8 -20 L 8 -6 Z" fill="#E0F2FE" stroke="#111827" stroke-width="1.2"/>
+    <path d="M 12 -6 L 12 -20 L 20 -20 L 30 -6 Z" fill="#E0F2FE" stroke="#111827" stroke-width="1.2"/>
+    <circle cx="-26" cy="14" r="10.5" fill="#111827"/><circle cx="-26" cy="14" r="4.8" fill="#CBD5E1"/>
+    <circle cx="28" cy="14" r="10.5" fill="#111827"/><circle cx="28" cy="14" r="4.8" fill="#CBD5E1"/>
+    <circle cx="46" cy="4" r="3" fill="#FACC15"/>
+  </g>
+  <!-- Car height bracket on left (?) -->
+  <line x1="28" y1="102" x2="28" y2="150" stroke="#0055A4" stroke-width="2"/>
+  <line x1="23" y1="102" x2="33" y2="102" stroke="#0055A4" stroke-width="2"/>
+  <line x1="23" y1="150" x2="33" y2="150" stroke="#0055A4" stroke-width="2"/>
+  <rect x="6" y="116" width="20" height="18" rx="4" fill="#0055A4"/>
+  <text x="16" y="129" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">m</text>
+  <!-- Subtle sightline dashed line from bottom edge of traffic light -->
+  <line x1="247" y1="92" x2="128" y2="92" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <!-- Vertical height bracket from ground up to bottom of traffic light housing (?) -->
+  <line x1="292" y1="92" x2="292" y2="150" stroke="#D92B2B" stroke-width="2"/>
+  <line x1="286" y1="92" x2="298" y2="92" stroke="#D92B2B" stroke-width="2"/>
+  <line x1="286" y1="150" x2="298" y2="150" stroke="#D92B2B" stroke-width="2"/>
+  <rect x="275" y="111" width="34" height="20" rx="10" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="292" y="125" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#F59E0B">? m</text>
+  <!-- Horizontal distance bracket from car front bumper to pole (?) -->
+  <line x1="138" y1="168" x2="254" y2="168" stroke="#F59E0B" stroke-width="2.5"/>
+  <polygon points="134,168 144,163 144,173" fill="#F59E0B"/>
+  <polygon points="258,168 248,163 248,173" fill="#F59E0B"/>
+  <rect x="176" y="175" width="40" height="19" rx="9.5" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="196" y="188" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#F59E0B">? m</text>
+</svg>

@@ -838,6 +838,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "motorway_merge_lane"
+    },
     "question": {
       "fr": "Vous empruntez une bretelle d'accès (bande d'accélération) pour rejoindre une autoroute très fréquentée. Qui a la priorité ?",
       "nl": "U rijdt via een oprit (invoegstrook) een drukke autosnelweg op. Wie heeft voorrang?",
@@ -932,6 +936,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "motorway_queue_lanes"
+    },
     "question": {
       "fr": "Sur une autoroute embouteillée à 3 bandes dans le même sens, votre file de droite avance à 35 km/h tandis que la file du milieu avance à 20 km/h. Commettez-vous un dépassement interdit par la droite ?",
       "nl": "Op een verzadigde autosnelweg met 3 rijstroken in dezelfde richting rijdt uw rechterrijstrook 35 km/u terwijl de middenrijstrook 20 km/u rijdt. Haalt u verboden rechts in?",
@@ -1271,6 +1279,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "overtake_hill_triple"
+    },
     "question": {
       "fr": "Hors agglomération, sur une route bidirectionnelle à 2 bandes sans signalisation particulière, vous approchez du sommet d'une côte où la visibilité vers l'avant est insuffisante. Dépasser une voiture par la gauche en empiétant sur la bande de gauche constitue :",
       "nl": "Buiten de bebouwde kom op een tweerichtingsweg met 2 rijstroken zonder bijzonder bord nadert u de top van een helling met onvoldoende zicht. Een auto links inhalen over de linkerrijstrook is:",
@@ -1414,6 +1426,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "overtake_hill_triple"
+    },
     "question": {
       "fr": "Sur une route bidirectionnelle à deux bandes, une camionnette est déjà en train de dépasser un camion. Pouvez-vous vous déporter encore plus à gauche pour « tripler » (dépasser la camionnette qui dépasse le camion) ?",
       "nl": "Op een tweerichtingsweg met twee rijstroken is een bestelwagen een vrachtwagen aan het inhalen. Mag u nog verder naar links uitwijken om de inhalende bestelwagen zelf in te halen (« driedubbel inhalen »)?",
@@ -1704,6 +1720,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "tram_overtake_right"
+    },
     "question": {
       "fr": "De quel côté devez-vous en principe dépasser un tram qui circule sur la chaussée ?",
       "nl": "Langs welke kant moet u in principe een tram inhalen die op de rijbaan rijdt?",
@@ -1896,6 +1916,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "towing_rope_car"
+    },
     "question": {
       "fr": "Hors autoroute et route pour automobiles, vous remorquez un véhicule en panne jusqu'au garage le plus proche à l'aide d'une corde (attache de fortune). Quelle vitesse maximale ne pouvez-vous jamais dépasser ?",
       "nl": "Buiten autosnelwegen en autowegen sleept u een voertuig in panne naar de dichtstbijzijnde garage met een sleepkabel (noodkoppeling). Welke maximumsnelheid mag u nooit overschrijden?",
@@ -1990,6 +2014,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "cyclist_lateral_clearance"
+    },
     "question": {
       "fr": "Hors agglomération, vous dépassez un piéton (ou un cyclomoteur à deux roues) circulant au bord de la chaussée. Quelle distance latérale minimale devez-vous laisser ?",
       "nl": "Buiten de bebouwde kom haalt u een voetganger (of tweewielige bromfiets) in die langs de rand van de rijbaan gaat. Welke minimale zijdelingse afstand moet u laten?",
@@ -2084,6 +2112,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "motorway_merge_lane"
+    },
     "question": {
       "fr": "Sur une autoroute à 3 bandes, vous voulez passer de la bande de droite à la bande du milieu pour dépasser un camion. Quelle règle s'applique concernant le clignotant et la priorité ?",
       "nl": "Op een autosnelweg met 3 rijstroken wilt u van de rechter- naar de middenrijstrook gaan om een vrachtwagen in te halen. Welke regel geldt voor de richtingaanwijzer en de voorrang?",
@@ -2129,6 +2161,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_reverse_cyclist"
+    },
     "question": {
       "fr": "En ville, vous sortez en marche arrière d'un emplacement de stationnement (ou vous faites demi-tour) alors qu'un cycliste arrive sur la chaussée. Qui a la priorité ?",
       "nl": "In de stad rijdt u achteruit uit een parkeervak (of u keert om) terwijl een fietser op de rijbaan nadert. Wie heeft voorrang?",
@@ -2174,6 +2210,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "tunnel_safety"
+    },
     "question": {
       "fr": "Quelle règle s'applique à tous les conducteurs à l'intérieur d'un tunnel routier en Belgique ?",
       "nl": "Welke regel geldt voor alle bestuurders in een verkeerstunnel in België?",

@@ -88,6 +88,42 @@ const List<String> expectedDiagramIds = <String>[
   'parking_yellow_line',
   'traffic_light_green_arrow',
   'traffic_light_arrow_vs_circle',
+  // Additional coverage diagrams (35) so 376/376 questions have a visual
+  'motorway_merge_lane',
+  'motorway_queue_lanes',
+  'dual_carriageway_painted',
+  'overtake_hill_triple',
+  'tram_overtake_right',
+  'towing_rope_car',
+  'parking_reverse_cyclist',
+  'tunnel_safety',
+  'parking_curb_scenarios',
+  'parking_driveway',
+  'parking_disabled_bay',
+  'parking_traffic_light_height',
+  'priority_dirt_road',
+  'priority_left_turn_oncoming',
+  'pedestrian_zone_walk',
+  'emergency_vehicle_siren',
+  'phone_at_wheel',
+  'alcohol_drugs_test',
+  'seatbelt_child_seat',
+  'accident_scene_pas',
+  'escooter_rules',
+  'car_lights_weather',
+  'stopping_distance_physics',
+  'traffic_light_red_amber',
+  'tram_white_bar_signal',
+  'cyclist_traffic_light',
+  'painted_chevron_island',
+  'agent_slow_night',
+  'rules_hierarchy',
+  'street_racing_danger',
+  'vehicle_documents_kit',
+  'tires_pressure_winter',
+  'vehicle_load_trailer',
+  'belgian_license_l_plate',
+  'eco_driving_gauge',
   'roundabout_two_lanes',
   'cyclist_crossing_b1',
   'cyclist_lateral_clearance',
@@ -186,14 +222,14 @@ void main() {
       }
     });
 
-    test('all 29 traffic and agent diagrams exist, use 320x200 viewBox, and compile cleanly', () async {
-      expect(expectedDiagramIds, hasLength(29));
+    test('all 64 traffic and agent diagrams exist, use 320x200 viewBox, and compile cleanly', () async {
+      expect(expectedDiagramIds, hasLength(64));
       expect(File('assets/diagrams/.gitkeep').existsSync(), isFalse);
       final actualDiagrams = Directory('assets/diagrams')
           .listSync()
           .whereType<File>()
           .toList();
-      expect(actualDiagrams, hasLength(29));
+      expect(actualDiagrams, hasLength(64));
 
       for (final id in expectedDiagramIds) {
         final file = File('assets/diagrams/$id.svg');

@@ -5,6 +5,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "phone_at_wheel"
+    },
     "question": {
       "fr": "Vous êtes arrêté à un feu rouge et saisissez votre smartphone en main pour répondre à un message. Quelle est la règle actuelle en Belgique ?",
       "nl": "U staat stil voor een rood verkeerslicht en neemt uw smartphone in de hand om een bericht te beantwoorden. Wat is de huidige regel in België?",
@@ -50,6 +54,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "phone_at_wheel"
+    },
     "question": {
       "fr": "En conduisant, votre téléphone est posé sur vos genoux (ou sur le siège passager) et vous tapez une adresse dans le GPS sans le soulever. Commettez-vous une infraction ?",
       "nl": "Tijdens het rijden ligt uw smartphone op uw schoot (of op de passagierszetel) en typt u een adres in de gps zonder hem op te tillen. Begaat u een overtreding?",
@@ -95,6 +103,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "alcohol_drugs_test"
+    },
     "question": {
       "fr": "Pour un conducteur non professionnel (permis B ordinaire), à partir de quel taux d'alcoolémie êtes-vous en infraction en Belgique ?",
       "nl": "Vanaf welk alcoholgehalte bent u in België als niet-professioneel bestuurder (gewoon rijbewijs B) in overtreding?",
@@ -140,6 +152,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "alcohol_drugs_test"
+    },
     "question": {
       "fr": "Quel est le seuil légal d'alcoolémie maximal autorisé en Belgique pour les conducteurs professionnels (taxi, bus, poids lourd, moniteur en leçon) ?",
       "nl": "Wat is in België de strengere wettelijke alcohollimiet voor professionele bestuurders (taxi, bus, vrachtwagen, rijinstructeur tijdens les)?",
@@ -185,6 +201,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "alcohol_drugs_test"
+    },
     "question": {
       "fr": "Depuis le 1er juillet 2026 en Belgique, quelle est la durée harmonisée de l'interdiction temporaire de conduire imposée sur place à un conducteur testé positif à l'alcool (dès 0,5 g/l / 0,22 mg/l) ?",
       "nl": "Hoe lang duurt sinds 1 juli 2026 in België het geharmoniseerde tijdelijke rijverbod dat ter plaatse wordt opgelegd bij een positieve alcoholtest (vanaf 0,5 g/l / 0,22 mg/l)?",
@@ -230,6 +250,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "alcohol_drugs_test"
+    },
     "question": {
       "fr": "Lors d'un contrôle routier, vous refusez sans motif médical légitime de souffler dans l'éthylotest ou de subir le test salivaire. Que risquez-vous ?",
       "nl": "Bij een wegcontrole weigert u zonder geldige medische reden om te blazen of een speekseltest af te leggen. Wat riskeert u?",
@@ -275,6 +299,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "seatbelt_child_seat"
+    },
     "question": {
       "fr": "Jusqu'à quelle taille un enfant doit-il obligatoirement être transporté dans un dispositif de retenue homologué adapté (siège enfant ou rehausseur) ?",
       "nl": "Tot welke lichaamslengte moet een kind verplicht worden vervoerd in een goedgekeurd en aangepast kinderbeveiligingssysteem (kinderzitje of verhogingskussen)?",
@@ -320,6 +348,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "seatbelt_child_seat"
+    },
     "question": {
       "fr": "À quelle condition pouvez-vous installer un siège bébé dos à la route sur le siège passager avant ?",
       "nl": "Onder welke voorwaarde mag u een babyzitje tegen de rijrichting op de voorste passagierszetel plaatsen?",
@@ -365,6 +397,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "seatbelt_child_seat"
+    },
     "question": {
       "fr": "Dans quel cas le conducteur est-il dispensé du port de la ceinture de sécurité ?",
       "nl": "In welk geval is de bestuurder vrijgesteld van het dragen van de veiligheidsgordel?",
@@ -410,6 +446,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "alcohol_drugs_test"
+    },
     "question": {
       "fr": "Lors d'un contrôle routier, un conducteur est testé positif au cannabis (THC) au test salivaire. Quelle mesure immédiate la police impose-t-elle ?",
       "nl": "Bij een wegcontrole test een bestuurder positief op cannabis (THC) met een speekseltest. Welke onmiddellijke maatregel legt de politie op?",
@@ -455,6 +495,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "accident_scene_pas"
+    },
     "question": {
       "fr": "Vous accrochez le rétroviseur d'une voiture garée, ne causez aucun blessé, et quittez les lieux sans laisser vos coordonnées ni prévenir la police. Quelle infraction commettez-vous ?",
       "nl": "U raakt de spiegel van een geparkeerde auto, er zijn geen gewonden, en u rijdt weg zonder uw gegevens achter te laten of de politie te verwittigen. Welke overtreding begaat u?",
@@ -500,6 +544,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "escooter_rules"
+    },
     "question": {
       "fr": "En Belgique, quel est l'âge minimal requis pour circuler sur la voie publique au guidon d'une trottinette électrique (engin de déplacement motorisé) ?",
       "nl": "Wat is in België de minimumleeftijd om met een elektrische step (gemotoriseerd voortbewegingstoestel) op de openbare weg te rijden?",
@@ -545,6 +593,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "escooter_rules"
+    },
     "question": {
       "fr": "Quelles règles actives s'appliquent aux utilisateurs de trottinettes électriques (engins de déplacement motorisés) en Belgique ?",
       "nl": "Welke actieve regels gelden voor bestuurders van elektrische steps (gemotoriseerde voortbewegingstoestellen) in België?",
@@ -590,6 +642,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "car_lights_weather"
+    },
     "question": {
       "fr": "Vous circulez de nuit (entre la tombée et le lever du jour) sans aucun feu allumé sur votre voiture. Quelle est la gravité de cette infraction ?",
       "nl": "U rijdt 's nachts (tussen het vallen van de avond en het aanbreken van de dag) zonder enige verlichting op uw auto. Hoe zwaar is deze overtreding?",
@@ -684,6 +740,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "stopping_distance_physics"
+    },
     "question": {
       "fr": "Si vous doublez votre vitesse (par exemple en passant de 50 km/h à 100 km/h) sur une chaussée identique, par combien votre distance de FREINAGE est-elle multipliée ?",
       "nl": "Als u uw snelheid verdubbelt (bijvoorbeeld van 50 km/u naar 100 km/u) op eenzelfde wegdek, met hoeveel wordt uw REMAFSTAND vermenigvuldigd?",
@@ -827,6 +887,10 @@
     "topic": "safety_infractions",
     "region": "flanders",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
     "question": {
       "fr": "En Flandre, après avoir obtenu votre permis de conduire définitif de catégorie B, quelle obligation de formation complémentaire à la sécurité routière devez-vous remplir ?",
       "nl": "Welke verplichte aanvullende verkeersveiligheidsopleiding moet u in Vlaanderen volgen nadat u uw definitief rijbewijs categorie B hebt behaald?",
@@ -921,6 +985,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "alcohol_drugs_test"
+    },
     "question": {
       "fr": "Lors d'un contrôle d'haleine, le résultat affiche au moins 0,35 mg/l d'air alvéolaire expiré (soit 0,8 g/l ou 0,8 ‰ dans le sang). Quelle mesure supplémentaire la police ou le parquet impose-t-il en Belgique ?",
       "nl": "Bij een ademanalyse wordt minstens 0,35 mg/l uitgeademde alveolaire lucht gemeten (0,8 g/l of 0,8 ‰ in het bloed). Welke bijkomende maatregel leggen politie of parket in België op?",
@@ -966,6 +1034,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "alcohol_drugs_test"
+    },
     "question": {
       "fr": "Un contrôle révèle un taux d'alcoolémie de 0,3 g/l dans le sang (0,13 mg/l d'air expiré). Lequel de ces conducteurs est DÉJÀ en infraction en Belgique ?",
       "nl": "Een controle wijst op een alcoholgehalte van 0,3 g/l in het bloed (0,13 mg/l uitgeademde lucht). Welke van deze bestuurders is in België AL in overtreding?",
@@ -1011,6 +1083,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "alcohol_drugs_test"
+    },
     "question": {
       "fr": "Vous prenez un médicament prescrit par un médecin portant un pictogramme d'avertissement (somnolence) et vous vous sentez fortement fatigué avant de prendre le volant. Quelle est la règle légale ?",
       "nl": "U neemt een door een arts voorgeschreven geneesmiddel met een waarschuwingspictogram (slaperigheid) en u voelt zich erg vermoeid voor u wilt vertrekken. Wat zegt de wet?",
@@ -1056,6 +1132,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "phone_at_wheel"
+    },
     "question": {
       "fr": "Dans un bouchon sur l'autoroute où les voitures avancent par à-coups, vous saisissez brièvement votre smartphone juste pour refuser un appel entrant sans répondre. Est-ce toléré ?",
       "nl": "In een file op de autosnelweg waar het verkeer schoksgewijs vooruitgaat, neemt u kort uw smartphone vast om alleen een inkomend gesprek te weigeren. Is dat toegelaten?",
@@ -1101,6 +1181,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "phone_at_wheel"
+    },
     "question": {
       "fr": "Dans laquelle de ces situations êtes-vous LÉGALEMENT autorisé à tenir votre smartphone en main et à taper un message (hors support fixe) ?",
       "nl": "In welke van deze situaties mag u uw smartphone WETTELIJK in de hand houden en een bericht typen (buiten een vaste houder)?",
@@ -1146,6 +1230,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "seatbelt_child_seat"
+    },
     "question": {
       "fr": "Quelle affirmation concernant les exceptions légales au siège enfant (enfants de moins de 1,35 m) en Belgique est EXACTE ?",
       "nl": "Welke bewering over de wettelijke uitzonderingen op het kinderzitje (kinderen kleiner dan 1,35 m) in België is JUIST?",
@@ -1191,6 +1279,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "seatbelt_child_seat"
+    },
     "question": {
       "fr": "Un passager adulte ne porte pas sa ceinture de sécurité (non-exempté). De quel degré d'infraction s'agit-il en Belgique — contrairement à l'absence de siège enfant (< 1,35 m) qui est du 3e degré ?",
       "nl": "Een volwassen passagier draagt zijn veiligheidsgordel niet (zonder vrijstelling). Van welke graad is deze overtreding in België — in tegenstelling tot het ontbreken van een kinderzitje (< 1,35 m), dat 3e graad is?",
@@ -1236,6 +1328,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "stopping_distance_physics"
+    },
     "question": {
       "fr": "Vous roulez à 90 km/h et votre temps de réaction est d'environ 1 seconde. Quelle distance approximative parcourez-vous AVANT même de commencer à freiner (distance de réaction) ?",
       "nl": "U rijdt 90 km/u en uw reactietijd bedraagt ongeveer 1 seconde. Welke afstand legt u bij benadering af VOORDAT u zelfs begint te remmen (reactieafstand)?",
@@ -1281,6 +1377,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "stopping_distance_physics"
+    },
     "question": {
       "fr": "Sur chaussée SÈCHE et en bon état, quelle est approximativement la distance de FREINAGE seule à 70 km/h (selon la règle pratique) ?",
       "nl": "Hoe groot is op een DROOG en goed wegdek bij benadering de REMAFSTAND alleen bij 70 km/u (volgens de vuistregel)?",
@@ -1326,6 +1426,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "stopping_distance_physics"
+    },
     "question": {
       "fr": "À 50 km/h sur chaussée MOUILLÉE (distance de freinage doublée par rapport au sec), quelle est environ la distance d'ARRÊT totale (réaction + freinage) ?",
       "nl": "Hoe groot is bij 50 km/u op een NAT wegdek (remafstand verdubbeld ten opzichte van droog) bij benadering de totale STOPAFSTAND (reactie + remmen)?",
@@ -1371,6 +1475,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "stopping_distance_physics"
+    },
     "question": {
       "fr": "Sur l'autoroute à 120 km/h, vous appliquez la règle des 2 secondes pour garder une distance de sécurité suffisante derrière le véhicule précédent. Quelle distance minimale cela représente-t-il ?",
       "nl": "Op de autosnelweg bij 120 km/u past u de 2-secondenregel toe om voldoende veiligheidsafstand te bewaren achter uw voorligger. Met welke minimumafstand komt dit overeen?",
@@ -1416,6 +1524,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "car_lights_weather"
+    },
     "question": {
       "fr": "En plein jour, vous traversez une averse qui réduit la visibilité à 150 m (moins de 200 m) ou vous entrez dans un tunnel. Quels feux devez-vous obligatoirement allumer ?",
       "nl": "Overdag rijdt u door een regenbui waardoor het zicht terugvalt tot 150 m (minder dan 200 m) of rijdt u een tunnel binnen. Welke lichten moet u verplicht inschakelen?",
@@ -1461,6 +1573,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "car_lights_weather"
+    },
     "question": {
       "fr": "Quelle affirmation concernant les feux antibrouillard AVANT en Belgique est EXACTE ?",
       "nl": "Welke bewering over de MISTLICHTEN VOORAAN in België is JUIST?",
@@ -1506,6 +1622,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "car_lights_weather"
+    },
     "question": {
       "fr": "De nuit hors agglomération, vous circulez avec les feux de route (grands phares) allumés. Dans quel cas devez-vous repasser en feux de croisement ?",
       "nl": "Buiten de bebouwde kom rijdt u 's nachts met de grootlichten aan. In welk geval moet u terugschakelen naar de dimlichten?",
@@ -1750,6 +1870,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "street_racing_danger"
+    },
     "question": {
       "fr": "Vous venez de manquer votre sortie sur l'autoroute. Vous faites demi-tour ou une marche arrière sur la bande d'arrêt d'urgence pour la reprendre. Quelle infraction commettez-vous ?",
       "nl": "U hebt uw afrit op de autosnelweg gemist. U keert rechtsomkeer of rijdt achteruit op de pechstrook om de afrit alsnog te nemen. Welke overtreding begaat u?",
@@ -1795,6 +1919,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "street_racing_danger"
+    },
     "question": {
       "fr": "Quel comportement ci-dessous est classé comme une infraction du 4e degré en Belgique, même sans accident ?",
       "nl": "Welk gedrag hieronder is in België geclassificeerd als een overtreding van de 4e graad, zelfs zonder ongeval?",
@@ -1840,6 +1968,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "traffic_light_red_amber"
+    },
     "question": {
       "fr": "Parmi ces deux comportements aux feux de signalisation, lequel constitue une infraction du 3e degré (danger direct) par opposition au 2e degré ?",
       "nl": "Welke van deze twee gedragingen aan verkeerslichten is een overtreding van de 3e graad (direct gevaar) in tegenstelling tot de 2e graad?",
@@ -2032,6 +2164,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "phone_at_wheel"
+    },
     "question": {
       "fr": "Un utilisateur de trottinette électrique (ou de vélo) tient son smartphone en main tout en roulant pour suivre son itinéraire. Que prévoit le Code de la route belge ?",
       "nl": "Een bestuurder van een elektrische step (of fiets) houdt zijn smartphone in de hand tijdens het rijden om zijn route te volgen. Wat zegt de Belgische wegcode?",
@@ -2175,6 +2311,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "accident_scene_pas"
+    },
     "question": {
       "fr": "Vous arrivez le premier sur les lieux d'un accident avec des blessés. Quel est l'ordre exact de la règle P.A.S. (Protéger, Alerter, Secourir) ?",
       "nl": "U komt als eerste aan bij een verkeersongeval met gewonden. Wat is de juiste volgorde van de veiligheidsregel (Beveiligen, Alarmeren, Eerste hulp)?",
@@ -2220,6 +2360,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "tunnel_safety"
+    },
     "question": {
       "fr": "Votre voiture tombe en panne (ou prend feu) dans un tunnel autoroutier. Quel est le bon ordre des actions à effectuer ?",
       "nl": "Uw auto valt in panne (of vat vuur) in een autosnelwegtunnel. Wat is de juiste volgorde van handelen?",
@@ -2265,6 +2409,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "accident_scene_pas"
+    },
     "question": {
       "fr": "Vous avez un accrochage à dégâts matériels UNIQUEMENT (aucun blessé) et les véhicules peuvent encore rouler. Dans quel ordre devez-vous agir selon l'Art. 52.2 ?",
       "nl": "U hebt een aanrijding met ENKEL stoffelijke schade (geen gewonden) en de voertuigen kunnen nog rijden. In welke volgorde moet u handelen volgens Art. 52.2?",

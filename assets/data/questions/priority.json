@@ -648,6 +648,10 @@
     "topic": "priority",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "emergency_vehicle_siren"
+    },
     "question": {
       "fr": "Une ambulance approche derrière vous avec ses feux bleus clignotants ET son avertisseur sonore spécial (sirène) enclenchés. Quelle obligation s'impose à vous ?",
       "nl": "Een ziekenwagen nadert achter u met zwaailichten én speciale geluidstoestel (sirene) ingeschakeld. Welke verplichting geldt voor u?",
@@ -693,6 +697,10 @@
     "topic": "priority",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "emergency_vehicle_siren"
+    },
     "question": {
       "fr": "Un véhicule de police circule avec ses feux bleus clignotants allumés, mais SANS sirène. Bénéficie-t-il du droit de priorité absolue prévu à l'article 38 ?",
       "nl": "Een politievoertuig rijdt met ingeschakelde blauwe knipperlichten, maar ZONDER sirene. Geniet het de absolute voorrang van artikel 38?",
@@ -836,6 +844,10 @@
     "topic": "priority",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "priority_dirt_road"
+    },
     "question": {
       "fr": "Un conducteur débouche à votre droite d'un chemin de terre non revêtu et rejoint votre chaussée asphaltée (sans aucun panneau). Qui a priorité ?",
       "nl": "Een bestuurder komt van rechts uit een onverharde aardeweg op uw geasfalteerde rijbaan (zonder verkeersborden). Wie heeft voorrang?",
@@ -881,6 +893,10 @@
     "topic": "priority",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "priority_left_turn_oncoming"
+    },
     "question": {
       "fr": "À un carrefour, vous voulez tourner à gauche tandis qu'un conducteur arrive en sens inverse et continue tout droit. Qui a priorité ?",
       "nl": "Op een kruispunt wilt u links afslaan, terwijl een tegenligger rechtdoor rijdt. Wie heeft voorrang?",

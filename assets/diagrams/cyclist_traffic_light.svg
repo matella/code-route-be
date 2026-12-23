@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Upper backdrop -->
+  <rect x="0" y="0" width="320" height="132" fill="#F1F5F9"/>
+  <!-- Subtle right-turn road lane preview -->
+  <rect x="0" y="132" width="320" height="68" fill="#374151"/>
+  <!-- Ochre-red cycle lane strip -->
+  <rect x="0" y="132" width="320" height="24" fill="#991B1B" fill-opacity="0.7"/>
+  <line x1="0" y1="156" x2="320" y2="156" stroke="#F9FAFB" stroke-width="2.5" stroke-dasharray="10,8"/>
+  <!-- White stop line -->
+  <line x1="208" y1="132" x2="208" y2="156" stroke="#F9FAFB" stroke-width="4.5"/>
+
+  <!-- Large cyclist traffic light (red lit with bicycle silhouette inside) -->
+  <g transform="translate(52,18)">
+    <!-- Pole -->
+    <rect x="33" y="114" width="10" height="44" fill="#475569"/>
+    <!-- Housing -->
+    <rect x="8" y="4" width="60" height="122" rx="15" fill="#111827" stroke="#FFFFFF" stroke-width="3"/>
+    <!-- Red lens with bicycle silhouette -->
+    <circle cx="38" cy="36" r="21" fill="#D92B2B" stroke="#FCA5A5" stroke-width="1.5"/>
+    <g transform="translate(38,38) scale(0.88)">
+      <circle cx="-9" cy="4" r="6" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="9" cy="4" r="6" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <polyline points="-9,4 -2,-5 7,-5 9,4" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+      <polyline points="-2,-5 1,4 -9,4" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+      <line x1="-3" y1="-8" x2="1" y2="-8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="7" y1="-5" x2="8" y2="-9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <!-- Amber lens off -->
+    <circle cx="38" cy="76" r="15" fill="#374151"/>
+    <!-- Green lens off -->
+    <circle cx="38" cy="108" r="15" fill="#374151"/>
+  </g>
+
+  <!-- Cyclist stopped before line -->
+  <g transform="translate(172,144)">
+    <circle cx="-18" cy="0" r="12" fill="none" stroke="#111827" stroke-width="3"/>
+    <circle cx="-18" cy="0" r="9" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="18" cy="0" r="12" fill="none" stroke="#111827" stroke-width="3"/>
+    <circle cx="18" cy="0" r="9" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+    <polyline points="-18,0 -3,-16 14,-16 18,0" fill="none" stroke="#0055A4" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="-3" y1="-16" x2="0" y2="0" stroke="#0055A4" stroke-width="3"/>
+    <line x1="-18" y1="0" x2="0" y2="0" stroke="#0055A4" stroke-width="3"/>
+    <!-- Rider -->
+    <line x1="-2" y1="-16" x2="4" y2="-40" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+    <line x1="2" y1="-34" x2="15" y2="-20" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="7" cy="-50" r="8" fill="#FDBA74" stroke="#111827" stroke-width="1.4"/>
+    <path d="M -2 -52 C -2 -62 16 -62 16 -52 Z" fill="#0055A4" stroke="#111827" stroke-width="1.2"/>
+  </g>
+
+  <!-- Dashed curved right-turn question arrow -->
+  <path d="M 218 144 Q 254 144 268 176" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="6,5" stroke-linecap="round"/>
+  <polygon points="272,184 260,174 274,170" fill="#F59E0B"/>
+
+  <!-- Question badge -->
+  <circle cx="256" cy="76" r="20" fill="#F59E0B" stroke="#111827" stroke-width="2"/>
+  <text x="256" y="83.5" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+</svg>

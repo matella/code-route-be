@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Upper backdrop -->
+  <rect x="0" y="0" width="320" height="118" fill="#F1F5F9"/>
+
+  <!-- Road surface -->
+  <rect x="0" y="110" width="320" height="44" fill="#374151"/>
+  <line x1="0" y1="114" x2="320" y2="114" stroke="#F9FAFB" stroke-width="2"/>
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#F9FAFB" stroke-width="2"/>
+
+  <!-- Reaction segment (amber) & Braking segment (red) on road -->
+  <rect x="86" y="118" width="76" height="26" rx="3" fill="#F59E0B" fill-opacity="0.88"/>
+  <rect x="166" y="118" width="112" height="26" rx="3" fill="#D92B2B" fill-opacity="0.88"/>
+
+  <!-- Small icons inside segments (no text spoilers) -->
+  <!-- Eye/clock icon in reaction segment -->
+  <ellipse cx="124" cy="131" rx="11" ry="7" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>
+  <circle cx="124" cy="131" r="3.5" fill="#111827"/>
+  <!-- Tyre skid bars in braking segment -->
+  <line x1="186" y1="126" x2="254" y2="126" stroke="#111827" stroke-width="3" stroke-dasharray="10,6"/>
+  <line x1="186" y1="136" x2="254" y2="136" stroke="#111827" stroke-width="3" stroke-dasharray="10,6"/>
+
+  <!-- Stop obstacle marker -->
+  <rect x="282" y="72" width="16" height="42" rx="3" fill="#D92B2B" stroke="#111827" stroke-width="1.6"/>
+  <rect x="284" y="78" width="12" height="6" fill="#FFFFFF"/>
+  <rect x="284" y="92" width="12" height="6" fill="#FFFFFF"/>
+
+  <!-- Car approaching at left -->
+  <g transform="translate(14,72)">
+    <path d="M 3 20 L 14 20 L 24 6 L 52 6 L 62 20 L 72 22 C 74 22 76 25 76 28 L 76 34 C 76 36 74 38 72 38 L 3 38 C 1 38 0 36 0 34 L 0 24 C 0 22 1 20 3 20 Z" fill="#0055A4" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="25,9 38,9 38,19 18,19" fill="#BAE6FD"/>
+    <polygon points="41,9 50,9 58,19 41,19" fill="#BAE6FD"/>
+    <rect x="73" y="25" width="3" height="6" rx="1" fill="#FACC15"/>
+    <circle cx="18" cy="38" r="8" fill="#111827"/>
+    <circle cx="18" cy="38" r="3.5" fill="#E2E8F0"/>
+    <circle cx="58" cy="38" r="8" fill="#111827"/>
+    <circle cx="58" cy="38" r="3.5" fill="#E2E8F0"/>
+  </g>
+
+  <!-- Total stopping distance bracket above road -->
+  <line x1="86" y1="42" x2="280" y2="42" stroke="#111827" stroke-width="2.2"/>
+  <line x1="86" y1="36" x2="86" y2="68" stroke="#111827" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="164" y1="54" x2="164" y2="114" stroke="#111827" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="280" y1="36" x2="280" y2="68" stroke="#111827" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <polygon points="86,42 96,37 96,47" fill="#111827"/>
+  <polygon points="280,42 270,37 270,47" fill="#111827"/>
+  <!-- Total pill with ? m (no numeric spoiler) -->
+  <rect x="155" y="28" width="56" height="26" rx="13" fill="#111827"/>
+  <text x="183" y="46.5" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#FACC15">? m</text>
+
+  <!-- Bottom weather comparison strip (dry sun vs wet rain) -->
+  <rect x="34" y="162" width="110" height="30" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="62" cy="177" r="7" fill="#F59E0B"/>
+  <g stroke="#F59E0B" stroke-width="2" stroke-linecap="round">
+    <line x1="62" y1="166" x2="62" y2="168"/>
+    <line x1="62" y1="186" x2="62" y2="188"/>
+    <line x1="51" y1="177" x2="53" y2="177"/>
+    <line x1="71" y1="177" x2="73" y2="177"/>
+  </g>
+  <line x1="84" y1="177" x2="128" y2="177" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+
+  <rect x="176" y="162" width="110" height="30" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g transform="translate(204,174)">
+    <circle cx="-6" cy="1" r="6" fill="#64748B"/>
+    <circle cx="1" cy="-2" r="7" fill="#64748B"/>
+    <circle cx="8" cy="1" r="5" fill="#64748B"/>
+    <rect x="-7" y="1" width="15" height="6" fill="#64748B"/>
+    <line x1="-4" y1="9" x2="-6" y2="13" stroke="#0055A4" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="2" y1="9" x2="0" y2="13" stroke="#0055A4" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="8" y1="9" x2="6" y2="13" stroke="#0055A4" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <line x1="226" y1="177" x2="274" y2="177" stroke="#D92B2B" stroke-width="5" stroke-linecap="round"/>
+</svg>

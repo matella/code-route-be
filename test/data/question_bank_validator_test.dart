@@ -374,7 +374,14 @@ void main() {
       }
     });
 
-    test('all visual refs exist on disk, all 29 diagrams are used, and >= 3 sign_group visuals exist', () {
+    test('all questions have a visual, all visual refs exist on disk, all 64 diagrams are used, and >= 3 sign_group visuals exist', () {
+      for (final q in questions) {
+        expect(
+          q.visual,
+          isNotNull,
+          reason: 'Question ${q.id} must have a visual asset',
+        );
+      }
       final visualQuestions = questions.where((q) => q.visual != null).toList();
       expect(visualQuestions.length, greaterThanOrEqualTo(85));
 
@@ -411,7 +418,7 @@ void main() {
           .map((f) => f.uri.pathSegments.last.replaceAll('.svg', ''))
           .toSet();
 
-      expect(diagramFiles, hasLength(29));
+      expect(diagramFiles, hasLength(64));
       for (final diagram in diagramFiles) {
         expect(
           referencedDiagrams.contains(diagram),

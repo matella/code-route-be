@@ -5,6 +5,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_load_trailer"
+    },
     "question": {
       "fr": "Quelles sont les limites standards de masse maximale autorisée (MMA) et de places d'un véhicule conduit avec un permis B ordinaire (hors dérogation électrique) ?",
       "nl": "Wat zijn de standaardgrenzen voor de maximaal toegelaten massa (MTM) en zitplaatsen voor een voertuig met een gewoon rijbewijs B (buiten de elektrische uitzondering)?",
@@ -50,6 +54,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_load_trailer"
+    },
     "question": {
       "fr": "En Belgique, à quelles conditions un titulaire du permis B peut-il conduire un utilitaire électrique ou à hydrogène dont la MMA dépasse 3 500 kg ?",
       "nl": "Onder welke voorwaarden mag een houder van rijbewijs B in België een elektrische of waterstofbestelwagen met een MTM boven 3.500 kg besturen?",
@@ -95,6 +103,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_documents_kit"
+    },
     "question": {
       "fr": "Le certificat d'immatriculation belge d'une voiture se compose de deux volets (Partie I et Partie II). Où devez-vous les conserver ?",
       "nl": "Het Belgische inschrijvingsbewijs (kentekenbewijs) van een auto bestaat uit twee delen (Deel I en Deel II). Waar moet u ze bewaren?",
@@ -140,6 +152,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_documents_kit"
+    },
     "question": {
       "fr": "Quel ensemble d'accessoires de sécurité est légalement obligatoire à bord d'une voiture immatriculée en Belgique ?",
       "nl": "Welke set veiligheidsuitrusting is wettelijk verplicht aan boord van een in België ingeschreven personenwagen?",
@@ -185,6 +201,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "tires_pressure_winter"
+    },
     "question": {
       "fr": "Quelle est la profondeur minimale légale des rainures principales des pneus d'une voiture particulière en Belgique ?",
       "nl": "Wat is in België de wettelijke minimale profieldiepte van de hoofdgroeven van de banden van een personenwagen?",
@@ -230,6 +250,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_documents_kit"
+    },
     "question": {
       "fr": "À quel âge une voiture particulière neuve (sans dispositif d'attelage pour remorque > 750 kg) doit-elle passer son tout premier contrôle technique périodique en Belgique ?",
       "nl": "Op welke leeftijd moet een nieuwe personenwagen (zonder trekhaak voor aanhangwagen > 750 kg) in België voor het eerst naar de periodieke autokeuring?",
@@ -275,6 +299,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_documents_kit"
+    },
     "question": {
       "fr": "Un conducteur circule sur la voie publique avec une voiture qui n'est couverte par aucune assurance Responsabilité Civile (RC Auto) valable. Quelle est la nature de cette infraction ?",
       "nl": "Een bestuurder rijdt op de openbare weg met een auto zonder geldige verplichte verzekering Burgerlijke Aansprakelijkheid (BA Auto). Wat voor overtreding is dit?",
@@ -320,6 +348,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
     "question": {
       "fr": "Que risque un conducteur qui prend le volant d'une voiture alors qu'il est sous le coup d'une déchéance du droit de conduire (retrait de permis) ?",
       "nl": "Wat riskeert een bestuurder die toch met de auto rijdt terwijl hij onder een rijverbod (verval van het recht tot sturen) staat?",
@@ -365,6 +397,10 @@
     "topic": "vehicle_docs",
     "region": "brussels",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
     "question": {
       "fr": "En Région de Bruxelles-Capitale, quelle formation spécifique obligatoire devez-vous suivre avant de pouvoir présenter l'examen pratique du permis B ?",
       "nl": "Welke specifieke verplichte opleiding moet u in het Brussels Hoofdstedelijk Gewest volgen voordat u het praktijkexamen rijbewijs B mag afleggen?",
@@ -410,6 +446,10 @@
     "topic": "vehicle_docs",
     "region": "brussels",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
     "question": {
       "fr": "En Région de Bruxelles-Capitale, vous passez et réussissez votre examen théorique dans un centre bruxellois. Pouvez-vous choisir librement de passer votre examen pratique en Flandre ou en Wallonie sans déménager ?",
       "nl": "In het Brussels Hoofdstedelijk Gewest slaagt u voor uw theorie-examen in een Brussels examencentrum. Mag u vrij kiezen om uw praktijkexamen in Vlaanderen of Wallonië af te leggen zonder te verhuizen?",
@@ -455,6 +495,10 @@
     "topic": "vehicle_docs",
     "region": "flanders",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
     "question": {
       "fr": "En Flandre (depuis le 1er mars 2024), quelle est la durée minimale obligatoire du stage de conduite sous permis provisoire B avant de pouvoir présenter l'examen pratique ?",
       "nl": "Wat is in Vlaanderen (sinds 1 maart 2024) de verplichte minimale oefenperiode met een voorlopig rijbewijs B voordat u het praktijkexamen mag afleggen?",
@@ -500,6 +544,10 @@
     "topic": "vehicle_docs",
     "region": "flanders",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
     "question": {
       "fr": "En Flandre, pour accompagner un candidat titulaire d'un permis provisoire B avec guide (M36), quelle obligation spécifique le guide (begeleider) doit-il remplir ?",
       "nl": "Aan welke specifieke verplichting moet een begeleider in Vlaanderen voldoen om een kandidaat met een voorlopig rijbewijs B met begeleider (M36) te begeleiden?",
@@ -545,6 +593,10 @@
     "topic": "vehicle_docs",
     "region": "wallonia",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
     "question": {
       "fr": "En Wallonie, dans le cadre de la filière libre (permis provisoire M36 avec guide), quelles conditions minimales devez-vous remplir avant l'examen pratique ?",
       "nl": "Aan welke minimumvoorwaarden moet u in Wallonië in de vrije begeleiding (voorlopig rijbewijs M36 met begeleider) voldoen vóór het praktijkexamen?",
@@ -639,6 +691,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_documents_kit"
+    },
     "question": {
       "fr": "Lors d'un contrôle de police en Belgique, lequel de ces documents ne doit PAS être conservé en permanence à bord de votre voiture ?",
       "nl": "Welk van deze documenten moet tijdens een politiecontrole in België NIET permanent in uw auto bewaard worden?",
@@ -684,6 +740,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_documents_kit"
+    },
     "question": {
       "fr": "Votre assureur vous envoie votre certificat d'assurance RC Auto au format PDF noir sur fond blanc plutôt qu'une carte verte en papier. Pouvez-vous légalement le présenter sur votre smartphone en Belgique ?",
       "nl": "Uw verzekeraar stuurt u uw BA-verzekeringsbewijs als zwart-wit pdf in plaats van een groene papieren kaart. Mag u dit in België wettelijk op uw smartphone tonen?",
@@ -729,6 +789,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_documents_kit"
+    },
     "question": {
       "fr": "Quelle est la fonction exacte du certificat de conformité (COC) qui fait partie des documents de bord d'une voiture particulière en Belgique ?",
       "nl": "Wat is de precieze functie van het gelijkvormigheidsattest (COC) dat bij de boorddocumenten van een personenwagen in België hoort?",
@@ -774,6 +838,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_documents_kit"
+    },
     "question": {
       "fr": "Concernant l'extincteur obligatoire d'au moins 1 kg dans une voiture particulière en Belgique, quelle exigence d'emplacement et d'état est correcte ?",
       "nl": "Welke vereiste over plaatsing en staat geldt voor de verplichte brandblusser van minstens 1 kg in een personenwagen in België?",
@@ -819,6 +887,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "motorway_breakdown_100m"
+    },
     "question": {
       "fr": "Vous tombez en panne la nuit sur une autoroute belge et vous devez sortir de votre voiture. Quelle règle s'applique au gilet rétroréfléchissant obligatoire ?",
       "nl": "U krijgt 's nachts pech op een Belgische autosnelweg en moet uw wagen verlaten. Welke regel geldt voor het verplichte fluohesje?",
@@ -864,6 +936,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "tires_pressure_winter"
+    },
     "question": {
       "fr": "Avant un long trajet sur autoroute, vous souhaitez vérifier la pression des pneus de votre voiture. À quel moment la mesure est-elle la plus fiable ?",
       "nl": "Voor een lange autosnelwegrit wilt u de bandenspanning van uw auto controleren. Wanneer is de meting het meest betrouwbaar?",
@@ -909,6 +985,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "tires_pressure_winter"
+    },
     "question": {
       "fr": "En Belgique, quelle affirmation est exacte au sujet des pneus hiver (M+S ou 3PMSF / flocon alpin) ?",
       "nl": "Welke bewering over winterbanden (M+S of 3PMSF / sneeuwvloksymbool) is juist in België?",
@@ -954,6 +1034,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_load_trailer"
+    },
     "question": {
       "fr": "Vous transportez de longues planches sur la galerie de toit de votre voiture. De combien de centimètres le chargement peut-il dépasser à l'avant du véhicule ?",
       "nl": "U vervoert lange planken op het dakrek van uw auto. Hoeveel centimeter mag de lading vooraan het voertuig uitsteken?",
@@ -999,6 +1083,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_load_trailer"
+    },
     "question": {
       "fr": "Vous transportez de nuit (visibilité inférieure à 200 m) une échelle indivisible qui dépasse de 2,20 m à l'arrière de votre voiture. Quelle signalisation est légalement obligatoire ?",
       "nl": "U vervoert 's nachts (zichtbaarheid minder dan 200 m) een ondeelbare ladder die 2,20 m achteraan uw wagen uitsteekt. Welke signalisatie is wettelijk verplicht?",
@@ -1044,6 +1132,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
     "question": {
       "fr": "Un samedi soir à 23 h 30, vous conduisez seul avec un permis provisoire B modèle M18 (obtenu après 20 h d'auto-école). Est-ce autorisé en Belgique ?",
       "nl": "Op zaterdagavond om 23 u 30 rijdt u alleen met een voorlopig rijbewijs B model M18 (na 20 uur rijschool). Is dat toegestaan in België?",
@@ -1089,6 +1181,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_load_trailer"
+    },
     "question": {
       "fr": "En Belgique, quelles sont les limites générales de largeur et de hauteur maximales (coffre de toit, barres ou vélos compris) d'une voiture particulière chargée ?",
       "nl": "Wat zijn in België de algemene maximale breedte- en hoogtematen (dakkoffer, dakdragers of fietsen inbegrepen) van een beladen personenwagen?",
@@ -1134,6 +1230,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_load_trailer"
+    },
     "question": {
       "fr": "Un porte-vélos fixé à l'arrière de votre voiture dépasse de 70 cm (moins d'1 m), mais masque partiellement la plaque d'immatriculation et les feux stop. Est-ce légal ?",
       "nl": "Een fietsendrager achteraan uw auto steekt 70 cm uit (minder dan 1 m), maar bedekt gedeeltelijk de nummerplaat en de stoplichten. Is dat wettelijk?",
@@ -1179,6 +1279,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_load_trailer"
+    },
     "question": {
       "fr": "Votre voiture a une MMA de 2 100 kg et vous voulez tracter une remorque dont la MMA est de 1 300 kg. Quel permis de conduire suffit en Belgique (si la voiture est homologuée pour ce poids) ?",
       "nl": "Uw auto heeft een MTM van 2.100 kg en u wilt een aanhangwagen met een MTM van 1.300 kg trekken. Welk rijbewijs volstaat in België (als de wagen dat gewicht mag trekken)?",
@@ -1224,6 +1328,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_load_trailer"
+    },
     "question": {
       "fr": "Votre voiture a une MMA de 2 500 kg et vous attelez une remorque de 1 500 kg de MMA (total : 4 000 kg). Vous ne possédez qu'un permis B standard (sans Code 96 ni permis BE). Quelle est la situation légale ?",
       "nl": "Uw auto heeft een MTM van 2.500 kg en u koppelt een aanhangwagen van 1.500 kg MTM aan (totaal: 4.000 kg). U hebt enkel een gewoon rijbewijs B (zonder Code 96 of BE). Wat is de wettelijke situatie?",
@@ -1367,6 +1475,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "belgian_license_l_plate"
+    },
     "question": {
       "fr": "Quelle affirmation compare correctement les permis provisoires de catégorie B modèle M18 et modèle M36 en Belgique ?",
       "nl": "Welke uitspraak vergelijkt het voorlopig rijbewijs B model M18 en model M36 in België correct?",
@@ -1412,6 +1524,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "eco_driving_gauge"
+    },
     "question": {
       "fr": "Quelle habitude de conduite correspond le mieux aux principes de l'éco-conduite pour réduire la consommation et les émissions ?",
       "nl": "Welk rijgedrag past het best bij ecologisch rijden (eco-driving) om brandstofverbruik en uitstoot te verlagen?",
@@ -1457,6 +1573,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "eco_driving_gauge"
+    },
     "question": {
       "fr": "Parmi ces pratiques, laquelle augmente INUTILEMENT votre consommation de carburant ?",
       "nl": "Welke van deze gewoonten verhoogt ONNODIG uw brandstofverbruik?",
@@ -1502,6 +1622,10 @@
     "topic": "vehicle_docs",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "vehicle_documents_kit"
+    },
     "question": {
       "fr": "Votre voiture particulière neuve est équipée dès la livraison d'un attelage destiné à tracter des remorques de plus de 750 kg de MMA. Pouvez-vous attendre les 4 ans de la voiture pour passer le contrôle technique ?",
       "nl": "Uw nieuwe personenwagen is bij levering uitgerust met een trekhaak voor aanhangwagens boven 750 kg MTM. Mag u wachten tot de auto 4 jaar oud is voor de autokeuring?",
