@@ -5,6 +5,7 @@ import 'package:code_route_be/data/progress_repository.dart';
 import 'package:code_route_be/data/question_repository.dart';
 import 'package:code_route_be/state/app_state.dart';
 import 'package:code_route_be/state/feedback_service.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -564,5 +565,70 @@ void main() {
       );
       expect(appState.feedback, same(feedback));
     });
+  });
+
+  group('ThemeMode persistence & AppState', () {
+    test(
+      'defaults to ThemeMode.system, persists light/dark, recovers from corrupt values, and preserves across clearProgress',
+      () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{});
+        final repo = ProgressRepository();
+
+        expect(await repo.loadThemeMode(), ThemeMode.system);
+
+        await repo.saveThemeMode(ThemeMode.dark);
+        expect(await repo.loadThemeMode(), ThemeMode.dark);
+
+        await repo.saveThemeMode(ThemeMode.light);
+        expect(await repo.loadThemeMode(), ThemeMode.light);
+
+        await repo.clearProgress();
+        expect(await repo.loadThemeMode(), ThemeMode.light);
+
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          ProgressRepository.themeModeKey: 'sepia-invalid',
+        });
+        expect(await ProgressRepository().loadThemeMode(), ThemeMode.system);
+
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          ProgressRepository.themeModeKey: 42,
+        });
+        expect(await ProgressRepository().loadThemeMode(), ThemeMode.system);
+      },
+    );
+
+    test(
+      'AppState loads themeMode, toggles cleanly based on brightness, and preserves themeMode on resetProgress',
+      () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{});
+        final appState = AppState(
+          questionRepository: QuestionRepository(),
+          progressRepository: ProgressRepository(),
+        );
+        await appState.init();
+
+        expect(appState.themeMode, ThemeMode.system);
+
+        var notifyCount = 0;
+        appState.addListener(() => notifyCount++);
+
+        await appState.setThemeMode(ThemeMode.dark);
+        expect(appState.themeMode, ThemeMode.dark);
+        expect(notifyCount, 1);
+
+        // Short-circuit duplicate call
+        await appState.setThemeMode(ThemeMode.dark);
+        expect(notifyCount, 1);
+
+        await appState.toggleDarkTheme(Brightness.dark);
+        expect(appState.themeMode, ThemeMode.light);
+
+        await appState.toggleDarkTheme(Brightness.light);
+        expect(appState.themeMode, ThemeMode.dark);
+
+        await appState.resetProgress();
+        expect(appState.themeMode, ThemeMode.dark);
+      },
+    );
   });
 }

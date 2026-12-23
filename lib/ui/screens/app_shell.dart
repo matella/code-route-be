@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../../data/models/question.dart';
 import '../../domain/exam_generator.dart';
 import '../../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/locale_segmented_pill.dart';
 import 'exam/exam_intro_screen.dart';
 import 'flashcards/flashcard_hub_screen.dart';
 import 'home_screen.dart';
 import 'progress_screen.dart';
 
-/// Responsive portrait-first application shell with top bilingual `FR | NL` pill,
-/// sound toggle, centered 560dp content column, and 4-destination bottom bar.
+/// Responsive portrait-first application shell with bespoke icon, live `FR | NL`
+/// pill, Light/Dark theme toggle, sound toggle, centered 560dp content column,
+/// and 4-destination bottom bar.
 class AppShell extends StatefulWidget {
   const AppShell({
     super.key,
@@ -79,6 +80,9 @@ class AppShellState extends State<AppShell> {
       listenable: widget.appState,
       builder: (context, _) {
         final strings = widget.appState.strings;
+        final colors = AppColors.of(context);
+        final brightness = Theme.of(context).brightness;
+        final isDark = brightness == Brightness.dark;
         final soundEnabled = widget.appState.soundEnabled;
 
         final Widget activeTab = switch (_selectedIndex) {
@@ -100,46 +104,23 @@ class AppShellState extends State<AppShell> {
 
         return Scaffold(
           appBar: AppBar(
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(1),
-              child: Container(height: 1, color: AppTheme.cardBorder),
-            ),
+            titleSpacing: 12,
+            bottom: const BelgianTricolorBar(height: 3),
             title: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Container(
-                  width: 30,
-                  height: 30,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppTheme.belgianBlue,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.white, width: 1.5),
-                    boxShadow: const <BoxShadow>[
-                      BoxShadow(color: AppTheme.belgianBlue, spreadRadius: 1),
-                    ],
-                  ),
-                  child: const Text(
-                    'B',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
-                      height: 1.0,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
+                const AppBrandIcon(size: 30, borderRadius: 8),
+                const SizedBox(width: 8),
                 Flexible(
                   child: Text(
                     strings.appName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 18,
+                    style: TextStyle(
+                      fontSize: 16.5,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.3,
-                      color: AppTheme.inkDark,
+                      color: colors.ink,
                     ),
                   ),
                 ),
@@ -148,22 +129,36 @@ class AppShellState extends State<AppShell> {
             actions: <Widget>[
               Tooltip(
                 message: strings.languageToggleTooltip,
-                child: _LanguageSegmentedPill(
+                child: LocaleSegmentedPill(
                   currentLocale: widget.appState.locale,
                   onSelect: widget.appState.setLocale,
+                  compact: true,
                 ),
               ),
-              const SizedBox(width: 4),
               IconButton(
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                padding: EdgeInsets.zero,
+                onPressed: () => widget.appState.toggleDarkTheme(brightness),
+                tooltip: strings.toggleThemeTooltip,
+                icon: Icon(
+                  isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                  size: 20,
+                  color: isDark ? colors.amber : colors.inkMuted,
+                ),
+              ),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                padding: EdgeInsets.zero,
                 onPressed: widget.appState.toggleSound,
                 tooltip: soundEnabled
                     ? strings.soundEnabledTooltip
                     : strings.soundDisabledTooltip,
                 icon: Icon(
-                  soundEnabled ? Icons.volume_up : Icons.volume_off,
-                  color: soundEnabled
-                      ? AppTheme.belgianBlue
-                      : AppTheme.inkMuted,
+                  soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+                  size: 20,
+                  color: soundEnabled ? colors.primaryText : colors.inkMuted,
                 ),
               ),
               const SizedBox(width: 6),
@@ -179,9 +174,9 @@ class AppShellState extends State<AppShell> {
             ),
           ),
           bottomNavigationBar: Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               border: Border(
-                top: BorderSide(color: AppTheme.cardBorder, width: 1),
+                top: BorderSide(color: colors.border, width: 1),
               ),
             ),
             child: NavigationBar(
@@ -213,78 +208,6 @@ class AppShellState extends State<AppShell> {
           ),
         );
       },
-    );
-  }
-}
-
-class _LanguageSegmentedPill extends StatelessWidget {
-  const _LanguageSegmentedPill({
-    required this.currentLocale,
-    required this.onSelect,
-  });
-
-  final AppLocale currentLocale;
-  final ValueChanged<AppLocale> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceBg,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppTheme.cardBorder),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          _LocalePillOption(
-            code: 'FR',
-            isSelected: currentLocale == AppLocale.fr,
-            onTap: () => onSelect(AppLocale.fr),
-          ),
-          _LocalePillOption(
-            code: 'NL',
-            isSelected: currentLocale == AppLocale.nl,
-            onTap: () => onSelect(AppLocale.nl),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LocalePillOption extends StatelessWidget {
-  const _LocalePillOption({
-    required this.code,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final String code;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: isSelected ? AppTheme.belgianBlue : Colors.transparent,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          child: Text(
-            code,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              color: isSelected ? Colors.white : AppTheme.inkMuted,
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
 
 enum ChoiceTileState { idle, selected, correct, wrong, dimmed }
@@ -12,88 +13,106 @@ class ChoiceTile extends StatelessWidget {
     required this.text,
     required this.state,
     required this.onTap,
+    this.strings,
   });
 
   final String letter;
   final String text;
   final ChoiceTileState state;
   final VoidCallback? onTap;
+  final AppStrings? strings;
 
   @override
   Widget build(BuildContext context) {
-    final palette = _paletteFor(state);
-    final semanticHint = switch (state) {
-      ChoiceTileState.idle => '',
-      ChoiceTileState.selected => ' (selected)',
-      ChoiceTileState.correct => ' (correct)',
-      ChoiceTileState.wrong => ' (incorrect)',
-      ChoiceTileState.dimmed => '',
+    final colors = AppColors.of(context);
+    final palette = _paletteFor(state, colors);
+    final stateSuffix = switch (state) {
+      ChoiceTileState.idle || ChoiceTileState.dimmed => '',
+      ChoiceTileState.selected =>
+        ' (${strings?.choiceSemanticSelected ?? 'selected'})',
+      ChoiceTileState.correct =>
+        ' (${strings?.choiceSemanticCorrect ?? 'correct'})',
+      ChoiceTileState.wrong =>
+        ' (${strings?.choiceSemanticWrong ?? 'incorrect'})',
     };
 
     return Semantics(
       button: true,
       enabled: onTap != null,
       selected: state == ChoiceTileState.selected,
-      label: '$letter: $text$semanticHint',
+      excludeSemantics: true,
+      label: '$letter: $text$stateSuffix',
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 56.0),
         child: Material(
-          color: palette.background,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: BorderSide(color: palette.border, width: palette.borderWidth),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  Container(
-                    width: 34,
-                    height: 34,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: palette.badgeFill,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: palette.badgeBorder,
-                        width: 1.5,
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(14),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            curve: Curves.easeOutCubic,
+            decoration: BoxDecoration(
+              color: palette.background,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: palette.border,
+                width: palette.borderWidth,
+              ),
+            ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    Container(
+                      width: 34,
+                      height: 34,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: palette.badgeFill,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: palette.badgeBorder,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Text(
+                        letter,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: palette.badgeText,
+                        ),
                       ),
                     ),
-                    child: Text(
-                      letter,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        color: palette.badgeText,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        text,
+                        softWrap: true,
+                        style: TextStyle(
+                          fontSize: 15,
+                          height: 1.35,
+                          fontWeight: palette.textWeight,
+                          color: palette.textColor,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      text,
-                      softWrap: true,
-                      style: TextStyle(
-                        fontSize: 15,
-                        height: 1.35,
-                        fontWeight: palette.textWeight,
-                        color: palette.textColor,
+                    if (palette.trailingIcon != null) ...<Widget>[
+                      const SizedBox(width: 10),
+                      Icon(
+                        palette.trailingIcon,
+                        color: palette.trailingIconColor,
+                        size: 24,
                       ),
-                    ),
-                  ),
-                  if (palette.trailingIcon != null) ...<Widget>[
-                    const SizedBox(width: 10),
-                    Icon(
-                      palette.trailingIcon,
-                      color: palette.trailingIconColor,
-                      size: 24,
-                    ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -102,60 +121,60 @@ class ChoiceTile extends StatelessWidget {
     );
   }
 
-  static _ChoicePalette _paletteFor(ChoiceTileState state) {
+  static _ChoicePalette _paletteFor(ChoiceTileState state, AppColors colors) {
     return switch (state) {
-      ChoiceTileState.idle => const _ChoicePalette(
-        background: Colors.white,
-        border: AppTheme.cardBorder,
+      ChoiceTileState.idle => _ChoicePalette(
+        background: colors.card,
+        border: colors.border,
         borderWidth: 1.5,
-        badgeFill: AppTheme.belgianBlueSoft,
-        badgeBorder: Color(0xFFBFDBFE),
-        badgeText: AppTheme.belgianBlue,
-        textColor: AppTheme.inkDark,
+        badgeFill: colors.primarySoft,
+        badgeBorder: colors.primaryBorder,
+        badgeText: colors.primaryText,
+        textColor: colors.ink,
         textWeight: FontWeight.w600,
       ),
-      ChoiceTileState.selected => const _ChoicePalette(
-        background: AppTheme.belgianBlueSoft,
-        border: AppTheme.belgianBlue,
+      ChoiceTileState.selected => _ChoicePalette(
+        background: colors.primarySoft,
+        border: colors.primaryAccent,
         borderWidth: 2.0,
-        badgeFill: AppTheme.belgianBlue,
-        badgeBorder: AppTheme.belgianBlue,
+        badgeFill: colors.primaryAccent,
+        badgeBorder: colors.primaryAccent,
         badgeText: Colors.white,
-        textColor: AppTheme.inkDark,
+        textColor: colors.ink,
         textWeight: FontWeight.w700,
       ),
-      ChoiceTileState.correct => const _ChoicePalette(
-        background: AppTheme.safeGreenSoft,
-        border: AppTheme.safeGreen,
+      ChoiceTileState.correct => _ChoicePalette(
+        background: colors.greenSoft,
+        border: colors.green,
         borderWidth: 2.0,
-        badgeFill: AppTheme.safeGreen,
-        badgeBorder: AppTheme.safeGreen,
+        badgeFill: colors.green,
+        badgeBorder: colors.green,
         badgeText: Colors.white,
-        textColor: Color(0xFF14532D),
+        textColor: colors.greenText,
         textWeight: FontWeight.w700,
         trailingIcon: Icons.check_circle,
-        trailingIconColor: AppTheme.safeGreen,
+        trailingIconColor: colors.green,
       ),
-      ChoiceTileState.wrong => const _ChoicePalette(
-        background: AppTheme.dangerRedSoft,
-        border: AppTheme.dangerRed,
+      ChoiceTileState.wrong => _ChoicePalette(
+        background: colors.redSoft,
+        border: colors.red,
         borderWidth: 2.0,
-        badgeFill: AppTheme.dangerRed,
-        badgeBorder: AppTheme.dangerRed,
+        badgeFill: colors.red,
+        badgeBorder: colors.red,
         badgeText: Colors.white,
-        textColor: Color(0xFF7F1D1D),
+        textColor: colors.redText,
         textWeight: FontWeight.w700,
         trailingIcon: Icons.cancel,
-        trailingIconColor: AppTheme.dangerRed,
+        trailingIconColor: colors.red,
       ),
-      ChoiceTileState.dimmed => const _ChoicePalette(
-        background: Color(0xFFF8FAFC),
-        border: AppTheme.cardBorder,
+      ChoiceTileState.dimmed => _ChoicePalette(
+        background: colors.canvas,
+        border: colors.border,
         borderWidth: 1.0,
-        badgeFill: Color(0xFFF1F5F9),
-        badgeBorder: AppTheme.cardBorder,
-        badgeText: Color(0xFF94A3B8),
-        textColor: Color(0xFF64748B),
+        badgeFill: colors.cardElevated,
+        badgeBorder: colors.border,
+        badgeText: colors.inkMuted.withValues(alpha: 0.7),
+        textColor: colors.inkMuted.withValues(alpha: 0.8),
         textWeight: FontWeight.w500,
       ),
     };

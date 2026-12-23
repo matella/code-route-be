@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../data/models/question.dart';
 import '../../l10n/app_strings.dart';
+import '../theme/app_theme.dart';
 
 /// Offline-first renderer for Belgian road signs, multi-sign assemblies
 /// (`signGroup`), and top-down traffic/agent diagrams.
@@ -34,6 +35,8 @@ class RoadSignView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppStrings.of(locale);
+    final colors = AppColors.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final rawCaption = visual.caption?.of(locale).trim();
     final hasCaption = rawCaption != null && rawCaption.isNotEmpty;
 
@@ -42,7 +45,23 @@ class RoadSignView extends StatelessWidget {
         ? '${strings.visualFallbackLabel} ($refsSummary) : $rawCaption'
         : '${strings.visualFallbackLabel} ($refsSummary)';
 
-    final Widget visualContent = _buildVisualContent(context);
+    Widget visualContent = _buildVisualContent(context);
+    final shouldFrameOnDarkPlate =
+        isDark && visual.type != VisualType.diagram && visual.refs.isNotEmpty;
+
+    if (shouldFrameOnDarkPlate) {
+      // Keeps white-ground/dark-stroke Belgian signs razor-sharp in Dark Mode.
+      visualContent = Container(
+        key: const ValueKey<String>('road_sign_dark_plate'),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: colors.signPlateBg,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: colors.signPlateBorder, width: 1.25),
+        ),
+        child: visualContent,
+      );
+    }
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -56,12 +75,14 @@ class RoadSignView extends StatelessWidget {
         ),
         if (hasCaption) ...<Widget>[
           const SizedBox(height: 8),
-          Text(
-            rawCaption,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              fontWeight: FontWeight.w500,
+          ExcludeSemantics(
+            child: Text(
+              rawCaption,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: colors.inkMuted,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ],
@@ -155,15 +176,15 @@ class _RoadSignFallback extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = AppColors.of(context);
     return Container(
       height: height,
       constraints: BoxConstraints(minWidth: height * 0.8),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest,
+        color: colors.cardElevated,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colorScheme.outlineVariant),
+        border: Border.all(color: colors.border),
       ),
       alignment: Alignment.center,
       child: FittedBox(
@@ -174,14 +195,14 @@ class _RoadSignFallback extends StatelessWidget {
             Icon(
               Icons.signpost_outlined,
               size: 28,
-              color: colorScheme.onSurfaceVariant,
+              color: colors.inkMuted,
             ),
             const SizedBox(height: 4),
             Text(
               refCode,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: colorScheme.onSurfaceVariant,
+                color: colors.inkMuted,
               ),
             ),
           ],

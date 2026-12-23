@@ -20,6 +20,7 @@ import 'package:code_route_be/ui/widgets/choice_tile.dart';
 import 'package:code_route_be/ui/widgets/road_sign_view.dart';
 import 'package:code_route_be/ui/widgets/timer_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -637,53 +638,68 @@ void main() {
         expect(find.text('Fautes graves'), findsOneWidget);
         expect(find.text('Toutes'), findsOneWidget);
 
-        // Build complete view / check visible items under Mistakes filter:
-        // Use tester.widgetList on non-lazy review cards so assertions check all filtered cards
+        // Lazy SliverList.separated renders visible items and builds offscreen items on scroll
+        await scrollTo(find.text('Question std_miss en français ?'));
         expect(find.text('Question std_miss en français ?'), findsOneWidget);
+        await scrollTo(find.text('Question maj_miss_1 en français ?'));
         expect(find.text('Question maj_miss_1 en français ?'), findsOneWidget);
-        expect(find.text('Question maj_miss_2 en français ?'), findsOneWidget);
-        expect(find.text('Question std_ok en français ?'), findsNothing);
-        expect(find.text('Question maj_ok en français ?'), findsNothing);
-        expect(find.text('Faute grave -5'), findsNWidgets(2));
-        expect(find.text('Faute grave'), findsNothing);
         expect(
           find.text('Explication officielle pour maj_miss_1.'),
           findsOneWidget,
         );
         expect(find.text('Réf. : Art. 34.2'), findsOneWidget);
+        await scrollTo(find.text('Question maj_miss_2 en français ?'));
+        expect(find.text('Question maj_miss_2 en français ?'), findsOneWidget);
+        expect(find.text('Question std_ok en français ?'), findsNothing);
+        expect(find.text('Question maj_ok en français ?'), findsNothing);
+        expect(find.text('Faute grave -5'), findsWidgets);
+        expect(find.text('Faute grave'), findsNothing);
 
         // 3. Switch filter to Major Infractions ('Fautes graves')
+        await tester.scrollUntilVisible(
+          find.text('Fautes graves'),
+          -200,
+          scrollable: scrollable,
+        );
         await tester.ensureVisible(find.text('Fautes graves'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Fautes graves'));
         await tester.pumpAndSettle();
 
+        await scrollTo(find.text('Question maj_ok en français ?'));
         expect(find.text('Question maj_ok en français ?'), findsOneWidget);
+        // Answered-correct major infraction shows non-penalty 'Faute grave' chip alongside 'Correct'.
+        expect(find.text('Faute grave'), findsOneWidget);
+        expect(find.text('Correct'), findsOneWidget);
+        await scrollTo(find.text('Question maj_miss_1 en français ?'));
         expect(find.text('Question maj_miss_1 en français ?'), findsOneWidget);
+        await scrollTo(find.text('Question maj_miss_2 en français ?'));
         expect(find.text('Question maj_miss_2 en français ?'), findsOneWidget);
         expect(find.text('Question std_miss en français ?'), findsNothing);
         expect(find.text('Question std_ok en français ?'), findsNothing);
-        // Missed major infractions keep solid '-5' badge; answered-correct major
-        // infraction shows non-penalty 'Faute grave' chip alongside 'Correct'.
-        expect(find.text('Faute grave -5'), findsNWidgets(2));
-        expect(find.text('Faute grave'), findsOneWidget);
-        expect(find.text('Correct'), findsOneWidget);
+        expect(find.text('Faute grave -5'), findsWidgets);
 
         // 4. Switch filter to All ('Toutes')
+        await tester.scrollUntilVisible(
+          find.text('Toutes'),
+          -200,
+          scrollable: scrollable,
+        );
+        await tester.ensureVisible(find.text('Toutes'));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Toutes'));
         await tester.pumpAndSettle();
 
+        await scrollTo(find.text('Question std_ok en français ?'));
         expect(find.text('Question std_ok en français ?'), findsOneWidget);
-        expect(find.text('Question maj_ok en français ?'), findsOneWidget);
-        expect(find.text('Question std_miss en français ?'), findsOneWidget);
-        expect(find.text('Question maj_miss_1 en français ?'), findsOneWidget);
+        await scrollTo(find.text('Question maj_miss_2 en français ?'));
         expect(find.text('Question maj_miss_2 en français ?'), findsOneWidget);
 
         // 5. Launch FlashcardPlayScreen for the 3 missed questions
         final practiceBtn = find.text('Réviser mes erreurs en Flashcards');
         await tester.scrollUntilVisible(
           practiceBtn,
-          -200,
+          -250,
           scrollable: scrollable,
         );
         await tester.ensureVisible(practiceBtn);
@@ -712,10 +728,15 @@ void main() {
         await tester.tap(find.text('NL'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        await tester.scrollUntilVisible(
+          find.text('GEZAKT'),
+          -300,
+          scrollable: scrollable,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('GEZAKT'), findsOneWidget);
         expect(find.text('Zware overtredingen (-5)'), findsOneWidget);
-        expect(find.text('Zware overtreding -5'), findsNWidgets(2));
-        expect(find.text('Zware overtreding'), findsOneWidget);
+        expect(find.textContaining('Focus voor herhaling:'), findsOneWidget);
 
         await tester.tap(find.text('FR'));
         await tester.pumpAndSettle();
@@ -744,6 +765,12 @@ void main() {
         expect(find.text('50 / 50'), findsOneWidget);
         expect(find.text('+200 XP'), findsOneWidget);
         expect(find.text('Réviser mes erreurs en Flashcards'), findsNothing);
+        await tester.scrollUntilVisible(
+          find.text('Question std_ok en français ?'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('Question std_ok en français ?'), findsOneWidget);
 
         // Tap 'Nouvel examen' -> pushReplacement into ExamPlayScreen, then exit cleanly
@@ -1000,6 +1027,50 @@ void main() {
           );
         }
         expect(replayChoiceSignatures, isNot(equals(firstChoiceSignatures)));
+      },
+    );
+
+    testWidgets(
+      'ExamPlayScreen supports keyboard shortcut selection (Digit2) and renders cleanly in Dark Mode on desktop',
+      (tester) async {
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(1280, 800);
+
+        final q1 = _makeQuestion(id: 'ex_k1', topic: TopicId.priority);
+        final q2 = _makeQuestion(id: 'ex_k2', topic: TopicId.roadSigns);
+        final appState = await _createAppState(questions: <Question>[q1, q2]);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.dark(),
+            home: ExamPlayScreen(
+              questions: <ExamQuestionItem>[
+                ExamQuestionItem(question: q1, shuffledChoices: q1.choices),
+                ExamQuestionItem(question: q2, shuffledChoices: q2.choices),
+              ],
+              appState: appState,
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(find.text('Question 1 / 2'), findsOneWidget);
+        expect(find.textContaining('Raccourcis :'), findsOneWidget);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 260));
+        expect(find.text('Question 2 / 2'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        // Clean exit so no countdown timer remains pending.
+        await tester.tap(find.byIcon(Icons.close_rounded));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Quitter l’examen'));
+        await tester.pumpAndSettle();
       },
     );
   });

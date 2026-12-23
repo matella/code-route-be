@@ -21,6 +21,7 @@ class RankProgressCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final currentRank = FlashcardEngine.rankForXp(progress.xp);
     final nextRank = FlashcardEngine.nextRankForXp(progress.xp);
 
@@ -46,15 +47,19 @@ class RankProgressCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: <Color>[AppTheme.belgianBlue, AppTheme.belgianBlueDeep],
+          colors: isDark
+              ? const <Color>[Color(0xFF1D4ED8), Color(0xFF0F2B5B)]
+              : const <Color>[AppTheme.belgianBlue, AppTheme.belgianBlueDeep],
         ),
         borderRadius: BorderRadius.circular(20),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: AppTheme.belgianBlue.withValues(alpha: 0.22),
+            color: (isDark ? Colors.black : AppTheme.belgianBlue).withValues(
+              alpha: isDark ? 0.36 : 0.22,
+            ),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -114,7 +119,10 @@ class RankProgressCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: Colors.white.withValues(alpha: 0.84),
+                          color: Colors.white.withValues(alpha: 0.86),
+                          fontFeatures: const <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
                         ),
                       ),
                     ],
@@ -148,6 +156,9 @@ class RankProgressCard extends StatelessWidget {
                           fontSize: 13,
                           fontWeight: FontWeight.w800,
                           color: Colors.white,
+                          fontFeatures: <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
                         ),
                       ),
                     ],
@@ -219,6 +230,7 @@ class _StatChip extends StatelessWidget {
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: Colors.white,
+              fontFeatures: <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),
         ],

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models/question.dart';
@@ -11,6 +12,7 @@ class ProgressRepository {
 
   static const String localeKey = 'locale';
   static const String soundEnabledKey = 'sound_enabled';
+  static const String themeModeKey = 'theme_mode';
   static const String userProgressKey = 'user_progress_v1';
 
   SharedPreferences? _preferences;
@@ -47,6 +49,33 @@ class ProgressRepository {
   Future<void> saveSoundEnabled(bool enabled) async {
     final prefs = await _getPreferences();
     await prefs.setBool(soundEnabledKey, enabled);
+  }
+
+  Future<ThemeMode> loadThemeMode() async {
+    try {
+      final prefs = await _getPreferences();
+      final raw = prefs.get(themeModeKey);
+      if (raw is! String) {
+        return ThemeMode.system;
+      }
+      return switch (raw) {
+        'light' => ThemeMode.light,
+        'dark' => ThemeMode.dark,
+        _ => ThemeMode.system,
+      };
+    } catch (_) {
+      return ThemeMode.system;
+    }
+  }
+
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    final prefs = await _getPreferences();
+    final value = switch (mode) {
+      ThemeMode.light => 'light',
+      ThemeMode.dark => 'dark',
+      ThemeMode.system => 'system',
+    };
+    await prefs.setString(themeModeKey, value);
   }
 
   Future<UserProgress> loadProgress() async {

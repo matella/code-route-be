@@ -16,6 +16,7 @@ import 'package:code_route_be/ui/theme/app_theme.dart';
 import 'package:code_route_be/ui/widgets/choice_tile.dart';
 import 'package:code_route_be/ui/widgets/road_sign_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -683,6 +684,80 @@ void main() {
         await tester.tap(find.text('Choisir un thème'));
         await tester.pumpAndSettle();
         expect(find.byType(FlashcardHubScreen), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'supports keyboard shortcuts (Digit1/Enter), shows missed-card graduation status (1/2 -> graduated), and guards mid-round exit in Dark Mode',
+      (tester) async {
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(1280, 800);
+
+        final q1 = _makeQuestion(
+          id: 'speed_regions_001',
+          topic: TopicId.speedRegions,
+        );
+        final q2 = _makeQuestion(id: 'priority_001', topic: TopicId.priority);
+        final deck = <ExamQuestionItem>[
+          ExamQuestionItem(question: q1, shuffledChoices: q1.choices),
+          ExamQuestionItem(question: q2, shuffledChoices: q2.choices),
+        ];
+
+        final appState = await _createAppState(
+          questions: <Question>[q1, q2],
+          progress: UserProgress.initial().copyWith(
+            missedQueue: const <String, int>{
+              'speed_regions_001': 0,
+              'priority_001': 1,
+            },
+          ),
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.dark(),
+            home: FlashcardPlayScreen(
+              deck: deck,
+              deckTitle: 'Mix Rapide',
+              appState: appState,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Desktop hint visible at 1280x800
+        expect(find.textContaining('Raccourcis :'), findsOneWidget);
+
+        // Press Digit1 -> selects correct choice 'a' and shows 1/2 progress pill
+        await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+        await tester.pumpAndSettle();
+        expect(find.text('Carte à revoir : 1/2 réussies'), findsOneWidget);
+
+        // Press Enter -> advances to card 2
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(find.text('2 / 2'), findsOneWidget);
+
+        // Mid-round close triggers exit confirmation dialog; Cancel stays in game
+        await tester.tap(find.byIcon(Icons.close_rounded));
+        await tester.pumpAndSettle();
+        expect(find.text('Quitter la série ?'), findsOneWidget);
+        await tester.tap(find.text('Continuer'));
+        await tester.pumpAndSettle();
+        expect(find.text('2 / 2'), findsOneWidget);
+
+        // Press KeyA on card 2 (previously 1/2) -> graduates card!
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Carte maîtrisée ! Retirée des erreurs'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
       },
     );
   });

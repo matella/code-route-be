@@ -10,6 +10,7 @@ import '../../../domain/flashcard_engine.dart';
 import '../../../l10n/app_strings.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/locale_segmented_pill.dart';
 import '../../widgets/region_badge.dart';
 import '../../widgets/road_sign_view.dart';
 import '../flashcards/flashcard_play_screen.dart';
@@ -18,7 +19,8 @@ import 'exam_play_screen.dart';
 
 enum ExamReviewFilter { mistakes, majorOnly, all }
 
-/// Post-exam official Belgian Category B result & detailed correction screen.
+/// Post-exam official Belgian Category B result & detailed correction screen
+/// using `CustomScrollView` + `SliverList.builder` for smooth 50-question review scrolling.
 class ExamResultScreen extends StatefulWidget {
   const ExamResultScreen({
     super.key,
@@ -55,6 +57,26 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
   static ExamReviewFilter _defaultFilterFor(ExamResult result) {
     final hasMistakes = result.answers.any((answer) => !answer.isCorrect);
     return hasMistakes ? ExamReviewFilter.mistakes : ExamReviewFilter.all;
+  }
+
+  static ({TopicId topic, CategoryStat stat})? _weakestTopic(
+    Map<TopicId, CategoryStat> byTopic,
+  ) {
+    ({TopicId topic, CategoryStat stat})? worst;
+    for (final topic in TopicId.values) {
+      final stat = byTopic[topic];
+      if (stat == null || stat.total <= 0 || stat.correct >= stat.total) {
+        continue;
+      }
+      if (worst == null ||
+          stat.accuracy < worst.stat.accuracy ||
+          (stat.accuracy == worst.stat.accuracy &&
+              (stat.total - stat.correct) >
+                  (worst.stat.total - worst.stat.correct))) {
+        worst = (topic: topic, stat: stat);
+      }
+    }
+    return worst;
   }
 
   List<Question> _missedQuestions() {
@@ -145,6 +167,7 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
       listenable: widget.appState,
       builder: (context, _) {
         final strings = widget.appState.strings;
+        final colors = AppColors.of(context);
         final locale = widget.appState.locale;
         final result = widget.result;
 
@@ -152,6 +175,7 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
             FlashcardEngine.examCompletionBonus +
             (result.passed ? FlashcardEngine.examPassBonus : 0);
         final missedQuestions = _missedQuestions();
+        final weakest = _weakestTopic(result.byTopic);
 
         final indexedAnswers = <({int number, ExamAnswer answer})>[
           for (var i = 0; i < result.answers.length; i++)
@@ -178,10 +202,7 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
 
         return Scaffold(
           appBar: AppBar(
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(1),
-              child: Container(height: 1, color: AppTheme.cardBorder),
-            ),
+            bottom: const BelgianTricolorBar(height: 3),
             leading: IconButton(
               tooltip: strings.backButton,
               onPressed: () => Navigator.of(context).maybePop(),
@@ -191,17 +212,18 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
               strings.appName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
                 letterSpacing: -0.3,
-                color: AppTheme.inkDark,
+                color: colors.ink,
               ),
             ),
             actions: <Widget>[
-              _ResultLocalePill(
+              LocaleSegmentedPill(
                 currentLocale: locale,
                 onSelect: widget.appState.setLocale,
+                compact: true,
               ),
               const SizedBox(width: 12),
             ],
@@ -212,126 +234,186 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
               constraints: const BoxConstraints(
                 maxWidth: AppTheme.maxContentWidth,
               ),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    // 1. Hero Result Banner
-                    _HeroResultBanner(
-                      result: result,
-                      earnedXp: earnedXp,
-                      strings: strings,
-                    ),
-                    const SizedBox(height: 14),
+              child: CustomScrollView(
+                slivers: <Widget>[
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          // 1. Hero Result Banner
+                          _HeroResultBanner(
+                            result: result,
+                            earnedXp: earnedXp,
+                            strings: strings,
+                          ),
+                          const SizedBox(height: 14),
 
-                    // 2. Penalty Breakdown Strip (2x2 grid)
-                    _PenaltyBreakdownGrid(result: result, strings: strings),
-                    const SizedBox(height: 14),
+                          // 2. Penalty Breakdown Strip (2x2 grid)
+                          _PenaltyBreakdownGrid(
+                            result: result,
+                            strings: strings,
+                          ),
+                          const SizedBox(height: 14),
 
-                    // 3. Per-Topic & Per-Region Accuracy Bars
-                    if (result.byTopic.isNotEmpty) ...<Widget>[
-                      _TopicBreakdownCard(
-                        byTopic: result.byTopic,
-                        strings: strings,
+                          // 3. Per-Topic & Per-Region Accuracy Bars
+                          if (result.byTopic.isNotEmpty) ...<Widget>[
+                            _TopicBreakdownCard(
+                              byTopic: result.byTopic,
+                              strings: strings,
+                            ),
+                            const SizedBox(height: 14),
+                          ],
+                          if (result.byRegion.isNotEmpty) ...<Widget>[
+                            _RegionBreakdownCard(
+                              byRegion: result.byRegion,
+                              strings: strings,
+                            ),
+                            const SizedBox(height: 14),
+                          ],
+
+                          // 4. Weakest Topic Focus Callout (H9: help recognize & act on errors)
+                          if (weakest != null) ...<Widget>[
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 11,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.amberSoft,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: colors.amberBorder,
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Row(
+                                children: <Widget>[
+                                  Icon(
+                                    Icons.track_changes_rounded,
+                                    size: 19,
+                                    color: colors.amberText,
+                                  ),
+                                  const SizedBox(width: 9),
+                                  Expanded(
+                                    child: Text(
+                                      strings.weakestTopicCallout(
+                                        strings.topicTitle(weakest.topic),
+                                        weakest.stat.correct,
+                                        weakest.stat.total,
+                                      ),
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w800,
+                                        color: colors.amberText,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                          ],
+
+                          // 5. Action Buttons
+                          _buildActionButtons(
+                            context: context,
+                            strings: strings,
+                            missedQuestions: missedQuestions,
+                          ),
+                          const SizedBox(height: 22),
+
+                          // 6. Filterable Question Review Header
+                          Text(
+                            strings.examReviewTitle,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                          const SizedBox(height: 10),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: <Widget>[
+                              _ReviewFilterPill(
+                                label: strings.filterMistakes,
+                                count: mistakesCount,
+                                selected:
+                                    _selectedFilter ==
+                                    ExamReviewFilter.mistakes,
+                                accentColor: AppTheme.dangerRed,
+                                onTap: () {
+                                  setState(() {
+                                    _selectedFilter = ExamReviewFilter.mistakes;
+                                  });
+                                },
+                              ),
+                              _ReviewFilterPill(
+                                label: strings.filterMajorInfractions,
+                                count: majorQuestionsCount,
+                                selected:
+                                    _selectedFilter ==
+                                    ExamReviewFilter.majorOnly,
+                                accentColor: AppTheme.dangerRed,
+                                onTap: () {
+                                  setState(() {
+                                    _selectedFilter =
+                                        ExamReviewFilter.majorOnly;
+                                  });
+                                },
+                              ),
+                              _ReviewFilterPill(
+                                label: strings.filterAllQuestions,
+                                count: result.answers.length,
+                                selected:
+                                    _selectedFilter == ExamReviewFilter.all,
+                                accentColor: colors.primaryAccent,
+                                onTap: () {
+                                  setState(() {
+                                    _selectedFilter = ExamReviewFilter.all;
+                                  });
+                                },
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 14),
-                    ],
-                    if (result.byRegion.isNotEmpty) ...<Widget>[
-                      _RegionBreakdownCard(
-                        byRegion: result.byRegion,
-                        strings: strings,
-                      ),
-                      const SizedBox(height: 16),
-                    ],
-
-                    // 4. Action Buttons
-                    _buildActionButtons(
-                      context: context,
-                      strings: strings,
-                      missedQuestions: missedQuestions,
                     ),
-                    const SizedBox(height: 22),
-
-                    // 5. Filterable Question Review List
-                    Text(
-                      strings.examReviewTitle,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: <Widget>[
-                        _ReviewFilterPill(
-                          label: strings.filterMistakes,
-                          count: mistakesCount,
-                          selected:
-                              _selectedFilter == ExamReviewFilter.mistakes,
-                          accentColor: AppTheme.dangerRed,
-                          onTap: () {
-                            setState(() {
-                              _selectedFilter = ExamReviewFilter.mistakes;
-                            });
-                          },
-                        ),
-                        _ReviewFilterPill(
-                          label: strings.filterMajorInfractions,
-                          count: majorQuestionsCount,
-                          selected:
-                              _selectedFilter == ExamReviewFilter.majorOnly,
-                          accentColor: AppTheme.dangerRed,
-                          onTap: () {
-                            setState(() {
-                              _selectedFilter = ExamReviewFilter.majorOnly;
-                            });
-                          },
-                        ),
-                        _ReviewFilterPill(
-                          label: strings.filterAllQuestions,
-                          count: result.answers.length,
-                          selected: _selectedFilter == ExamReviewFilter.all,
-                          accentColor: AppTheme.belgianBlue,
-                          onTap: () {
-                            setState(() {
-                              _selectedFilter = ExamReviewFilter.all;
-                            });
-                          },
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-                    if (filteredEntries.isEmpty)
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Text(
-                            strings.noMatchingReviewItems,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: AppTheme.inkMuted,
+                  ),
+                  if (filteredEntries.isEmpty)
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                      sliver: SliverToBoxAdapter(
+                        child: Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Text(
+                              strings.noMatchingReviewItems,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: colors.inkMuted,
+                              ),
                             ),
                           ),
                         ),
-                      )
-                    else
-                      for (
-                        var i = 0;
-                        i < filteredEntries.length;
-                        i++
-                      ) ...<Widget>[
-                        if (i > 0) const SizedBox(height: 12),
-                        _ExamReviewQuestionCard(
+                      ),
+                    )
+                  else
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                      sliver: SliverList.separated(
+                        itemCount: filteredEntries.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 12),
+                        itemBuilder: (context, i) => _ExamReviewQuestionCard(
                           questionNumber: filteredEntries[i].number,
                           answer: filteredEntries[i].answer,
                           locale: locale,
                           strings: strings,
                         ),
-                      ],
-                  ],
-                ),
+                      ),
+                    ),
+                ],
               ),
             ),
           ),
@@ -345,6 +427,7 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
     required AppStrings strings,
     required List<Question> missedQuestions,
   }) {
+    final colors = AppColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -352,7 +435,7 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
           FilledButton.icon(
             onPressed: () => _launchMistakesInFlashcards(missedQuestions),
             style: FilledButton.styleFrom(
-              backgroundColor: AppTheme.belgianBlue,
+              backgroundColor: colors.primaryAccent,
               foregroundColor: Colors.white,
             ),
             icon: const Icon(Icons.style_rounded, size: 19),
@@ -365,8 +448,8 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
             final newExamBtn = FilledButton.icon(
               onPressed: _startNewExam,
               style: FilledButton.styleFrom(
-                backgroundColor: AppTheme.inkDark,
-                foregroundColor: Colors.white,
+                backgroundColor: colors.examCtaBg,
+                foregroundColor: colors.examCtaFg,
               ),
               icon: const Icon(Icons.refresh_rounded, size: 19),
               label: Text(strings.newExamButton),
@@ -415,10 +498,11 @@ class _HeroResultBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final passed = result.passed;
-    final bgColor = passed ? AppTheme.safeGreenSoft : AppTheme.dangerRedSoft;
-    final borderColor = passed ? AppTheme.safeGreen : AppTheme.dangerRed;
-    final accentColor = passed ? const Color(0xFF15803D) : AppTheme.dangerRed;
+    final bgColor = passed ? colors.greenSoft : colors.redSoft;
+    final borderColor = passed ? colors.green : colors.red;
+    final accentColor = passed ? colors.greenText : colors.redText;
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -455,22 +539,23 @@ class _HeroResultBanner extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '${result.score} / ${ExamScorer.maxScore}',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 40,
               fontWeight: FontWeight.w900,
               letterSpacing: -1.0,
               height: 1.05,
-              color: AppTheme.inkDark,
+              color: colors.ink,
+              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),
           const SizedBox(height: 6),
           Text(
             strings.examPassThresholdLabel,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: AppTheme.inkMuted,
+              color: colors.inkMuted,
             ),
           ),
           const SizedBox(height: 12),
@@ -503,6 +588,7 @@ class _PenaltyBreakdownGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Column(
       children: <Widget>[
         Row(
@@ -511,8 +597,8 @@ class _PenaltyBreakdownGrid extends StatelessWidget {
               child: _StatTile(
                 label: strings.correctCountLabel,
                 value: '${result.correctCount}',
-                accentColor: AppTheme.safeGreen,
-                bgColor: AppTheme.safeGreenSoft,
+                accentColor: colors.greenText,
+                bgColor: colors.greenSoft,
               ),
             ),
             const SizedBox(width: 10),
@@ -520,8 +606,8 @@ class _PenaltyBreakdownGrid extends StatelessWidget {
               child: _StatTile(
                 label: strings.standardMistakesLabel,
                 value: '${result.standardMistakeCount}',
-                accentColor: const Color(0xFFB45309),
-                bgColor: AppTheme.signalAmberSoft,
+                accentColor: colors.amberText,
+                bgColor: colors.amberSoft,
               ),
             ),
           ],
@@ -533,8 +619,8 @@ class _PenaltyBreakdownGrid extends StatelessWidget {
               child: _StatTile(
                 label: strings.majorInfractionsLabel,
                 value: '${result.majorInfractionCount}',
-                accentColor: AppTheme.dangerRed,
-                bgColor: AppTheme.dangerRedSoft,
+                accentColor: colors.redText,
+                bgColor: colors.redSoft,
               ),
             ),
             const SizedBox(width: 10),
@@ -542,8 +628,8 @@ class _PenaltyBreakdownGrid extends StatelessWidget {
               child: _StatTile(
                 label: strings.timeoutsCountLabel,
                 value: '${result.timeoutCount}',
-                accentColor: AppTheme.inkMuted,
-                bgColor: Colors.white,
+                accentColor: colors.inkMuted,
+                bgColor: colors.card,
               ),
             ),
           ],
@@ -568,12 +654,13 @@ class _StatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.cardBorder, width: 1.5),
+        border: Border.all(color: colors.border, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -585,6 +672,7 @@ class _StatTile extends StatelessWidget {
               fontWeight: FontWeight.w900,
               color: accentColor,
               height: 1.1,
+              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),
           const SizedBox(height: 4),
@@ -592,10 +680,10 @@ class _StatTile extends StatelessWidget {
             label,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: AppTheme.inkDark,
+              color: colors.ink,
               height: 1.25,
             ),
           ),
@@ -611,18 +699,19 @@ class _TopicBreakdownCard extends StatelessWidget {
   final Map<TopicId, CategoryStat> byTopic;
   final AppStrings strings;
 
-  static Color _barColor(double accuracy) {
+  static Color _barColor(double accuracy, AppColors colors) {
     if (accuracy >= 0.82) {
-      return AppTheme.safeGreen;
+      return colors.green;
     }
     if (accuracy >= 0.60) {
-      return AppTheme.signalAmber;
+      return colors.amber;
     }
-    return AppTheme.dangerRed;
+    return colors.red;
   }
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final topics = TopicId.values
         .where(byTopic.containsKey)
         .toList(growable: false);
@@ -644,7 +733,7 @@ class _TopicBreakdownCard extends StatelessWidget {
                 builder: (context) {
                   final topic = topics[i];
                   final stat = byTopic[topic]!;
-                  final color = _barColor(stat.accuracy);
+                  final barColor = _barColor(stat.accuracy, colors);
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -655,10 +744,10 @@ class _TopicBreakdownCard extends StatelessWidget {
                               strings.topicTitle(topic),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: AppTheme.inkDark,
+                                color: colors.ink,
                               ),
                             ),
                           ),
@@ -668,7 +757,10 @@ class _TopicBreakdownCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w800,
-                              color: color,
+                              color: barColor,
+                              fontFeatures: const <FontFeature>[
+                                FontFeature.tabularFigures(),
+                              ],
                             ),
                           ),
                         ],
@@ -679,8 +771,8 @@ class _TopicBreakdownCard extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: stat.accuracy.clamp(0.0, 1.0),
                           minHeight: 7,
-                          color: color,
-                          backgroundColor: AppTheme.cardBorder,
+                          color: barColor,
+                          backgroundColor: colors.progressTrack,
                         ),
                       ),
                     ],
@@ -703,6 +795,7 @@ class _RegionBreakdownCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final regions = RegionCode.values
         .where(byRegion.containsKey)
         .toList(growable: false);
@@ -724,7 +817,10 @@ class _RegionBreakdownCard extends StatelessWidget {
                 builder: (context) {
                   final region = regions[i];
                   final stat = byRegion[region]!;
-                  final color = _TopicBreakdownCard._barColor(stat.accuracy);
+                  final barColor = _TopicBreakdownCard._barColor(
+                    stat.accuracy,
+                    colors,
+                  );
                   return Row(
                     children: <Widget>[
                       RegionBadge(region: region, strings: strings),
@@ -735,8 +831,8 @@ class _RegionBreakdownCard extends StatelessWidget {
                           child: LinearProgressIndicator(
                             value: stat.accuracy.clamp(0.0, 1.0),
                             minHeight: 7,
-                            color: color,
-                            backgroundColor: AppTheme.cardBorder,
+                            color: barColor,
+                            backgroundColor: colors.progressTrack,
                           ),
                         ),
                       ),
@@ -746,7 +842,10 @@ class _RegionBreakdownCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w800,
-                          color: color,
+                          color: barColor,
+                          fontFeatures: const <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
                         ),
                       ),
                     ],
@@ -778,12 +877,13 @@ class _ReviewFilterPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Material(
-      color: selected ? accentColor : Colors.white,
+      color: selected ? accentColor : colors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(999),
         side: BorderSide(
-          color: selected ? accentColor : AppTheme.cardBorder,
+          color: selected ? accentColor : colors.border,
           width: 1.5,
         ),
       ),
@@ -800,7 +900,7 @@ class _ReviewFilterPill extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
-                  color: selected ? Colors.white : AppTheme.inkDark,
+                  color: selected ? Colors.white : colors.ink,
                 ),
               ),
               const SizedBox(width: 6),
@@ -809,7 +909,7 @@ class _ReviewFilterPill extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: selected
                       ? Colors.white.withValues(alpha: 0.22)
-                      : AppTheme.surfaceBg,
+                      : colors.canvas,
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -817,7 +917,10 @@ class _ReviewFilterPill extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w800,
-                    color: selected ? Colors.white : AppTheme.inkMuted,
+                    color: selected ? Colors.white : colors.inkMuted,
+                    fontFeatures: const <FontFeature>[
+                      FontFeature.tabularFigures(),
+                    ],
                   ),
                 ),
               ),
@@ -844,6 +947,7 @@ class _ExamReviewQuestionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final question = answer.question;
     final isCorrect = answer.isCorrect;
     final choices = answer.presentedChoices.isNotEmpty
@@ -874,15 +978,13 @@ class _ExamReviewQuestionCard extends StatelessWidget {
 
     final ruleRef = question.ruleRef?.trim();
     final borderColor = isCorrect
-        ? const Color(0xFFBBF7D0)
-        : (question.isMajorInfraction
-              ? AppTheme.dangerRed
-              : const Color(0xFFFECACA));
+        ? colors.greenBorder
+        : (question.isMajorInfraction ? colors.red : colors.redBorder);
 
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colors.card,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: borderColor,
@@ -900,16 +1002,16 @@ class _ExamReviewQuestionCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppTheme.surfaceBg,
+                  color: colors.canvas,
                   borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: AppTheme.cardBorder),
+                  border: Border.all(color: colors.border),
                 ),
                 child: Text(
                   '#$questionNumber',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
-                    color: AppTheme.inkDark,
+                    color: colors.ink,
                   ),
                 ),
               ),
@@ -923,23 +1025,23 @@ class _ExamReviewQuestionCard extends StatelessWidget {
               if (isCorrect && question.isMajorInfraction)
                 _SeverityChip(
                   label: strings.reviewMajorInfoChip,
-                  background: AppTheme.signalAmberSoft,
-                  foreground: const Color(0xFFB45309),
-                  borderColor: const Color(0xFFFCD34D),
+                  background: colors.amberSoft,
+                  foreground: colors.amberText,
+                  borderColor: colors.amberBorder,
                 ),
               if (!isCorrect && !question.isMajorInfraction)
                 _SeverityChip(
                   label: strings.reviewStandardPenaltyChip,
-                  background: AppTheme.dangerRedSoft,
-                  foreground: AppTheme.dangerRed,
-                  borderColor: const Color(0xFFFECACA),
+                  background: colors.redSoft,
+                  foreground: colors.redText,
+                  borderColor: colors.redBorder,
                 ),
               if (isCorrect)
                 _SeverityChip(
                   label: strings.reviewCorrectChip,
-                  background: AppTheme.safeGreenSoft,
-                  foreground: const Color(0xFF15803D),
-                  borderColor: const Color(0xFFBBF7D0),
+                  background: colors.greenSoft,
+                  foreground: colors.greenText,
+                  borderColor: colors.greenBorder,
                 ),
             ],
           ),
@@ -956,11 +1058,11 @@ class _ExamReviewQuestionCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             question.prompt.of(locale),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15.5,
               fontWeight: FontWeight.w700,
               height: 1.38,
-              color: AppTheme.inkDark,
+              color: colors.ink,
             ),
           ),
           const SizedBox(height: 12),
@@ -968,13 +1070,9 @@ class _ExamReviewQuestionCard extends StatelessWidget {
           // User's chosen answer (or timeout)
           _AnswerComparisonRow(
             icon: isCorrect ? Icons.check_circle_rounded : Icons.cancel_rounded,
-            iconColor: isCorrect ? AppTheme.safeGreen : AppTheme.dangerRed,
-            bgColor: isCorrect
-                ? AppTheme.safeGreenSoft
-                : AppTheme.dangerRedSoft,
-            borderColor: isCorrect
-                ? const Color(0xFFBBF7D0)
-                : const Color(0xFFFECACA),
+            iconColor: isCorrect ? colors.green : colors.red,
+            bgColor: isCorrect ? colors.greenSoft : colors.redSoft,
+            borderColor: isCorrect ? colors.greenBorder : colors.redBorder,
             label: isCorrect
                 ? '${strings.yourAnswerLabel} • ${strings.correctAnswerLabel}'
                 : strings.yourAnswerLabel,
@@ -988,9 +1086,9 @@ class _ExamReviewQuestionCard extends StatelessWidget {
             const SizedBox(height: 8),
             _AnswerComparisonRow(
               icon: Icons.check_circle_rounded,
-              iconColor: AppTheme.safeGreen,
-              bgColor: AppTheme.safeGreenSoft,
-              borderColor: const Color(0xFFBBF7D0),
+              iconColor: colors.green,
+              bgColor: colors.greenSoft,
+              borderColor: colors.greenBorder,
               label: strings.correctAnswerLabel,
               value: correctChoice.text.of(locale),
             ),
@@ -999,11 +1097,11 @@ class _ExamReviewQuestionCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             question.explanation.of(locale),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.5,
               height: 1.4,
               fontWeight: FontWeight.w600,
-              color: AppTheme.inkDark,
+              color: colors.ink,
             ),
           ),
           if (ruleRef != null && ruleRef.isNotEmpty) ...<Widget>[
@@ -1011,16 +1109,16 @@ class _ExamReviewQuestionCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceBg,
+                color: colors.canvas,
                 borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: AppTheme.cardBorder),
+                border: Border.all(color: colors.border),
               ),
               child: Text(
                 strings.ruleReferenceLabel(ruleRef),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: AppTheme.inkMuted,
+                  color: colors.inkMuted,
                 ),
               ),
             ),
@@ -1084,6 +1182,7 @@ class _AnswerComparisonRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
@@ -1105,97 +1204,25 @@ class _AnswerComparisonRow extends StatelessWidget {
               children: <Widget>[
                 Text(
                   label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.inkMuted,
+                    color: colors.inkMuted,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   value,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.inkDark,
+                    color: colors.ink,
                   ),
                 ),
               ],
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ResultLocalePill extends StatelessWidget {
-  const _ResultLocalePill({
-    required this.currentLocale,
-    required this.onSelect,
-  });
-
-  final AppLocale currentLocale;
-  final ValueChanged<AppLocale> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(2.5),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceBg,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppTheme.cardBorder),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          _ResultLocaleSegment(
-            code: 'FR',
-            selected: currentLocale == AppLocale.fr,
-            onTap: () => onSelect(AppLocale.fr),
-          ),
-          _ResultLocaleSegment(
-            code: 'NL',
-            selected: currentLocale == AppLocale.nl,
-            onTap: () => onSelect(AppLocale.nl),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ResultLocaleSegment extends StatelessWidget {
-  const _ResultLocaleSegment({
-    required this.code,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String code;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppTheme.belgianBlue : Colors.transparent,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-          child: Text(
-            code,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w800,
-              color: selected ? Colors.white : AppTheme.inkMuted,
-            ),
-          ),
-        ),
       ),
     );
   }

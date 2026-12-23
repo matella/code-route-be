@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../data/models/question.dart';
 import '../../../data/models/user_progress.dart';
@@ -10,12 +11,14 @@ import '../../../l10n/app_strings.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/choice_tile.dart';
+import '../../widgets/locale_segmented_pill.dart';
 import '../../widgets/region_badge.dart';
 import '../../widgets/road_sign_view.dart';
 import 'flashcard_summary_screen.dart';
 
 /// Full-screen distraction-free arcade flashcard gameplay screen with live combo
-/// multiplier, instant single-tap locked feedback, rule explanation, and mid-study FR|NL toggle.
+/// multiplier, instant single-tap locked feedback, missed-card graduation status,
+/// exit confirmation guard, keyboard shortcuts (`1-4`/`A-D` + `Enter`), and FR|NL toggle.
 class FlashcardPlayScreen extends StatefulWidget {
   const FlashcardPlayScreen({
     super.key,
@@ -38,6 +41,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
   static const List<String> _choiceLetters = <String>['A', 'B', 'C', 'D'];
 
   final ScrollController _scrollController = ScrollController();
+  final FocusNode _keyboardFocusNode = FocusNode();
   final GlobalKey _explanationKey = GlobalKey();
 
   late final PlayerRank _initialRank;
@@ -45,6 +49,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
   int _currentIndex = 0;
   bool _answered = false;
   bool _isCompletingRound = false;
+  bool _isExitDialogOpen = false;
   String? _selectedChoiceId;
 
   int _comboStreak = 0;
@@ -52,6 +57,8 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
   int _correctCount = 0;
   int _sessionXp = 0;
   int _lastAwardedXp = 0;
+  int? _missedConsecutiveAfterAnswer;
+  bool _didGraduateFromMissed = false;
 
   final List<ExamQuestionItem> _missedInRound = <ExamQuestionItem>[];
   Future<void>? _lastAnswerSave;
@@ -64,6 +71,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
 
   @override
   void dispose() {
+    _keyboardFocusNode.dispose();
     _scrollController.dispose();
     super.dispose();
   }
@@ -78,11 +86,29 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     final currentItem = widget.deck[_currentIndex];
     final question = currentItem.question;
     final isCorrect = choice.id == question.correctChoiceId;
+    final priorMissedCount = widget.appState.progress.missedQueue[question.id];
+
+    int? nextMissedCount;
+    bool graduated = false;
+    if (priorMissedCount != null) {
+      if (isCorrect) {
+        final updated = priorMissedCount + 1;
+        if (updated >= FlashcardEngine.missedGraduationTarget) {
+          graduated = true;
+        } else {
+          nextMissedCount = updated;
+        }
+      } else {
+        nextMissedCount = 0;
+      }
+    }
 
     int earnedXp = 0;
     setState(() {
       _answered = true;
       _selectedChoiceId = choice.id;
+      _missedConsecutiveAfterAnswer = nextMissedCount;
+      _didGraduateFromMissed = graduated;
       if (isCorrect) {
         _comboStreak += 1;
         if (_comboStreak > _maxCombo) {
@@ -146,6 +172,8 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
         _answered = false;
         _selectedChoiceId = null;
         _lastAwardedXp = 0;
+        _missedConsecutiveAfterAnswer = null;
+        _didGraduateFromMissed = false;
       });
       if (_scrollController.hasClients) {
         _scrollController.jumpTo(0);
@@ -191,6 +219,97 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     );
   }
 
+  Future<void> _requestExit() async {
+    if (_isExitDialogOpen || _isCompletingRound || !mounted) {
+      return;
+    }
+    // Zero-friction exit when the learner hasn't answered anything yet.
+    if (_currentIndex == 0 && !_answered) {
+      Navigator.of(context).pop();
+      return;
+    }
+
+    _isExitDialogOpen = true;
+    final shouldExit = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => ListenableBuilder(
+        listenable: widget.appState,
+        builder: (context, _) {
+          final strings = widget.appState.strings;
+          final colors = AppColors.of(context);
+          return AlertDialog(
+            title: Text(strings.exitFlashcardsDialogTitle),
+            content: Text(strings.exitFlashcardsDialogMessage),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(strings.keepPlayingButton),
+              ),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: colors.red,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(strings.confirmExitFlashcardsButton),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    _isExitDialogOpen = false;
+    if (shouldExit == true && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
+  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent || _isExitDialogOpen || widget.deck.isEmpty) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.escape) {
+      unawaited(_requestExit());
+      return KeyEventResult.handled;
+    }
+
+    if (!_answered && !_isCompletingRound) {
+      final choices = widget.deck[_currentIndex].shuffledChoices;
+      final index = switch (key) {
+        LogicalKeyboardKey.digit1 ||
+        LogicalKeyboardKey.numpad1 ||
+        LogicalKeyboardKey.keyA => 0,
+        LogicalKeyboardKey.digit2 ||
+        LogicalKeyboardKey.numpad2 ||
+        LogicalKeyboardKey.keyB => 1,
+        LogicalKeyboardKey.digit3 ||
+        LogicalKeyboardKey.numpad3 ||
+        LogicalKeyboardKey.keyC => 2,
+        LogicalKeyboardKey.digit4 ||
+        LogicalKeyboardKey.numpad4 ||
+        LogicalKeyboardKey.keyD => 3,
+        _ => -1,
+      };
+      if (index >= 0 && index < choices.length) {
+        _handleChoiceTap(choices[index]);
+        return KeyEventResult.handled;
+      }
+      return KeyEventResult.ignored;
+    }
+
+    if (_answered &&
+        !_isCompletingRound &&
+        (key == LogicalKeyboardKey.enter ||
+            key == LogicalKeyboardKey.numpadEnter ||
+            key == LogicalKeyboardKey.space)) {
+      unawaited(_handleNext());
+      return KeyEventResult.handled;
+    }
+
+    return KeyEventResult.ignored;
+  }
+
   ChoiceTileState _tileStateFor(Choice choice, String correctChoiceId) {
     if (!_answered) {
       return ChoiceTileState.idle;
@@ -206,128 +325,163 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: widget.appState,
-      builder: (context, _) {
-        final strings = widget.appState.strings;
-
-        if (widget.deck.isEmpty) {
-          return Scaffold(
-            appBar: AppBar(title: Text(widget.deckTitle)),
-            body: Center(
-              child: OutlinedButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                child: Text(strings.backToDecksButton),
-              ),
-            ),
-          );
+    return PopScope<void>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) {
+          return;
         }
+        _requestExit();
+      },
+      child: Focus(
+        focusNode: _keyboardFocusNode,
+        autofocus: true,
+        onKeyEvent: _handleKeyEvent,
+        child: ListenableBuilder(
+          listenable: widget.appState,
+          builder: (context, _) {
+            final strings = widget.appState.strings;
+            final colors = AppColors.of(context);
+            final showKeyboardHint = MediaQuery.sizeOf(context).width >= 720;
 
-        final currentItem = widget.deck[_currentIndex];
-        final question = currentItem.question;
-        final isLastCard = _currentIndex + 1 >= widget.deck.length;
-
-        return Scaffold(
-          body: SafeArea(
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppTheme.maxContentWidth,
+            if (widget.deck.isEmpty) {
+              return Scaffold(
+                appBar: AppBar(title: Text(widget.deckTitle)),
+                body: Center(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    child: Text(strings.backToDecksButton),
+                  ),
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    _buildTopHud(context, strings),
-                    _buildProgressBar(),
-                    Flexible(
-                      fit: FlexFit.loose,
-                      child: SingleChildScrollView(
-                        controller: _scrollController,
-                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 200),
-                              switchInCurve: Curves.easeOutCubic,
-                              switchOutCurve: Curves.easeInCubic,
-                              child: _QuestionPromptCard(
-                                key: ValueKey<String>(question.id),
-                                question: question,
-                                locale: widget.appState.locale,
-                                strings: strings,
-                              ),
-                            ),
-                            const SizedBox(height: 14),
-                            for (
-                              var i = 0;
-                              i < currentItem.shuffledChoices.length;
-                              i++
-                            ) ...<Widget>[
-                              if (i > 0) const SizedBox(height: 10),
-                              ChoiceTile(
-                                letter: i < _choiceLetters.length
-                                    ? _choiceLetters[i]
-                                    : String.fromCharCode(65 + i),
-                                text: currentItem.shuffledChoices[i].text.of(
-                                  widget.appState.locale,
-                                ),
-                                state: _tileStateFor(
-                                  currentItem.shuffledChoices[i],
-                                  question.correctChoiceId,
-                                ),
-                                onTap: _answered
-                                    ? null
-                                    : () => _handleChoiceTap(
-                                        currentItem.shuffledChoices[i],
-                                      ),
-                              ),
-                            ],
-                            if (_answered) ...<Widget>[
-                              const SizedBox(height: 14),
-                              _RuleExplanationCard(
-                                key: _explanationKey,
-                                question: question,
-                                isCorrect:
-                                    _selectedChoiceId ==
-                                    question.correctChoiceId,
-                                awardedXp: _lastAwardedXp,
-                                locale: widget.appState.locale,
-                                strings: strings,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
+              );
+            }
+
+            final currentItem = widget.deck[_currentIndex];
+            final question = currentItem.question;
+            final isLastCard = _currentIndex + 1 >= widget.deck.length;
+
+            return Scaffold(
+              body: SafeArea(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppTheme.maxContentWidth,
                     ),
-                    if (_answered)
-                      _buildNextFooter(
-                        context: context,
-                        strings: strings,
-                        isLastCard: isLastCard,
-                      ),
-                  ],
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        _buildTopHud(context, strings),
+                        _buildProgressBar(colors),
+                        Flexible(
+                          fit: FlexFit.loose,
+                          child: SingleChildScrollView(
+                            controller: _scrollController,
+                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 200),
+                                  switchInCurve: Curves.easeOutCubic,
+                                  switchOutCurve: Curves.easeInCubic,
+                                  child: _QuestionPromptCard(
+                                    key: ValueKey<String>(question.id),
+                                    question: question,
+                                    locale: widget.appState.locale,
+                                    strings: strings,
+                                  ),
+                                ),
+                                const SizedBox(height: 14),
+                                for (
+                                  var i = 0;
+                                  i < currentItem.shuffledChoices.length;
+                                  i++
+                                ) ...<Widget>[
+                                  if (i > 0) const SizedBox(height: 10),
+                                  ChoiceTile(
+                                    letter: i < _choiceLetters.length
+                                        ? _choiceLetters[i]
+                                        : String.fromCharCode(65 + i),
+                                    text: currentItem.shuffledChoices[i].text
+                                        .of(widget.appState.locale),
+                                    state: _tileStateFor(
+                                      currentItem.shuffledChoices[i],
+                                      question.correctChoiceId,
+                                    ),
+                                    strings: strings,
+                                    onTap: _answered
+                                        ? null
+                                        : () => _handleChoiceTap(
+                                            currentItem.shuffledChoices[i],
+                                          ),
+                                  ),
+                                ],
+                                if (_answered) ...<Widget>[
+                                  const SizedBox(height: 14),
+                                  _RuleExplanationCard(
+                                    key: _explanationKey,
+                                    question: question,
+                                    isCorrect:
+                                        _selectedChoiceId ==
+                                        question.correctChoiceId,
+                                    awardedXp: _lastAwardedXp,
+                                    missedConsecutiveCount:
+                                        _missedConsecutiveAfterAnswer,
+                                    didGraduateFromMissed:
+                                        _didGraduateFromMissed,
+                                    locale: widget.appState.locale,
+                                    strings: strings,
+                                  ),
+                                ],
+                                if (showKeyboardHint) ...<Widget>[
+                                  const SizedBox(height: 14),
+                                  Text(
+                                    strings.keyboardShortcutsHint,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: colors.inkMuted.withValues(
+                                        alpha: 0.8,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (_answered)
+                          _buildNextFooter(
+                            context: context,
+                            strings: strings,
+                            isLastCard: isLastCard,
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-        );
-      },
+            );
+          },
+        ),
+      ),
     );
   }
 
   Widget _buildTopHud(BuildContext context, AppStrings strings) {
+    final colors = AppColors.of(context);
     final multiplier = FlashcardEngine.multiplierForStreak(_comboStreak);
     final isHotCombo = _comboStreak >= 3;
 
     final Widget comboBadge = Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(
-        color: isHotCombo ? AppTheme.signalAmberSoft : Colors.white,
+        color: isHotCombo ? colors.amberSoft : colors.card,
         borderRadius: BorderRadius.circular(999),
         border: Border.all(
-          color: isHotCombo ? AppTheme.signalAmber : AppTheme.cardBorder,
+          color: isHotCombo ? colors.amber : colors.border,
           width: isHotCombo ? 1.75 : 1.25,
         ),
       ),
@@ -337,9 +491,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
           Icon(
             Icons.local_fire_department_rounded,
             size: 15,
-            color: isHotCombo
-                ? const Color(0xFFD97706)
-                : const Color(0xFF94A3B8),
+            color: isHotCombo ? colors.amber : colors.inkMuted,
           ),
           const SizedBox(width: 3),
           Text(
@@ -347,7 +499,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w900,
-              color: isHotCombo ? const Color(0xFF92400E) : AppTheme.inkMuted,
+              color: isHotCombo ? colors.amberText : colors.inkMuted,
             ),
           ),
         ],
@@ -367,7 +519,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
         : comboBadge;
 
     return Container(
-      color: Colors.white,
+      color: colors.card,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       child: Row(
         children: <Widget>[
@@ -376,20 +528,21 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
             constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
             padding: EdgeInsets.zero,
             tooltip: strings.closeFlashcardsTooltip,
-            onPressed: () => Navigator.of(context).maybePop(),
-            icon: const Icon(
+            onPressed: _requestExit,
+            icon: Icon(
               Icons.close_rounded,
-              color: AppTheme.inkDark,
+              color: colors.ink,
               size: 22,
             ),
           ),
           const SizedBox(width: 4),
           Text(
             strings.cardCounter(_currentIndex + 1, widget.deck.length),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w800,
-              color: AppTheme.inkDark,
+              color: colors.ink,
+              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),
           const SizedBox(width: 8),
@@ -409,23 +562,27 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                         vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: AppTheme.safeGreenSoft,
+                        color: colors.greenSoft,
                         borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: const Color(0xFFBBF7D0)),
+                        border: Border.all(color: colors.greenBorder),
                       ),
                       child: Text(
                         '+$_sessionXp XP',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF15803D),
+                          color: colors.greenText,
+                          fontFeatures: const <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
                         ),
                       ),
                     ),
                     const SizedBox(width: 6),
-                    _HudLocalePill(
+                    LocaleSegmentedPill(
                       currentLocale: widget.appState.locale,
                       onSelect: widget.appState.setLocale,
+                      compact: true,
                     ),
                   ],
                 ),
@@ -437,7 +594,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     );
   }
 
-  Widget _buildProgressBar() {
+  Widget _buildProgressBar(AppColors colors) {
     final completedSteps = _currentIndex + (_answered ? 1 : 0);
     final progress = widget.deck.isEmpty
         ? 0.0
@@ -446,8 +603,8 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     return LinearProgressIndicator(
       value: progress,
       minHeight: 4,
-      backgroundColor: AppTheme.cardBorder,
-      color: AppTheme.belgianBlue,
+      backgroundColor: colors.border,
+      color: colors.primaryAccent,
     );
   }
 
@@ -456,6 +613,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     required AppStrings strings,
     required bool isLastCard,
   }) {
+    final colors = AppColors.of(context);
     final label = isLastCard
         ? strings.viewRoundSummaryButton
         : strings.nextQuestionButton;
@@ -463,9 +621,9 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: AppTheme.cardBorder, width: 1)),
+      decoration: BoxDecoration(
+        color: colors.card,
+        border: Border(top: BorderSide(color: colors.border, width: 1)),
       ),
       child: FilledButton.icon(
         onPressed: _isCompletingRound ? null : _handleNext,
@@ -494,6 +652,7 @@ class _QuestionPromptCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -512,18 +671,18 @@ class _QuestionPromptCard extends StatelessWidget {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: AppTheme.surfaceBg,
+                    color: colors.canvas,
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: AppTheme.cardBorder),
+                    border: Border.all(color: colors.border),
                   ),
                   child: Text(
                     strings.topicTitle(question.topic),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: AppTheme.inkMuted,
+                      color: colors.inkMuted,
                     ),
                   ),
                 ),
@@ -543,11 +702,11 @@ class _QuestionPromptCard extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               question.prompt.of(locale),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16.5,
                 fontWeight: FontWeight.w700,
                 height: 1.38,
-                color: AppTheme.inkDark,
+                color: colors.ink,
               ),
             ),
           ],
@@ -563,6 +722,8 @@ class _RuleExplanationCard extends StatelessWidget {
     required this.question,
     required this.isCorrect,
     required this.awardedXp,
+    required this.missedConsecutiveCount,
+    required this.didGraduateFromMissed,
     required this.locale,
     required this.strings,
   });
@@ -570,16 +731,17 @@ class _RuleExplanationCard extends StatelessWidget {
   final Question question;
   final bool isCorrect;
   final int awardedXp;
+  final int? missedConsecutiveCount;
+  final bool didGraduateFromMissed;
   final AppLocale locale;
   final AppStrings strings;
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = isCorrect ? AppTheme.safeGreenSoft : AppTheme.dangerRedSoft;
-    final borderColor = isCorrect ? AppTheme.safeGreen : AppTheme.dangerRed;
-    final headingColor = isCorrect
-        ? const Color(0xFF15803D)
-        : AppTheme.dangerRed;
+    final colors = AppColors.of(context);
+    final bgColor = isCorrect ? colors.greenSoft : colors.redSoft;
+    final borderColor = isCorrect ? colors.green : colors.red;
+    final headingColor = isCorrect ? colors.greenText : colors.redText;
     final ruleRef = question.ruleRef?.trim();
 
     return TweenAnimationBuilder<double>(
@@ -657,16 +819,59 @@ class _RuleExplanationCard extends StatelessWidget {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: colors.card,
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: const Color(0xFFFECACA)),
+                      border: Border.all(color: colors.redBorder),
                     ),
                     child: Text(
                       strings.addedToMissedNote,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF991B1B),
+                        color: colors.redText,
+                      ),
+                    ),
+                  ),
+                if (didGraduateFromMissed)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.card,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: colors.greenBorder),
+                    ),
+                    child: Text(
+                      strings.missedCardGraduatedNote,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: colors.greenText,
+                      ),
+                    ),
+                  )
+                else if (isCorrect && missedConsecutiveCount != null)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.amberSoft,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: colors.amberBorder),
+                    ),
+                    child: Text(
+                      strings.missedCardProgressNote(
+                        missedConsecutiveCount!,
+                        FlashcardEngine.missedGraduationTarget,
+                      ),
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: colors.amberText,
                       ),
                     ),
                   ),
@@ -694,11 +899,11 @@ class _RuleExplanationCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               question.explanation.of(locale),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 height: 1.4,
                 fontWeight: FontWeight.w600,
-                color: AppTheme.inkDark,
+                color: colors.ink,
               ),
             ),
             if (ruleRef != null && ruleRef.isNotEmpty) ...<Widget>[
@@ -709,94 +914,23 @@ class _RuleExplanationCard extends StatelessWidget {
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.85),
+                  color: colors.card.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
-                    color: isCorrect
-                        ? const Color(0xFFBBF7D0)
-                        : const Color(0xFFFECACA),
+                    color: isCorrect ? colors.greenBorder : colors.redBorder,
                   ),
                 ),
                 child: Text(
                   strings.ruleReferenceLabel(ruleRef),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.inkMuted,
+                    color: colors.inkMuted,
                   ),
                 ),
               ),
             ],
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _HudLocalePill extends StatelessWidget {
-  const _HudLocalePill({required this.currentLocale, required this.onSelect});
-
-  final AppLocale currentLocale;
-  final ValueChanged<AppLocale> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceBg,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppTheme.cardBorder),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          _HudLocaleSegment(
-            code: 'FR',
-            selected: currentLocale == AppLocale.fr,
-            onTap: () => onSelect(AppLocale.fr),
-          ),
-          _HudLocaleSegment(
-            code: 'NL',
-            selected: currentLocale == AppLocale.nl,
-            onTap: () => onSelect(AppLocale.nl),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HudLocaleSegment extends StatelessWidget {
-  const _HudLocaleSegment({
-    required this.code,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String code;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppTheme.belgianBlue : Colors.transparent,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
-          child: Text(
-            code,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              color: selected ? Colors.white : AppTheme.inkMuted,
-            ),
-          ),
         ),
       ),
     );

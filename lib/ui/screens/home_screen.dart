@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/models/exam_models.dart';
 import '../../data/models/question.dart';
 import '../../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -32,13 +33,25 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  static ExamSummary? _latestExam(List<ExamSummary> history) {
+    if (history.isEmpty) {
+      return null;
+    }
+    ExamSummary latest = history.first;
+    for (final entry in history.skip(1)) {
+      if (entry.completedAt.isAfter(latest.completedAt)) {
+        latest = entry;
+      }
+    }
+    return latest;
+  }
+
   Widget _buildContent(BuildContext context) {
     final strings = appState.strings;
+    final colors = AppColors.of(context);
     final progress = appState.progress;
     final missedCount = progress.missedQueue.length;
-    final lastExam = progress.examHistory.isNotEmpty
-        ? progress.examHistory.first
-        : null;
+    final lastExam = _latestExam(progress.examHistory);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
@@ -53,7 +66,7 @@ class HomeScreen extends StatelessWidget {
               strings.appTagline,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: AppTheme.inkMuted,
+                color: colors.inkMuted,
               ),
             ),
             RegionBadge(region: RegionCode.all, strings: strings),
@@ -80,13 +93,13 @@ class HomeScreen extends StatelessWidget {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: AppTheme.belgianBlueSoft,
+                        color: colors.primarySoft,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                        border: Border.all(color: colors.primaryBorder),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.style_rounded,
-                        color: AppTheme.belgianBlue,
+                        color: colors.primaryText,
                         size: 24,
                       ),
                     ),
@@ -164,13 +177,13 @@ class HomeScreen extends StatelessWidget {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: AppTheme.dangerRedSoft,
+                        color: colors.redSoft,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFFECACA)),
+                        border: Border.all(color: colors.redBorder),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.fact_check_rounded,
-                        color: AppTheme.dangerRed,
+                        color: colors.redText,
                         size: 24,
                       ),
                     ),
@@ -203,13 +216,13 @@ class HomeScreen extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: lastExam.passed
-                          ? AppTheme.safeGreenSoft
-                          : AppTheme.dangerRedSoft,
+                          ? colors.greenSoft
+                          : colors.redSoft,
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(
                         color: lastExam.passed
-                            ? const Color(0xFFBBF7D0)
-                            : const Color(0xFFFECACA),
+                            ? colors.greenBorder
+                            : colors.redBorder,
                       ),
                     ),
                     child: Row(
@@ -220,9 +233,7 @@ class HomeScreen extends StatelessWidget {
                               ? Icons.check_circle_rounded
                               : Icons.warning_amber_rounded,
                           size: 15,
-                          color: lastExam.passed
-                              ? AppTheme.safeGreen
-                              : AppTheme.dangerRed,
+                          color: lastExam.passed ? colors.green : colors.red,
                         ),
                         const SizedBox(width: 6),
                         Flexible(
@@ -235,8 +246,11 @@ class HomeScreen extends StatelessWidget {
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: lastExam.passed
-                                  ? const Color(0xFF15803D)
-                                  : AppTheme.dangerRed,
+                                  ? colors.greenText
+                                  : colors.redText,
+                              fontFeatures: const <FontFeature>[
+                                FontFeature.tabularFigures(),
+                              ],
                             ),
                           ),
                         ),
@@ -255,8 +269,8 @@ class HomeScreen extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: onStartExamTap,
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppTheme.inkDark,
-                      foregroundColor: Colors.white,
+                      backgroundColor: colors.examCtaBg,
+                      foregroundColor: colors.examCtaFg,
                     ),
                     icon: const Icon(Icons.play_arrow_rounded, size: 20),
                     label: Text(strings.startExamButton),
@@ -271,10 +285,10 @@ class HomeScreen extends StatelessWidget {
         if (missedCount > 0) ...<Widget>[
           const SizedBox(height: 14),
           Material(
-            color: AppTheme.signalAmberSoft,
+            color: colors.amberSoft,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
-              side: const BorderSide(color: AppTheme.signalAmber, width: 2.0),
+              side: BorderSide(color: colors.amber, width: 2.0),
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
@@ -287,12 +301,12 @@ class HomeScreen extends StatelessWidget {
                       width: 42,
                       height: 42,
                       decoration: BoxDecoration(
-                        color: AppTheme.signalAmber.withValues(alpha: 0.2),
+                        color: colors.amber.withValues(alpha: 0.22),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.replay_rounded,
-                        color: Color(0xFFB45309),
+                        color: colors.amberText,
                         size: 24,
                       ),
                     ),
@@ -305,7 +319,7 @@ class HomeScreen extends StatelessWidget {
                             strings.reviewMissedBannerTitle(missedCount),
                             style: Theme.of(context).textTheme.titleSmall
                                 ?.copyWith(
-                                  color: const Color(0xFF78350F),
+                                  color: colors.amberText,
                                   fontSize: 15,
                                 ),
                           ),
@@ -313,16 +327,20 @@ class HomeScreen extends StatelessWidget {
                           Text(
                             strings.reviewMissedBannerSubtitle,
                             style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: const Color(0xFF92400E)),
+                                ?.copyWith(
+                                  color: colors.amberText.withValues(
+                                    alpha: 0.9,
+                                  ),
+                                ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Icon(
+                    Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 16,
-                      color: Color(0xFFB45309),
+                      color: colors.amberText,
                     ),
                   ],
                 ),

@@ -14,11 +14,13 @@ class RegionBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = _styleFor(region);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final style = _styleFor(region, isDark: isDark);
     final label = strings.regionLabel(region);
 
     return Semantics(
       label: label,
+      excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
@@ -48,7 +50,43 @@ class RegionBadge extends StatelessWidget {
     );
   }
 
-  static _RegionBadgeStyle _styleFor(RegionCode region) {
+  static _RegionBadgeStyle _styleFor(
+    RegionCode region, {
+    required bool isDark,
+  }) {
+    if (isDark) {
+      return switch (region) {
+        RegionCode.all => const _RegionBadgeStyle(
+          background: Color(0xFF172554),
+          border: Color(0xFF1E40AF),
+          foreground: Color(0xFF93C5FD),
+          iconColor: Color(0xFF60A5FA),
+          icon: Icons.public_rounded,
+        ),
+        RegionCode.brussels => const _RegionBadgeStyle(
+          background: Color(0xFF1E1B4B),
+          border: Color(0xFF3730A3),
+          foreground: Color(0xFFC7D2FE),
+          iconColor: Color(0xFF818CF8),
+          icon: Icons.local_florist_rounded,
+        ),
+        RegionCode.wallonia => const _RegionBadgeStyle(
+          background: Color(0xFF450A0A),
+          border: Color(0xFF991B1B),
+          foreground: Color(0xFFFCA5A5),
+          iconColor: Color(0xFFF87171),
+          icon: Icons.shield_rounded,
+        ),
+        RegionCode.flanders => const _RegionBadgeStyle(
+          background: Color(0xFF451A03),
+          border: Color(0xFFB45309),
+          foreground: Color(0xFFFDE68A),
+          iconColor: Color(0xFFFBBF24),
+          icon: Icons.emoji_flags_rounded,
+        ),
+      };
+    }
+
     return switch (region) {
       RegionCode.all => const _RegionBadgeStyle(
         background: AppTheme.belgianBlueSoft,

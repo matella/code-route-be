@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../data/models/question.dart';
 import '../../../data/models/user_progress.dart';
 import '../../../domain/exam_generator.dart';
 import '../../../domain/flashcard_engine.dart';
 import '../../../l10n/app_strings.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/locale_segmented_pill.dart';
 import 'flashcard_play_screen.dart';
 
 /// End-of-round arcade summary displaying accuracy ring, XP + round bonus,
@@ -83,6 +83,7 @@ class FlashcardSummaryScreen extends StatelessWidget {
       listenable: appState,
       builder: (context, _) {
         final strings = appState.strings;
+        final colors = AppColors.of(context);
         final accuracyFraction = totalCards <= 0
             ? 0.0
             : (correctCount / totalCards).clamp(0.0, 1.0);
@@ -92,17 +93,12 @@ class FlashcardSummaryScreen extends StatelessWidget {
         final didRankUp = newRank.level > previousRank.level;
 
         final Color ringColor = isPerfect
-            ? AppTheme.safeGreen
-            : (accuracyPercent >= 70
-                  ? AppTheme.belgianBlue
-                  : AppTheme.signalAmber);
+            ? colors.green
+            : (accuracyPercent >= 70 ? colors.primaryAccent : colors.amber);
 
         return Scaffold(
           appBar: AppBar(
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(1),
-              child: Container(height: 1, color: AppTheme.cardBorder),
-            ),
+            bottom: const BelgianTricolorBar(height: 3),
             leading: IconButton(
               icon: const Icon(Icons.arrow_back_rounded),
               tooltip: strings.backToDecksButton,
@@ -112,16 +108,17 @@ class FlashcardSummaryScreen extends StatelessWidget {
               strings.roundSummaryTitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
-                color: AppTheme.inkDark,
+                color: colors.ink,
               ),
             ),
             actions: <Widget>[
-              _CompactLocalePill(
+              LocaleSegmentedPill(
                 currentLocale: appState.locale,
                 onSelect: appState.setLocale,
+                compact: true,
               ),
               const SizedBox(width: 12),
             ],
@@ -151,10 +148,10 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.belgianBlueSoft,
+                                  color: colors.primarySoft,
                                   borderRadius: BorderRadius.circular(999),
                                   border: Border.all(
-                                    color: const Color(0xFFBFDBFE),
+                                    color: colors.primaryBorder,
                                   ),
                                 ),
                                 child: Text(
@@ -162,10 +159,10 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                   textAlign: TextAlign.center,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w800,
-                                    color: AppTheme.belgianBlue,
+                                    color: colors.primaryText,
                                   ),
                                 ),
                               ),
@@ -201,9 +198,8 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                               value: accuracyFraction,
                                               strokeWidth: 10,
                                               strokeCap: StrokeCap.round,
-                                              backgroundColor: const Color(
-                                                0xFFE2E8F0,
-                                              ),
+                                              backgroundColor:
+                                                  colors.progressTrack,
                                               color: ringColor,
                                             ),
                                           ),
@@ -217,6 +213,11 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                                   fontWeight: FontWeight.w900,
                                                   color: ringColor,
                                                   height: 1.05,
+                                                  fontFeatures:
+                                                      const <FontFeature>[
+                                                        FontFeature
+                                                            .tabularFigures(),
+                                                      ],
                                                 ),
                                               ),
                                               const SizedBox(height: 4),
@@ -225,10 +226,10 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                                   correctCount,
                                                   totalCards,
                                                 ),
-                                                style: const TextStyle(
+                                                style: TextStyle(
                                                   fontSize: 13,
                                                   fontWeight: FontWeight.w700,
-                                                  color: AppTheme.inkMuted,
+                                                  color: colors.inkMuted,
                                                 ),
                                               ),
                                             ],
@@ -251,31 +252,31 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                           vertical: 6,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: AppTheme.safeGreenSoft,
+                                          color: colors.greenSoft,
                                           borderRadius: BorderRadius.circular(
                                             999,
                                           ),
                                           border: Border.all(
-                                            color: const Color(0xFF86EFAC),
+                                            color: colors.greenBorder,
                                             width: 1.5,
                                           ),
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
                                           children: <Widget>[
-                                            const Icon(
+                                            Icon(
                                               Icons.auto_awesome_rounded,
                                               size: 16,
-                                              color: AppTheme.safeGreen,
+                                              color: colors.green,
                                             ),
                                             const SizedBox(width: 6),
                                             Flexible(
                                               child: Text(
                                                 strings.perfectRoundBadge,
-                                                style: const TextStyle(
+                                                style: TextStyle(
                                                   fontSize: 12.5,
                                                   fontWeight: FontWeight.w800,
-                                                  color: Color(0xFF15803D),
+                                                  color: colors.greenText,
                                                 ),
                                               ),
                                             ),
@@ -291,12 +292,9 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                         Expanded(
                                           child: _SummaryStatTile(
                                             icon: Icons.bolt_rounded,
-                                            iconColor: AppTheme.safeGreen,
-                                            backgroundColor:
-                                                AppTheme.safeGreenSoft,
-                                            borderColor: const Color(
-                                              0xFFBBF7D0,
-                                            ),
+                                            iconColor: colors.green,
+                                            backgroundColor: colors.greenSoft,
+                                            borderColor: colors.greenBorder,
                                             label: strings.xpEarnedLabel,
                                             value: '+$totalXpEarned XP',
                                           ),
@@ -306,12 +304,9 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                           child: _SummaryStatTile(
                                             icon: Icons
                                                 .local_fire_department_rounded,
-                                            iconColor: const Color(0xFFD97706),
-                                            backgroundColor:
-                                                AppTheme.signalAmberSoft,
-                                            borderColor: const Color(
-                                              0xFFFDE68A,
-                                            ),
+                                            iconColor: colors.amber,
+                                            backgroundColor: colors.amberSoft,
+                                            borderColor: colors.amberBorder,
                                             label: strings.maxComboLabel,
                                             value:
                                                 '$maxCombo (${strings.comboMultiplierBadge(FlashcardEngine.multiplierForStreak(maxCombo))})',
@@ -330,13 +325,13 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                       ),
                                       decoration: BoxDecoration(
                                         color: isPerfect
-                                            ? AppTheme.safeGreenSoft
-                                            : AppTheme.belgianBlueSoft,
+                                            ? colors.greenSoft
+                                            : colors.primarySoft,
                                         borderRadius: BorderRadius.circular(12),
                                         border: Border.all(
                                           color: isPerfect
-                                              ? const Color(0xFFBBF7D0)
-                                              : const Color(0xFFBFDBFE),
+                                              ? colors.greenBorder
+                                              : colors.primaryBorder,
                                         ),
                                       ),
                                       child: Row(
@@ -349,8 +344,8 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                                 : Icons.verified_rounded,
                                             size: 18,
                                             color: isPerfect
-                                                ? AppTheme.safeGreen
-                                                : AppTheme.belgianBlue,
+                                                ? colors.green
+                                                : colors.primaryText,
                                           ),
                                           const SizedBox(width: 8),
                                           Flexible(
@@ -363,8 +358,8 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                                 fontSize: 13.5,
                                                 fontWeight: FontWeight.w800,
                                                 color: isPerfect
-                                                    ? const Color(0xFF15803D)
-                                                    : AppTheme.belgianBlue,
+                                                    ? colors.greenText
+                                                    : colors.primaryText,
                                               ),
                                             ),
                                           ),
@@ -384,10 +379,10 @@ class FlashcardSummaryScreen extends StatelessWidget {
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
+                      decoration: BoxDecoration(
+                        color: colors.card,
                         border: Border(
-                          top: BorderSide(color: AppTheme.cardBorder, width: 1),
+                          top: BorderSide(color: colors.border, width: 1),
                         ),
                       ),
                       child: Column(
@@ -453,6 +448,7 @@ class _RankUpBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final prevTitle = previousRank.title.of(strings.locale);
     final nextTitle = newRank.title.of(strings.locale);
 
@@ -465,9 +461,9 @@ class _RankUpBanner extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: AppTheme.signalAmberSoft,
+          color: colors.amberSoft,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppTheme.signalAmber, width: 2.0),
+          border: Border.all(color: colors.amber, width: 2.0),
         ),
         child: Row(
           children: <Widget>[
@@ -475,12 +471,12 @@ class _RankUpBanner extends StatelessWidget {
               width: 46,
               height: 46,
               decoration: BoxDecoration(
-                color: AppTheme.signalAmber.withValues(alpha: 0.22),
+                color: colors.amber.withValues(alpha: 0.22),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.emoji_events_rounded,
-                color: Color(0xFFB45309),
+                color: colors.amberText,
                 size: 26,
               ),
             ),
@@ -491,20 +487,20 @@ class _RankUpBanner extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     strings.rankUpCelebration(nextTitle),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF78350F),
+                      color: colors.amberText,
                     ),
                   ),
                   const SizedBox(height: 3),
                   Text(
                     '${strings.levelBadge(previousRank.level)} $prevTitle → '
                     '${strings.levelBadge(newRank.level)} $nextTitle',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF92400E),
+                      color: colors.amberText.withValues(alpha: 0.9),
                     ),
                   ),
                 ],
@@ -536,6 +532,7 @@ class _SummaryStatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
@@ -555,10 +552,10 @@ class _SummaryStatTile extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.inkMuted,
+                    color: colors.inkMuted,
                   ),
                 ),
               ),
@@ -569,85 +566,14 @@ class _SummaryStatTile extends StatelessWidget {
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w900,
-              color: AppTheme.inkDark,
+              color: colors.ink,
+              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _CompactLocalePill extends StatelessWidget {
-  const _CompactLocalePill({
-    required this.currentLocale,
-    required this.onSelect,
-  });
-
-  final AppLocale currentLocale;
-  final ValueChanged<AppLocale> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(2.5),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceBg,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppTheme.cardBorder),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          _LocaleSegment(
-            code: 'FR',
-            selected: currentLocale == AppLocale.fr,
-            onTap: () => onSelect(AppLocale.fr),
-          ),
-          _LocaleSegment(
-            code: 'NL',
-            selected: currentLocale == AppLocale.nl,
-            onTap: () => onSelect(AppLocale.nl),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LocaleSegment extends StatelessWidget {
-  const _LocaleSegment({
-    required this.code,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String code;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppTheme.belgianBlue : Colors.transparent,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-          child: Text(
-            code,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w800,
-              color: selected ? Colors.white : AppTheme.inkMuted,
-            ),
-          ),
-        ),
       ),
     );
   }

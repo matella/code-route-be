@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 
 import '../data/models/exam_models.dart';
 import '../data/models/question.dart';
@@ -28,6 +28,7 @@ class AppState extends ChangeNotifier {
 
   AppLocale _locale = AppLocale.fr;
   bool _soundEnabled = true;
+  ThemeMode _themeMode = ThemeMode.system;
   UserProgress _progress = UserProgress.initial();
   List<Question> _questions = const <Question>[];
   bool _isLoaded = false;
@@ -37,6 +38,8 @@ class AppState extends ChangeNotifier {
   AppStrings get strings => AppStrings.of(_locale);
 
   bool get soundEnabled => _soundEnabled;
+
+  ThemeMode get themeMode => _themeMode;
 
   UserProgress get progress => _progress;
 
@@ -49,11 +52,13 @@ class AppState extends ChangeNotifier {
   Future<void> init() async {
     final loadedLocale = await _progressRepository.loadLocale();
     final loadedSound = await _progressRepository.loadSoundEnabled();
+    final loadedThemeMode = await _progressRepository.loadThemeMode();
     final loadedProgress = await _progressRepository.loadProgress();
     final loadedQuestions = await _questionRepository.loadAll();
 
     _locale = loadedLocale;
     _soundEnabled = loadedSound;
+    _themeMode = loadedThemeMode;
     _progress = loadedProgress;
     _questions = List<Question>.unmodifiable(loadedQuestions);
     _isLoaded = true;
@@ -61,6 +66,9 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> setLocale(AppLocale newLocale) async {
+    if (_locale == newLocale) {
+      return;
+    }
     _locale = newLocale;
     await _progressRepository.saveLocale(newLocale);
     notifyListeners();
@@ -70,6 +78,22 @@ class AppState extends ChangeNotifier {
     _soundEnabled = !_soundEnabled;
     await _progressRepository.saveSoundEnabled(_soundEnabled);
     notifyListeners();
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    if (_themeMode == mode) {
+      return;
+    }
+    _themeMode = mode;
+    await _progressRepository.saveThemeMode(mode);
+    notifyListeners();
+  }
+
+  Future<void> toggleDarkTheme(Brightness currentBrightness) async {
+    final nextMode = currentBrightness == Brightness.dark
+        ? ThemeMode.light
+        : ThemeMode.dark;
+    await setThemeMode(nextMode);
   }
 
   Future<void> recordFlashcardAnswer({

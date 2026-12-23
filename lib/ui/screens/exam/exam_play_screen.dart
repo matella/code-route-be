@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../data/models/exam_models.dart';
 import '../../../data/models/question.dart';
@@ -10,6 +11,7 @@ import '../../../l10n/app_strings.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/choice_tile.dart';
+import '../../widgets/locale_segmented_pill.dart';
 import '../../widgets/region_badge.dart';
 import '../../widgets/road_sign_view.dart';
 import '../../widgets/timer_bar.dart';
@@ -18,10 +20,11 @@ import 'exam_result_screen.dart';
 /// Official Belgian Category B timed exam gameplay screen.
 ///
 /// Enforces strict exam realism:
-/// - 15s countdown per question with amber (<=5s), red (<=3s), and subtle haptic tick.
+/// - Macro exam progress strip at top + dedicated 15s countdown bar (amber <=5s, red <=3s, pulse + haptic tick).
 /// - Neutral 250ms selection lock-in with zero right/wrong or *faute grave* spoilers.
 /// - 400ms "Temps écoulé / Tijd op" timeout notice recording `timedOut: true` (`-1` or `-5`).
 /// - Paused timer while the exit confirmation dialog is open.
+/// - Desktop keyboard shortcuts (`1-4` / `A-D` to lock in choice, `Esc` to request exit).
 class ExamPlayScreen extends StatefulWidget {
   const ExamPlayScreen({
     super.key,
@@ -47,6 +50,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
   static const int _tickIntervalMs = 100;
 
   final ScrollController _scrollController = ScrollController();
+  final FocusNode _keyboardFocusNode = FocusNode();
   final List<ExamAnswer> _answers = <ExamAnswer>[];
 
   Timer? _countdownTimer;
@@ -79,6 +83,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
   void dispose() {
     _countdownTimer?.cancel();
     _transitionTimer?.cancel();
+    _keyboardFocusNode.dispose();
     _scrollController.dispose();
     super.dispose();
   }
@@ -286,6 +291,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
           listenable: widget.appState,
           builder: (context, _) {
             final strings = widget.appState.strings;
+            final colors = AppColors.of(context);
             return AlertDialog(
               title: Text(strings.exitExamDialogTitle),
               content: Text(strings.exitExamDialogMessage),
@@ -296,7 +302,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
                 ),
                 FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppTheme.dangerRed,
+                    backgroundColor: colors.red,
                     foregroundColor: Colors.white,
                   ),
                   onPressed: () => Navigator.of(dialogContext).pop(true),
@@ -336,6 +342,41 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
     }
   }
 
+  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent || _isExitDialogOpen || widget.questions.isEmpty) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.escape) {
+      unawaited(_requestExit());
+      return KeyEventResult.handled;
+    }
+    if (_isLocked || _isPaused || _isFinishing) {
+      return KeyEventResult.ignored;
+    }
+    final choices = widget.questions[_currentIndex].shuffledChoices;
+    final index = switch (key) {
+      LogicalKeyboardKey.digit1 ||
+      LogicalKeyboardKey.numpad1 ||
+      LogicalKeyboardKey.keyA => 0,
+      LogicalKeyboardKey.digit2 ||
+      LogicalKeyboardKey.numpad2 ||
+      LogicalKeyboardKey.keyB => 1,
+      LogicalKeyboardKey.digit3 ||
+      LogicalKeyboardKey.numpad3 ||
+      LogicalKeyboardKey.keyC => 2,
+      LogicalKeyboardKey.digit4 ||
+      LogicalKeyboardKey.numpad4 ||
+      LogicalKeyboardKey.keyD => 3,
+      _ => -1,
+    };
+    if (index >= 0 && index < choices.length) {
+      _handleChoiceTap(choices[index]);
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
   ChoiceTileState _tileStateFor(Choice choice) {
     if (!_isLocked) {
       return ChoiceTileState.idle;
@@ -356,157 +397,204 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
         }
         _requestExit();
       },
-      child: ListenableBuilder(
-        listenable: widget.appState,
-        builder: (context, _) {
-          final strings = widget.appState.strings;
+      child: Focus(
+        focusNode: _keyboardFocusNode,
+        autofocus: true,
+        onKeyEvent: _handleKeyEvent,
+        child: ListenableBuilder(
+          listenable: widget.appState,
+          builder: (context, _) {
+            final strings = widget.appState.strings;
+            final colors = AppColors.of(context);
+            final showKeyboardHint = MediaQuery.sizeOf(context).width >= 720;
 
-          if (widget.questions.isEmpty) {
+            if (widget.questions.isEmpty) {
+              return Scaffold(
+                appBar: AppBar(title: Text(strings.appName)),
+                body: Center(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text(strings.backButton),
+                  ),
+                ),
+              );
+            }
+
+            final currentItem = widget.questions[_currentIndex];
+            final question = currentItem.question;
+            final remainingSeconds = _remainingMs / 1000.0;
+            final totalSeconds = _totalQuestionMs <= 0
+                ? 15.0
+                : _totalQuestionMs / 1000.0;
+
             return Scaffold(
-              appBar: AppBar(title: Text(strings.appName)),
-              body: Center(
-                child: OutlinedButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(strings.backButton),
+              body: SafeArea(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppTheme.maxContentWidth,
+                    ),
+                    child: Column(
+                      children: <Widget>[
+                        _buildTopHud(
+                          colors: colors,
+                          strings: strings,
+                          remainingSeconds: remainingSeconds,
+                          totalSeconds: totalSeconds,
+                        ),
+                        if (_timedOutNotice) _buildTimeoutBanner(strings),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            controller: _scrollController,
+                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                _ExamQuestionCard(
+                                  key: ValueKey<String>(question.id),
+                                  question: question,
+                                  locale: widget.appState.locale,
+                                  strings: strings,
+                                ),
+                                const SizedBox(height: 14),
+                                for (
+                                  var i = 0;
+                                  i < currentItem.shuffledChoices.length;
+                                  i++
+                                ) ...<Widget>[
+                                  if (i > 0) const SizedBox(height: 10),
+                                  ChoiceTile(
+                                    letter: i < _choiceLetters.length
+                                        ? _choiceLetters[i]
+                                        : String.fromCharCode(65 + i),
+                                    text: currentItem.shuffledChoices[i].text
+                                        .of(widget.appState.locale),
+                                    state: _tileStateFor(
+                                      currentItem.shuffledChoices[i],
+                                    ),
+                                    strings: strings,
+                                    onTap: (_isLocked || _isPaused)
+                                        ? null
+                                        : () => _handleChoiceTap(
+                                            currentItem.shuffledChoices[i],
+                                          ),
+                                  ),
+                                ],
+                                if (showKeyboardHint) ...<Widget>[
+                                  const SizedBox(height: 14),
+                                  Text(
+                                    strings.examKeyboardHint,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: colors.inkMuted.withValues(
+                                        alpha: 0.8,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             );
-          }
-
-          final currentItem = widget.questions[_currentIndex];
-          final question = currentItem.question;
-          final remainingSeconds = _remainingMs / 1000.0;
-          final totalSeconds = _totalQuestionMs <= 0
-              ? 15.0
-              : _totalQuestionMs / 1000.0;
-
-          return Scaffold(
-            body: SafeArea(
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppTheme.maxContentWidth,
-                  ),
-                  child: Column(
-                    children: <Widget>[
-                      _buildTopHud(
-                        strings: strings,
-                        remainingSeconds: remainingSeconds,
-                        totalSeconds: totalSeconds,
-                      ),
-                      if (_timedOutNotice) _buildTimeoutBanner(strings),
-                      Expanded(
-                        child: SingleChildScrollView(
-                          controller: _scrollController,
-                          padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              _ExamQuestionCard(
-                                key: ValueKey<String>(question.id),
-                                question: question,
-                                locale: widget.appState.locale,
-                                strings: strings,
-                              ),
-                              const SizedBox(height: 14),
-                              for (
-                                var i = 0;
-                                i < currentItem.shuffledChoices.length;
-                                i++
-                              ) ...<Widget>[
-                                if (i > 0) const SizedBox(height: 10),
-                                ChoiceTile(
-                                  letter: i < _choiceLetters.length
-                                      ? _choiceLetters[i]
-                                      : String.fromCharCode(65 + i),
-                                  text: currentItem.shuffledChoices[i].text.of(
-                                    widget.appState.locale,
-                                  ),
-                                  state: _tileStateFor(
-                                    currentItem.shuffledChoices[i],
-                                  ),
-                                  onTap: (_isLocked || _isPaused)
-                                      ? null
-                                      : () => _handleChoiceTap(
-                                          currentItem.shuffledChoices[i],
-                                        ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
+          },
+        ),
       ),
     );
   }
 
   Widget _buildTopHud({
+    required AppColors colors,
     required AppStrings strings,
     required double remainingSeconds,
     required double totalSeconds,
   }) {
+    final macroFraction = widget.questions.isEmpty
+        ? 0.0
+        : ((_currentIndex + 1) / widget.questions.length).clamp(0.0, 1.0);
+
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: colors.card,
         border: Border(
-          bottom: BorderSide(color: AppTheme.cardBorder, width: 1),
+          bottom: BorderSide(color: colors.border, width: 1),
         ),
       ),
-      padding: const EdgeInsets.fromLTRB(8, 8, 12, 12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              IconButton(
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
-                padding: EdgeInsets.zero,
-                tooltip: strings.confirmExitExamButton,
-                onPressed: _requestExit,
-                icon: const Icon(
-                  Icons.close_rounded,
-                  color: AppTheme.inkDark,
-                  size: 22,
-                ),
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  strings.examQuestionCounter(
-                    _currentIndex + 1,
-                    widget.questions.length,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w800,
-                    color: AppTheme.inkDark,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              _ExamLocalePill(
-                currentLocale: widget.appState.locale,
-                onSelect: widget.appState.setLocale,
-              ),
-            ],
+          LinearProgressIndicator(
+            value: macroFraction,
+            minHeight: 3.5,
+            color: colors.primaryAccent,
+            backgroundColor: colors.progressTrack,
           ),
-          const SizedBox(height: 8),
           Padding(
-            padding: const EdgeInsets.only(left: 6),
-            child: TimerBar(
-              remainingSeconds: remainingSeconds,
-              totalSeconds: totalSeconds,
+            padding: const EdgeInsets.fromLTRB(8, 8, 12, 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      constraints: const BoxConstraints(
+                        minWidth: 38,
+                        minHeight: 38,
+                      ),
+                      padding: EdgeInsets.zero,
+                      tooltip: strings.confirmExitExamButton,
+                      onPressed: _requestExit,
+                      icon: Icon(
+                        Icons.close_rounded,
+                        color: colors.ink,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        strings.examQuestionCounter(
+                          _currentIndex + 1,
+                          widget.questions.length,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w800,
+                          color: colors.ink,
+                          fontFeatures: const <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    LocaleSegmentedPill(
+                      currentLocale: widget.appState.locale,
+                      onSelect: widget.appState.setLocale,
+                      compact: true,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: TimerBar(
+                    remainingSeconds: remainingSeconds,
+                    totalSeconds: totalSeconds,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -559,6 +647,7 @@ class _ExamQuestionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -579,83 +668,14 @@ class _ExamQuestionCard extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               question.prompt.of(locale),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16.5,
                 fontWeight: FontWeight.w700,
                 height: 1.38,
-                color: AppTheme.inkDark,
+                color: colors.ink,
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ExamLocalePill extends StatelessWidget {
-  const _ExamLocalePill({required this.currentLocale, required this.onSelect});
-
-  final AppLocale currentLocale;
-  final ValueChanged<AppLocale> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceBg,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppTheme.cardBorder),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          _ExamLocaleOption(
-            code: 'FR',
-            selected: currentLocale == AppLocale.fr,
-            onTap: () => onSelect(AppLocale.fr),
-          ),
-          _ExamLocaleOption(
-            code: 'NL',
-            selected: currentLocale == AppLocale.nl,
-            onTap: () => onSelect(AppLocale.nl),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ExamLocaleOption extends StatelessWidget {
-  const _ExamLocaleOption({
-    required this.code,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String code;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppTheme.belgianBlue : Colors.transparent,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
-          child: Text(
-            code,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              color: selected ? Colors.white : AppTheme.inkMuted,
-            ),
-          ),
         ),
       ),
     );

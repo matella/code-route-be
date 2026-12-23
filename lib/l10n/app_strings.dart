@@ -490,4 +490,57 @@ class AppStrings {
 
   String get visualFallbackLabel =>
       _isNl ? 'Verkeersillustratie' : 'Illustration routière';
+
+  // --- Theme & Appearance ---
+
+  String get appearanceSectionTitle => _isNl ? 'Weergave' : 'Apparence';
+
+  String get themeSystem => _isNl ? 'Systeem' : 'Système';
+
+  String get themeLight => _isNl ? 'Licht' : 'Clair';
+
+  String get themeDark => _isNl ? 'Donker' : 'Sombre';
+
+  String get toggleThemeTooltip =>
+      _isNl ? 'Thema wisselen' : 'Changer le thème';
+
+  // --- UX Heuristics: Feedback, Guards, Accessibility & Desktop Hints ---
+
+  String missedCardProgressNote(int consecutive, int target) => _isNl
+      ? 'Herhaalkaart: $consecutive/$target juist'
+      : 'Carte à revoir : $consecutive/$target réussies';
+
+  String get missedCardGraduatedNote => _isNl
+      ? 'Kaart onder de knie! Uit fouten verwijderd'
+      : 'Carte maîtrisée ! Retirée des erreurs';
+
+  String get exitFlashcardsDialogTitle =>
+      _isNl ? 'Sessie verlaten?' : 'Quitter la série ?';
+
+  String get exitFlashcardsDialogMessage => _isNl
+      ? 'Je verdiende XP blijft bewaard, maar de rondebonus wordt niet toegekend.'
+      : 'Votre XP déjà gagnée est sauvegardée, mais le bonus de fin de série ne sera pas attribué.';
+
+  String get confirmExitFlashcardsButton => _isNl ? 'Verlaten' : 'Quitter';
+
+  String get keyboardShortcutsHint => _isNl
+      ? 'Sneltoetsen: 1–4 of A–D om te antwoorden • Enter om verder te gaan'
+      : 'Raccourcis : 1–4 ou A–D pour répondre • Entrée pour continuer';
+
+  String get examKeyboardHint => _isNl
+      ? 'Sneltoetsen: 1–4 of A–D om te antwoorden'
+      : 'Raccourcis : 1–4 ou A–D pour répondre';
+
+  String get progressResetSnackBar =>
+      _isNl ? 'Voortgang gereset.' : 'Progression réinitialisée.';
+
+  String weakestTopicCallout(String topicName, int correct, int total) => _isNl
+      ? 'Focus voor herhaling: $topicName ($correct/$total)'
+      : 'Priorité de révision : $topicName ($correct/$total)';
+
+  String get choiceSemanticSelected => _isNl ? 'geselecteerd' : 'sélectionné';
+
+  String get choiceSemanticCorrect => _isNl ? 'juist' : 'correct';
+
+  String get choiceSemanticWrong => _isNl ? 'fout' : 'incorrect';
 }

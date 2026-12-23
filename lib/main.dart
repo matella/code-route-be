@@ -6,6 +6,7 @@ import 'l10n/app_strings.dart';
 import 'state/app_state.dart';
 import 'ui/screens/app_shell.dart';
 import 'ui/theme/app_theme.dart';
+import 'ui/widgets/locale_segmented_pill.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -76,6 +77,8 @@ class _CodeRouteAppState extends State<CodeRouteApp> {
           title: strings.appName,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: _appState.themeMode,
           home: _appState.isLoaded
               ? AppShell(appState: _appState)
               : _BelgianRoadLoadingScreen(strings: strings),
@@ -92,8 +95,9 @@ class _BelgianRoadLoadingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Scaffold(
-      backgroundColor: AppTheme.surfaceBg,
+      backgroundColor: colors.canvas,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -101,32 +105,19 @@ class _BelgianRoadLoadingScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Container(
-                width: 64,
-                height: 64,
-                alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppTheme.belgianBlue,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white, width: 3),
+                  borderRadius: BorderRadius.circular(20),
                   boxShadow: <BoxShadow>[
                     BoxShadow(
                       color: AppTheme.belgianBlue.withValues(alpha: 0.28),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
                     ),
                   ],
                 ),
-                child: const Text(
-                  'B',
-                  style: TextStyle(
-                    fontSize: 34,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
-                    height: 1.0,
-                  ),
-                ),
+                child: const AppBrandIcon(size: 76, borderRadius: 20),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
               Text(
                 strings.appName,
                 style: Theme.of(context).textTheme.titleLarge,
@@ -138,12 +129,12 @@ class _BelgianRoadLoadingScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 24),
-              const SizedBox(
+              SizedBox(
                 width: 28,
                 height: 28,
                 child: CircularProgressIndicator(
                   strokeWidth: 3,
-                  color: AppTheme.belgianBlue,
+                  color: colors.primaryAccent,
                 ),
               ),
             ],

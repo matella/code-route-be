@@ -426,5 +426,58 @@ void main() {
         semanticsHandle.dispose();
       }
     });
+
+    testWidgets(
+      'wraps road signs in a light matte contrast plate in dark mode',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData.dark(useMaterial3: true),
+            home: const Scaffold(
+              body: Center(
+                child: RoadSignView(
+                  visual: VisualRef(
+                    type: VisualType.sign,
+                    refs: <String>['C45'],
+                  ),
+                  locale: AppLocale.fr,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(
+          find.byKey(const ValueKey<String>('road_sign_dark_plate')),
+          findsOneWidget,
+        );
+
+        // Diagrams are already color-framed and do not get an extra white plate.
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData.dark(useMaterial3: true),
+            home: const Scaffold(
+              body: Center(
+                child: RoadSignView(
+                  visual: VisualRef(
+                    type: VisualType.diagram,
+                    refs: <String>['prio_right_equal'],
+                  ),
+                  locale: AppLocale.fr,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const ValueKey<String>('road_sign_dark_plate')),
+          findsNothing,
+        );
+      },
+    );
   });
 }

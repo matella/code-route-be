@@ -247,11 +247,15 @@ class _QuickMixHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Material(
-      color: AppTheme.belgianBlue,
+      color: isDark ? const Color(0xFF1D4ED8) : AppTheme.belgianBlue,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: AppTheme.belgianBlueDeep, width: 1.5),
+        side: BorderSide(
+          color: isDark ? const Color(0xFF3B82F6) : AppTheme.belgianBlueDeep,
+          width: 1.5,
+        ),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -334,14 +338,15 @@ class _MissedCardsDrillCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final hasMissed = missedCount > 0;
 
     return Material(
-      color: hasMissed ? AppTheme.signalAmberSoft : AppTheme.safeGreenSoft,
+      color: hasMissed ? colors.amberSoft : colors.greenSoft,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
         side: BorderSide(
-          color: hasMissed ? AppTheme.signalAmber : const Color(0xFFBBF7D0),
+          color: hasMissed ? colors.amber : colors.greenBorder,
           width: hasMissed ? 2.0 : 1.5,
         ),
       ),
@@ -356,16 +361,14 @@ class _MissedCardsDrillCard extends StatelessWidget {
                 width: 42,
                 height: 42,
                 decoration: BoxDecoration(
-                  color: hasMissed
-                      ? AppTheme.signalAmber.withValues(alpha: 0.22)
-                      : AppTheme.safeGreen.withValues(alpha: 0.16),
+                  color: (hasMissed ? colors.amber : colors.green).withValues(
+                    alpha: 0.2,
+                  ),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   hasMissed ? Icons.replay_rounded : Icons.check_circle_rounded,
-                  color: hasMissed
-                      ? const Color(0xFFB45309)
-                      : AppTheme.safeGreen,
+                  color: hasMissed ? colors.amberText : colors.green,
                   size: 23,
                 ),
               ),
@@ -381,19 +384,17 @@ class _MissedCardsDrillCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w800,
-                        color: hasMissed
-                            ? const Color(0xFF78350F)
-                            : const Color(0xFF14532D),
+                        color: hasMissed ? colors.amberText : colors.greenText,
                       ),
                     ),
                     if (hasMissed) ...<Widget>[
                       const SizedBox(height: 3),
                       Text(
                         strings.reviewMissedBannerSubtitle,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF92400E),
+                          color: colors.amberText.withValues(alpha: 0.9),
                         ),
                       ),
                     ],
@@ -402,10 +403,10 @@ class _MissedCardsDrillCard extends StatelessWidget {
               ),
               if (hasMissed) ...<Widget>[
                 const SizedBox(width: 8),
-                const Icon(
+                Icon(
                   Icons.arrow_forward_ios_rounded,
                   size: 16,
-                  color: Color(0xFFB45309),
+                  color: colors.amberText,
                 ),
               ],
             ],
@@ -429,12 +430,13 @@ class _DeckModeSelectorPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colors.card,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.cardBorder, width: 1.5),
+        border: Border.all(color: colors.border, width: 1.5),
       ),
       child: Row(
         children: <Widget>[
@@ -476,8 +478,9 @@ class _ModeOptionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Material(
-      color: selected ? AppTheme.belgianBlue : Colors.transparent,
+      color: selected ? colors.primaryAccent : Colors.transparent,
       borderRadius: BorderRadius.circular(10),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
@@ -490,7 +493,7 @@ class _ModeOptionButton extends StatelessWidget {
               Icon(
                 icon,
                 size: 16,
-                color: selected ? Colors.white : AppTheme.inkMuted,
+                color: selected ? Colors.white : colors.inkMuted,
               ),
               const SizedBox(width: 6),
               Flexible(
@@ -501,7 +504,7 @@ class _ModeOptionButton extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: selected ? Colors.white : AppTheme.inkMuted,
+                    color: selected ? Colors.white : colors.inkMuted,
                   ),
                 ),
               ),
@@ -534,14 +537,15 @@ class _TopicDeckCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final fraction = total <= 0 ? 0.0 : (mastered / total).clamp(0.0, 1.0);
     final isComplete = total > 0 && mastered >= total;
 
     return Material(
-      color: Colors.white,
+      color: colors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: AppTheme.cardBorder, width: 1.5),
+        side: BorderSide(color: colors.border, width: 1.5),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -555,20 +559,18 @@ class _TopicDeckCard extends StatelessWidget {
                 width: 42,
                 height: 42,
                 decoration: BoxDecoration(
-                  color: isComplete
-                      ? AppTheme.safeGreenSoft
-                      : AppTheme.belgianBlueSoft,
+                  color: isComplete ? colors.greenSoft : colors.primarySoft,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isComplete
-                        ? const Color(0xFFBBF7D0)
-                        : const Color(0xFFBFDBFE),
+                        ? colors.greenBorder
+                        : colors.primaryBorder,
                   ),
                 ),
                 child: Icon(
                   icon,
                   size: 22,
-                  color: isComplete ? AppTheme.safeGreen : AppTheme.belgianBlue,
+                  color: isComplete ? colors.green : colors.primaryText,
                 ),
               ),
               const SizedBox(width: 12),
@@ -581,18 +583,18 @@ class _TopicDeckCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             strings.topicTitle(topic),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
-                              color: AppTheme.inkDark,
+                              color: colors.ink,
                             ),
                           ),
                         ),
                         const SizedBox(width: 6),
-                        const Icon(
+                        Icon(
                           Icons.chevron_right_rounded,
                           size: 20,
-                          color: AppTheme.inkMuted,
+                          color: colors.inkMuted,
                         ),
                       ],
                     ),
@@ -613,20 +615,20 @@ class _TopicDeckCard extends StatelessWidget {
                               value: fraction,
                               minHeight: 7,
                               color: isComplete
-                                  ? AppTheme.safeGreen
-                                  : AppTheme.belgianBlue,
-                              backgroundColor: const Color(0xFFE2E8F0),
+                                  ? colors.green
+                                  : colors.primaryAccent,
+                              backgroundColor: colors.progressTrack,
                             ),
                           ),
                         ),
                         const SizedBox(width: 10),
                         if (isSprintMode)
-                          const Padding(
-                            padding: EdgeInsets.only(right: 4),
+                          Padding(
+                            padding: const EdgeInsets.only(right: 4),
                             child: Icon(
                               Icons.bolt_rounded,
                               size: 15,
-                              color: AppTheme.belgianBlue,
+                              color: colors.primaryText,
                             ),
                           )
                         else
@@ -634,10 +636,10 @@ class _TopicDeckCard extends StatelessWidget {
                             padding: const EdgeInsets.only(right: 6),
                             child: Text(
                               strings.fullDeckButton(total),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,
-                                color: AppTheme.belgianBlue,
+                                color: colors.primaryText,
                               ),
                             ),
                           ),
@@ -647,8 +649,11 @@ class _TopicDeckCard extends StatelessWidget {
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
                             color: isComplete
-                                ? const Color(0xFF15803D)
-                                : AppTheme.inkMuted,
+                                ? colors.greenText
+                                : colors.inkMuted,
+                            fontFeatures: const <FontFeature>[
+                              FontFeature.tabularFigures(),
+                            ],
                           ),
                         ),
                       ],

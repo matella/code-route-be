@@ -7,11 +7,12 @@ import '../../domain/flashcard_engine.dart';
 import '../../l10n/app_strings.dart';
 import '../../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/locale_segmented_pill.dart';
 import '../widgets/rank_progress_card.dart';
 
-/// Displays rank ladder, per-topic mastery across all 8 Belgian theory categories,
-/// past 50-question exam history, active ruleset & Buy Me a Coffee card,
-/// and double-confirmed progress reset.
+/// Displays rank ladder, Appearance selector (System/Light/Dark),
+/// per-topic mastery across all 8 Belgian theory categories, past 50-question
+/// exam history, active ruleset & Buy Me a Coffee card, and double-confirmed reset.
 class ProgressScreen extends StatelessWidget {
   const ProgressScreen({
     super.key,
@@ -39,6 +40,7 @@ class ProgressScreen extends StatelessWidget {
 
   Future<void> _confirmAndResetProgress(BuildContext context) async {
     final strings = appState.strings;
+    final colors = AppColors.of(context);
 
     final firstConfirmed = await showDialog<bool>(
       context: context,
@@ -74,7 +76,7 @@ class ProgressScreen extends StatelessWidget {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: AppTheme.dangerRed,
+              backgroundColor: colors.red,
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.of(dialogContext).pop(true),
@@ -86,6 +88,11 @@ class ProgressScreen extends StatelessWidget {
 
     if (secondConfirmed == true) {
       await appState.resetProgress();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings.progressResetSnackBar)),
+        );
+      }
     }
   }
 
@@ -99,6 +106,7 @@ class ProgressScreen extends StatelessWidget {
 
   Widget _buildContent(BuildContext context) {
     final strings = appState.strings;
+    final colors = AppColors.of(context);
     final progress = appState.progress;
     final currentRank = FlashcardEngine.rankForXp(progress.xp);
 
@@ -129,6 +137,16 @@ class ProgressScreen extends StatelessWidget {
           totalQuestions: appState.questions.length,
         ),
         const SizedBox(height: 16),
+
+        // 2. Appearance Card (System / Light / Dark)
+        _AppearanceSelectorCard(
+          themeMode: appState.themeMode,
+          strings: strings,
+          onSelect: appState.setThemeMode,
+        ),
+        const SizedBox(height: 16),
+
+        // 3. 6-Tier Rank Ladder
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -137,9 +155,9 @@ class ProgressScreen extends StatelessWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.emoji_events_rounded,
-                      color: AppTheme.signalAmber,
+                      color: colors.amber,
                       size: 20,
                     ),
                     const SizedBox(width: 8),
@@ -174,7 +192,7 @@ class ProgressScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // 2. Per-Topic Mastery across all 8 TopicId.values
+        // 4. Per-Topic Mastery across all 8 TopicId.values
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -183,9 +201,9 @@ class ProgressScreen extends StatelessWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.bar_chart_rounded,
-                      color: AppTheme.belgianBlue,
+                      color: colors.primaryText,
                       size: 20,
                     ),
                     const SizedBox(width: 8),
@@ -213,7 +231,7 @@ class ProgressScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // 3. Past 50-question Exam History
+        // 5. Past 50-question Exam History
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -222,9 +240,9 @@ class ProgressScreen extends StatelessWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.history_edu_rounded,
-                      color: AppTheme.belgianBlue,
+                      color: colors.primaryText,
                       size: 20,
                     ),
                     const SizedBox(width: 8),
@@ -242,9 +260,9 @@ class ProgressScreen extends StatelessWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppTheme.surfaceBg,
+                      color: colors.canvas,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppTheme.cardBorder),
+                      border: Border.all(color: colors.border),
                     ),
                     child: Text(
                       strings.examHistoryEmpty,
@@ -265,7 +283,7 @@ class ProgressScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // 4. About & Support Card (Active ruleset version + Buy Me a Coffee)
+        // 6. About & Support Card (Active ruleset version + Buy Me a Coffee)
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -274,12 +292,8 @@ class ProgressScreen extends StatelessWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    const Icon(
-                      Icons.gavel_rounded,
-                      color: AppTheme.belgianBlue,
-                      size: 20,
-                    ),
-                    const SizedBox(width: 8),
+                    const AppBrandIcon(size: 32, borderRadius: 9),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         strings.aboutSectionTitle,
@@ -295,17 +309,17 @@ class ProgressScreen extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: AppTheme.belgianBlueSoft,
+                    color: colors.primarySoft,
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                    border: Border.all(color: colors.primaryBorder),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
-                      const Icon(
+                      Icon(
                         Icons.verified_outlined,
                         size: 15,
-                        color: AppTheme.belgianBlue,
+                        color: colors.primaryText,
                       ),
                       const SizedBox(width: 6),
                       Flexible(
@@ -313,10 +327,10 @@ class ProgressScreen extends StatelessWidget {
                           strings.rulesetBadgeLabel(
                             AppStrings.activeRulesetVersion,
                           ),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
-                            color: AppTheme.belgianBlue,
+                            color: colors.primaryText,
                           ),
                         ),
                       ),
@@ -360,20 +374,155 @@ class ProgressScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // 5. Reset Progress behind double confirmation
+        // 7. Reset Progress behind double confirmation
         SizedBox(
           width: double.infinity,
           child: OutlinedButton.icon(
             onPressed: () => _confirmAndResetProgress(context),
             style: OutlinedButton.styleFrom(
-              foregroundColor: AppTheme.dangerRed,
-              side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
+              foregroundColor: colors.redText,
+              side: BorderSide(color: colors.red, width: 1.5),
             ),
             icon: const Icon(Icons.delete_outline_rounded, size: 20),
             label: Text(strings.resetProgressButton),
           ),
         ),
       ],
+    );
+  }
+}
+
+class _AppearanceSelectorCard extends StatelessWidget {
+  const _AppearanceSelectorCard({
+    required this.themeMode,
+    required this.strings,
+    required this.onSelect,
+  });
+
+  final ThemeMode themeMode;
+  final AppStrings strings;
+  final ValueChanged<ThemeMode> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Icon(
+                  Icons.palette_outlined,
+                  color: colors.primaryText,
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    strings.appearanceSectionTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: colors.canvas,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: colors.border),
+              ),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: _ThemeOptionButton(
+                      icon: Icons.brightness_auto_rounded,
+                      label: strings.themeSystem,
+                      selected: themeMode == ThemeMode.system,
+                      onTap: () => onSelect(ThemeMode.system),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: _ThemeOptionButton(
+                      icon: Icons.light_mode_rounded,
+                      label: strings.themeLight,
+                      selected: themeMode == ThemeMode.light,
+                      onTap: () => onSelect(ThemeMode.light),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: _ThemeOptionButton(
+                      icon: Icons.dark_mode_rounded,
+                      label: strings.themeDark,
+                      selected: themeMode == ThemeMode.dark,
+                      onTap: () => onSelect(ThemeMode.dark),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ThemeOptionButton extends StatelessWidget {
+  const _ThemeOptionButton({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Material(
+      color: selected ? colors.primaryAccent : Colors.transparent,
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Icon(
+                icon,
+                size: 16,
+                color: selected ? Colors.white : colors.inkMuted,
+              ),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                    color: selected ? Colors.white : colors.inkMuted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -397,12 +546,13 @@ class _RankLadderRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final bgColor = isCurrent
-        ? AppTheme.belgianBlueSoft
-        : (isUnlocked ? AppTheme.safeGreenSoft : AppTheme.surfaceBg);
+        ? colors.primarySoft
+        : (isUnlocked ? colors.greenSoft : colors.canvas);
     final borderColor = isCurrent
-        ? AppTheme.belgianBlue
-        : (isUnlocked ? const Color(0xFFBBF7D0) : AppTheme.cardBorder);
+        ? colors.primaryAccent
+        : (isUnlocked ? colors.greenBorder : colors.border);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -421,8 +571,8 @@ class _RankLadderRow extends StatelessWidget {
                       : Icons.lock_outline_rounded),
             size: 20,
             color: isCurrent
-                ? AppTheme.belgianBlue
-                : (isUnlocked ? AppTheme.safeGreen : const Color(0xFF94A3B8)),
+                ? colors.primaryText
+                : (isUnlocked ? colors.green : colors.inkMuted),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -439,9 +589,7 @@ class _RankLadderRow extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: isCurrent
-                            ? AppTheme.belgianBlue
-                            : AppTheme.inkMuted,
+                        color: isCurrent ? colors.primaryText : colors.inkMuted,
                       ),
                     ),
                     Text(
@@ -451,9 +599,7 @@ class _RankLadderRow extends StatelessWidget {
                         fontWeight: isCurrent
                             ? FontWeight.w800
                             : FontWeight.w600,
-                        color: isUnlocked
-                            ? AppTheme.inkDark
-                            : AppTheme.inkMuted,
+                        color: isUnlocked ? colors.ink : colors.inkMuted,
                       ),
                     ),
                   ],
@@ -461,10 +607,10 @@ class _RankLadderRow extends StatelessWidget {
                 if (isCurrent)
                   Text(
                     strings.currentRankBadge,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: AppTheme.belgianBlue,
+                      color: colors.primaryText,
                     ),
                   ),
               ],
@@ -476,7 +622,8 @@ class _RankLadderRow extends StatelessWidget {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: isCurrent ? AppTheme.belgianBlue : AppTheme.inkMuted,
+              color: isCurrent ? colors.primaryText : colors.inkMuted,
+              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),
         ],
@@ -500,6 +647,7 @@ class _TopicMasteryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final fraction = total <= 0 ? 0.0 : (mastered / total).clamp(0.0, 1.0);
 
     return Column(
@@ -511,20 +659,21 @@ class _TopicMasteryRow extends StatelessWidget {
             Expanded(
               child: Text(
                 strings.topicTitle(topic),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: AppTheme.inkDark,
+                  color: colors.ink,
                 ),
               ),
             ),
             const SizedBox(width: 8),
             Text(
               '$mastered / $total',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: AppTheme.inkMuted,
+                color: colors.inkMuted,
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
               ),
             ),
           ],
@@ -536,9 +685,9 @@ class _TopicMasteryRow extends StatelessWidget {
             value: fraction,
             minHeight: 8,
             color: fraction >= 1.0 && total > 0
-                ? AppTheme.safeGreen
-                : AppTheme.belgianBlue,
-            backgroundColor: const Color(0xFFE2E8F0),
+                ? colors.green
+                : colors.primaryAccent,
+            backgroundColor: colors.progressTrack,
           ),
         ),
       ],
@@ -564,12 +713,9 @@ class _ExamHistoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final statusColor = summary.passed
-        ? AppTheme.safeGreen
-        : AppTheme.dangerRed;
-    final statusBg = summary.passed
-        ? AppTheme.safeGreenSoft
-        : AppTheme.dangerRedSoft;
+    final colors = AppColors.of(context);
+    final statusColor = summary.passed ? colors.greenText : colors.redText;
+    final statusBg = summary.passed ? colors.greenSoft : colors.redSoft;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -589,6 +735,9 @@ class _ExamHistoryTile extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color: statusColor,
+                    fontFeatures: const <FontFeature>[
+                      FontFeature.tabularFigures(),
+                    ],
                   ),
                 ),
                 const SizedBox(width: 8),

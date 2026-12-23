@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:code_route_be/data/models/exam_models.dart';
 import 'package:code_route_be/data/models/question.dart';
 import 'package:code_route_be/data/models/user_progress.dart';
@@ -341,7 +343,7 @@ void main() {
         expect(find.text('Lancer l’examen'), findsOneWidget);
         expect(find.text('Accueil'), findsOneWidget);
         expect(find.text('Progrès'), findsOneWidget);
-        expect(find.byIcon(Icons.volume_up), findsOneWidget);
+        expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
 
         // Tap NL in top-bar FR | NL segmented toggle pill
         await tester.tap(find.text('NL'));
@@ -359,10 +361,10 @@ void main() {
         expect(find.text('Voortgang'), findsOneWidget);
 
         // Toggle sound button
-        await tester.tap(find.byIcon(Icons.volume_up));
+        await tester.tap(find.byIcon(Icons.volume_up_rounded));
         await tester.pumpAndSettle();
         expect(appState.soundEnabled, isFalse);
-        expect(find.byIcon(Icons.volume_off), findsOneWidget);
+        expect(find.byIcon(Icons.volume_off_rounded), findsOneWidget);
       },
     );
 
@@ -615,6 +617,7 @@ void main() {
 
         expect(appState.progress.xp, 0);
         expect(appState.progress.examHistory, isEmpty);
+        expect(find.text('Progression réinitialisée.'), findsOneWidget);
 
         await tester.drag(scrollable, const Offset(0, 400));
         await tester.pumpAndSettle();
@@ -681,6 +684,94 @@ void main() {
         await tester.tap(find.text('Examen'));
         await tester.pumpAndSettle();
         expect(find.text('Custom Exam Hook'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Dark theme toggle in AppShell and Appearance selector in ProgressScreen work with zero overflow at 360x640 and 1280x800',
+      (tester) async {
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final appState = await _createInitializedAppState(
+          progress: UserProgress.initial().copyWith(
+            xp: 500,
+            dailyStreak: 4,
+            missedQueue: const <String, int>{'spd_001': 0},
+          ),
+        );
+
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(360, 640);
+
+        await tester.pumpWidget(CodeRouteApp(appState: appState));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
+
+        // Toggle dark mode from top bar
+        await tester.tap(find.byIcon(Icons.dark_mode_rounded));
+        await tester.pumpAndSettle();
+        expect(appState.themeMode, ThemeMode.dark);
+        expect(tester.takeException(), isNull);
+        expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
+
+        // Switch to Progress tab and verify 3-way Appearance selector
+        await tester.tap(find.text('Progrès'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Apparence'), findsOneWidget);
+        expect(find.text('Système'), findsOneWidget);
+        expect(find.text('Clair'), findsOneWidget);
+        expect(find.text('Sombre'), findsOneWidget);
+
+        await tester.ensureVisible(find.text('Clair'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Clair'));
+        await tester.pumpAndSettle();
+        expect(appState.themeMode, ThemeMode.light);
+
+        await tester.ensureVisible(find.text('Sombre'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Sombre'));
+        await tester.pumpAndSettle();
+        expect(appState.themeMode, ThemeMode.dark);
+
+        // Verify wide desktop viewport in Dark Mode
+        tester.view.physicalSize = const Size(1280, 800);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    test(
+      'Generated bespoke Belgian car/flag app icons exist across all target platforms',
+      () {
+        const expectedIconFiles = <String>[
+          'assets/icons/app_icon_1024.png',
+          'assets/store/play_store_icon_512.png',
+          'android/app/src/main/res/mipmap-mdpi/ic_launcher.png',
+          'android/app/src/main/res/mipmap-hdpi/ic_launcher.png',
+          'android/app/src/main/res/mipmap-xhdpi/ic_launcher.png',
+          'android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png',
+          'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png',
+          'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png',
+          'android/app/src/main/res/values/ic_launcher_background.xml',
+          'android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml',
+          'web/favicon.png',
+          'web/icons/Icon-192.png',
+          'web/icons/Icon-512.png',
+          'web/icons/Icon-maskable-192.png',
+          'web/icons/Icon-maskable-512.png',
+          'ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png',
+        ];
+        for (final path in expectedIconFiles) {
+          final file = File(path);
+          expect(file.existsSync(), isTrue, reason: 'Missing icon file: $path');
+          expect(file.lengthSync(), greaterThan(0), reason: 'Empty icon file: $path');
+        }
       },
     );
   });

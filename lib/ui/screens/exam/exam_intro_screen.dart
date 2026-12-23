@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../../data/models/exam_models.dart';
 import '../../../data/models/question.dart';
 import '../../../domain/exam_generator.dart';
 import '../../../state/app_state.dart';
@@ -27,8 +28,9 @@ class ExamIntroScreen extends StatelessWidget {
     if (appState.questions.length < ExamGenerator.examLength) {
       return;
     }
-    final examQuestions = ExamGenerator(random: random)
-        .generate(appState.questions);
+    final examQuestions = ExamGenerator(
+      random: random,
+    ).generate(appState.questions);
     final route = MaterialPageRoute<void>(
       builder: (_) =>
           ExamPlayScreen(questions: examQuestions, appState: appState),
@@ -41,14 +43,27 @@ class ExamIntroScreen extends StatelessWidget {
     }
   }
 
+  static ExamSummary? _latestExam(List<ExamSummary> history) {
+    if (history.isEmpty) {
+      return null;
+    }
+    ExamSummary latest = history.first;
+    for (final entry in history.skip(1)) {
+      if (entry.completedAt.isAfter(latest.completedAt)) {
+        latest = entry;
+      }
+    }
+    return latest;
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: appState,
       builder: (context, _) {
         final strings = appState.strings;
-        final history = appState.progress.examHistory;
-        final lastExam = history.isNotEmpty ? history.first : null;
+        final colors = AppColors.of(context);
+        final lastExam = _latestExam(appState.progress.examHistory);
         final canStart = appState.questions.length >= ExamGenerator.examLength;
 
         return ListView(
@@ -68,13 +83,13 @@ class ExamIntroScreen extends StatelessWidget {
                           width: 46,
                           height: 46,
                           decoration: BoxDecoration(
-                            color: AppTheme.dangerRedSoft,
+                            color: colors.redSoft,
                             borderRadius: BorderRadius.circular(13),
-                            border: Border.all(color: const Color(0xFFFECACA)),
+                            border: Border.all(color: colors.redBorder),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.fact_check_rounded,
-                            color: AppTheme.dangerRed,
+                            color: colors.redText,
                             size: 25,
                           ),
                         ),
@@ -126,13 +141,13 @@ class ExamIntroScreen extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: lastExam.passed
-                              ? AppTheme.safeGreenSoft
-                              : AppTheme.dangerRedSoft,
+                              ? colors.greenSoft
+                              : colors.redSoft,
                           borderRadius: BorderRadius.circular(999),
                           border: Border.all(
                             color: lastExam.passed
-                                ? const Color(0xFFBBF7D0)
-                                : const Color(0xFFFECACA),
+                                ? colors.greenBorder
+                                : colors.redBorder,
                           ),
                         ),
                         child: Row(
@@ -144,8 +159,8 @@ class ExamIntroScreen extends StatelessWidget {
                                   : Icons.warning_amber_rounded,
                               size: 15,
                               color: lastExam.passed
-                                  ? AppTheme.safeGreen
-                                  : AppTheme.dangerRed,
+                                  ? colors.green
+                                  : colors.red,
                             ),
                             const SizedBox(width: 6),
                             Flexible(
@@ -158,8 +173,11 @@ class ExamIntroScreen extends StatelessWidget {
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: lastExam.passed
-                                      ? const Color(0xFF15803D)
-                                      : AppTheme.dangerRed,
+                                      ? colors.greenText
+                                      : colors.redText,
+                                  fontFeatures: const <FontFeature>[
+                                    FontFeature.tabularFigures(),
+                                  ],
                                 ),
                               ),
                             ),
@@ -184,8 +202,8 @@ class ExamIntroScreen extends StatelessWidget {
                               )
                             : null,
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppTheme.inkDark,
-                          foregroundColor: Colors.white,
+                          backgroundColor: colors.examCtaBg,
+                          foregroundColor: colors.examCtaFg,
                         ),
                         icon: const Icon(Icons.play_arrow_rounded, size: 21),
                         label: Text(strings.startExamButton),
@@ -211,36 +229,36 @@ class ExamIntroScreen extends StatelessWidget {
                     const SizedBox(height: 14),
                     _ExamRuleRow(
                       icon: Icons.quiz_outlined,
-                      iconColor: AppTheme.belgianBlue,
-                      iconBg: AppTheme.belgianBlueSoft,
+                      iconColor: colors.primaryText,
+                      iconBg: colors.primarySoft,
                       text: strings.examRule50Questions,
                     ),
                     const SizedBox(height: 12),
                     _ExamRuleRow(
                       icon: Icons.timer_outlined,
-                      iconColor: const Color(0xFFB45309),
-                      iconBg: AppTheme.signalAmberSoft,
+                      iconColor: colors.amberText,
+                      iconBg: colors.amberSoft,
                       text: strings.examRule15Seconds,
                     ),
                     const SizedBox(height: 12),
                     _ExamRuleRow(
                       icon: Icons.gavel_rounded,
-                      iconColor: AppTheme.dangerRed,
-                      iconBg: AppTheme.dangerRedSoft,
+                      iconColor: colors.redText,
+                      iconBg: colors.redSoft,
                       text: strings.examRulePenalties,
                     ),
                     const SizedBox(height: 12),
                     _ExamRuleRow(
                       icon: Icons.verified_outlined,
-                      iconColor: AppTheme.safeGreen,
-                      iconBg: AppTheme.safeGreenSoft,
+                      iconColor: colors.greenText,
+                      iconBg: colors.greenSoft,
                       text: strings.examRulePassMark,
                     ),
                     const SizedBox(height: 12),
                     _ExamRuleRow(
                       icon: Icons.visibility_off_outlined,
-                      iconColor: AppTheme.inkMuted,
-                      iconBg: AppTheme.surfaceBg,
+                      iconColor: colors.inkMuted,
+                      iconBg: colors.canvas,
                       text: strings.examRuleNoMidExamReveal,
                     ),
                   ],
@@ -269,6 +287,7 @@ class _ExamRuleRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -287,11 +306,11 @@ class _ExamRuleRow extends StatelessWidget {
             padding: const EdgeInsets.only(top: 4),
             child: Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13.5,
                 height: 1.38,
                 fontWeight: FontWeight.w600,
-                color: AppTheme.inkDark,
+                color: colors.ink,
               ),
             ),
           ),
