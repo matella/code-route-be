@@ -1,0 +1,301 @@
+name: Belgian Highway Code Update Watch
+
+on:
+  schedule:
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+    inputs:
+      force_issue:
+        description: 'Open or update the tracking issue even if no transition threshold triggered'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: code-update-watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    name: Check Belgian Highway Code & Ruleset Transition
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect active rulesetVersion & check official Belgian portals
+        id: check
+        env:
+          FORCE_ISSUE: ${{ inputs.force_issue || 'false' }}
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import glob
+          import html
+          import json
+          import os
+          import pathlib
+          import re
+          import urllib.error
+          import urllib.request
+
+          now = datetime.datetime.now(datetime.timezone.utc)
+          month_stamp = now.strftime("%Y-%m")
+          force_issue = os.environ.get("FORCE_ISSUE", "false").lower() == "true"
+
+          speed_path = pathlib.Path("assets/data/questions/speed_regions.json")
+          speed_questions = json.loads(speed_path.read_text(encoding="utf-8"))
+          primary_ruleset = (
+              speed_questions[0].get("rulesetVersion", "unknown")
+              if speed_questions
+              else "unknown"
+          )
+
+          all_rulesets = set()
+          total_questions = 0
+          for raw_file in sorted(glob.glob("assets/data/questions/*.json")):
+              entries = json.loads(pathlib.Path(raw_file).read_text(encoding="utf-8"))
+              total_questions += len(entries)
+              for item in entries:
+                  all_rulesets.add(item.get("rulesetVersion", "unknown"))
+
+          ruleset_mismatch = len(all_rulesets) != 1
+
+          portals = [
+              ("FR — codedelaroute.be", "https://www.codedelaroute.be"),
+              ("NL — wegcode.be", "https://www.wegcode.be"),
+          ]
+          portal_results = []
+          cvp_headline_hits = []
+
+          cvp_pattern = re.compile(
+              r"(code de la voie publique|code van de openbare weg)",
+              re.IGNORECASE,
+          )
+          activation_pattern = re.compile(
+              r"(entr[ée]e en vigueur|inwerkingtreding|2027|2028)",
+              re.IGNORECASE,
+          )
+          heading_pattern = re.compile(
+              r"<(?:h[1-4]|title)[^>]*>(.*?)</(?:h[1-4]|title)>",
+              re.IGNORECASE | re.DOTALL,
+          )
+
+          for label, url in portals:
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "User-Agent": "CodeRouteBE-LegalWatch/1.0 (+https://github.com)"
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      status = resp.getcode()
+                      raw_html = resp.read(250_000).decode("utf-8", errors="replace")
+                      raw_headings = heading_pattern.findall(raw_html)
+                      cleaned_headings = []
+                      for h in raw_headings:
+                          text = re.sub(r"<[^>]+>", " ", h)
+                          text = html.unescape(re.sub(r"\s+", " ", text)).strip()
+                          if 4 <= len(text) <= 160 and text not in cleaned_headings:
+                              cleaned_headings.append(text)
+
+                      matched = [
+                          h
+                          for h in cleaned_headings
+                          if cvp_pattern.search(h) and activation_pattern.search(h)
+                      ]
+                      if not matched and cvp_pattern.search(raw_html) and activation_pattern.search(raw_html):
+                          for h in cleaned_headings:
+                              if cvp_pattern.search(h):
+                                  matched.append(h)
+
+                      cvp_headline_hits.extend(f"{label}: {m}" for m in matched[:3])
+                      portal_results.append(
+                          {
+                              "label": label,
+                              "url": url,
+                              "reachable": True,
+                              "status": status,
+                              "sampleHeadlines": cleaned_headings[:4],
+                              "cvpMatches": matched[:3],
+                          }
+                      )
+              except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                  # Transient network blips log a CI warning and never spam GitHub Issues.
+                  print(f"::warning::Transient network issue checking {url}: {exc}")
+                  portal_results.append(
+                      {
+                          "label": label,
+                          "url": url,
+                          "reachable": False,
+                          "status": None,
+                          "error": str(exc),
+                          "sampleHeadlines": [],
+                          "cvpMatches": [],
+                      }
+                  )
+
+          cvp_target_date = datetime.date(2027, 9, 1)
+          days_until_cvp_window = (cvp_target_date - now.date()).days
+
+          reasons = []
+          if ruleset_mismatch:
+              reasons.append(
+                  f"Inconsistent rulesetVersion values across question files: {sorted(all_rulesets)}"
+              )
+          if primary_ruleset == "be-1975-2026" and days_until_cvp_window <= 180:
+              reasons.append(
+                  f"Active ruleset is still '{primary_ruleset}' within {days_until_cvp_window} days of the 2027/2028 Code de la voie publique transition window."
+              )
+          if primary_ruleset == "be-1975-2026" and cvp_headline_hits:
+              reasons.append(
+                  "Official Belgian highway code portal headlines reference the Code de la voie publique / Code van de openbare weg transition."
+              )
+          if force_issue and not reasons:
+              reasons.append("Manual workflow_dispatch review requested (force_issue=true).")
+
+          action_due = len(reasons) > 0
+
+          report = {
+              "checkedAtUtc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "monthStamp": month_stamp,
+              "primaryRuleset": primary_ruleset,
+              "allRulesets": sorted(all_rulesets),
+              "totalQuestions": total_questions,
+              "daysUntilCvpWindow": days_until_cvp_window,
+              "forceIssue": force_issue,
+              "actionDue": action_due,
+              "reasons": reasons,
+              "portalResults": portal_results,
+          }
+
+          report_path = pathlib.Path(os.environ["RUNNER_TEMP"]) / "code_watch_report.json"
+          report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as gh_out:
+              gh_out.write(f"action_due={'true' if action_due else 'false'}\n")
+              gh_out.write(f"report_path={report_path}\n")
+
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Open or comment on deduplicated Legal Watch issue
+        if: steps.check.outputs.action_due == 'true'
+        uses: actions/github-script@v7
+        env:
+          REPORT_PATH: ${{ steps.check.outputs.report_path }}
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync(process.env.REPORT_PATH, 'utf8'));
+            const { owner, repo } = context.repo;
+
+            const LABEL_NAME = 'legal-watch';
+            const ISSUE_TITLE = '[Legal Watch] Belgian Highway Code Review & Code de la voie publique Transition';
+            const MONTH_MARKER = `<!-- code-update-watch:${report.monthStamp} -->`;
+
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: LABEL_NAME });
+            } catch (err) {
+              if (err.status === 404) {
+                await github.rest.issues.createLabel({
+                  owner,
+                  repo,
+                  name: LABEL_NAME,
+                  color: '0055A4',
+                  description: 'Automated Belgian highway code & rulesetVersion review reminders',
+                });
+              }
+            }
+
+            const portalLines = report.portalResults.map((p) => {
+              if (!p.reachable) {
+                return `- **${p.label}** (${p.url}): transient network check skipped (\`${p.error}\`)`;
+              }
+              const headlines = p.sampleHeadlines.length > 0
+                ? p.sampleHeadlines.map((h) => `\`${h}\``).join(', ')
+                : 'reachable (no h1-h4 headlines extracted)';
+              return `- **${p.label}** (${p.url}): HTTP ${p.status} — ${headlines}`;
+            }).join('\n');
+
+            const reasonLines = report.reasons.map((r) => `- ${r}`).join('\n');
+
+            const bodyContent = [
+              MONTH_MARKER,
+              `### Belgian Highway Code Monthly Watch (${report.monthStamp})`,
+              '',
+              `- **Checked (UTC):** \`${report.checkedAtUtc}\``,
+              `- **Active \`rulesetVersion\`:** \`${report.primaryRuleset}\` across **${report.totalQuestions}** bundled questions`,
+              `- **Days until Sept 2027 / 2028 CVP transition window:** \`${report.daysUntilCvpWindow}\``,
+              '',
+              '#### Trigger Reason(s)',
+              reasonLines,
+              '',
+              '#### Official Source Check',
+              portalLines,
+              '',
+              '#### Review & Migration Checklist (`be-1975-2026` -> `be-2028-cvp`)',
+              '- [ ] Review recent federal amendments on https://www.codedelaroute.be and https://www.wegcode.be plus regional rules (Brussels, Wallonia, Flanders).',
+              '- [ ] Update affected questions, explanations, and `ruleRef` citations in `assets/data/questions/*.json`.',
+              '- [ ] When migrating to the *Code de la voie publique / Code van de openbare weg*, bump `rulesetVersion` to `be-2028-cvp` in `assets/data/questions/*.json`, `lib/data/models/question.dart` (`Question.defaultRulesetVersion`), and `test/data/question_bank_validator_test.dart`.',
+              '- [ ] Run `flutter analyze && flutter test` to verify all bilingual, regional, SVG asset, and 30-seed exam quotas pass.',
+            ].join('\n');
+
+            const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: 'open',
+              labels: LABEL_NAME,
+              per_page: 50,
+            });
+
+            let existing = openIssues.find((i) => !i.pull_request && i.title === ISSUE_TITLE)
+              || openIssues.find((i) => !i.pull_request);
+
+            if (!existing) {
+              const allOpen = await github.paginate(github.rest.issues.listForRepo, {
+                owner,
+                repo,
+                state: 'open',
+                per_page: 100,
+              });
+              existing = allOpen.find((i) => !i.pull_request && i.title === ISSUE_TITLE);
+            }
+
+            if (existing) {
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                owner,
+                repo,
+                issue_number: existing.number,
+                per_page: 100,
+              });
+              const alreadyPostedThisMonth =
+                (existing.body && existing.body.includes(MONTH_MARKER)) ||
+                comments.some((c) => c.body && c.body.includes(MONTH_MARKER));
+
+              if (alreadyPostedThisMonth && !report.forceIssue) {
+                core.info(`Issue #${existing.number} already has an update for ${report.monthStamp}; skipping duplicate comment.`);
+              } else {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  body: bodyContent,
+                });
+                core.info(`Posted monthly watch update comment on issue #${existing.number}.`);
+              }
+            } else {
+              const created = await github.rest.issues.create({
+                owner,
+                repo,
+                title: ISSUE_TITLE,
+                labels: [LABEL_NAME],
+                body: bodyContent,
+              });
+              core.info(`Created Legal Watch issue #${created.data.number}.`);
+            }

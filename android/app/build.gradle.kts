@@ -1,4 +1,4 @@
-import java.io.FileInputStream
+import java.io.File
 import java.util.Properties
 
 plugins {
@@ -10,7 +10,29 @@ plugins {
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
-    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
+    keystorePropertiesFile.reader(Charsets.UTF_8).use { keystoreProperties.load(it) }
+}
+
+fun resolveKeystoreFile(rawPath: String?): File? {
+    val trimmed = rawPath?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val appRelative = file(trimmed)
+    return if (appRelative.exists()) appRelative else rootProject.file(trimmed)
+}
+
+val releaseStoreFile = resolveKeystoreFile(keystoreProperties.getProperty("storeFile"))
+val hasReleaseSigningConfig =
+    keystorePropertiesFile.exists() &&
+        releaseStoreFile != null &&
+        releaseStoreFile.exists() &&
+        !keystoreProperties.getProperty("storePassword").isNullOrBlank() &&
+        !keystoreProperties.getProperty("keyAlias").isNullOrBlank() &&
+        !keystoreProperties.getProperty("keyPassword").isNullOrBlank()
+
+if (keystorePropertiesFile.exists() && !hasReleaseSigningConfig) {
+    logger.warn(
+        "android/key.properties was found but is incomplete or storeFile does not exist; " +
+            "falling back to debug signing config.",
+    )
 }
 
 android {
@@ -32,11 +54,11 @@ android {
     }
 
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (hasReleaseSigningConfig) {
             create("release") {
-                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyAlias = keystoreProperties.getProperty("keyAlias")?.trim()
                 keyPassword = keystoreProperties.getProperty("keyPassword")
-                storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
+                storeFile = releaseStoreFile
                 storePassword = keystoreProperties.getProperty("storePassword")
             }
         }
@@ -44,7 +66,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (keystorePropertiesFile.exists()) {
+            signingConfig = if (hasReleaseSigningConfig) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")

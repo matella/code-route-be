@@ -1,17 +1,173 @@
-# code_route_be
+# CodeRoute BE
 
-A new Flutter project.
+**Offline-first bilingual (FR / NL) Belgian Category B driving theory revision mini-game — Flashcards & Official 50-Question Exam Simulation.**
 
-## Getting Started
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20CodeRoute%20BE-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/matella)
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## Overview / Aperçu / Overzicht
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+**CodeRoute BE** helps candidates in Belgium prepare for the **Category B theoretical driving exam** (*Permis théorique B* / *Theoretisch rijbewijs B*) on Web (GitHub Pages PWA) and Android:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **100% Offline-First & Private**: No account, no ads, no analytics, and zero network calls required to study. All questions, vector signs, intersection diagrams, and study progress live locally on your device.
+- **Instant Bilingual Toggle (`FR` / `NL`)**: Switch between French and Dutch at any moment — every UI label, question prompt, choice, pedagogical explanation, and legal article citation (`ruleRef`) updates immediately.
+- **All 3 Belgian Regions + Federal Code**: Explicit regional coverage and badges for **Brussels-Capital** (*Bruxelles-Capitale / Brussel* — e.g. *Ville 30 / Stad 30*), **Wallonia** (*Wallonie / Wallonië* — e.g. 90 km/h outside built-up areas), and **Flanders** (*Flandre / Vlaanderen* — e.g. 70 km/h outside built-up areas), alongside federal traffic rules.
+- **Arcade Flashcards Mini-Game**:
+  - **Quick Mix (15 cards)** prioritizing unseen and previously missed cards, **8 Topic Decks**, and a dedicated **Missed-Cards Drill** queue.
+  - Combo streaks (`x2`, `x3` XP multipliers), optional synthesized sound & haptic cues, immediate legal explanations, and a 6-tier bilingual Belgian rank ladder (*Piéton Curieux / Nieuwsgierige Voetganger* -> *Permis en Poche / Rijbewijs op Zak*).
+- **Official 50-Question Belgian Exam Simulation**:
+  - Quota-balanced 50-question generator drawing across all 8 official syllabus topics, all 3 regions, and realistic major-infraction (*faute grave / zware overtreding*) proportions.
+  - **15-second timer** per question with automatic progression.
+  - Authentic Belgian exam scoring: **`+1`** per correct answer, **`0`** per ordinary mistake or unanswered question, **`-5`** per major infraction (3rd/4th degree or critical priority/safety violation), with **`41 / 50`** required to pass.
+  - Post-exam review filterable by mistakes and `-5` major infractions.
+- **Crisp Vector Road Signs & Diagrams**: Bundled SVG Belgian road signs (`assets/signs/*.svg`, series A–F & sub-panels) and multi-vehicle traffic scenarios (`assets/diagrams/*.svg`).
+
+---
+
+## Local Development
+
+### Prerequisites
+
+- **Flutter** `3.47.7` (stable channel) / **Dart** `^3.13.5`
+
+### Common Commands
+
+```bash
+# Install dependencies
+flutter pub get
+
+# Static analysis (zero lints/warnings policy)
+flutter analyze
+
+# Run full unit, widget, and question-bank validation test suite
+flutter test
+
+# Launch locally in Chrome
+flutter run -d chrome
+
+# Build production web bundle (for a /code-route-be/ subpath)
+flutter build web --release --base-href "/code-route-be/"
+```
+
+---
+
+## Deploying to GitHub Pages
+
+`.github/workflows/deploy-pages.yml` automatically tests, builds, and deploys the Flutter Web app on every push to `main` (and supports manual runs via **Run workflow**).
+
+1. Push the repository to GitHub (for example `https://github.com/<your-user>/code-route-be`).
+2. In your GitHub repository, open **Settings -> Pages**.
+3. Under **Build and deployment -> Source**, select **GitHub Actions**.
+4. Push to `main` (or open **Actions -> Deploy to GitHub Pages -> Run workflow**).
+5. The workflow builds with `--base-href "/${{ github.event.repository.name }}/"` (preserving `<base href="$FLUTTER_BASE_HREF">` in `web/index.html`) and publishes the app at `https://<your-user>.github.io/<repo-name>/`.
+
+---
+
+## Google Play Store `.aab` Release Guide
+
+Android packaging uses application ID `be.coderoute.quiz` and display label **CodeRoute BE**. Release signing in `android/app/build.gradle.kts` loads `android/key.properties` when present and **safely falls back to debug signing** when `android/key.properties` is absent, so local development and PR builds work out of the box.
+
+### 1. Create an Upload Keystore
+
+Generate your upload keystore once and store a secure offline backup (both `android/key.properties` and `*.jks` are gitignored):
+
+```bash
+keytool -genkey -v \
+  -keystore android/app/upload-keystore.jks \
+  -keyalg RSA -keysize 2048 -validity 10000 \
+  -alias upload
+```
+
+### 2. Local Signed Build (Optional)
+
+Create `android/key.properties` (never commit this file):
+
+```properties
+storePassword=<your-keystore-password>
+keyPassword=<your-key-password>
+keyAlias=upload
+storeFile=upload-keystore.jks
+```
+
+Then build the Play Store Android App Bundle locally:
+
+```bash
+flutter build appbundle --release
+# Output: build/app/outputs/bundle/release/app-release.aab
+```
+
+### 3. Automated GitHub Actions Release (`release-android.yml`)
+
+`.github/workflows/release-android.yml` builds a signed `.aab`, verifies the signature with `jarsigner`, and uploads it to the Google Play **Internal** track (`status: draft`) whenever a `v*` tag is pushed.
+
+1. **Bootstrap the app once in Google Play Console**: Create the `be.coderoute.quiz` app in Google Play Console, enable Play App Signing, and upload your very first `.aab` manually once (Google Play requires the initial upload via the UI before unlocking the Google Play Developer API).
+2. **Create a Play Console Service Account**: Link a Google Cloud project / service account with **Release to testing tracks** (*Admin* or *Release Manager* on Internal testing) for `be.coderoute.quiz` and download its JSON key.
+3. **Configure GitHub Repository Secrets** under **Settings -> Secrets and variables -> Actions**:
+
+   | Secret Name | Value |
+   | --- | --- |
+   | `ANDROID_KEYSTORE_BASE64` | Base64-encoded contents of `upload-keystore.jks` (Linux/macOS: `base64 -i android/app/upload-keystore.jks \| tr -d '\n'`; PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes('android/app/upload-keystore.jks'))`) |
+   | `ANDROID_KEYSTORE_PASSWORD` | Keystore password (`storePassword`) |
+   | `ANDROID_KEY_PASSWORD` | Upload key password (`keyPassword`) |
+   | `ANDROID_KEY_ALIAS` | Upload key alias (e.g. `upload`) |
+   | `PLAY_STORE_SERVICE_ACCOUNT_JSON` | Raw JSON contents of the Google Play service account key |
+
+4. **Bump Version & Tag a Release**:
+   Update `version: X.Y.Z+BUILD` in `pubspec.yaml` (incrementing `+BUILD` for every Play upload), commit to `main`, and push a version tag:
+
+   ```bash
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+> **Google Play Policy Note on Voluntary Tip Links:** The Web / open-source build includes a voluntary external support button (`https://buymeacoffee.com/matella`) on the Progress screen (`lib/ui/screens/progress_screen.dart` via `AppStrings.supportUrl`). Before promoting an Android release from the `internal` draft track to public production on Google Play, verify compliance with the current **Google Play Payments policy** regarding links to external tipping/donation pages (which are generally restricted in Play-distributed apps unless covered by a registered charitable exemption or an applicable external-offers program). If needed for Play Store review, hide or gate the external tip card behind `kIsWeb` in `ProgressScreen`.
+
+---
+
+## Updating Rules for the 2028 *Code de la voie publique* (`be-2028-cvp`)
+
+Every question carries an explicit `rulesetVersion` tag (currently **`be-1975-2026`**), and `.github/workflows/code-update-watch.yml` runs on the 1st of every month to check `https://www.codedelaroute.be`, `https://www.wegcode.be`, and proximity to Belgium's upcoming ***Code de la voie publique* / *Code van de openbare weg*** transition (opening or updating a deduplicated `legal-watch` GitHub Issue when review is due).
+
+To migrate the question bank to **`be-2028-cvp`** (or incorporate interim federal/regional decrees):
+
+1. **Update Question Bank JSON**: Review and update affected prompts, answers, bilingual explanations, and `ruleRef` citations across all 8 files in `assets/data/questions/*.json`, setting `"rulesetVersion": "be-2028-cvp"`.
+2. **Add/Update Vector Visuals**: Place any newly introduced road sign SVGs in `assets/signs/` or traffic diagrams in `assets/diagrams/`.
+3. **Update Ruleset Constants & Validator**:
+   - Update `Question.defaultRulesetVersion` in `lib/data/models/question.dart` (which automatically updates `AppStrings.activeRulesetVersion`) and review the legal baseline summary in `lib/l10n/app_strings.dart`.
+   - Update the expected `q.rulesetVersion` assertion in `test/data/question_bank_validator_test.dart`.
+4. **Run the JSON/SVG Validator Gate**:
+
+   ```bash
+   flutter test test/data/question_bank_validator_test.dart
+   flutter analyze && flutter test
+   ```
+
+   The validator test gate automatically checks:
+   - Schema integrity, unique IDs, 4 distinct choices (`a`–`d`) in both FR and NL, non-empty bilingual explanations, and `ruleRef` citations on every question.
+   - Topic minimums (`>= 12` per topic across all 8 topics, `>= 164` total), regional quotas (`>= 8` each for Brussels, Wallonia, and Flanders with explicit region naming in both FR and NL prompts), and realistic major-infraction ratio (`22%`–`35%`).
+   - Existence on disk of every referenced SVG sign/diagram and solvability of the 50-question `ExamGenerator` across 30 deterministic seeds.
+
+---
+
+## Legal Baseline Attribution & Disclaimer
+
+### Legal Sources (`rulesetVersion: be-1975-2026`)
+
+Questions, regional speed rules, sign codes, and article citations (`ruleRef`) are grounded in:
+
+- **Federal Belgian Highway Code**: *Arrêté royal du 1er décembre 1975 portant règlement général sur la police de la circulation routière et de l'usage de la voie publique* (*Code de la route*) / *Koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en van het gebruik van de openbare weg* (*Wegcode*), as amended through 2023–2026.
+- **Regional Traffic Decrees**: Active regional traffic regulations in **Brussels-Capital** (*Région de Bruxelles-Capitale / Brussels Hoofdstedelijk Gewest*), **Wallonia** (*Région wallonne / Waals Gewest*), and **Flanders** (*Région flamande / Vlaams Gewest*).
+- **Official Public Portals**: [codedelaroute.be](https://www.codedelaroute.be) (FR) and [wegcode.be](https://www.wegcode.be) (NL), alongside official publications in the *Moniteur belge / Belgisch Staatsblad*.
+
+### Disclaimer
+
+**CodeRoute BE** is an **independent educational study aid** created to help learners practice Belgian road-traffic rules. It is **not** affiliated with, endorsed by, or certified by **GOCA Vlaanderen**, **AUTOSÉCURITÉ / Wallonie (SPW Mobilité et Infrastructures)**, **Bruxelles Mobilité / Brussel Mobiliteit**, **Vlaamse Overheid**, or **SPF Mobilité et Transports / FOD Mobiliteit en Vervoer**. Official examination phrasing, scoring rules, and consolidated legal texts published in the *Moniteur belge / Belgisch Staatsblad* always take precedence.
+
+---
+
+## Support the Project
+
+CodeRoute BE is free and ad-free. If it helped you pass your Belgian Category B theory exam, you can support ongoing maintenance and legal updates here:
+
+- **[Buy Me a Coffee — buymeacoffee.com/matella](https://buymeacoffee.com/matella)**
