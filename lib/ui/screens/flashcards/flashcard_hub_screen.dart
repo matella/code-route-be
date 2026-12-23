@@ -36,8 +36,129 @@ class FlashcardHubScreen extends StatefulWidget {
         progress: appState.progress,
         limit: sprintCardLimit,
         random: random,
+        now: appState.now(),
       ),
       titleBuilder: () => appState.strings.quickMixDeckTitle,
+    );
+  }
+
+  /// Launches a 10-card sprint round for a specific official [topic].
+  static void launchTopicSprint(
+    BuildContext context, {
+    required AppState appState,
+    required TopicId topic,
+    Random? random,
+  }) {
+    _pushPlaySession(
+      context,
+      appState: appState,
+      deckBuilder: () => FlashcardEngine.buildFlashcardDeck(
+        pool: appState.questions,
+        progress: appState.progress,
+        topic: topic,
+        limit: sprintCardLimit,
+        random: random,
+        now: appState.now(),
+      ),
+      titleBuilder: () => appState.strings.topicTitle(topic),
+    );
+  }
+
+  /// Launches a drill round containing all bookmarked questions.
+  static void launchBookmarksDrill(
+    BuildContext context, {
+    required AppState appState,
+    Random? random,
+  }) {
+    final initialSavedIds = appState.progress.bookmarkedQuestionIds.toSet();
+    if (initialSavedIds.isEmpty) {
+      return;
+    }
+    _pushPlaySession(
+      context,
+      appState: appState,
+      deckBuilder: () {
+        final activeIds = appState.progress.bookmarkedQuestionIds.isNotEmpty
+            ? appState.progress.bookmarkedQuestionIds.toSet()
+            : initialSavedIds;
+        return FlashcardEngine.buildFlashcardDeck(
+          pool: appState.questions,
+          progress: appState.progress,
+          onlyQuestionIds: activeIds,
+          random: random,
+          now: appState.now(),
+        );
+      },
+      titleBuilder: () {
+        final count = appState.progress.bookmarkedQuestionIds.isNotEmpty
+            ? appState.progress.bookmarkedQuestionIds.length
+            : initialSavedIds.length;
+        return appState.strings.savedCardsTitle(count);
+      },
+    );
+  }
+
+  /// Launches a 10-card sprint targeting major infractions (-5 pts).
+  static void launchMajorInfractionsDrill(
+    BuildContext context, {
+    required AppState appState,
+    Random? random,
+  }) {
+    _pushPlaySession(
+      context,
+      appState: appState,
+      deckBuilder: () => FlashcardEngine.buildFlashcardDeck(
+        pool: appState.questions,
+        progress: appState.progress,
+        onlyMajorInfractions: true,
+        limit: sprintCardLimit,
+        random: random,
+        now: appState.now(),
+      ),
+      titleBuilder: () => appState.strings.drillMajorInfractionsButton,
+    );
+  }
+
+  /// Launches a spaced-repetition review round of questions currently due.
+  static void launchDueReviewDrill(
+    BuildContext context, {
+    required AppState appState,
+    Random? random,
+  }) {
+    final initialDueIds = FlashcardEngine.dueReviewQuestionIds(
+      appState.progress,
+      appState.now(),
+    );
+    if (initialDueIds.isEmpty) {
+      return;
+    }
+    _pushPlaySession(
+      context,
+      appState: appState,
+      deckBuilder: () {
+        final activeDueIds = FlashcardEngine.dueReviewQuestionIds(
+          appState.progress,
+          appState.now(),
+        );
+        final targetIds = activeDueIds.isNotEmpty ? activeDueIds : initialDueIds;
+        return FlashcardEngine.buildFlashcardDeck(
+          pool: appState.questions,
+          progress: appState.progress,
+          onlyQuestionIds: targetIds,
+          random: random,
+          now: appState.now(),
+        );
+      },
+      titleBuilder: () {
+        final activeDueIds = FlashcardEngine.dueReviewQuestionIds(
+          appState.progress,
+          appState.now(),
+        );
+        final count = activeDueIds.isNotEmpty
+            ? activeDueIds.length
+            : initialDueIds.length;
+        return appState.strings.dueReviewBannerTitle(count);
+      },
     );
   }
 
@@ -63,6 +184,7 @@ class FlashcardHubScreen extends StatefulWidget {
           progress: appState.progress,
           onlyQuestionIds: activeIds,
           random: random,
+          now: appState.now(),
         );
       },
       titleBuilder: () {
@@ -127,6 +249,7 @@ class _FlashcardHubScreenState extends State<FlashcardHubScreen> {
         topic: topic,
         limit: limit,
         random: widget.random,
+        now: widget.appState.now(),
       ),
       titleBuilder: () => widget.appState.strings.topicTitle(topic),
     );
@@ -153,6 +276,8 @@ class _FlashcardHubScreenState extends State<FlashcardHubScreen> {
         final strings = widget.appState.strings;
         final progress = widget.appState.progress;
         final missedCount = progress.missedQueue.length;
+        final savedCount = progress.bookmarkedQuestionIds.length;
+        final dueReviewCount = widget.appState.readiness.dueReviewCount;
 
         final totalByTopic = <TopicId, int>{
           for (final topic in TopicId.values) topic: 0,
@@ -194,6 +319,30 @@ class _FlashcardHubScreenState extends State<FlashcardHubScreen> {
                     )
                   : null,
             );
+
+            final savedCard = _BookmarkedCardsCard(
+              savedCount: savedCount,
+              strings: strings,
+              onTap: savedCount > 0
+                  ? () => FlashcardHubScreen.launchBookmarksDrill(
+                      context,
+                      appState: widget.appState,
+                      random: widget.random,
+                    )
+                  : null,
+            );
+
+            final dueReviewBanner = dueReviewCount > 0
+                ? _DueReviewBannerCard(
+                    dueCount: dueReviewCount,
+                    strings: strings,
+                    onTap: () => FlashcardHubScreen.launchDueReviewDrill(
+                      context,
+                      appState: widget.appState,
+                      random: widget.random,
+                    ),
+                  )
+                : null;
 
             final modeSelector = _DeckModeSelectorPill(
               isSprintMode: _isSprintMode,
@@ -246,6 +395,26 @@ class _FlashcardHubScreenState extends State<FlashcardHubScreen> {
                   const SizedBox(height: 12),
                   missedCard,
                 ],
+                const SizedBox(height: 12),
+
+                // 2b. Bookmarked Cards & conditional Spaced-Repetition Due Review
+                if (dueReviewBanner != null && isWide)
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Expanded(child: dueReviewBanner),
+                        const SizedBox(width: 14),
+                        Expanded(child: savedCard),
+                      ],
+                    ),
+                  )
+                else if (dueReviewBanner != null) ...<Widget>[
+                  dueReviewBanner,
+                  const SizedBox(height: 12),
+                  savedCard,
+                ] else
+                  savedCard,
                 SizedBox(height: isWide ? 24 : 20),
 
                 // 3. Topics Section Header + Sprint (10) vs Full Deck Mode Selector Pill
@@ -479,6 +648,165 @@ class _MissedCardsDrillCard extends StatelessWidget {
                   color: colors.amberText,
                 ),
               ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BookmarkedCardsCard extends StatelessWidget {
+  const _BookmarkedCardsCard({
+    required this.savedCount,
+    required this.strings,
+    required this.onTap,
+  });
+
+  final int savedCount;
+  final AppStrings strings;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final hasSaved = savedCount > 0;
+
+    return Material(
+      color: colors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: hasSaved ? colors.amberBorder : colors.border,
+          width: 1.5,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: hasSaved ? colors.amberSoft : colors.canvas,
+                  borderRadius: BorderRadius.circular(11),
+                  border: Border.all(
+                    color: hasSaved ? colors.amberBorder : colors.border,
+                  ),
+                ),
+                child: Icon(
+                  hasSaved
+                      ? Icons.bookmark_rounded
+                      : Icons.bookmark_outline_rounded,
+                  color: hasSaved ? colors.amber : colors.inkMuted,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  hasSaved
+                      ? strings.savedCardsTitle(savedCount)
+                      : strings.savedCardsEmpty,
+                  style: TextStyle(
+                    fontSize: hasSaved ? 14 : 13,
+                    fontWeight: hasSaved ? FontWeight.w800 : FontWeight.w500,
+                    color: hasSaved ? colors.ink : colors.inkMuted,
+                  ),
+                ),
+              ),
+              if (hasSaved) ...<Widget>[
+                const SizedBox(width: 8),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 20,
+                  color: colors.inkMuted,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DueReviewBannerCard extends StatelessWidget {
+  const _DueReviewBannerCard({
+    required this.dueCount,
+    required this.strings,
+    required this.onTap,
+  });
+
+  final int dueCount;
+  final AppStrings strings;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Material(
+      color: colors.primarySoft,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: colors.primaryBorder, width: 1.75),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: colors.primaryAccent.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Icon(
+                  Icons.event_repeat_rounded,
+                  color: colors.primaryText,
+                  size: 21,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Text(
+                      strings.dueReviewBannerTitle(dueCount),
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: colors.primaryText,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      strings.dueReviewBannerSubtitle,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: colors.primaryText.withValues(alpha: 0.88),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: colors.primaryText,
+              ),
             ],
           ),
         ),

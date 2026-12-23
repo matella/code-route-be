@@ -193,7 +193,56 @@ class ExamIntroScreen extends StatelessWidget {
                         style: Theme.of(context).textTheme.bodySmall
                             ?.copyWith(fontStyle: FontStyle.italic),
                       ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.canvas,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: colors.border),
+                      ),
+                      child: Row(
+                        children: <Widget>[
+                          Icon(
+                            Icons.record_voice_over_rounded,
+                            size: 20,
+                            color: appState.examVoiceEnabled
+                                ? colors.primaryText
+                                : colors.inkMuted,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Text(
+                                  strings.examVoiceTitle,
+                                  style: TextStyle(
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: colors.ink,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  strings.examVoiceSubtitle,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Switch.adaptive(
+                            value: appState.examVoiceEnabled,
+                            onChanged: (_) => appState.toggleExamVoice(),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton.icon(

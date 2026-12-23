@@ -341,6 +341,18 @@ void main() {
         expect(find.text('Flashcards Mini-Jeu'), findsOneWidget);
         expect(find.text('Sprint Mix (10)'), findsOneWidget);
         expect(find.text('Choisir un thème'), findsOneWidget);
+        final homeScrollable = find
+            .descendant(
+              of: find.byType(HomeScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        await tester.scrollUntilVisible(
+          find.text('Examen Blanc (50 questions)'),
+          200,
+          scrollable: homeScrollable,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('Examen Blanc (50 questions)'), findsOneWidget);
         expect(find.text('Lancer l’examen'), findsOneWidget);
         expect(find.text('Accueil'), findsOneWidget);
@@ -353,7 +365,19 @@ void main() {
 
         expect(appState.locale, AppLocale.nl);
         expect(appState.progress.xp, 300);
+        await tester.scrollUntilVisible(
+          find.text('Leerling-Bestuurder'),
+          -200,
+          scrollable: homeScrollable,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('Leerling-Bestuurder'), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Proefexamen (50 vragen)'),
+          200,
+          scrollable: homeScrollable,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('Flashcards Minigame'), findsOneWidget);
         expect(find.text('Snelle Mix (10)'), findsOneWidget);
         expect(find.text('Kies een thema'), findsOneWidget);
@@ -368,6 +392,12 @@ void main() {
 
         expect(appState.locale, AppLocale.de);
         expect(appState.progress.xp, 300);
+        await tester.scrollUntilVisible(
+          find.text('Fahrschüler'),
+          -200,
+          scrollable: homeScrollable,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('Fahrschüler'), findsOneWidget);
         expect(find.text('Start'), findsOneWidget);
         expect(find.text('Lernkarten'), findsOneWidget);
@@ -562,7 +592,7 @@ void main() {
         );
 
         Future<void> scrollTo(Finder target) async {
-          await tester.scrollUntilVisible(target, 200, scrollable: scrollable);
+          await tester.scrollUntilVisible(target.first, 200, scrollable: scrollable);
           await tester.pumpAndSettle();
         }
 
@@ -575,19 +605,19 @@ void main() {
 
         // 2. Per-topic mastery across topics
         await scrollTo(find.text('Vitesses & Régions'));
-        expect(find.text('Vitesses & Régions'), findsOneWidget);
+        expect(find.text('Vitesses & Régions'), findsWidgets);
 
         await scrollTo(find.text('Véhicule, Documents & Éco-conduite'));
         expect(find.text('Véhicule, Documents & Éco-conduite'), findsOneWidget);
 
         // 3. Past 50-question Exam History (most recent first)
         await scrollTo(find.text('46/50'));
-        expect(find.text('46/50'), findsOneWidget);
+        expect(find.text('46/50'), findsWidgets);
         expect(find.text('Réussi'), findsOneWidget);
         expect(find.text('Fautes graves : 0 • Erreurs : 4'), findsOneWidget);
 
         await scrollTo(find.text('38/50'));
-        expect(find.text('38/50'), findsOneWidget);
+        expect(find.text('38/50'), findsWidgets);
         expect(find.text('Échoué'), findsOneWidget);
         expect(find.text('Fautes graves : 2 • Erreurs : 2'), findsOneWidget);
 
@@ -682,11 +712,30 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Sprint Mix (10)'));
+        final homeScrollable = find
+            .descendant(
+              of: find.byType(HomeScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        final quickMixBtn = find.text('Sprint Mix (10)');
+        await tester.scrollUntilVisible(
+          quickMixBtn,
+          200,
+          scrollable: homeScrollable,
+        );
+        await tester.ensureVisible(quickMixBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(quickMixBtn);
         await tester.pump();
         expect(quickMixCount, 1);
 
         final startExamBtn = find.text('Lancer l’examen');
+        await tester.scrollUntilVisible(
+          startExamBtn,
+          200,
+          scrollable: homeScrollable,
+        );
         await tester.ensureVisible(startExamBtn);
         await tester.pumpAndSettle();
         await tester.tap(startExamBtn);
@@ -738,6 +787,12 @@ void main() {
         await tester.tap(find.text('Progrès'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        await tester.scrollUntilVisible(
+          find.text('Apparence'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('Apparence'), findsOneWidget);
         expect(find.text('Système'), findsOneWidget);
         expect(find.text('Clair'), findsOneWidget);
@@ -1027,6 +1082,88 @@ void main() {
         expect(find.byType(CupertinoAlertDialog), findsNothing);
         await tester.tap(find.text('Annuler'));
         await tester.pumpAndSettle();
+      },
+    );
+
+    testWidgets(
+      'GuideScreen (5th tab) searches/filters 58 signs, switches sub-tabs cleanly, and store gate hides Buy Me a Coffee',
+      (tester) async {
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(1280, 800);
+
+        final appState = await _createInitializedAppState();
+        await tester.pumpWidget(CodeRouteApp(appState: appState));
+        await tester.pumpAndSettle();
+
+        // Open Mémo (5th destination) on desktop web
+        await tester.tap(find.text('Mémo'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Mémo & Signalisation'), findsOneWidget);
+
+        // Search for B5 STOP sign (matches EditableText query + sign badge)
+        await tester.enterText(find.byType(TextField), 'B5');
+        await tester.pumpAndSettle();
+        expect(find.text('B5'), findsAtLeastNWidgets(2));
+
+        // Switch across Speeds, Distances, Fautes graves sub-tabs
+        await tester.tap(find.text('Vitesses'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.text('Distances'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.text('Fautes graves'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // Mobile 390x844 check across 5-tab bar in DE
+        tester.view.physicalSize = const Size(390, 844);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('DE'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Memo'), findsOneWidget);
+
+        // Verify STORE_RELEASE gate hides Buy Me a Coffee & keeps Privacy Policy visible
+        var privacyLaunched = 0;
+        await tester.pumpWidget(
+          _wrapWithApp(
+            Scaffold(
+              body: ProgressScreen(
+                appState: appState,
+                showExternalSupport: false,
+                onLaunchPrivacyUrl: () => privacyLaunched++,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Offrir un café'), findsNothing);
+        expect(find.text('Koop een koffie'), findsNothing);
+        final privacyBtn = find.text('Datenschutzerklärung');
+        await tester.scrollUntilVisible(
+          privacyBtn,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(privacyBtn);
+        expect(privacyLaunched, 1);
+
+        // Verify Play Store feature graphic & privacy policy HTML exist on disk
+        expect(
+          File('assets/store/play_store_feature_graphic_1024x500.png')
+              .existsSync(),
+          isTrue,
+        );
+        expect(File('web/privacy/index.html').existsSync(), isTrue);
       },
     );
   });

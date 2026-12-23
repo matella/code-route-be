@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../data/models/exam_models.dart';
 import '../../data/models/question.dart';
 import '../../domain/flashcard_engine.dart';
+import '../../domain/readiness_calculator.dart';
 import '../../l10n/app_strings.dart';
 import '../../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -12,18 +13,29 @@ import '../theme/platform_adaptive.dart';
 import '../widgets/locale_segmented_pill.dart';
 import '../widgets/rank_progress_card.dart';
 
-/// Displays rank ladder, Appearance selector (System/Light/Dark),
-/// per-topic mastery across all 8 Belgian theory categories, past 50-question
-/// exam history, active ruleset & Buy Me a Coffee card, and double-confirmed reset.
+/// Compile-time flag stripping external tip/donation links in store builds.
+const bool kStoreRelease = bool.fromEnvironment(
+  'STORE_RELEASE',
+  defaultValue: false,
+);
+
+/// Displays rank ladder, Exam Readiness, Daily Goal selector, Appearance
+/// selector (System/Light/Dark), per-topic mastery across all 8 Belgian theory
+/// categories, past 50-question exam history, active ruleset & Privacy Policy
+/// (plus Buy Me a Coffee outside store builds), and double-confirmed reset.
 class ProgressScreen extends StatelessWidget {
   const ProgressScreen({
     super.key,
     required this.appState,
     this.onLaunchSupportUrl,
+    this.showExternalSupport,
+    this.onLaunchPrivacyUrl,
   });
 
   final AppState appState;
   final VoidCallback? onLaunchSupportUrl;
+  final bool? showExternalSupport;
+  final VoidCallback? onLaunchPrivacyUrl;
 
   Future<void> _handleSupportTap() async {
     if (onLaunchSupportUrl != null) {
@@ -33,6 +45,21 @@ class ProgressScreen extends StatelessWidget {
     try {
       await launchUrl(
         Uri.parse(AppStrings.supportUrl),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      // Ignore platform or headless URL launcher errors.
+    }
+  }
+
+  Future<void> _handlePrivacyTap() async {
+    if (onLaunchPrivacyUrl != null) {
+      onLaunchPrivacyUrl!();
+      return;
+    }
+    try {
+      await launchUrl(
+        Uri.parse(AppStrings.privacyPolicyUrl),
         mode: LaunchMode.externalApplication,
       );
     } catch (_) {
@@ -87,7 +114,9 @@ class ProgressScreen extends StatelessWidget {
     final strings = appState.strings;
     final colors = AppColors.of(context);
     final progress = appState.progress;
+    final readiness = appState.readiness;
     final currentRank = FlashcardEngine.rankForXp(progress.xp);
+    final shouldShowExternalSupport = showExternalSupport ?? !kStoreRelease;
 
     final totalByTopic = <TopicId, int>{
       for (final topic in TopicId.values) topic: 0,
@@ -110,6 +139,18 @@ class ProgressScreen extends StatelessWidget {
       progress: progress,
       strings: strings,
       totalQuestions: appState.questions.length,
+    );
+
+    final readinessCard = _ExamReadinessCard(
+      readiness: readiness,
+      recentExams: sortedHistory.take(3).toList(growable: false),
+      strings: strings,
+    );
+
+    final dailyGoalCard = _DailyGoalSelectorCard(
+      readiness: readiness,
+      strings: strings,
+      onSelect: appState.setDailyGoalTarget,
     );
 
     final appearanceCard = _AppearanceSelectorCard(
@@ -263,71 +304,149 @@ class ProgressScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 6,
-              ),
-              decoration: BoxDecoration(
-                color: colors.primarySoft,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: colors.primaryBorder),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Icon(
-                    Icons.verified_outlined,
-                    size: 15,
-                    color: colors.primaryText,
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
                   ),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      strings.rulesetBadgeLabel(
-                        AppStrings.activeRulesetVersion,
-                      ),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
+                  decoration: BoxDecoration(
+                    color: colors.primarySoft,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: colors.primaryBorder),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Icon(
+                        Icons.verified_outlined,
+                        size: 15,
                         color: colors.primaryText,
                       ),
-                    ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          strings.rulesetBadgeLabel(
+                            AppStrings.activeRulesetVersion,
+                          ),
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: colors.primaryText,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.greenSoft,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: colors.greenBorder),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Icon(
+                        Icons.offline_pin_rounded,
+                        size: 15,
+                        color: colors.greenText,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        strings.offlineReadyBadge,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: colors.greenText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 10),
             Text(
               strings.legalBaselineNote,
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: _handlePrivacyTap,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 44),
+                  foregroundColor: colors.primaryText,
+                  side: BorderSide(color: colors.primaryBorder, width: 1.25),
+                ),
+                icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+                label: Text(strings.privacyPolicyButton),
+              ),
+            ),
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 14),
               child: Divider(),
             ),
-            Text(
-              strings.supportCardTitle,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: 6),
-            Text(
-              strings.supportCardMessage,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: _handleSupportTap,
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFFFFDD00),
-                  foregroundColor: AppTheme.inkDark,
-                ),
-                icon: const Icon(Icons.coffee_rounded, size: 20),
-                label: Text(strings.buyMeACoffeeButton),
+            if (shouldShowExternalSupport) ...<Widget>[
+              Text(
+                strings.supportCardTitle,
+                style: Theme.of(context).textTheme.titleSmall,
               ),
-            ),
+              const SizedBox(height: 6),
+              Text(
+                strings.supportCardMessage,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: _handleSupportTap,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFFFDD00),
+                    foregroundColor: AppTheme.inkDark,
+                  ),
+                  icon: const Icon(Icons.coffee_rounded, size: 20),
+                  label: Text(strings.buyMeACoffeeButton),
+                ),
+              ),
+            ] else
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: colors.canvas,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: colors.border),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Icon(
+                      Icons.code_rounded,
+                      size: 18,
+                      color: colors.primaryText,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        strings.storeOpenSourceNote,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
       ),
@@ -378,6 +497,10 @@ class ProgressScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
+                        readinessCard,
+                        const SizedBox(height: 16),
+                        dailyGoalCard,
+                        const SizedBox(height: 16),
                         appearanceCard,
                         const SizedBox(height: 16),
                         rankLadderCard,
@@ -391,6 +514,10 @@ class ProgressScreen extends StatelessWidget {
                 ],
               )
             else ...<Widget>[
+              readinessCard,
+              const SizedBox(height: 16),
+              dailyGoalCard,
+              const SizedBox(height: 16),
               appearanceCard,
               const SizedBox(height: 16),
               rankLadderCard,
@@ -406,6 +533,405 @@ class ProgressScreen extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+class _ExamReadinessCard extends StatelessWidget {
+  const _ExamReadinessCard({
+    required this.readiness,
+    required this.recentExams,
+    required this.strings,
+  });
+
+  final ExamReadiness readiness;
+  final List<ExamSummary> recentExams;
+  final AppStrings strings;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final scorePct = (readiness.score * 100).round();
+    final masteryPct = (readiness.overallMastery * 100).round();
+    final accentColor = readiness.isReady ? colors.green : colors.primaryAccent;
+    final badgeBg = readiness.isReady ? colors.greenSoft : colors.amberSoft;
+    final badgeBorder = readiness.isReady
+        ? colors.greenBorder
+        : colors.amberBorder;
+    final badgeFg = readiness.isReady ? colors.greenText : colors.amberText;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Icon(
+                  Icons.verified_user_outlined,
+                  color: colors.primaryText,
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    strings.readinessTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: badgeBg,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: badgeBorder),
+                  ),
+                  child: Text(
+                    readiness.isReady
+                        ? strings.readinessReadyBadge
+                        : strings.readinessInProgressBadge,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: badgeFg,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: <Widget>[
+                SizedBox(
+                  width: 68,
+                  height: 68,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: <Widget>[
+                      SizedBox(
+                        width: 68,
+                        height: 68,
+                        child: CircularProgressIndicator(
+                          value: readiness.score,
+                          strokeWidth: 7,
+                          color: accentColor,
+                          backgroundColor: colors.progressTrack,
+                          strokeCap: StrokeCap.round,
+                        ),
+                      ),
+                      Text(
+                        '$scorePct%',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: colors.ink,
+                          fontFeatures: const <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        strings.readinessSummary(
+                          readiness.recentPasses,
+                          readiness.recentTotal,
+                          masteryPct,
+                        ),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: <Widget>[
+                          for (var i = 0; i < 3; i++)
+                            _RecentExamChip(
+                              summary: i < recentExams.length
+                                  ? recentExams[i]
+                                  : null,
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (readiness.weakestTopic != null) ...<Widget>[
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.canvas,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: colors.border),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.my_location_rounded,
+                      size: 15,
+                      color: colors.amberText,
+                    ),
+                    const SizedBox(width: 7),
+                    Expanded(
+                      child: Text(
+                        '${strings.topicTitle(readiness.weakestTopic!)} '
+                        '(${(readiness.weakestTopicMastery * 100).round()}%)',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: colors.ink,
+                          fontFeatures: const <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RecentExamChip extends StatelessWidget {
+  const _RecentExamChip({required this.summary});
+
+  final ExamSummary? summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final entry = summary;
+    if (entry == null) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(
+          color: colors.canvas,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: colors.border),
+        ),
+        child: Text(
+          '—/50',
+          style: TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w700,
+            color: colors.inkMuted,
+            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+          ),
+        ),
+      );
+    }
+
+    final bg = entry.passed ? colors.greenSoft : colors.redSoft;
+    final border = entry.passed ? colors.greenBorder : colors.redBorder;
+    final fg = entry.passed ? colors.greenText : colors.redText;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(
+            entry.passed ? Icons.check_rounded : Icons.close_rounded,
+            size: 13,
+            color: fg,
+          ),
+          const SizedBox(width: 3),
+          Text(
+            '${entry.score}/50',
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w800,
+              color: fg,
+              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DailyGoalSelectorCard extends StatelessWidget {
+  const _DailyGoalSelectorCard({
+    required this.readiness,
+    required this.strings,
+    required this.onSelect,
+  });
+
+  static const List<int> _targets = <int>[10, 15, 20, 30];
+
+  final ExamReadiness readiness;
+  final AppStrings strings;
+  final ValueChanged<int> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final reached = readiness.dailyCardsToday >= readiness.dailyGoalTarget;
+    final target = readiness.dailyGoalTarget <= 0
+        ? 1
+        : readiness.dailyGoalTarget;
+    final fraction = (readiness.dailyCardsToday / target).clamp(0.0, 1.0);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Icon(
+                  reached ? Icons.task_alt_rounded : Icons.flag_rounded,
+                  color: reached ? colors.green : colors.primaryText,
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    strings.dailyGoalTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                if (reached)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.greenSoft,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: colors.greenBorder),
+                    ),
+                    child: Text(
+                      strings.dailyGoalReached,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        color: colors.greenText,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              strings.dailyGoalProgress(
+                readiness.dailyCardsToday,
+                readiness.dailyGoalTarget,
+              ),
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: reached ? colors.greenText : colors.ink,
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+              ),
+            ),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: LinearProgressIndicator(
+                value: fraction,
+                minHeight: 7,
+                color: reached ? colors.green : colors.primaryAccent,
+                backgroundColor: colors.progressTrack,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: colors.canvas,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: colors.border),
+              ),
+              child: Row(
+                children: <Widget>[
+                  for (var i = 0; i < _targets.length; i++) ...<Widget>[
+                    if (i > 0) const SizedBox(width: 4),
+                    Expanded(
+                      child: _GoalTargetButton(
+                        value: _targets[i],
+                        selected: readiness.dailyGoalTarget == _targets[i],
+                        onTap: () => onSelect(_targets[i]),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GoalTargetButton extends StatelessWidget {
+  const _GoalTargetButton({
+    required this.value,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final int value;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Material(
+      color: selected ? colors.primaryAccent : Colors.transparent,
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          child: Center(
+            child: Text(
+              '$value',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: selected ? Colors.white : colors.inkMuted,
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

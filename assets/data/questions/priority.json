@@ -355,8 +355,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "B9"
+      "type": "diagram",
+      "ref": "priority_road_bend"
     },
     "question": {
       "fr": "Vous croisez ce losange jaune bordé de blanc (B9). Jusqu'où conservez-vous votre statut de voie prioritaire ?",
@@ -551,8 +551,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "B19"
+      "type": "diagram",
+      "ref": "priority_narrow_b19_b21"
     },
     "question": {
       "fr": "À l'entrée d'un passage étroit muni de ce panneau B19, une voiture arrive en sens inverse. Que devez-vous faire ?",
@@ -739,8 +739,8 @@
     "region": "all",
     "isMajorInfraction": true,
     "visual": {
-      "type": "sign",
-      "ref": "F49"
+      "type": "diagram",
+      "ref": "overtake_crosswalk_danger"
     },
     "question": {
       "fr": "Sur une chaussée à deux bandes dans le même sens, la voiture sur la bande de droite s'arrête devant un passage pour piétons (F49). Pouvez-vous la dépasser par la bande de gauche ?",
@@ -788,8 +788,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "F1a"
+      "type": "diagram",
+      "ref": "bus_leaving_stop_city"
     },
     "question": {
       "fr": "En agglomération (F1a), un bus des transports en commun arrêté à son arrêt met son clignotant gauche pour réintégrer la circulation. Que devez-vous faire ?",
@@ -927,8 +927,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "D5"
+      "type": "diagram",
+      "ref": "roundabout_two_lanes"
     },
     "question": {
       "fr": "En abordant un rond-point signalé par D5, devez-vous actionner votre clignotant en y entrant ou en le quittant ?",
@@ -1466,8 +1466,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "B21"
+      "type": "diagram",
+      "ref": "priority_narrow_b19_b21"
     },
     "question": {
       "fr": "Vous rencontrez ce panneau B21 devant un pont étroit, mais un camion venant en sens inverse s'est déjà engagé dans le passage étroit. Quelle est la conduite correcte ?",
@@ -1516,7 +1516,7 @@
     "isMajorInfraction": false,
     "visual": {
       "type": "diagram",
-      "ref": "prio_roundabout"
+      "ref": "roundabout_two_lanes"
     },
     "question": {
       "fr": "Dans ce rond-point (D5 + B1), la voiture rouge souhaite continuer tout droit (2e sortie). Quand doit-elle obligatoirement utiliser son clignotant ?",
@@ -1861,8 +1861,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "F3a"
+      "type": "diagram",
+      "ref": "bus_leaving_stop_rural"
     },
     "question": {
       "fr": "Vous avez quitté l'agglomération (après ce panneau F3a). Un bus des transports en commun arrêté sur le côté droit met son clignotant gauche pour quitter son arrêt. Êtes-vous légalement obligé de lui céder le passage ?",
@@ -1910,8 +1910,8 @@
     "region": "all",
     "isMajorInfraction": true,
     "visual": {
-      "type": "sign",
-      "ref": "B9"
+      "type": "diagram",
+      "ref": "priority_road_bend"
     },
     "question": {
       "fr": "Vous circulez sur une voie prioritaire (B9) et voulez tourner à gauche au carrefour. Une moto arrive en face sur cette même voie prioritaire et continue tout droit. Qui passe en premier ?",
@@ -2008,8 +2008,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "B1"
+      "type": "diagram",
+      "ref": "cyclist_crossing_b1"
     },
     "question": {
       "fr": "Vous continuez tout droit sur votre chaussée et un cycliste s'approche d'un passage pour cyclistes (carrés blancs discontinus) muni d'un panneau B1 pour lui. A-t-il automatiquement la priorité ?",

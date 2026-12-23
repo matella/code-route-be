@@ -2,14 +2,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../data/models/question.dart';
 import '../../domain/exam_generator.dart';
+import '../../domain/flashcard_engine.dart';
 import '../../l10n/app_strings.dart';
 import '../../state/app_state.dart';
+import '../navigation/web_url_sync.dart';
 import '../theme/app_theme.dart';
 import '../theme/platform_adaptive.dart';
 import '../widgets/locale_segmented_pill.dart';
 import 'exam/exam_intro_screen.dart';
 import 'flashcards/flashcard_hub_screen.dart';
+import 'flashcards/flashcard_play_screen.dart';
+import 'guide/guide_screen.dart';
 import 'home_screen.dart';
 import 'progress_screen.dart';
 
@@ -29,17 +34,25 @@ class AppShell extends StatefulWidget {
     required this.appState,
     this.flashcardsTabBuilder,
     this.examTabBuilder,
+    this.guideTabBuilder,
     this.onQuickMixTap,
     this.onReviewMissedTap,
     this.onStartExamTap,
+    this.onDrillWeakestTopicTap,
+    this.onReviewDueTap,
+    this.syncUrlHash = true,
   });
 
   final AppState appState;
   final WidgetBuilder? flashcardsTabBuilder;
   final WidgetBuilder? examTabBuilder;
+  final WidgetBuilder? guideTabBuilder;
   final VoidCallback? onQuickMixTap;
   final VoidCallback? onReviewMissedTap;
   final VoidCallback? onStartExamTap;
+  final VoidCallback? onDrillWeakestTopicTap;
+  final VoidCallback? onReviewDueTap;
+  final bool syncUrlHash;
 
   @override
   State<AppShell> createState() => AppShellState();
@@ -47,14 +60,40 @@ class AppShell extends StatefulWidget {
 
 class AppShellState extends State<AppShell> {
   int _selectedIndex = 0;
+  VoidCallback? _unsubscribeHashChanges;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.syncUrlHash) {
+      _selectedIndex = WebUrlSync.readInitialTabIndex();
+      _unsubscribeHashChanges = WebUrlSync.listenToHashChanges((index) {
+        if (!mounted || index == _selectedIndex) {
+          return;
+        }
+        setState(() {
+          _selectedIndex = index;
+        });
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _unsubscribeHashChanges?.call();
+    super.dispose();
+  }
 
   void selectTab(int index) {
-    if (index < 0 || index > 3 || index == _selectedIndex) {
+    if (index < 0 || index > 4 || index == _selectedIndex) {
       return;
     }
     setState(() {
       _selectedIndex = index;
     });
+    if (widget.syncUrlHash) {
+      WebUrlSync.pushTabHash(index);
+    }
   }
 
   void _handleQuickMix() {
@@ -71,6 +110,78 @@ class AppShellState extends State<AppShell> {
       return;
     }
     FlashcardHubScreen.launchMissedDrill(context, appState: widget.appState);
+  }
+
+  void _handleDrillWeakestTopic() {
+    if (widget.onDrillWeakestTopicTap != null) {
+      widget.onDrillWeakestTopicTap!();
+      return;
+    }
+    final TopicId? weakest = widget.appState.readiness.weakestTopic;
+    if (weakest == null) {
+      selectTab(1);
+      return;
+    }
+    final deck = FlashcardEngine.buildFlashcardDeck(
+      pool: widget.appState.questions,
+      progress: widget.appState.progress,
+      topic: weakest,
+      limit: FlashcardHubScreen.sprintCardLimit,
+      now: widget.appState.now(),
+    );
+    if (deck.isEmpty) {
+      selectTab(1);
+      return;
+    }
+    Navigator.of(context).push(
+      PlatformAdaptive.adaptivePageRoute<void>(
+        context: context,
+        builder: (_) => FlashcardPlayScreen(
+          deck: deck,
+          deckTitle: widget.appState.strings.topicTitle(weakest),
+          appState: widget.appState,
+        ),
+      ),
+    );
+  }
+
+  void _handleReviewDue() {
+    if (widget.onReviewDueTap != null) {
+      widget.onReviewDueTap!();
+      return;
+    }
+    final now = widget.appState.now();
+    final dueIds = FlashcardEngine.dueReviewQuestionIds(
+      widget.appState.progress,
+      now,
+    );
+    if (dueIds.isEmpty) {
+      selectTab(1);
+      return;
+    }
+    final deck = FlashcardEngine.buildFlashcardDeck(
+      pool: widget.appState.questions,
+      progress: widget.appState.progress,
+      onlyQuestionIds: dueIds,
+      limit: FlashcardHubScreen.sprintCardLimit,
+      now: now,
+    );
+    if (deck.isEmpty) {
+      selectTab(1);
+      return;
+    }
+    Navigator.of(context).push(
+      PlatformAdaptive.adaptivePageRoute<void>(
+        context: context,
+        builder: (_) => FlashcardPlayScreen(
+          deck: deck,
+          deckTitle: widget.appState.strings.dueReviewBannerTitle(
+            dueIds.length,
+          ),
+          appState: widget.appState,
+        ),
+      ),
+    );
   }
 
   void _handleStartExam() {
@@ -106,6 +217,8 @@ class AppShellState extends State<AppShell> {
             onPickTopicTap: () => selectTab(1),
             onStartExamTap: _handleStartExam,
             onReviewMissedTap: _handleReviewMissed,
+            onDrillWeakestTopicTap: _handleDrillWeakestTopic,
+            onReviewDueTap: _handleReviewDue,
           ),
           1 =>
             widget.flashcardsTabBuilder?.call(context) ??
@@ -113,6 +226,9 @@ class AppShellState extends State<AppShell> {
           2 =>
             widget.examTabBuilder?.call(context) ??
                 ExamIntroScreen(appState: widget.appState),
+          3 =>
+            widget.guideTabBuilder?.call(context) ??
+                GuideScreen(appState: widget.appState),
           _ => ProgressScreen(appState: widget.appState),
         };
 
@@ -138,6 +254,13 @@ class AppShellState extends State<AppShell> {
             selectedIcon: Icons.fact_check_rounded,
             cupertinoIcon: CupertinoIcons.checkmark_shield,
             cupertinoSelectedIcon: CupertinoIcons.checkmark_shield_fill,
+          ),
+          _NavDestinationSpec(
+            label: strings.navGuide,
+            icon: Icons.menu_book_outlined,
+            selectedIcon: Icons.menu_book_rounded,
+            cupertinoIcon: CupertinoIcons.book,
+            cupertinoSelectedIcon: CupertinoIcons.book_fill,
           ),
           _NavDestinationSpec(
             label: strings.navProgress,
@@ -350,16 +473,36 @@ class AppShellState extends State<AppShell> {
                               size: 13,
                               color: colors.inkMuted,
                             ),
-                            const SizedBox(width: 5),
+                            const SizedBox(width: 4),
+                            Text(
+                              AppStrings.activeRulesetVersion,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w500,
+                                color: colors.inkMuted,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                color: colors.green,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
                             Expanded(
                               child: Text(
-                                AppStrings.activeRulesetVersion,
+                                strings.offlineReadyBadge,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 11,
-                                  fontWeight: FontWeight.w500,
-                                  color: colors.inkMuted,
+                                  fontWeight: FontWeight.w600,
+                                  color: colors.greenText,
                                 ),
                               ),
                             ),
@@ -692,29 +835,45 @@ class AppShellState extends State<AppShell> {
             top: BorderSide(color: colors.border, width: 1),
           ),
         ),
-        child: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: selectTab,
-          destinations: <NavigationDestination>[
-            for (final spec in destinations)
-              NavigationDestination(
-                icon: Badge.count(
-                  isLabelVisible: spec.badgeCount > 0,
-                  count: spec.badgeCount,
-                  backgroundColor: colors.amber,
-                  textColor: AppTheme.inkDark,
-                  child: Icon(spec.icon),
+        child: NavigationBarTheme(
+          data: NavigationBarTheme.of(context).copyWith(
+            labelTextStyle: WidgetStateProperty.resolveWith((states) {
+              final isSelected = states.contains(WidgetState.selected);
+              return TextStyle(
+                fontFamily: AppTheme.fontFamily,
+                fontSize: 10.5,
+                letterSpacing: -0.2,
+                overflow: TextOverflow.ellipsis,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                color: isSelected ? colors.primaryText : colors.inkMuted,
+              );
+            }),
+          ),
+          child: NavigationBar(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: selectTab,
+            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+            destinations: <NavigationDestination>[
+              for (final spec in destinations)
+                NavigationDestination(
+                  icon: Badge.count(
+                    isLabelVisible: spec.badgeCount > 0,
+                    count: spec.badgeCount,
+                    backgroundColor: colors.amber,
+                    textColor: AppTheme.inkDark,
+                    child: Icon(spec.icon),
+                  ),
+                  selectedIcon: Badge.count(
+                    isLabelVisible: spec.badgeCount > 0,
+                    count: spec.badgeCount,
+                    backgroundColor: colors.amber,
+                    textColor: AppTheme.inkDark,
+                    child: Icon(spec.selectedIcon),
+                  ),
+                  label: spec.label,
                 ),
-                selectedIcon: Badge.count(
-                  isLabelVisible: spec.badgeCount > 0,
-                  count: spec.badgeCount,
-                  backgroundColor: colors.amber,
-                  textColor: AppTheme.inkDark,
-                  child: Icon(spec.selectedIcon),
-                ),
-                label: spec.label,
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

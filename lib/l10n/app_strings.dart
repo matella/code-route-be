@@ -1,4 +1,5 @@
 import '../data/models/question.dart';
+import '../data/sign_catalog.dart';
 
 class AppStrings {
   const AppStrings._(this.locale);
@@ -14,6 +15,8 @@ class AppStrings {
   };
 
   static const String supportUrl = 'https://buymeacoffee.com/matella';
+  static const String privacyPolicyUrl =
+      'https://matella.github.io/code-route-be/privacy/';
   static const String activeRulesetVersion = Question.defaultRulesetVersion;
 
   static const List<LocalizedText> bilingualRankTitles = <LocalizedText>[
@@ -85,6 +88,8 @@ class AppStrings {
 
   String get navProgress =>
       _t(fr: 'Progrès', nl: 'Voortgang', de: 'Fortschritt');
+
+  String get navGuide => _t(fr: 'Mémo', nl: 'Gids', de: 'Memo');
 
   String get languageToggleTooltip => _t(
     fr: 'Changer de langue (FR / NL / DE)',
@@ -841,4 +846,223 @@ class AppStrings {
 
   String get choiceSemanticWrong =>
       _t(fr: 'incorrect', nl: 'fout', de: 'falsch');
+
+  // --- Visual Guide & Quick Reference ---
+
+  String get guideScreenTitle => _t(
+    fr: 'Mémo & Signalisation',
+    nl: 'Gids & Verkeersborden',
+    de: 'Memo & Verkehrszeichen',
+  );
+
+  String get guideTabSigns =>
+      _t(fr: 'Signaux', nl: 'Borden', de: 'Schilder');
+
+  String get guideTabSpeeds =>
+      _t(fr: 'Vitesses', nl: 'Snelheid', de: 'Tempo');
+
+  String get guideTabDistances =>
+      _t(fr: 'Distances', nl: 'Afstanden', de: 'Abstände');
+
+  String get guideTabMajor =>
+      _t(fr: 'Fautes graves', nl: 'Zware fouten', de: '−5 Verstöße');
+
+  String get guideSearchHint => _t(
+    fr: 'Rechercher (ex. B5, STOP, 30...)',
+    nl: 'Zoeken (bv. B5, STOP, 30...)',
+    de: 'Suchen (z. B. B5, STOP, 30...)',
+  );
+
+  String get guideCategoryAll => _t(fr: 'Tous', nl: 'Alle', de: 'Alle');
+
+  String get guideNoSignsMatch => _t(
+    fr: 'Aucun signal ne correspond à votre recherche.',
+    nl: 'Geen verkeersbord gevonden voor deze zoekopdracht.',
+    de: 'Kein Verkehrszeichen entspricht Ihrer Suche.',
+  );
+
+  String guideCategoryLabel(SignCategory category) {
+    return switch (category) {
+      SignCategory.danger => _t(fr: 'Danger', nl: 'Gevaar', de: 'Gefahr'),
+      SignCategory.priority => _t(fr: 'Priorité', nl: 'Voorrang', de: 'Vorrang'),
+      SignCategory.prohibition =>
+        _t(fr: 'Interdiction', nl: 'Verbod', de: 'Verbot'),
+      SignCategory.mandatory =>
+        _t(fr: 'Obligation', nl: 'Gebod', de: 'Gebot'),
+      SignCategory.parking =>
+        _t(fr: 'Stationnement', nl: 'Parkeren', de: 'Parken'),
+      SignCategory.indication =>
+        _t(fr: 'Indication', nl: 'Aanwijzing', de: 'Hinweis'),
+      SignCategory.subPanel =>
+        _t(fr: 'Additionnel', nl: 'Onderbord', de: 'Zusatz'),
+    };
+  }
+
+  String get guideSpeedTableNote => _t(
+    fr: 'Rappel des limites par défaut : Bruxelles 30/70, Flandre 50/70, Wallonie 50/90.',
+    nl: 'Standaardlimieten: Brussel 30/70, Vlaanderen 50/70, Wallonië 50/90.',
+    de: 'Standardlimits: Brüssel 30/70, Flandern 50/70, Wallonien 50/90.',
+  );
+
+  String get guideStoppingDistancesTitle => _t(
+    fr: 'Distances d’arrêt estimées',
+    nl: 'Geschatte stopafstanden',
+    de: 'Geschätzte Anhaltewege',
+  );
+
+  String get guideStoppingSpeedCol =>
+      _t(fr: 'Vitesse', nl: 'Snelheid', de: 'Tempo');
+
+  String get guideStoppingReactionCol =>
+      _t(fr: 'Réaction (1 s)', nl: 'Reactie (1 s)', de: 'Reaktion (1 s)');
+
+  String get guideStoppingBrakingCol =>
+      _t(fr: 'Freinage sec', nl: 'Remweg droog', de: 'Bremsweg trocken');
+
+  String get guideStoppingDryCol =>
+      _t(fr: 'Arrêt sec', nl: 'Stopweg droog', de: 'Anhalteweg trocken');
+
+  String get guideStoppingWetCol =>
+      _t(fr: 'Arrêt mouillé', nl: 'Stopweg nat', de: 'Anhalteweg nass');
+
+  String get guideMajorSectionTitle => _t(
+    fr: 'Infractions du 3e et 4e degré (−5 pts)',
+    nl: 'Overtredingen 3e en 4e graad (−5 ptn)',
+    de: 'Verstöße 3. und 4. Grades (−5 Pkt.)',
+  );
+
+  String get guideTrapSectionTitle => _t(
+    fr: 'Pièges fréquents (2e degré, −1)',
+    nl: 'Veelgemaakte valkuilen (2e graad, −1)',
+    de: 'Häufige Fallen (2. Grad, −1)',
+  );
+
+  String get drillMajorInfractionsButton => _t(
+    fr: 'S’entraîner : Fautes graves (10)',
+    nl: 'Oefen zware overtredingen (10)',
+    de: 'Schwere Verstöße üben (10)',
+  );
+
+  String get closeAction =>
+      _t(fr: 'Fermer', nl: 'Sluiten', de: 'Schließen');
+
+  String get majorRiskShortBadge =>
+      _t(fr: 'Faute grave (−5)', nl: 'Zware fout (−5)', de: '−5 Verstoß');
+
+  String get standardTrapShortBadge =>
+      _t(fr: '2e degré (−1)', nl: '2e graad (−1)', de: '2. Grad (−1)');
+
+  // --- Bookmarks, Readiness, Daily Goal & Spaced Repetition ---
+
+  String savedCardsTitle(int count) => _t(
+    fr: 'Cartes enregistrées ($count)',
+    nl: 'Opgeslagen kaarten ($count)',
+    de: 'Gespeicherte Karten ($count)',
+  );
+
+  String get savedCardsEmpty => _t(
+    fr: 'Aucune carte enregistrée pour le moment.',
+    nl: 'Nog geen kaarten opgeslagen.',
+    de: 'Noch keine Karten gespeichert.',
+  );
+
+  String get bookmarkTooltip => _t(
+    fr: 'Enregistrer la question',
+    nl: 'Vraag opslaan',
+    de: 'Frage speichern',
+  );
+
+  String get bookmarkedTooltip => _t(
+    fr: 'Retirer des favoris',
+    nl: 'Verwijderen uit favorieten',
+    de: 'Aus Favoriten entfernen',
+  );
+
+  String get readinessTitle => _t(
+    fr: 'Prêt pour l’examen',
+    nl: 'Klaar voor het examen',
+    de: 'Prüfungsreife',
+  );
+
+  String get readinessReadyBadge =>
+      _t(fr: 'Prêt !', nl: 'Klaar!', de: 'Bereit!');
+
+  String get readinessInProgressBadge =>
+      _t(fr: 'En progression', nl: 'In opbouw', de: 'Im Aufbau');
+
+  String readinessSummary(int passes, int total, int masteryPct) => _t(
+    fr: '$passes/$total réussis • $masteryPct % maîtrisé',
+    nl: '$passes/$total geslaagd • $masteryPct% beheerst',
+    de: '$passes/$total bestanden • $masteryPct % gemeistert',
+  );
+
+  String get dailyGoalTitle =>
+      _t(fr: 'Objectif du jour', nl: 'Dagdoel', de: 'Tagesziel');
+
+  String dailyGoalProgress(int done, int target) => '$done / $target';
+
+  String get dailyGoalReached => _t(
+    fr: 'Objectif atteint !',
+    nl: 'Dagdoel bereikt!',
+    de: 'Tagesziel erreicht!',
+  );
+
+  String drillWeakestTopicButton(String topic) => _t(
+    fr: 'Travailler : $topic',
+    nl: 'Oefenen: $topic',
+    de: 'Üben: $topic',
+  );
+
+  String dueReviewBannerTitle(int count) => _t(
+    fr: 'Rappels espacés ($count)',
+    nl: 'Herhalingen klaar ($count)',
+    de: 'Fällige Wiederholungen ($count)',
+  );
+
+  String get dueReviewBannerSubtitle => _t(
+    fr: 'Révision espacée selon le cycle 3 / 7 / 14 jours',
+    nl: 'Gespreide herhaling volgens het schema 3 / 7 / 14 dagen',
+    de: 'Wiederholung nach dem 3 / 7 / 14-Tage-Rhythmus',
+  );
+
+  // --- Audio Voice-Over, Offline & Store Info ---
+
+  String get examVoiceTitle => _t(
+    fr: 'Lecture audio des questions',
+    nl: 'Vragen voorlezen (audio)',
+    de: 'Fragen vorlesen (Audio)',
+  );
+
+  String get examVoiceSubtitle => _t(
+    fr: 'Comme au centre d’examen officiel (FR / NL / DE)',
+    nl: 'Zoals in het officieel examencentrum (FR / NL / DE)',
+    de: 'Wie im offiziellen Prüfungszentrum (FR / NL / DE)',
+  );
+
+  String get listenQuestionTooltip => _t(
+    fr: 'Écouter la question',
+    nl: 'Vraag beluisteren',
+    de: 'Frage anhören',
+  );
+
+  String get voiceOnTooltip =>
+      _t(fr: 'Voix activée', nl: 'Voorlezen aan', de: 'Vorlesen an');
+
+  String get voiceOffTooltip =>
+      _t(fr: 'Voix coupée', nl: 'Voorlezen uit', de: 'Vorlesen aus');
+
+  String get offlineReadyBadge =>
+      _t(fr: '100 % hors-ligne', nl: '100% offline', de: '100 % offline');
+
+  String get privacyPolicyButton => _t(
+    fr: 'Politique de confidentialité',
+    nl: 'Privacybeleid',
+    de: 'Datenschutzerklärung',
+  );
+
+  String get storeOpenSourceNote => _t(
+    fr: 'CodeRoute BE est 100 % gratuit, hors-ligne et sans publicité.',
+    nl: 'CodeRoute BE is 100% gratis, offline en reclamevrij.',
+    de: 'CodeRoute BE ist 100 % kostenlos, offline und werbefrei.',
+  );
 }

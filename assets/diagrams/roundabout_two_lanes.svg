@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Connecting 2-lane arms -->
+  <rect x="122" y="0" width="76" height="200" fill="#374151"/>
+  <rect x="0" y="62" width="320" height="76" fill="#374151"/>
+  <!-- Roundabout outer asphalt ring -->
+  <circle cx="160" cy="100" r="82" fill="#374151"/>
+  <!-- Inner/outer lane separator dashed circle -->
+  <circle cx="160" cy="100" r="56" fill="none" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="10,8"/>
+  <!-- Central island -->
+  <circle cx="160" cy="100" r="30" fill="#D1D5DB"/>
+  <circle cx="160" cy="100" r="24" fill="#16A34A"/>
+  <!-- Subtle curb line on central island -->
+  <circle cx="160" cy="100" r="30" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+  <!-- Yield sharks' teeth on bottom (south) approach -->
+  <line x1="160" y1="184" x2="160" y2="200" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="5,4"/>
+  <polygon points="165,180 172,180 168.5,172" fill="#F9FAFB"/>
+  <polygon points="175,180 182,180 178.5,172" fill="#F9FAFB"/>
+  <polygon points="185,180 192,180 188.5,172" fill="#F9FAFB"/>
+  <!-- North arm divider -->
+  <line x1="160" y1="0" x2="160" y2="20" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="6,4"/>
+  <!-- West/East arm dividers -->
+  <line x1="0" y1="100" x2="78" y2="100" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="10,6"/>
+  <line x1="242" y1="100" x2="320" y2="100" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="10,6"/>
+  <!-- Exit trajectory arrow (from outer ring to east exit, dashed green) -->
+  <path d="M 164 169 A 69 69 0 0 0 227 118 L 284 118" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-dasharray="7,4" stroke-linecap="round"/>
+  <polygon points="295,118 281,111 281,125" fill="#16A34A"/>
+  <!-- Blue car on inner ring continuing around (counter-clockwise) -->
+  <g transform="translate(130,68) rotate(-135) scale(0.78)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#2563EB" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <!-- Red car exiting east with right indicator blinking -->
+  <g transform="translate(222,124) rotate(56) scale(0.8)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+    <!-- Right indicator glow -->
+    <circle cx="11" cy="-17" r="4.5" fill="#FACC15" fill-opacity="0.65"/>
+    <circle cx="11" cy="-17" r="2.5" fill="#FACC15" stroke="#111827" stroke-width="0.6"/>
+    <circle cx="11" cy="17" r="4" fill="#FACC15" fill-opacity="0.55"/>
+    <circle cx="11" cy="17" r="2" fill="#FACC15" stroke="#111827" stroke-width="0.6"/>
+  </g>
+  <!-- Direction chevrons on indicator -->
+  <path d="M 244 139 L 254 146" fill="none" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 249 135 L 256 141" fill="none" stroke="#FACC15" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7"/>
+  <!-- Mini B1 + D5 sign badge bottom-left of exit -->
+  <g transform="translate(46,164)">
+    <rect x="-18" y="-22" width="36" height="48" rx="6" fill="#FFFFFF" fill-opacity="0.88" stroke="#CBD5E1" stroke-width="1"/>
+    <polygon points="-11,-17 11,-17 0,1" fill="#FFFFFF" stroke="#D92B2B" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="0" cy="14" r="10" fill="#0052B4" stroke="#FFFFFF" stroke-width="1.2"/>
+    <circle cx="0" cy="14" r="5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6,3.5"/>
+  </g>
+  <!-- Small label pill -->
+  <rect x="234" y="158" width="76" height="22" rx="11" fill="#111827" fill-opacity="0.85"/>
+  
+</svg>

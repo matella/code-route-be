@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Road -->
+  <rect x="70" y="0" width="180" height="200" fill="#374151"/>
+  <line x1="76" y1="0" x2="76" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="244" y1="0" x2="244" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <!-- Juxtaposed double center line: SOLID on LEFT (opposing side), BROKEN on RIGHT (our side!) -->
+  <line x1="155" y1="0" x2="155" y2="200" stroke="#F9FAFB" stroke-width="4.5"/>
+  <line x1="165" y1="0" x2="165" y2="200" stroke="#F9FAFB" stroke-width="4" stroke-dasharray="16,12"/>
+  <!-- Slow blue car ahead in right lane -->
+  <g transform="translate(204,96) scale(0.95)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#2563EB" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <!-- Red car behind in right lane preparing to overtake -->
+  <g transform="translate(204,158) scale(0.95)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+    <!-- Left blinker on -->
+    <circle cx="-12" cy="-17" r="4.5" fill="#F59E0B" fill-opacity="0.7"/>
+    <circle cx="-12" cy="-17" r="2.3" fill="#FACC15" stroke="#111827" stroke-width="0.6"/>
+  </g>
+  <!-- Curved GREEN overtake arrow crossing from BROKEN side and pulling back right -->
+  <path d="M 190 144 C 110 132 110 56 188 30" fill="none" stroke="#16A34A" stroke-width="4" stroke-dasharray="8,5"/>
+  <polygon points="200,26 184,23 189,37" fill="#16A34A"/>
+  <!-- Small opposing red X on left side showing oncoming cannot cross solid line -->
+  <circle cx="114" cy="36" r="11" fill="#D92B2B" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="109" y1="31" x2="119" y2="41" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="119" y1="31" x2="109" y2="41" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Green OK badge on right side -->
+  <circle cx="285" cy="96" r="14" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
+  <path d="M 278 96 L 283 101 L 292 90" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side legends -->
+  <rect x="6" y="18" width="58" height="32" rx="6" fill="#111827" fill-opacity="0.86"/>
+  
+  
+  <rect x="251" y="122" width="66" height="32" rx="6" fill="#111827" fill-opacity="0.86"/>
+  
+  
+</svg>

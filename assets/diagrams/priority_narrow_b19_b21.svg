@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Road widening at top & bottom, narrowing across central bridge -->
+  <path d="M 96 0 L 224 0 L 224 38 L 190 66 L 190 134 L 224 162 L 224 200 L 96 200 L 96 162 L 130 134 L 130 66 L 96 38 Z" fill="#374151"/>
+  <!-- Bridge parapets (stone/concrete walls pinching road) -->
+  <rect x="116" y="64" width="14" height="72" rx="2" fill="#9CA3AF" stroke="#4B5563" stroke-width="1.5"/>
+  <rect x="190" y="64" width="14" height="72" rx="2" fill="#9CA3AF" stroke="#4B5563" stroke-width="1.5"/>
+  <!-- Hazard chevrons at bridge abutments -->
+  <g fill="#FACC15">
+    <polygon points="118,64 128,64 118,74"/>
+    <polygon points="118,126 128,136 118,136"/>
+    <polygon points="192,64 202,64 202,74"/>
+    <polygon points="192,136 202,126 202,136"/>
+  </g>
+  <!-- Center dashes on wide sections only -->
+  <line x1="160" y1="0" x2="160" y2="52" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="10,8"/>
+  <line x1="160" y1="148" x2="160" y2="200" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="10,8"/>
+  <!-- Yield bar facing bottom (red car) -->
+  <line x1="162" y1="154" x2="206" y2="154" stroke="#F9FAFB" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <!-- Blue oncoming car / small truck approaching from north (has priority with B21) -->
+  <g transform="translate(144,34) rotate(180) scale(0.9)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#2563EB" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <!-- Priority arrow for oncoming blue car -->
+  <line x1="160" y1="58" x2="160" y2="112" stroke="#16A34A" stroke-width="3.5" stroke-dasharray="7,4"/>
+  <polygon points="160,124 152,110 168,110" fill="#16A34A"/>
+  <!-- Red car waiting at bottom (faces B19) -->
+  <g transform="translate(184,174) rotate(0) scale(0.9)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+    <!-- Brake lights -->
+    <rect x="-10" y="18" width="5" height="2.5" fill="#FF3B30"/>
+    <rect x="5" y="18" width="5" height="2.5" fill="#FF3B30"/>
+  </g>
+  <!-- B21 (blue square) on far side (left of top road) -->
+  <g transform="translate(58,42)">
+    <rect x="-22" y="-22" width="44" height="44" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="-18" y="-18" width="36" height="36" rx="4" fill="#0052B4"/>
+    <!-- Red down arrow left -->
+    <rect x="-9" y="-11" width="4" height="14" fill="#D92B2B" stroke="#FFFFFF" stroke-width="0.6"/>
+    <polygon points="-7,10 -12,1 -2,1" fill="#D92B2B" stroke="#FFFFFF" stroke-width="0.6"/>
+    <!-- White up arrow right -->
+    <rect x="5" y="-3" width="4" height="14" fill="#FFFFFF"/>
+    <polygon points="7,-11 1.5,-1 12.5,-1" fill="#FFFFFF"/>
+  </g>
+  <text x="58" y="78" font-family="sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0052B4">B21</text>
+  <!-- B19 (red circle) on near side (right of bottom road) -->
+  <g transform="translate(262,152)">
+    <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#D92B2B" stroke-width="4.5"/>
+    <!-- Black down arrow left -->
+    <rect x="-8.5" y="-10" width="3.8" height="13" fill="#111827"/>
+    <polygon points="-6.6,9.5 -11,1.5 -2.2,1.5" fill="#111827"/>
+    <!-- Red up arrow right -->
+    <rect x="4.7" y="-3" width="3.8" height="13" fill="#D92B2B"/>
+    <polygon points="6.6,-10.5 2,-2 11.2,-2" fill="#D92B2B"/>
+  </g>
+  <text x="262" y="188" font-family="sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#D92B2B">B19</text>
+</svg>

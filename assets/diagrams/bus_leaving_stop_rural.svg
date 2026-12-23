@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Rural grass shoulders -->
+  <rect x="236" y="0" width="84" height="200" fill="#BBF7D0" fill-opacity="0.5"/>
+  <rect x="0" y="0" width="76" height="200" fill="#BBF7D0" fill-opacity="0.5"/>
+  <!-- Main rural road + bus bay -->
+  <rect x="76" y="0" width="160" height="200" fill="#374151"/>
+  <path d="M 236 22 L 266 44 L 266 130 L 236 152 Z" fill="#374151"/>
+  <path d="M 236 0 L 236 22 L 266 44 L 266 130 L 236 152 L 236 200" fill="none" stroke="#9CA3AF" stroke-width="2.5"/>
+  <!-- Road markings -->
+  <line x1="80" y1="0" x2="80" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="156" y1="0" x2="156" y2="200" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="14,10"/>
+  <line x1="234" y1="22" x2="234" y2="152" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="6,6"/>
+  <!-- Bus stop sign -->
+  <rect x="278" y="66" width="14" height="32" rx="3" fill="#0052B4" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="285" y="86" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#FFFFFF">B</text>
+  <!-- Bus waiting in bay with left blinker on -->
+  <g transform="translate(248,86) rotate(0)">
+    <rect x="-14" y="-34" width="28" height="68" rx="5" fill="#FACC15" stroke="#111827" stroke-width="1.6"/>
+    <rect x="-11" y="-28" width="22" height="9" rx="2" fill="#E0F2FE"/>
+    <rect x="-11" y="-13" width="22" height="15" rx="1.5" fill="#F59E0B" fill-opacity="0.35"/>
+    <rect x="-11" y="7" width="22" height="15" rx="1.5" fill="#F59E0B" fill-opacity="0.35"/>
+    <circle cx="-14" cy="-30" r="5" fill="#F59E0B" fill-opacity="0.7"/>
+    <circle cx="-14" cy="-30" r="2.6" fill="#FACC15" stroke="#111827" stroke-width="0.7"/>
+    <circle cx="-14" cy="28" r="4.5" fill="#F59E0B" fill-opacity="0.6"/>
+    <circle cx="-14" cy="28" r="2.3" fill="#FACC15" stroke="#111827" stroke-width="0.7"/>
+  </g>
+  <!-- Red car proceeding straight past the bus with green priority arrow -->
+  <line x1="196" y1="126" x2="196" y2="26" stroke="#16A34A" stroke-width="4"/>
+  <polygon points="196,12 188,28 204,28" fill="#16A34A"/>
+  <g transform="translate(196,154) rotate(0) scale(0.95)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <!-- Small amber yield bar for bus -->
+  <path d="M 232 58 Q 222 46 218 42" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <circle cx="216" cy="40" r="6" fill="#D92B2B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="213" y1="37" x2="219" y2="43" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="219" y1="37" x2="213" y2="43" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Mini F3a sign (end of built-up area) top-left -->
+  <g transform="translate(38,44)">
+    <rect x="-30" y="-20" width="60" height="40" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+    <polygon points="-27,17 -27,5 -18,-1 -10,5 -4,-7 2,5 8,0 16,6 27,2 27,17" fill="#111827"/>
+    <text x="0" y="-5" font-family="sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#111827">F3a</text>
+    <line x1="-26" y1="16" x2="26" y2="-16" stroke="#D92B2B" stroke-width="5"/>
+  </g>
+  <!-- Badge -->
+  <rect x="8" y="84" width="60" height="32" rx="6" fill="#111827" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.2"/>
+  
+  
+</svg>

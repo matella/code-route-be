@@ -87,6 +87,22 @@ const List<String> expectedDiagramIds = <String>[
   'overtake_solid_line',
   'parking_yellow_line',
   'traffic_light_green_arrow',
+  'roundabout_two_lanes',
+  'cyclist_crossing_b1',
+  'cyclist_lateral_clearance',
+  'bus_leaving_stop_city',
+  'bus_leaving_stop_rural',
+  'parking_distances_5m_15m',
+  'parking_one_way_left',
+  'parking_raised_verge',
+  'priority_road_bend',
+  'priority_narrow_b19_b21',
+  'overtake_right_turn_left',
+  'overtake_crosswalk_danger',
+  'double_line_juxtaposed',
+  'motorway_breakdown_100m',
+  'rail_crossing_flashing',
+  'cycle_box_sas_velo',
 ];
 
 void main() {
@@ -169,14 +185,14 @@ void main() {
       }
     });
 
-    test('all 12 traffic and agent diagrams exist, use 320x200 viewBox, and compile cleanly', () async {
-      expect(expectedDiagramIds, hasLength(12));
+    test('all 28 traffic and agent diagrams exist, use 320x200 viewBox, and compile cleanly', () async {
+      expect(expectedDiagramIds, hasLength(28));
       expect(File('assets/diagrams/.gitkeep').existsSync(), isFalse);
       final actualDiagrams = Directory('assets/diagrams')
           .listSync()
           .whereType<File>()
           .toList();
-      expect(actualDiagrams, hasLength(12));
+      expect(actualDiagrams, hasLength(28));
 
       for (final id in expectedDiagramIds) {
         final file = File('assets/diagrams/$id.svg');

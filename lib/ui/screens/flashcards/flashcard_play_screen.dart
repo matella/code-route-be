@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -72,6 +73,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
 
   @override
   void dispose() {
+    unawaited(widget.appState.tts.stop());
     _keyboardFocusNode.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -167,6 +169,8 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
       return;
     }
 
+    unawaited(widget.appState.tts.stop());
+
     if (_currentIndex + 1 < widget.deck.length) {
       setState(() {
         _currentIndex += 1;
@@ -225,6 +229,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     if (_isExitDialogOpen || _isCompletingRound || !mounted) {
       return;
     }
+    unawaited(widget.appState.tts.stop());
     // Zero-friction exit when the learner hasn't answered anything yet.
     if (_currentIndex == 0 && !_answered) {
       Navigator.of(context).pop();
@@ -356,7 +361,12 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        _buildTopHud(context, strings, isWide: isWide),
+                        _buildTopHud(
+                          context,
+                          strings,
+                          question: question,
+                          isWide: isWide,
+                        ),
                         _buildProgressBar(colors, isWide: isWide),
                         Flexible(
                           fit: FlexFit.loose,
@@ -463,11 +473,16 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
   Widget _buildTopHud(
     BuildContext context,
     AppStrings strings, {
+    required Question question,
     required bool isWide,
   }) {
     final colors = AppColors.of(context);
     final multiplier = FlashcardEngine.multiplierForStreak(_comboStreak);
     final isHotCombo = _comboStreak >= 3;
+    final isBookmarked = widget.appState.isBookmarked(question.id);
+    final listenIcon = PlatformAdaptive.isCupertino(context)
+        ? CupertinoIcons.volume_up
+        : Icons.volume_up_rounded;
 
     final Widget comboBadge = Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
@@ -586,6 +601,47 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                       ),
                     ),
                     const SizedBox(width: 6),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      constraints: const BoxConstraints(
+                        minWidth: 34,
+                        minHeight: 34,
+                      ),
+                      padding: EdgeInsets.zero,
+                      tooltip: strings.listenQuestionTooltip,
+                      onPressed: () => unawaited(
+                        widget.appState.tts.speak(
+                          question.prompt.of(widget.appState.locale),
+                          widget.appState.locale,
+                        ),
+                      ),
+                      icon: Icon(
+                        listenIcon,
+                        size: 20,
+                        color: colors.primaryText,
+                      ),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      constraints: const BoxConstraints(
+                        minWidth: 34,
+                        minHeight: 34,
+                      ),
+                      padding: EdgeInsets.zero,
+                      tooltip: isBookmarked
+                          ? strings.bookmarkedTooltip
+                          : strings.bookmarkTooltip,
+                      onPressed: () =>
+                          widget.appState.toggleBookmark(question.id),
+                      icon: Icon(
+                        isBookmarked
+                            ? Icons.bookmark_rounded
+                            : Icons.bookmark_outline_rounded,
+                        size: 20,
+                        color: isBookmarked ? colors.amber : colors.inkMuted,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
                     LocaleSegmentedPill(
                       currentLocale: widget.appState.locale,
                       onSelect: widget.appState.setLocale,

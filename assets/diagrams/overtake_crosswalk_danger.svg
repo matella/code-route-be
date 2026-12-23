@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Two-lane same-direction road -->
+  <rect x="76" y="0" width="168" height="200" fill="#374151"/>
+  <line x1="80" y1="0" x2="80" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="240" y1="0" x2="240" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="160" y1="0" x2="160" y2="200" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="14,10"/>
+  <!-- Sidewalks -->
+  <rect x="0" y="0" width="76" height="200" fill="#D1D5DB"/>
+  <rect x="244" y="0" width="76" height="200" fill="#D1D5DB"/>
+  <line x1="76" y1="0" x2="76" y2="200" stroke="#9CA3AF" stroke-width="3"/>
+  <line x1="244" y1="0" x2="244" y2="200" stroke="#9CA3AF" stroke-width="3"/>
+  <!-- Crosswalk zebra stripes across both lanes -->
+  <g fill="#F9FAFB">
+    <rect x="86" y="54" width="14" height="32"/>
+    <rect x="110" y="54" width="14" height="32"/>
+    <rect x="134" y="54" width="14" height="32"/>
+    <rect x="168" y="54" width="14" height="32"/>
+    <rect x="192" y="54" width="14" height="32"/>
+    <rect x="216" y="54" width="14" height="32"/>
+  </g>
+  <!-- Pedestrian crossing from right sidewalk into crosswalk -->
+  <g transform="translate(226,70)">
+    <ellipse cx="0" cy="0" rx="8" ry="5" fill="#FACC15" stroke="#111827" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="4" fill="#1F2937"/>
+  </g>
+  <!-- Pedestrian walking direction arrow -->
+  <line x1="212" y1="70" x2="178" y2="70" stroke="#FACC15" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <polygon points="168,70 179,65 179,75" fill="#FACC15"/>
+  <!-- Blue car stopped legally in right lane before crosswalk -->
+  <g transform="translate(200,126) scale(0.95)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#2563EB" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+    <!-- Bright red brake lights -->
+    <rect x="-10" y="18" width="5.5" height="3" fill="#FF3B30"/>
+    <rect x="4.5" y="18" width="5.5" height="3" fill="#FF3B30"/>
+  </g>
+  <!-- Red car attempting dangerous illegal overtake on left lane -->
+  <g transform="translate(120,156) scale(0.95)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <!-- Forbidden red dashed overtake arrow -->
+  <line x1="120" y1="128" x2="120" y2="32" stroke="#D92B2B" stroke-width="3.5" stroke-dasharray="6,4"/>
+  <polygon points="120,18 112,34 128,34" fill="#D92B2B"/>
+  <!-- Bold red X warning circle -->
+  <circle cx="120" cy="70" r="16" fill="#D92B2B" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="113" y1="63" x2="127" y2="77" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <line x1="127" y1="63" x2="113" y2="77" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <!-- Mini F49 sign on right sidewalk -->
+  <g transform="translate(282,42)">
+    <rect x="-18" y="-18" width="36" height="36" rx="4" fill="#0052B4" stroke="#FFFFFF" stroke-width="1.8"/>
+    <polygon points="0,-13 -14,12 14,12" fill="#FFFFFF"/>
+    <rect x="-8" y="6" width="3" height="5" fill="#111827"/>
+    <rect x="-1.5" y="6" width="3" height="5" fill="#111827"/>
+    <rect x="5" y="6" width="3" height="5" fill="#111827"/>
+    <circle cx="0" cy="-3" r="2.2" fill="#111827"/>
+    <line x1="0" y1="-1" x2="0" y2="5" stroke="#111827" stroke-width="2"/>
+  </g>
+  <text x="282" y="75" font-family="sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#111827">F49</text>
+  <!-- Danger badge left sidewalk -->
+  <rect x="8" y="138" width="60" height="30" rx="6" fill="#D92B2B" stroke="#FFFFFF" stroke-width="1.2"/>
+  
+  
+</svg>

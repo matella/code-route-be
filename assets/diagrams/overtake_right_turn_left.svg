@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Side street going LEFT (for blue car turning left) -->
+  <rect x="0" y="54" width="120" height="60" fill="#374151"/>
+  <!-- Wide main road with space on right -->
+  <rect x="92" y="0" width="160" height="200" fill="#374151"/>
+  <!-- Road markings -->
+  <line x1="96" y1="0" x2="96" y2="54" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="96" y1="114" x2="96" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="248" y1="0" x2="248" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <!-- Center divider (left of blue car / center of carriageway) -->
+  <line x1="170" y1="120" x2="170" y2="200" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="12,8"/>
+  <line x1="170" y1="0" x2="170" y2="48" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="12,8"/>
+  <!-- Sidewalk right -->
+  <rect x="252" y="0" width="68" height="200" fill="#D1D5DB"/>
+  <line x1="252" y1="0" x2="252" y2="200" stroke="#9CA3AF" stroke-width="3"/>
+  <!-- Blue car positioned center-left signaling LEFT turn -->
+  <g transform="translate(150,98) rotate(-14) scale(0.96)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#2563EB" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+    <!-- Left blinker glowing -->
+    <circle cx="-12" cy="-17" r="5" fill="#F59E0B" fill-opacity="0.7"/>
+    <circle cx="-12" cy="-17" r="2.6" fill="#FACC15" stroke="#111827" stroke-width="0.6"/>
+    <circle cx="-12" cy="17" r="4.5" fill="#F59E0B" fill-opacity="0.6"/>
+    <circle cx="-12" cy="17" r="2.3" fill="#FACC15" stroke="#111827" stroke-width="0.6"/>
+  </g>
+  <!-- Blue car left turn trajectory -->
+  <path d="M 134 78 Q 112 72 62 72" fill="none" stroke="#FACC15" stroke-width="3" stroke-dasharray="6,4"/>
+  <polygon points="48,72 64,65 64,79" fill="#FACC15"/>
+  <!-- Red car legally overtaking on the RIGHT side -->
+  <g transform="translate(212,140) rotate(0) scale(0.96)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+  <!-- Green arrow showing legal right overtake -->
+  <line x1="212" y1="112" x2="212" y2="28" stroke="#16A34A" stroke-width="4"/>
+  <polygon points="212,13 204,29 220,29" fill="#16A34A"/>
+  <!-- Green OK badge -->
+  <circle cx="286" cy="100" r="14" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
+  <path d="M 279 100 L 284 105 L 293 94" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="260" y="122" width="52" height="28" rx="6" fill="#111827" fill-opacity="0.86"/>
+  
+  
+</svg>

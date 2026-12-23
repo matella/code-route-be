@@ -647,4 +647,44 @@ void main() {
       },
     );
   });
+
+  group('New UserProgress fields & examVoiceEnabled', () {
+    test('round-trips bookmarks, spaced repetition, daily goal, and loads legacy JSON cleanly', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final repo = ProgressRepository();
+
+      expect(await repo.loadExamVoiceEnabled(), isFalse);
+      await repo.saveExamVoiceEnabled(true);
+      expect(await repo.loadExamVoiceEnabled(), isTrue);
+
+      final modern = UserProgress.initial().copyWith(
+        xp: 120,
+        bookmarkedQuestionIds: const <String>{'spd_001', 'par_015'},
+        masteredAt: const <String, String>{'spd_001': '2026-12-20'},
+        masteredStreak: const <String, int>{'spd_001': 2},
+        dailyCardsCompleted: 9,
+        dailyGoalDate: '2026-12-23',
+        dailyGoalTarget: 20,
+      );
+      await repo.saveProgress(modern);
+      expect(await repo.loadProgress(), equals(modern));
+
+      // Legacy JSON missing all new keys deserializes safely with defaults.
+      final legacy = UserProgress.fromJson(<String, dynamic>{
+        'xp': 42,
+        'dailyStreak': 1,
+        'bestStreak': 2,
+        'masteredQuestionIds': <String>['spd_001'],
+        'missedQueue': <String, int>{},
+        'examHistory': <dynamic>[],
+      });
+      expect(legacy.xp, 42);
+      expect(legacy.bookmarkedQuestionIds, isEmpty);
+      expect(legacy.masteredAt, isEmpty);
+      expect(legacy.masteredStreak, isEmpty);
+      expect(legacy.dailyCardsCompleted, 0);
+      expect(legacy.dailyGoalDate, isNull);
+      expect(legacy.dailyGoalTarget, 15);
+    });
+  });
 }

@@ -13,6 +13,7 @@ class FlashcardEngine {
   static const int missedGraduationTarget = 2;
   static const int examCompletionBonus = 100;
   static const int examPassBonus = 100;
+  static const List<int> spacedIntervalsDays = <int>[3, 7, 14];
 
   static const List<PlayerRank> ranks = <PlayerRank>[
     PlayerRank(
@@ -138,6 +139,39 @@ class FlashcardEngine {
     );
   }
 
+  static bool isDueForReview(
+    UserProgress progress,
+    String questionId,
+    DateTime now,
+  ) {
+    if (!progress.masteredQuestionIds.contains(questionId)) {
+      return false;
+    }
+    final rawDate = progress.masteredAt[questionId];
+    if (rawDate == null || rawDate.isEmpty) {
+      return false;
+    }
+    final masteredDate = _parseDateUtc(rawDate);
+    if (masteredDate == null) {
+      return false;
+    }
+    final todayUtc = DateTime.utc(now.year, now.month, now.day);
+    final elapsedDays = todayUtc.difference(masteredDate).inDays;
+    final streak = progress.masteredStreak[questionId] ?? 0;
+    final intervalIndex = streak.clamp(0, spacedIntervalsDays.length - 1);
+    return elapsedDays >= spacedIntervalsDays[intervalIndex];
+  }
+
+  static Set<String> dueReviewQuestionIds(UserProgress progress, DateTime now) {
+    final due = <String>{};
+    for (final questionId in progress.masteredQuestionIds) {
+      if (isDueForReview(progress, questionId, now)) {
+        due.add(questionId);
+      }
+    }
+    return due;
+  }
+
   static UserProgress recordFlashcardAnswer(
     UserProgress current, {
     required String questionId,
@@ -147,29 +181,54 @@ class FlashcardEngine {
   }) {
     final streakUpdated = updateDailyStreak(current, now);
     final addedXp = xpEarned > 0 ? xpEarned : 0;
+    final todayStr = formatDate(DateTime(now.year, now.month, now.day));
+
+    final dailyCardsCompleted = current.dailyGoalDate == todayStr
+        ? current.dailyCardsCompleted + 1
+        : 1;
 
     final mastered = Set<String>.of(streakUpdated.masteredQuestionIds);
     final missed = Map<String, int>.of(streakUpdated.missedQueue);
+    final masteredAt = Map<String, String>.of(streakUpdated.masteredAt);
+    final masteredStreak = Map<String, int>.of(streakUpdated.masteredStreak);
 
     if (!isCorrect) {
       missed[questionId] = 0;
       mastered.remove(questionId);
+      masteredAt.remove(questionId);
+      masteredStreak.remove(questionId);
     } else if (missed.containsKey(questionId)) {
       final newCount = (missed[questionId] ?? 0) + 1;
       if (newCount >= missedGraduationTarget) {
         missed.remove(questionId);
         mastered.add(questionId);
+        masteredAt[questionId] = todayStr;
+        final nextStep = (current.masteredStreak[questionId] ?? 0) + 1;
+        masteredStreak[questionId] = nextStep.clamp(
+          0,
+          spacedIntervalsDays.length,
+        );
       } else {
         missed[questionId] = newCount;
       }
     } else {
       mastered.add(questionId);
+      masteredAt[questionId] = todayStr;
+      final nextStep = (current.masteredStreak[questionId] ?? 0) + 1;
+      masteredStreak[questionId] = nextStep.clamp(
+        0,
+        spacedIntervalsDays.length,
+      );
     }
 
     return streakUpdated.copyWith(
       xp: streakUpdated.xp + addedXp,
       masteredQuestionIds: mastered,
       missedQueue: missed,
+      masteredAt: masteredAt,
+      masteredStreak: masteredStreak,
+      dailyCardsCompleted: dailyCardsCompleted,
+      dailyGoalDate: todayStr,
     );
   }
 
@@ -180,18 +239,24 @@ class FlashcardEngine {
     Set<String>? onlyQuestionIds,
     int? limit,
     Random? random,
+    DateTime? now,
+    bool onlyMajorInfractions = false,
   }) {
     final rng = random ?? Random();
     final seenIds = <String>{};
     final missedBucket = <Question>[];
+    final dueReviewBucket = <Question>[];
     final unseenBucket = <Question>[];
-    final masteredBucket = <Question>[];
+    final freshMasteredBucket = <Question>[];
 
     for (final question in pool) {
       if (topic != null && question.topic != topic) {
         continue;
       }
       if (onlyQuestionIds != null && !onlyQuestionIds.contains(question.id)) {
+        continue;
+      }
+      if (onlyMajorInfractions && !question.isMajorInfraction) {
         continue;
       }
       if (!seenIds.add(question.id)) {
@@ -201,20 +266,26 @@ class FlashcardEngine {
       if (progress.missedQueue.containsKey(question.id)) {
         missedBucket.add(question);
       } else if (progress.masteredQuestionIds.contains(question.id)) {
-        masteredBucket.add(question);
+        if (now != null && isDueForReview(progress, question.id, now)) {
+          dueReviewBucket.add(question);
+        } else {
+          freshMasteredBucket.add(question);
+        }
       } else {
         unseenBucket.add(question);
       }
     }
 
     missedBucket.shuffle(rng);
+    dueReviewBucket.shuffle(rng);
     unseenBucket.shuffle(rng);
-    masteredBucket.shuffle(rng);
+    freshMasteredBucket.shuffle(rng);
 
     final ordered = <Question>[
       ...missedBucket,
+      ...dueReviewBucket,
       ...unseenBucket,
-      ...masteredBucket,
+      ...freshMasteredBucket,
     ];
 
     final targetCount = limit == null
@@ -232,10 +303,30 @@ class FlashcardEngine {
     );
   }
 
-  static String _formatDate(DateTime date) {
+  static String formatDate(DateTime date) {
     final year = date.year.toString().padLeft(4, '0');
     final month = date.month.toString().padLeft(2, '0');
     final day = date.day.toString().padLeft(2, '0');
     return '$year-$month-$day';
+  }
+
+  static String _formatDate(DateTime date) => formatDate(date);
+
+  static DateTime? _parseDateUtc(String value) {
+    final parts = value.split('-');
+    if (parts.length != 3) {
+      return null;
+    }
+    final year = int.tryParse(parts[0]);
+    final month = int.tryParse(parts[1]);
+    final day = int.tryParse(parts[2]);
+    if (year == null || month == null || day == null) {
+      return null;
+    }
+    final parsed = DateTime.utc(year, month, day);
+    if (parsed.year != year || parsed.month != month || parsed.day != day) {
+      return null;
+    }
+    return parsed;
   }
 }

@@ -24,7 +24,10 @@
   - **15-second timer** per question with automatic progression.
   - Authentic Belgian exam scoring: start at **`50 / 50`**, **`-1`** per ordinary mistake or timeout, **`-5`** per major infraction (*faute grave* / *zware overtreding*) mistake or timeout (floored at `0`), with **`41 / 50`** required to pass.
   - Post-exam review filterable by mistakes, major infractions, and all questions.
-- **Crisp Vector Road Signs & Diagrams**: Bundled SVG Belgian road signs (`assets/signs/*.svg`, series A–F & sub-panels) and multi-vehicle traffic scenarios (`assets/diagrams/*.svg`).
+- **Visual Sign & Rules Cheat-Sheet (`Mémo / Gids / Memo`)**: Searchable, filterable offline library of all **58 bundled road signs**, 3-region speed comparison table (Brussels 30/70, Flanders 50/70, Wallonia 50/90), parking & stopping-distance cheat sheet, and *Fautes graves* (`−5`) checklist with 1-tap drill.
+- **Exam Read-Aloud (TTS), Bookmarks & Spaced Repetition**: Optional `fr-BE` / `nl-BE` / `de-BE` speech synthesis (`speechSynthesis` on Web, `TextToSpeech` on Android, `AVSpeechSynthesizer` on iOS), star bookmarks, Leitner 3/7/14-day spaced repetition, daily study goals (`10 / 15 / 20 / 30`), Exam Readiness Gauge, weakest-topic shortcut, Web Audio API feedback chimes/ticks, and hash URL deep-linking (`#/`, `#/flashcards`, `#/exam`, `#/guide`, `#/progress`).
+- **Crisp Vector Road Signs & Diagrams**: Bundled SVG Belgian road signs (`assets/signs/*.svg`, 58 signs, series A–F & sub-panels) and **28** top-down trilingual-clean traffic scenario diagrams (`assets/diagrams/*.svg`).
+- **Store-Ready Privacy & iOS/Android CI**: Hosted trilingual Privacy Policy at [`/privacy/`](https://matella.github.io/code-route-be/privacy/), `--dart-define=STORE_RELEASE=true` gate hiding external tip links in Play Store / App Store release builds, `1024×500` feature graphic, trilingual listings (`docs/store/store_listings.md`), and `.github/workflows/release-ios.yml` (`macos-latest` TestFlight workflow).
 
 ---
 
@@ -124,7 +127,7 @@ flutter build appbundle --release
    git push origin v1.0.0
    ```
 
-> **Google Play Policy Note on Voluntary Tip Links:** The Web / open-source build includes a voluntary external support button (`https://buymeacoffee.com/matella`) on the Progress screen (`lib/ui/screens/progress_screen.dart` via `AppStrings.supportUrl`). Before promoting an Android release from the `internal` draft track to public production on Google Play, verify compliance with the current **Google Play Payments policy** regarding links to external tipping/donation pages (which are generally restricted in Play-distributed apps unless covered by a registered charitable exemption or an applicable external-offers program). If needed for Play Store review, hide or gate the external tip card behind `kIsWeb` in `ProgressScreen`.
+> **Google Play Policy Note on Voluntary Tip Links:** The Web / open-source build includes a voluntary external support button (`https://buymeacoffee.com/matella`) on the Progress screen (`lib/ui/screens/progress_screen.dart` via `AppStrings.supportUrl`). Store release workflows (`release-android.yml` and `release-ios.yml`) automatically pass `--dart-define=STORE_RELEASE=true`, which hides the external tip button and displays a store-safe open-source note while keeping the hosted Privacy Policy link (`https://matella.github.io/code-route-be/privacy/`) visible.
 
 ---
 

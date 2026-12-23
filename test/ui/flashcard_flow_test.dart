@@ -762,6 +762,14 @@ void main() {
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
+
+        // Toggle bookmark star on card 2
+        final bookmarkBtn = find.byIcon(Icons.bookmark_outline_rounded);
+        expect(bookmarkBtn, findsOneWidget);
+        await tester.tap(bookmarkBtn);
+        await tester.pumpAndSettle();
+        expect(appState.isBookmarked('priority_001'), isTrue);
+        expect(find.byIcon(Icons.bookmark_rounded), findsOneWidget);
       },
     );
   });

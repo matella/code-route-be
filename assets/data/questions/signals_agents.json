@@ -1530,8 +1530,8 @@
     "region": "all",
     "isMajorInfraction": true,
     "visual": {
-      "type": "sign",
-      "ref": "A45"
+      "type": "diagram",
+      "ref": "rail_crossing_flashing"
     },
     "question": {
       "fr": "Le train vient de passer et les barrières du passage à niveau (A45) sont DÉJÀ en train de remonter, mais les deux feux rouges clignotent encore. Pouvez-vous démarrer ?",
@@ -1579,8 +1579,8 @@
     "region": "all",
     "isMajorInfraction": true,
     "visual": {
-      "type": "sign",
-      "ref": "A45"
+      "type": "diagram",
+      "ref": "rail_crossing_flashing"
     },
     "question": {
       "fr": "En approchant d'un passage à niveau (A45), le signal sonore retentit et les barrières commencent à s'abaisser. Quelle affirmation est exacte ?",
@@ -1678,7 +1678,7 @@
     "isMajorInfraction": false,
     "visual": {
       "type": "diagram",
-      "ref": "overtake_solid_line"
+      "ref": "double_line_juxtaposed"
     },
     "question": {
       "fr": "La chaussée comporte une double ligne longitudinale : une ligne DISCONTINUE de votre côté et une ligne continue du côté inverse. Pouvez-vous la franchir pour dépasser ?",
@@ -1868,6 +1868,10 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "cycle_box_sas_velo"
+    },
     "question": {
       "fr": "À un feu rouge muni d'un sas vélo (zone avancée pour cyclistes délimitée par deux lignes d'arrêt), où devez-vous immobiliser votre voiture ?",
       "nl": "Aan een rood verkeerslicht met een fietsopstelvak tussen twee stopstrepen: waar moet u uw auto tot stilstand brengen?",

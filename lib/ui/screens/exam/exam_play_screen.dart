@@ -60,6 +60,9 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
   int _currentIndex = 0;
   late int _remainingMs;
   int? _lastTickedSecond;
+  int? _lastSpokenIndex;
+  AppLocale? _lastSpokenLocale;
+  late AppLocale _lastObservedLocale;
 
   bool _isLocked = false;
   bool _timedOutNotice = false;
@@ -75,18 +78,77 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
   void initState() {
     super.initState();
     _remainingMs = _totalQuestionMs;
+    _lastObservedLocale = widget.appState.locale;
+    widget.appState.addListener(_onAppStateChanged);
     if (widget.questions.isNotEmpty) {
       _scheduleNextTick();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _speakCurrentIfEnabled();
+        }
+      });
     }
   }
 
   @override
   void dispose() {
+    widget.appState.removeListener(_onAppStateChanged);
+    unawaited(widget.appState.tts.stop());
     _countdownTimer?.cancel();
     _transitionTimer?.cancel();
     _keyboardFocusNode.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  void _onAppStateChanged() {
+    if (!mounted || widget.questions.isEmpty) {
+      return;
+    }
+    final locale = widget.appState.locale;
+    if (locale != _lastObservedLocale) {
+      _lastObservedLocale = locale;
+      if (widget.appState.examVoiceEnabled) {
+        unawaited(widget.appState.tts.stop());
+        _speakCurrentIfEnabled(force: true);
+      }
+    }
+  }
+
+  void _speakCurrentIfEnabled({bool force = false}) {
+    if (!mounted ||
+        !widget.appState.examVoiceEnabled ||
+        _isLocked ||
+        _isPaused ||
+        _isFinishing ||
+        widget.questions.isEmpty) {
+      return;
+    }
+    final locale = widget.appState.locale;
+    if (!force &&
+        _lastSpokenIndex == _currentIndex &&
+        _lastSpokenLocale == locale) {
+      return;
+    }
+    _lastSpokenIndex = _currentIndex;
+    _lastSpokenLocale = locale;
+    final prompt = widget.questions[_currentIndex].question.prompt.of(locale);
+    unawaited(widget.appState.tts.speak(prompt, locale));
+  }
+
+  Future<void> _toggleExamVoice() async {
+    final willEnable = !widget.appState.examVoiceEnabled;
+    await widget.appState.toggleExamVoice();
+    if (!mounted) {
+      return;
+    }
+    if (willEnable) {
+      _speakCurrentIfEnabled(force: true);
+    } else {
+      _lastSpokenIndex = null;
+      _lastSpokenLocale = null;
+      unawaited(widget.appState.tts.stop());
+    }
   }
 
   void _scheduleNextTick() {
@@ -157,6 +219,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
 
     _countdownTimer?.cancel();
     _countdownTimer = null;
+    unawaited(widget.appState.tts.stop());
 
     final chosenId = choice.id;
     setState(() {
@@ -189,6 +252,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
 
     _countdownTimer?.cancel();
     _countdownTimer = null;
+    unawaited(widget.appState.tts.stop());
 
     setState(() {
       _isLocked = true;
@@ -235,6 +299,8 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
         _currentIndex += 1;
         _remainingMs = _totalQuestionMs;
         _lastTickedSecond = null;
+        _lastSpokenIndex = null;
+        _lastSpokenLocale = null;
         _isLocked = false;
         _timedOutNotice = false;
         _selectedChoiceId = null;
@@ -243,6 +309,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
         _scrollController.jumpTo(0);
       }
       _scheduleNextTick();
+      _speakCurrentIfEnabled();
       return;
     }
 
@@ -284,6 +351,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
     });
     _countdownTimer?.cancel();
     _countdownTimer = null;
+    unawaited(widget.appState.tts.stop());
 
     final strings = widget.appState.strings;
     final shouldExit = await PlatformAdaptive.showConfirmDialog(
@@ -569,7 +637,29 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 6),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      constraints: const BoxConstraints(
+                        minWidth: 34,
+                        minHeight: 34,
+                      ),
+                      padding: EdgeInsets.zero,
+                      tooltip: widget.appState.examVoiceEnabled
+                          ? strings.voiceOnTooltip
+                          : strings.voiceOffTooltip,
+                      onPressed: _toggleExamVoice,
+                      icon: Icon(
+                        widget.appState.examVoiceEnabled
+                            ? Icons.record_voice_over_rounded
+                            : Icons.voice_over_off_rounded,
+                        size: 20,
+                        color: widget.appState.examVoiceEnabled
+                            ? colors.primaryAccent
+                            : colors.inkMuted,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
                     LocaleSegmentedPill(
                       currentLocale: widget.appState.locale,
                       onSelect: widget.appState.setLocale,

@@ -533,8 +533,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "F19"
+      "type": "diagram",
+      "ref": "parking_one_way_left"
     },
     "question": {
       "fr": "Vous circulez dans une rue à sens unique signalée par F19 (sans panneau d'interdiction de stationner). De quel côté pouvez-vous vous garer ?",
@@ -1493,8 +1493,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "F49"
+      "type": "diagram",
+      "ref": "parking_distances_5m_15m"
     },
     "question": {
       "fr": "En l'absence d'autre interdiction (pas de carrefour ni de panneau), pouvez-vous stationner immédiatement APRÈS un passage pour piétons (F49) par rapport à votre sens de marche ?",
@@ -1586,6 +1586,10 @@
     "topic": "parking",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_distances_5m_15m"
+    },
     "question": {
       "fr": "Sans panneau E3 ni ligne jaune, votre passager souhaite descendre à 8 mètres d'un poteau d'arrêt d'autobus. Pouvez-vous vous y arrêter brièvement ?",
       "nl": "Zonder bord E3 of gele streep wil uw passagier uitstappen op 8 meter van een bushaltebord. Mag u daar kort stilstaan?",
@@ -1722,8 +1726,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "F19"
+      "type": "diagram",
+      "ref": "parking_one_way_left"
     },
     "question": {
       "fr": "Une rue à sens unique (F19) mesure 5,00 m de large. Des voitures larges de 1,80 m sont déjà garées à droite. Pouvez-vous stationner une voiture de 1,80 m en face, du côté gauche ?",
@@ -1771,8 +1775,8 @@
     "region": "all",
     "isMajorInfraction": false,
     "visual": {
-      "type": "sign",
-      "ref": "F1a"
+      "type": "diagram",
+      "ref": "parking_raised_verge"
     },
     "question": {
       "fr": "Quelle est la règle concernant l'arrêt et le stationnement sur un accotement en saillie (surélevé) à l'intérieur d'une agglomération (F1a) versus hors agglomération ?",

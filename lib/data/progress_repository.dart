@@ -12,6 +12,7 @@ class ProgressRepository {
 
   static const String localeKey = 'locale';
   static const String soundEnabledKey = 'sound_enabled';
+  static const String examVoiceEnabledKey = 'exam_voice_enabled';
   static const String themeModeKey = 'theme_mode';
   static const String userProgressKey = 'user_progress_v1';
 
@@ -49,6 +50,21 @@ class ProgressRepository {
   Future<void> saveSoundEnabled(bool enabled) async {
     final prefs = await _getPreferences();
     await prefs.setBool(soundEnabledKey, enabled);
+  }
+
+  Future<bool> loadExamVoiceEnabled() async {
+    try {
+      final prefs = await _getPreferences();
+      final raw = prefs.get(examVoiceEnabledKey);
+      return raw is bool ? raw : false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> saveExamVoiceEnabled(bool enabled) async {
+    final prefs = await _getPreferences();
+    await prefs.setBool(examVoiceEnabledKey, enabled);
   }
 
   Future<ThemeMode> loadThemeMode() async {

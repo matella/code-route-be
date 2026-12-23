@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Road -->
+  <rect x="48" y="0" width="224" height="200" fill="#374151"/>
+  <line x1="54" y1="0" x2="54" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="266" y1="0" x2="266" y2="200" stroke="#F9FAFB" stroke-width="2.5"/>
+  <line x1="160" y1="0" x2="160" y2="200" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="14,10"/>
+  <!-- Right grass verge strip -->
+  <rect x="272" y="0" width="48" height="200" fill="#BBF7D0" fill-opacity="0.45"/>
+  <!-- Red car passing on the left with wide margin -->
+  <g transform="translate(116,108) rotate(0) scale(1.12)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+    <!-- Left mirror & right mirror -->
+    <rect x="-14.5" y="-9" width="2.5" height="5" rx="1" fill="#111827"/>
+    <rect x="12" y="-9" width="2.5" height="5" rx="1" fill="#111827"/>
+  </g>
+  <!-- Forward overtake arrow for car -->
+  <line x1="116" y1="68" x2="116" y2="28" stroke="#16A34A" stroke-width="3.5" stroke-dasharray="7,4"/>
+  <polygon points="116,15 109,30 123,30" fill="#16A34A"/>
+  <!-- Top-down cyclist riding along right edge -->
+  <g transform="translate(232,108)">
+    <rect x="-2.5" y="-16" width="5" height="32" rx="2.5" fill="#111827"/>
+    <line x1="-11" y1="-8" x2="11" y2="-8" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="10" ry="5.5" fill="#FACC15" stroke="#111827" stroke-width="1.3"/>
+    <circle cx="0" cy="-2" r="5.5" fill="#0052B4" stroke="#111827" stroke-width="1.4"/>
+  </g>
+  <!-- Dashed lateral clearance double-arrow between right mirror and cyclist -->
+  <rect x="133" y="64" width="87" height="88" fill="#FACC15" fill-opacity="0.12"/>
+  <line x1="133" y1="64" x2="133" y2="152" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="220" y1="64" x2="220" y2="152" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <!-- Double arrow -->
+  <line x1="142" y1="108" x2="211" y2="108" stroke="#FACC15" stroke-width="3" stroke-dasharray="5,3"/>
+  <polygon points="133,108 145,102 145,114" fill="#FACC15"/>
+  <polygon points="220,108 208,102 208,114" fill="#FACC15"/>
+  <!-- Distance badge pill -->
+  <rect x="134" y="72" width="85" height="24" rx="12" fill="#111827" stroke="#FACC15" stroke-width="1.5"/>
+  <text x="176.5" y="88" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FACC15">?</text>
+  <!-- Sub-label -->
+  <rect x="131" y="122" width="91" height="26" rx="6" fill="#111827" fill-opacity="0.86"/>
+</svg>

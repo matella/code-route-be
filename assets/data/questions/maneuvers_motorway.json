@@ -593,6 +593,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "overtake_right_turn_left"
+    },
     "question": {
       "fr": "Dans quel cas le dépassement par la DROITE est-il obligatoire (lorsque l'espace le permet) ?",
       "nl": "In welk geval is RECHTS inhalen verplicht (wanneer er voldoende ruimte is)?",
@@ -638,6 +642,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "cyclist_lateral_clearance"
+    },
     "question": {
       "fr": "Quelle distance latérale minimale devez-vous respecter lorsque vous dépassez un cycliste en agglomération et hors agglomération ?",
       "nl": "Welke minimale zijdelingse afstand moet u respecteren bij het inhalen van een fietser binnen en buiten de bebouwde kom?",
@@ -875,6 +883,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "double_line_juxtaposed"
+    },
     "question": {
       "fr": "Au centre de la chaussée figurent côte à côte une ligne blanche continue et une ligne blanche discontinue. La ligne DISCONTINUE est de votre côté. Pouvez-vous la franchir pour dépasser ?",
       "nl": "In het midden van de rijbaan lopen een doorlopende en een onderbroken witte streep naast elkaar. De ONDERBROKEN streep ligt aan uw kant. Mag u ze overschrijden om in te halen?",
@@ -966,8 +978,8 @@
     "region": "all",
     "isMajorInfraction": true,
     "visual": {
-      "type": "sign",
-      "ref": "F49"
+      "type": "diagram",
+      "ref": "overtake_crosswalk_danger"
     },
     "question": {
       "fr": "Devant un passage pour piétons (F49) où la circulation n'est réglée ni par un agent ni par des feux, la voiture devant vous s'arrête. Que risque-t-on à la dépasser par la gauche ?",
@@ -1786,6 +1798,10 @@
     "topic": "maneuvers_motorway",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "motorway_breakdown_100m"
+    },
     "question": {
       "fr": "Sur autoroute, le triangle de danger doit être placé à au moins 100 m avant le véhicule en panne. À quelle distance minimale devez-vous le placer sur une route ORDINAIRE ?",
       "nl": "Op een autosnelweg moet de gevarendriehoek minstens 100 m vóór het voertuig in panne staan. Op welke minimale afstand moet hij op een GEWONE weg staan?",

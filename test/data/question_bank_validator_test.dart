@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:code_route_be/data/models/question.dart';
 import 'package:code_route_be/data/models/user_progress.dart';
 import 'package:code_route_be/data/question_repository.dart';
+import 'package:code_route_be/data/sign_catalog.dart';
 import 'package:code_route_be/domain/exam_generator.dart';
 import 'package:code_route_be/domain/flashcard_engine.dart';
 import 'package:code_route_be/ui/widgets/road_sign_view.dart';
@@ -373,7 +374,7 @@ void main() {
       }
     });
 
-    test('all visual refs exist on disk, all 12 diagrams are used, and >= 3 sign_group visuals exist', () {
+    test('all visual refs exist on disk, all 28 diagrams are used, and >= 3 sign_group visuals exist', () {
       final visualQuestions = questions.where((q) => q.visual != null).toList();
       expect(visualQuestions.length, greaterThanOrEqualTo(85));
 
@@ -410,7 +411,7 @@ void main() {
           .map((f) => f.uri.pathSegments.last.replaceAll('.svg', ''))
           .toSet();
 
-      expect(diagramFiles, hasLength(12));
+      expect(diagramFiles, hasLength(28));
       for (final diagram in diagramFiles) {
         expect(
           referencedDiagrams.contains(diagram),
@@ -420,6 +421,30 @@ void main() {
       }
 
       expect(signGroupCount, greaterThanOrEqualTo(3));
+    });
+
+    test('SignCatalog covers all 58 SVG signs with non-empty FR, NL, and DE titles and rules', () {
+      final signFiles = Directory('assets/signs')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.toLowerCase().endsWith('.svg'))
+          .map((f) => f.uri.pathSegments.last.replaceAll('.svg', ''))
+          .toSet();
+
+      expect(signFiles, hasLength(58));
+      final catalogCodes = SignCatalog.entries.map((e) => e.code).toSet();
+      expect(catalogCodes, equals(signFiles));
+
+      for (final entry in SignCatalog.entries) {
+        expect(entry.title.fr.trim(), isNotEmpty, reason: '${entry.code} title.fr');
+        expect(entry.title.nl.trim(), isNotEmpty, reason: '${entry.code} title.nl');
+        expect(entry.title.de.trim(), isNotEmpty, reason: '${entry.code} title.de');
+        expect(entry.rule.fr.trim(), isNotEmpty, reason: '${entry.code} rule.fr');
+        expect(entry.rule.nl.trim(), isNotEmpty, reason: '${entry.code} rule.nl');
+        expect(entry.rule.de.trim(), isNotEmpty, reason: '${entry.code} rule.de');
+        expect(entry.ruleRef.trim(), isNotEmpty, reason: '${entry.code} ruleRef');
+      }
+      expect(SignCatalog.byCode('B5')?.isMajorRisk, isFalse);
     });
 
     test('ExamGenerator succeeds across 30 deterministic seeds with all quotas met', () {

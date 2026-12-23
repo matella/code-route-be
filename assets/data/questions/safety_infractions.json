@@ -1600,6 +1600,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "motorway_breakdown_100m"
+    },
     "question": {
       "fr": "En cas de panne sur une autoroute ou une route pour automobiles à un endroit où l'arrêt et le stationnement sont interdits, que devez-vous obligatoirement faire lorsque vous sortez de votre véhicule ?",
       "nl": "Bij pech op een autosnelweg of autoweg op een plaats waar stilstaan en parkeren verboden zijn, wat moet u verplicht doen zodra u uit uw voertuig stapt?",
@@ -1979,6 +1983,10 @@
     "topic": "safety_infractions",
     "region": "all",
     "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "cyclist_lateral_clearance"
+    },
     "question": {
       "fr": "En voiture, vous souhaitez dépasser un cycliste. Quelle distance latérale minimale devez-vous impérativement laisser entre votre véhicule et lui (Art. 40ter) ?",
       "nl": "Met de auto wilt u een fietser inhalen. Welke minimale zijdelingse afstand moet u verplicht laten tussen uw voertuig en de fietser (Art. 40ter)?",

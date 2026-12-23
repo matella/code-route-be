@@ -458,12 +458,21 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
                       sliver: SliverList.separated(
                         itemCount: filteredEntries.length,
                         separatorBuilder: (_, _) => const SizedBox(height: 12),
-                        itemBuilder: (context, i) => _ExamReviewQuestionCard(
-                          questionNumber: filteredEntries[i].number,
-                          answer: filteredEntries[i].answer,
-                          locale: locale,
-                          strings: strings,
-                        ),
+                        itemBuilder: (context, i) {
+                          final entry = filteredEntries[i];
+                          final questionId = entry.answer.question.id;
+                          return _ExamReviewQuestionCard(
+                            questionNumber: entry.number,
+                            answer: entry.answer,
+                            locale: locale,
+                            strings: strings,
+                            isBookmarked: widget.appState.isBookmarked(
+                              questionId,
+                            ),
+                            onToggleBookmark: () =>
+                                widget.appState.toggleBookmark(questionId),
+                          );
+                        },
                       ),
                     ),
                 ],
@@ -1030,12 +1039,16 @@ class _ExamReviewQuestionCard extends StatelessWidget {
     required this.answer,
     required this.locale,
     required this.strings,
+    required this.isBookmarked,
+    required this.onToggleBookmark,
   });
 
   final int questionNumber;
   final ExamAnswer answer;
   final AppLocale locale;
   final AppStrings strings;
+  final bool isBookmarked;
+  final VoidCallback onToggleBookmark;
 
   @override
   Widget build(BuildContext context) {
@@ -1086,55 +1099,82 @@ class _ExamReviewQuestionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            crossAxisAlignment: WrapCrossAlignment.center,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: colors.canvas,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: colors.border),
-                ),
-                child: Text(
-                  '#$questionNumber',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: colors.ink,
-                  ),
+              Expanded(
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.canvas,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: colors.border),
+                      ),
+                      child: Text(
+                        '#$questionNumber',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: colors.ink,
+                        ),
+                      ),
+                    ),
+                    RegionBadge(region: question.region, strings: strings),
+                    if (!isCorrect && question.isMajorInfraction)
+                      _SeverityChip(
+                        label: strings.reviewMajorPenaltyChip,
+                        background: AppTheme.dangerRed,
+                        foreground: Colors.white,
+                      ),
+                    if (isCorrect && question.isMajorInfraction)
+                      _SeverityChip(
+                        label: strings.reviewMajorInfoChip,
+                        background: colors.amberSoft,
+                        foreground: colors.amberText,
+                        borderColor: colors.amberBorder,
+                      ),
+                    if (!isCorrect && !question.isMajorInfraction)
+                      _SeverityChip(
+                        label: strings.reviewStandardPenaltyChip,
+                        background: colors.redSoft,
+                        foreground: colors.redText,
+                        borderColor: colors.redBorder,
+                      ),
+                    if (isCorrect)
+                      _SeverityChip(
+                        label: strings.reviewCorrectChip,
+                        background: colors.greenSoft,
+                        foreground: colors.greenText,
+                        borderColor: colors.greenBorder,
+                      ),
+                  ],
                 ),
               ),
-              RegionBadge(region: question.region, strings: strings),
-              if (!isCorrect && question.isMajorInfraction)
-                _SeverityChip(
-                  label: strings.reviewMajorPenaltyChip,
-                  background: AppTheme.dangerRed,
-                  foreground: Colors.white,
+              const SizedBox(width: 4),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                padding: EdgeInsets.zero,
+                tooltip: isBookmarked
+                    ? strings.bookmarkedTooltip
+                    : strings.bookmarkTooltip,
+                onPressed: onToggleBookmark,
+                icon: Icon(
+                  isBookmarked
+                      ? Icons.bookmark_rounded
+                      : Icons.bookmark_outline_rounded,
+                  size: 20,
+                  color: isBookmarked ? colors.amber : colors.inkMuted,
                 ),
-              if (isCorrect && question.isMajorInfraction)
-                _SeverityChip(
-                  label: strings.reviewMajorInfoChip,
-                  background: colors.amberSoft,
-                  foreground: colors.amberText,
-                  borderColor: colors.amberBorder,
-                ),
-              if (!isCorrect && !question.isMajorInfraction)
-                _SeverityChip(
-                  label: strings.reviewStandardPenaltyChip,
-                  background: colors.redSoft,
-                  foreground: colors.redText,
-                  borderColor: colors.redBorder,
-                ),
-              if (isCorrect)
-                _SeverityChip(
-                  label: strings.reviewCorrectChip,
-                  background: colors.greenSoft,
-                  foreground: colors.greenText,
-                  borderColor: colors.greenBorder,
-                ),
+              ),
             ],
           ),
           if (question.visual != null) ...<Widget>[

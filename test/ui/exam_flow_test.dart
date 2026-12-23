@@ -10,6 +10,7 @@ import 'package:code_route_be/domain/exam_scorer.dart';
 import 'package:code_route_be/domain/flashcard_engine.dart';
 import 'package:code_route_be/state/app_state.dart';
 import 'package:code_route_be/state/feedback_service.dart';
+import 'package:code_route_be/state/tts_service.dart';
 import 'package:code_route_be/ui/screens/app_shell.dart';
 import 'package:code_route_be/ui/screens/exam/exam_intro_screen.dart';
 import 'package:code_route_be/ui/screens/exam/exam_play_screen.dart';
@@ -52,6 +53,21 @@ class _SpyFeedbackService extends FeedbackService {
   @override
   Future<void> playTick({required bool enabled}) async {
     playTickCalls++;
+  }
+}
+
+class _SpyTtsService extends TtsService {
+  final List<String> spoken = <String>[];
+  int stopCalls = 0;
+
+  @override
+  Future<void> speak(String text, AppLocale locale) async {
+    spoken.add('${locale.code}:$text');
+  }
+
+  @override
+  Future<void> stop() async {
+    stopCalls++;
   }
 }
 
@@ -134,6 +150,7 @@ Future<AppState> _createAppState({
   AppLocale locale = AppLocale.fr,
   List<Question>? questions,
   FeedbackService? feedbackService,
+  TtsService? ttsService,
 }) async {
   SharedPreferences.setMockInitialValues(<String, Object>{});
   final progressRepo = ProgressRepository();
@@ -145,6 +162,7 @@ Future<AppState> _createAppState({
     questionRepository: _FakeQuestionRepository(questions ?? _buildExamPool()),
     progressRepository: progressRepo,
     feedbackService: feedbackService ?? const FeedbackService(),
+    ttsService: ttsService ?? const TtsService(),
     clock: () => DateTime(2026, 12, 23, 14, 0),
   );
   await appState.init();
@@ -834,6 +852,12 @@ void main() {
         expect(find.byType(ExamIntroScreen), findsOneWidget);
         expect(find.text('Examen Théorique Blanc — Permis B'), findsOneWidget);
         expect(find.text('Dernier : 43/50 (Réussi)'), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.textContaining('50 questions uniques'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
         expect(find.textContaining('50 questions uniques'), findsOneWidget);
         expect(find.textContaining('15 secondes maximum'), findsOneWidget);
         expect(find.textContaining('faute grave = -5 pts'), findsOneWidget);
@@ -843,6 +867,12 @@ void main() {
         await tester.tap(find.text('NL'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        await tester.scrollUntilVisible(
+          find.text('Theoretisch Proefexamen — Rijbewijs B'),
+          -200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
         expect(
           find.text('Theoretisch Proefexamen — Rijbewijs B'),
           findsOneWidget,
@@ -853,6 +883,11 @@ void main() {
 
         // Start 50-question exam from ExamIntroScreen
         final startBtn = find.text('Lancer l’examen');
+        await tester.scrollUntilVisible(
+          startBtn,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.ensureVisible(startBtn);
         await tester.pumpAndSettle();
         await tester.tap(startBtn);
@@ -1119,6 +1154,46 @@ void main() {
         expect(find.text('7s'), findsOneWidget);
 
         await tester.tap(find.byIcon(CupertinoIcons.xmark));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Quitter l’examen'));
+        await tester.pumpAndSettle();
+      },
+    );
+
+    testWidgets(
+      'ExamPlayScreen speaks prompt automatically when examVoiceEnabled and stops on answer/exit',
+      (tester) async {
+        final q1 = _makeQuestion(id: 'tts_1');
+        final q2 = _makeQuestion(id: 'tts_2');
+        final spyTts = _SpyTtsService();
+        final appState = await _createAppState(
+          questions: <Question>[q1, q2],
+          ttsService: spyTts,
+        );
+        await appState.toggleExamVoice();
+        expect(appState.examVoiceEnabled, isTrue);
+
+        await tester.pumpWidget(
+          _wrapWithApp(
+            ExamPlayScreen(
+              questions: <ExamQuestionItem>[
+                _unshuffledItem(q1),
+                _unshuffledItem(q2),
+              ],
+              appState: appState,
+              selectionLockDuration: const Duration(milliseconds: 200),
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(spyTts.spoken, contains('fr:Question tts_1 en français ?'));
+
+        await tester.tap(find.text('Option A tts_1'));
+        await tester.pump(const Duration(milliseconds: 220));
+        expect(spyTts.stopCalls, greaterThanOrEqualTo(1));
+        expect(spyTts.spoken, contains('fr:Question tts_2 en français ?'));
+
+        await tester.tap(find.byIcon(Icons.close_rounded));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Quitter l’examen'));
         await tester.pumpAndSettle();

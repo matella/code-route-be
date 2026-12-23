@@ -38,9 +38,19 @@ class UserProgress {
     required Set<String> masteredQuestionIds,
     required Map<String, int> missedQueue,
     required List<ExamSummary> examHistory,
+    Set<String> bookmarkedQuestionIds = const <String>{},
+    Map<String, String> masteredAt = const <String, String>{},
+    Map<String, int> masteredStreak = const <String, int>{},
+    this.dailyCardsCompleted = 0,
+    this.dailyGoalDate,
+    int dailyGoalTarget = 15,
   }) : masteredQuestionIds = Set<String>.unmodifiable(masteredQuestionIds),
        missedQueue = Map<String, int>.unmodifiable(missedQueue),
-       examHistory = List<ExamSummary>.unmodifiable(examHistory);
+       examHistory = List<ExamSummary>.unmodifiable(examHistory),
+       bookmarkedQuestionIds = Set<String>.unmodifiable(bookmarkedQuestionIds),
+       masteredAt = Map<String, String>.unmodifiable(masteredAt),
+       masteredStreak = Map<String, int>.unmodifiable(masteredStreak),
+       dailyGoalTarget = dailyGoalTarget.clamp(5, 100);
 
   factory UserProgress.initial() {
     return UserProgress(
@@ -51,6 +61,12 @@ class UserProgress {
       masteredQuestionIds: const <String>{},
       missedQueue: const <String, int>{},
       examHistory: const <ExamSummary>[],
+      bookmarkedQuestionIds: const <String>{},
+      masteredAt: const <String, String>{},
+      masteredStreak: const <String, int>{},
+      dailyCardsCompleted: 0,
+      dailyGoalDate: null,
+      dailyGoalTarget: 15,
     );
   }
 
@@ -62,6 +78,12 @@ class UserProgress {
     final rawMastered = json['masteredQuestionIds'];
     final rawMissed = json['missedQueue'];
     final rawHistory = json['examHistory'];
+    final rawBookmarked = json['bookmarkedQuestionIds'];
+    final rawMasteredAt = json['masteredAt'];
+    final rawMasteredStreak = json['masteredStreak'];
+    final rawDailyCardsCompleted = json['dailyCardsCompleted'];
+    final rawDailyGoalDate = json['dailyGoalDate'];
+    final rawDailyGoalTarget = json['dailyGoalTarget'];
 
     if ((rawXp != null && rawXp is! num) ||
         (rawDailyStreak != null && rawDailyStreak is! num) ||
@@ -69,7 +91,13 @@ class UserProgress {
         (rawLastStudiedDate != null && rawLastStudiedDate is! String) ||
         (rawMastered != null && rawMastered is! List) ||
         (rawMissed != null && rawMissed is! Map) ||
-        (rawHistory != null && rawHistory is! List)) {
+        (rawHistory != null && rawHistory is! List) ||
+        (rawBookmarked != null && rawBookmarked is! List) ||
+        (rawMasteredAt != null && rawMasteredAt is! Map) ||
+        (rawMasteredStreak != null && rawMasteredStreak is! Map) ||
+        (rawDailyCardsCompleted != null && rawDailyCardsCompleted is! num) ||
+        (rawDailyGoalDate != null && rawDailyGoalDate is! String) ||
+        (rawDailyGoalTarget != null && rawDailyGoalTarget is! num)) {
       throw const FormatException('Invalid UserProgress JSON field types.');
     }
 
@@ -111,6 +139,46 @@ class UserProgress {
       }
     }
 
+    final bookmarked = <String>{};
+    if (rawBookmarked is List) {
+      for (final id in rawBookmarked) {
+        if (id is! String) {
+          throw const FormatException(
+            'UserProgress.bookmarkedQuestionIds items must be Strings.',
+          );
+        }
+        bookmarked.add(id);
+      }
+    }
+
+    final parsedMasteredAt = <String, String>{};
+    if (rawMasteredAt is Map) {
+      for (final entry in rawMasteredAt.entries) {
+        final key = entry.key;
+        final value = entry.value;
+        if (key is! String || value is! String) {
+          throw const FormatException(
+            'UserProgress.masteredAt entries must be String -> String.',
+          );
+        }
+        parsedMasteredAt[key] = value;
+      }
+    }
+
+    final parsedMasteredStreak = <String, int>{};
+    if (rawMasteredStreak is Map) {
+      for (final entry in rawMasteredStreak.entries) {
+        final key = entry.key;
+        final value = entry.value;
+        if (key is! String || value is! num) {
+          throw const FormatException(
+            'UserProgress.masteredStreak entries must be String -> int.',
+          );
+        }
+        parsedMasteredStreak[key] = value.toInt();
+      }
+    }
+
     return UserProgress(
       xp: (rawXp as num?)?.toInt() ?? 0,
       dailyStreak: (rawDailyStreak as num?)?.toInt() ?? 0,
@@ -119,6 +187,15 @@ class UserProgress {
       masteredQuestionIds: mastered,
       missedQueue: missed,
       examHistory: history,
+      bookmarkedQuestionIds: bookmarked,
+      masteredAt: parsedMasteredAt,
+      masteredStreak: parsedMasteredStreak,
+      dailyCardsCompleted: (rawDailyCardsCompleted as num?)?.toInt() ?? 0,
+      dailyGoalDate: rawDailyGoalDate as String?,
+      dailyGoalTarget: ((rawDailyGoalTarget as num?)?.toInt() ?? 15).clamp(
+        5,
+        100,
+      ),
     );
   }
 
@@ -129,6 +206,12 @@ class UserProgress {
   final Set<String> masteredQuestionIds;
   final Map<String, int> missedQueue;
   final List<ExamSummary> examHistory;
+  final Set<String> bookmarkedQuestionIds;
+  final Map<String, String> masteredAt;
+  final Map<String, int> masteredStreak;
+  final int dailyCardsCompleted;
+  final String? dailyGoalDate;
+  final int dailyGoalTarget;
 
   UserProgress copyWith({
     int? xp,
@@ -139,6 +222,13 @@ class UserProgress {
     Set<String>? masteredQuestionIds,
     Map<String, int>? missedQueue,
     List<ExamSummary>? examHistory,
+    Set<String>? bookmarkedQuestionIds,
+    Map<String, String>? masteredAt,
+    Map<String, int>? masteredStreak,
+    int? dailyCardsCompleted,
+    String? dailyGoalDate,
+    bool clearDailyGoalDate = false,
+    int? dailyGoalTarget,
   }) {
     return UserProgress(
       xp: xp ?? this.xp,
@@ -150,6 +240,15 @@ class UserProgress {
       masteredQuestionIds: masteredQuestionIds ?? this.masteredQuestionIds,
       missedQueue: missedQueue ?? this.missedQueue,
       examHistory: examHistory ?? this.examHistory,
+      bookmarkedQuestionIds:
+          bookmarkedQuestionIds ?? this.bookmarkedQuestionIds,
+      masteredAt: masteredAt ?? this.masteredAt,
+      masteredStreak: masteredStreak ?? this.masteredStreak,
+      dailyCardsCompleted: dailyCardsCompleted ?? this.dailyCardsCompleted,
+      dailyGoalDate: clearDailyGoalDate
+          ? null
+          : (dailyGoalDate ?? this.dailyGoalDate),
+      dailyGoalTarget: dailyGoalTarget ?? this.dailyGoalTarget,
     );
   }
 
@@ -164,6 +263,12 @@ class UserProgress {
       'examHistory': examHistory
           .map((summary) => summary.toJson())
           .toList(growable: false),
+      'bookmarkedQuestionIds': bookmarkedQuestionIds.toList(growable: false),
+      'masteredAt': masteredAt,
+      'masteredStreak': masteredStreak,
+      'dailyCardsCompleted': dailyCardsCompleted,
+      'dailyGoalDate': dailyGoalDate,
+      'dailyGoalTarget': dailyGoalTarget,
     };
   }
 
@@ -177,7 +282,13 @@ class UserProgress {
             other.lastStudiedDate == lastStudiedDate &&
             setEquals(other.masteredQuestionIds, masteredQuestionIds) &&
             mapEquals(other.missedQueue, missedQueue) &&
-            listEquals(other.examHistory, examHistory));
+            listEquals(other.examHistory, examHistory) &&
+            setEquals(other.bookmarkedQuestionIds, bookmarkedQuestionIds) &&
+            mapEquals(other.masteredAt, masteredAt) &&
+            mapEquals(other.masteredStreak, masteredStreak) &&
+            other.dailyCardsCompleted == dailyCardsCompleted &&
+            other.dailyGoalDate == dailyGoalDate &&
+            other.dailyGoalTarget == dailyGoalTarget);
   }
 
   @override
@@ -191,5 +302,15 @@ class UserProgress {
       missedQueue.entries.map((e) => Object.hash(e.key, e.value)),
     ),
     Object.hashAll(examHistory),
+    Object.hashAllUnordered(bookmarkedQuestionIds),
+    Object.hashAllUnordered(
+      masteredAt.entries.map((e) => Object.hash(e.key, e.value)),
+    ),
+    Object.hashAllUnordered(
+      masteredStreak.entries.map((e) => Object.hash(e.key, e.value)),
+    ),
+    dailyCardsCompleted,
+    dailyGoalDate,
+    dailyGoalTarget,
   );
 }
