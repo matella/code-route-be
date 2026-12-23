@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Sky / background -->
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+  <!-- Soft grassy verge behind sidewalk -->
+  <rect x="0" y="92" width="320" height="16" fill="#A7F3D0"/>
+  <!-- Sidewalk band -->
+  <rect x="0" y="108" width="320" height="18" fill="#D1D5DB"/>
+  <line x1="0" y1="126" x2="320" y2="126" stroke="#9CA3AF" stroke-width="2.5"/>
+  <!-- Roadway -->
+  <rect x="0" y="126" width="320" height="74" fill="#374151"/>
+  <line x1="0" y1="163" x2="320" y2="163" stroke="#F9FAFB" stroke-width="2.5" stroke-dasharray="14,12"/>
+
+  <!-- Subtle zone cards behind the 3 road-user symbols (keeps scene cohesive & clear) -->
+  <rect x="14" y="18" width="88" height="72" rx="10" fill="#F8FAFC" fill-opacity="0.7" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="116" y="18" width="88" height="72" rx="10" fill="#F8FAFC" fill-opacity="0.7" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="218" y="18" width="88" height="72" rx="10" fill="#F8FAFC" fill-opacity="0.7" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 1. Left: Blind pedestrian with white cane (near zebra / road edge) -->
+  <g transform="translate(56,92)">
+    <!-- Shadow on sidewalk -->
+    <ellipse cx="0" cy="24" rx="14" ry="3.5" fill="#111827" fill-opacity="0.18"/>
+    <!-- Legs stepping -->
+    <line x1="-2" y1="4" x2="-8" y2="23" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+    <line x1="2" y1="4" x2="9" y2="23" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+    <!-- Body/coat -->
+    <rect x="-8" y="-22" width="16" height="28" rx="5" fill="#0052B4" stroke="#111827" stroke-width="1.4"/>
+    <!-- Head & dark sunglasses -->
+    <circle cx="0" cy="-32" r="7.5" fill="#FDE68A" stroke="#111827" stroke-width="1.4"/>
+    <rect x="-1" y="-34.5" width="7" height="3.5" rx="1" fill="#111827"/>
+    <!-- Extended arm holding white cane -->
+    <line x1="5" y1="-16" x2="18" y2="-4" stroke="#0052B4" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="18" cy="-4" r="2.6" fill="#FDE68A" stroke="#111827" stroke-width="0.8"/>
+    <!-- White cane (prominent, dark outline + red tip) -->
+    <line x1="18" y1="-4" x2="38" y2="28" stroke="#111827" stroke-width="5.2" stroke-linecap="round"/>
+    <line x1="18" y1="-4" x2="38" y2="28" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <line x1="33" y1="20" x2="38" y2="28" stroke="#D92B2B" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <!-- Subtle crossing stripes right in front of pedestrian -->
+  <rect x="34" y="132" width="14" height="5" fill="#F9FAFB" fill-opacity="0.85"/>
+  <rect x="56" y="132" width="14" height="5" fill="#F9FAFB" fill-opacity="0.85"/>
+  <rect x="78" y="132" width="14" height="5" fill="#F9FAFB" fill-opacity="0.85"/>
+
+  <!-- 2. Center: Convoy / cortege (grouped figures/vehicles enclosed by dashed outline) -->
+  <g transform="translate(160,60)">
+    <rect x="-36" y="-22" width="72" height="44" rx="8" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5,3"/>
+    <!-- 3 aligned convoy silhouettes -->
+    <g transform="translate(-22,2)">
+      <circle cx="0" cy="-11" r="4.5" fill="#1E293B"/>
+      <rect x="-5" y="-5" width="10" height="17" rx="3" fill="#475569" stroke="#111827" stroke-width="1"/>
+      <rect x="-4" y="12" width="3" height="6" rx="1" fill="#111827"/>
+      <rect x="1" y="12" width="3" height="6" rx="1" fill="#111827"/>
+    </g>
+    <g transform="translate(0,2)">
+      <circle cx="0" cy="-11" r="4.5" fill="#1E293B"/>
+      <rect x="-5" y="-5" width="10" height="17" rx="3" fill="#15803D" stroke="#111827" stroke-width="1"/>
+      <rect x="-4" y="12" width="3" height="6" rx="1" fill="#111827"/>
+      <rect x="1" y="12" width="3" height="6" rx="1" fill="#111827"/>
+    </g>
+    <g transform="translate(22,2)">
+      <circle cx="0" cy="-11" r="4.5" fill="#1E293B"/>
+      <rect x="-5" y="-5" width="10" height="17" rx="3" fill="#475569" stroke="#111827" stroke-width="1"/>
+      <rect x="-4" y="12" width="3" height="6" rx="1" fill="#111827"/>
+      <rect x="1" y="12" width="3" height="6" rx="1" fill="#111827"/>
+    </g>
+  </g>
+  <!-- Small convoy arrow & neutral ? badge -->
+  <path d="M 134 102 L 186 102" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
+  <polygon points="193,102 183,97 183,107" fill="#475569"/>
+
+  <!-- 3. Right: Horse and rider on roadside verge -->
+  <g transform="translate(262,88)">
+    <!-- Shadow -->
+    <ellipse cx="0" cy="28" rx="22" ry="4" fill="#111827" fill-opacity="0.18"/>
+    <!-- Tail -->
+    <path d="M 20 -2 Q 29 3 27 15" fill="none" stroke="#451A03" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Four horse legs -->
+    <line x1="-12" y1="8" x2="-15" y2="27" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-4" y1="8" x2="-2" y2="27" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+    <line x1="10" y1="8" x2="8" y2="27" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+    <line x1="17" y1="8" x2="21" y2="27" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+    <!-- Horse body -->
+    <rect x="-18" y="-8" width="38" height="19" rx="9" fill="#92400E" stroke="#111827" stroke-width="1.3"/>
+    <!-- Neck & head facing left -->
+    <path d="M -14 -4 L -26 -24 L -16 -26 L -4 -6 Z" fill="#92400E" stroke="#111827" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="-26" cy="-21" rx="8.5" ry="4.8" transform="rotate(-24 -26 -21)" fill="#92400E" stroke="#111827" stroke-width="1.2"/>
+    <!-- Ear -->
+    <polygon points="-21,-26 -19,-32 -16,-25" fill="#78350F" stroke="#111827" stroke-width="1"/>
+    <!-- Saddle -->
+    <rect x="-6" y="-10" width="14" height="6" rx="2" fill="#1E293B"/>
+    <!-- Rider -->
+    <rect x="-4" y="-30" width="11" height="20" rx="4" fill="#D92B2B" stroke="#111827" stroke-width="1.2"/>
+    <line x1="1" y1="-11" x2="-3" y2="4" stroke="#1E293B" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="1.5" cy="-38" r="5.8" fill="#FDE68A" stroke="#111827" stroke-width="1.2"/>
+    <path d="M -4.5 -39 A 6 6 0 0 1 7.5 -39 Z" fill="#111827"/>
+    <!-- Reins -->
+    <line x1="-2" y1="-20" x2="-28" y2="-18" stroke="#111827" stroke-width="1"/>
+  </g>
+
+  <!-- Neutral approaching car on bottom road lane -->
+  <g transform="translate(158,180)">
+    <!-- Soft headlight beams -->
+    <polygon points="30,-6 68,-14 68,14 30,6" fill="#FACC15" fill-opacity="0.22"/>
+    <!-- Car body (side view) -->
+    <path d="M -28 8 L -28 -2 Q -28 -8 -20 -8 L -12 -18 L 14 -18 L 22 -8 L 28 -6 Q 32 -4 32 2 L 32 8 Z" fill="#0055A4" stroke="#111827" stroke-width="1.5"/>
+    <!-- Windows -->
+    <polygon points="-10,-15 11,-15 17,-8 -13,-8" fill="#E0F2FE" stroke="#111827" stroke-width="0.9"/>
+    <!-- Wheels -->
+    <circle cx="-16" cy="9" r="6" fill="#111827"/>
+    <circle cx="-16" cy="9" r="2.5" fill="#9CA3AF"/>
+    <circle cx="18" cy="9" r="6" fill="#111827"/>
+    <circle cx="18" cy="9" r="2.5" fill="#9CA3AF"/>
+  </g>
+
+  <!-- Neutral ? badges (spoiler-free) -->
+  <circle cx="94" cy="28" r="9.5" fill="#F59E0B" stroke="#111827" stroke-width="1.4"/>
+  <text x="94" y="32" font-family="sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+
+  <circle cx="196" cy="28" r="9.5" fill="#F59E0B" stroke="#111827" stroke-width="1.4"/>
+  <text x="196" y="32" font-family="sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+
+  <circle cx="298" cy="28" r="9.5" fill="#F59E0B" stroke="#111827" stroke-width="1.4"/>
+  <text x="298" y="32" font-family="sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+</svg>

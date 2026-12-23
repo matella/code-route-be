@@ -2359,5 +2359,201 @@
       "de": "Klassische Prüfungsfalle in Belgien: Ein STOP-Zeichen (B5) oder B1 zu missachten ist ein Verstoß des 2. Grades (KE 30.09.2005, Art. 2). Art. 38, Art. 40.4.2 und Art. 19.4 sind hingegen 3. Grad, und Art. 4.2 ist 4. Grad."
     },
     "ruleRef": "AR 30/09/2005 (degrés 2, 3 et 4)"
+  },
+  {
+    "id": "pri_049",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "horses_blind_corteges"
+    },
+    "question": {
+      "fr": "Vous abordez un carrefour sans feux où circule un cortège, une procession, un groupe d'écoliers ou une colonne militaire. Même si vous venez de droite, quelle règle s'applique ?",
+      "nl": "Je nadert een kruispunt zonder lichten waar een stoet, optocht, groep scholieren of militaire kolonne rijdt of stapt. Zelfs als je van rechts komt, welke regel geldt?",
+      "de": "Sie nähern sich einer Kreuzung ohne Ampeln, an der ein Umzug, eine Prozession, eine Schülergruppe oder eine Militärkolonne unterwegs ist. Welche Regel gilt selbst dann, wenn Sie von rechts kommen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Il est interdit de couper le cortège ou la colonne (infraction du 2e degré), même en venant de droite",
+        "nl": "Het is verboden de stoet of kolonne te doorsnijden (overtreding van de 2e graad), ook als je van rechts komt",
+        "de": "Es ist verboten, den Zug oder die Kolonne zu durchbrechen (Verstoß 2. Grades), selbst wenn man von rechts kommt"
+      },
+      {
+        "id": "b",
+        "fr": "Vous gardez la priorité de droite si le cortège n'est pas escorté par la police",
+        "nl": "Je behoudt voorrang van rechts als de stoet niet door de politie wordt begeleid",
+        "de": "Sie behalten den Rechtsvorrang, wenn der Zug nicht von der Polizei begleitet wird"
+      },
+      {
+        "id": "c",
+        "fr": "Vous pouvez vous insérer prudemment à faible allure si un espace de 5 m apparaît",
+        "nl": "Je mag voorzichtig tegen lage snelheid tussenvoegen zodra er 5 m ruimte ontstaat",
+        "de": "Sie dürfen sich vorsichtig in Schrittgeschwindigkeit einfädeln, sobald eine Lücke von 5 m entsteht"
+      },
+      {
+        "id": "d",
+        "fr": "Seules les colonnes militaires sont protégées ; les groupes d'écoliers doivent céder le passage",
+        "nl": "Alleen militaire kolonnes zijn beschermd; groepen scholieren moeten voorrang verlenen",
+        "de": "Nur Militärkolonnen sind geschützt; Schülergruppen müssen Vorrang gewähren"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En vertu de l'article 41.1 du Code de la route, il est strictement interdit de couper un élément de colonne militaire, un cortège, une procession ou un groupe d'écoliers/piétons en rangs, même si vous bénéficiez normalement de la priorité de droite. Cette infraction est classée au 2e degré (AR 30/09/2005).",
+      "nl": "Volgens artikel 41.1 van de wegcode is het strikt verboden een element van een militaire kolonne, een stoet, een optocht of een groep scholieren/voetgangers in rijen te doorsnijden, ook als je normaal voorrang van rechts hebt. Dit is een overtreding van de 2e graad (KB 30/09/2005).",
+      "de": "Gemäß Artikel 41.1 der Straßenverkehrsordnung ist es streng verboten, einen Teil einer Militärkolonne, einen Umzug, eine Prozession oder eine geschlossene Schüler-/Fußgängergruppe zu durchbrechen, selbst wenn man normalerweise Rechtsvorrang hätte. Dies ist ein Verstoß des 2. Grades (KE 30.09.2005)."
+    },
+    "ruleRef": "Art. 41.1 & AR 30/09/2005 (2e degré)"
+  },
+  {
+    "id": "pri_050",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "horses_blind_corteges"
+    },
+    "question": {
+      "fr": "Une personne aveugle ou malvoyante munie d'une canne blanche ou jaune traverse ou s'apprête à traverser la chaussée en dehors d'un passage pour piétons. Que devez-vous faire ?",
+      "nl": "Een blinde of slechtziende persoon met een witte of gele stok steekt de rijbaan over of staat op het punt dat te doen buiten een zebrapad. Wat moet je doen?",
+      "de": "Eine blinde oder sehbehinderte Person mit weißem oder gelbem Stock überquert die Fahrbahn außerhalb eines Fußgängerüberwegs oder ist im Begriff dazu. Was müssen Sie tun?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Continuer à votre vitesse car elle ne se trouve pas sur un passage pour piétons",
+        "nl": "Doorrijden aan dezelfde snelheid omdat zij zich niet op een zebrapad bevindt",
+        "de": "Mit unveränderter Geschwindigkeit weiterfahren, da kein Fußgängerüberweg vorhanden ist"
+      },
+      {
+        "id": "b",
+        "fr": "Klaxonner brièvement pour signaler votre présence sans vous arrêter",
+        "nl": "Kort claxonneren om je aanwezigheid te melden zonder te stoppen",
+        "de": "Kurz hupen, um auf sich aufmerksam zu machen, ohne anzuhalten"
+      },
+      {
+        "id": "c",
+        "fr": "Ralentir et, au besoin, vous arrêter pour la laisser traverser en toute sécurité",
+        "nl": "Vertragen en zo nodig stoppen om haar veilig te laten oversteken",
+        "de": "Langsamer fahren und nötigenfalls anhalten, um sie sicher überqueren zu lassen"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement ralentir si la canne est blanche ; la canne jaune n'impose aucun arrêt",
+        "nl": "Enkel vertragen bij een witte stok; een gele stok verplicht niet tot stoppen",
+        "de": "Nur bei einem weißen Stock verlangsamen; ein gelber Stock erfordert kein Anhalten"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Selon l'article 40.2 du Code de la route, tout conducteur doit redoubler de prudence face aux personnes aveugles ou malvoyantes munies d'une canne blanche ou jaune (avec ou sans passage pour piétons) : il doit ralentir et, au besoin, s'arrêter pour leur permettre de traverser en sécurité. Ne klaxonnez jamais brusquement.",
+      "nl": "Volgens artikel 40.2 van de wegcode moet elke bestuurder dubbel voorzichtig zijn tegenover blinde of slechtziende personen met een witte of gele stok (met of zonder zebrapad): je moet vertragen en zo nodig stoppen om hen veilig te laten oversteken. Claxonneer nooit bruusk.",
+      "de": "Nach Artikel 40.2 der Straßenverkehrsordnung müssen alle Fahrer gegenüber blinden oder sehbehinderten Personen mit weißem oder gelbem Stock (mit oder ohne Zebrastreifen) doppelt vorsichtig sein: Sie müssen langsamer fahren und nötigenfalls anhalten, um ihnen ein sicheres Überqueren zu ermöglichen. Hupen Sie niemals abrupt."
+    },
+    "ruleRef": "Art. 40.2"
+  },
+  {
+    "id": "pri_051",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "cyclist_group_captain"
+    },
+    "question": {
+      "fr": "À un carrefour sans feux lumineux, un capitaine de route (brassard tricolore belge) d'un groupe de 15 à 50 cyclistes lève un disque représentant le signal C3. Que devez-vous faire ?",
+      "nl": "Aan een kruispunt zonder verkeerslichten houdt een wegkapitein (Belgische driekleurige armband) van een groep van 15 tot 50 fietsers een schijf met het bord C3 omhoog. Wat moet je doen?",
+      "de": "An einer Kreuzung ohne Ampeln hält ein Wegkapitän (belgische dreifarbige Armbinde) einer Gruppe von 15 bis 50 Radfahrern eine Scheibe mit dem Zeichen C3 hoch. Was müssen Sie tun?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Ignorer le signal car seul un agent de police peut arrêter la circulation",
+        "nl": "Het teken negeren omdat enkel een politieagent het verkeer mag stilleggen",
+        "de": "Das Zeichen ignorieren, da nur ein Polizeibeamter den Verkehr anhalten darf"
+      },
+      {
+        "id": "b",
+        "fr": "Vous arrêter obligatoirement pour laisser passer l'ensemble du groupe de cyclistes",
+        "nl": "Verplicht stoppen om de volledige groep fietsers te laten voorbijrijden",
+        "de": "Verpflichtend anhalten, um die gesamte Radfahrergruppe vorbeifahren zu lassen"
+      },
+      {
+        "id": "c",
+        "fr": "Vous arrêter uniquement si le carrefour est équipé d'un panneau B1",
+        "nl": "Enkel stoppen als er een bord B1 aan het kruispunt staat",
+        "de": "Nur anhalten, wenn an der Kreuzung ein Zeichen B1 angebracht ist"
+      },
+      {
+        "id": "d",
+        "fr": "Ralentir mais passer devant la queue du peloton si vous venez de droite",
+        "nl": "Vertragen maar voor de staart van de groep rijden als je van rechts komt",
+        "de": "Langsamer fahren, aber vor dem Ende der Gruppe vorbeifahren, wenn man von rechts kommt"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Selon l'article 43bis, aux carrefours où la circulation n'est pas réglée par des feux lumineux, les capitaines de route d'un groupe de cyclistes (15 à 50 participants, ou plus) peuvent immobiliser la circulation transversale au moyen du disque C3 (cercle blanc bordé de rouge). Les conducteurs sont obligés de s'arrêter pour laisser passer le groupe.",
+      "nl": "Volgens artikel 43bis mogen de wegkapiteins van een groep fietsers (15 tot 50 deelnemers, of meer) aan kruispunten zonder verkeerslichten het dwarsverkeer stilleggen met behulp van de schijf C3 (witte cirkel met rode rand). Bestuurders moeten verplicht stoppen om de groep te laten passeren.",
+      "de": "Gemäß Artikel 43bis dürfen Wegkapitäne einer Radfahrergruppe (15 bis 50 Teilnehmende oder mehr) an Kreuzungen ohne Ampeln den Querverkehr mit der Scheibe C3 (weißer Kreis mit rotem Rand) anhalten. Fahrer sind verpflichtet anzuhalten, um die Gruppe vorbeizulassen."
+    },
+    "ruleRef": "Art. 43bis"
+  },
+  {
+    "id": "pri_052",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "priority",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "cyclist_group_captain"
+    },
+    "question": {
+      "fr": "Un groupe de 15 à 50 cyclistes circule sur une route bordée d'une piste cyclable. Quelle affirmation est exacte ?",
+      "nl": "Een groep van 15 tot 50 fietsers rijdt op een weg waarlangs een fietspad ligt. Welke stelling is juist?",
+      "de": "Eine Gruppe von 15 bis 50 Radfahrern fährt auf einer Straße mit angrenzendem Radweg. Welche Aussage ist richtig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Ils doivent obligatoirement emprunter la piste cyclable en file indienne",
+        "nl": "Ze moeten verplicht het fietspad gebruiken en achter elkaar rijden",
+        "de": "Sie müssen zwingend den Radweg benutzen und hintereinander fahren"
+      },
+      {
+        "id": "b",
+        "fr": "Ils ne peuvent rouler sur la chaussée que hors agglomération",
+        "nl": "Ze mogen enkel buiten de bebouwde kom op de rijbaan rijden",
+        "de": "Sie dürfen nur außerorts auf der Fahrbahn fahren"
+      },
+      {
+        "id": "c",
+        "fr": "Ils peuvent rouler à trois de front sur toute la largeur de la chaussée",
+        "nl": "Ze mogen met drie naast elkaar over de volledige breedte van de rijbaan rijden",
+        "de": "Sie dürfen zu dritt nebeneinander über die gesamte Fahrbahnbreite fahren"
+      },
+      {
+        "id": "d",
+        "fr": "Ils ne sont pas tenus d'emprunter la piste cyclable et peuvent rouler à deux de front sur la chaussée, à condition de rester groupés",
+        "nl": "Ze zijn niet verplicht het fietspad te gebruiken en mogen met twee naast elkaar op de rijbaan rijden, op voorwaarde dat ze gegroepeerd blijven",
+        "de": "Sie müssen den Radweg nicht benutzen und dürfen zu zweit nebeneinander auf der Fahrbahn fahren, sofern sie zusammenbleiben"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En vertu de l'article 43bis du Code de la route, les groupes de 15 à 50 cyclistes (et de 51 à 150) ne sont pas tenus d'emprunter les pistes cyclables et peuvent rouler en permanence à deux de front sur la chaussée, à condition de rester groupés. Pour un groupe de 15 à 50 participants, les capitaines de route sont facultatifs.",
+      "nl": "Volgens artikel 43bis van de wegcode zijn groepen van 15 tot 50 fietsers (en van 51 tot 150) niet verplicht de fietspaden te gebruiken en mogen ze voortdurend met twee naast elkaar op de rijbaan rijden, op voorwaarde dat ze gegroepeerd blijven. Voor een groep van 15 tot 50 deelnemers zijn wegkapiteins facultatief.",
+      "de": "Nach Artikel 43bis der Straßenverkehrsordnung sind Gruppen von 15 bis 50 Radfahrern (sowie von 51 bis 150) nicht verpflichtet, die Radwege zu benutzen, und dürfen dauerhaft zu zweit nebeneinander auf der Fahrbahn fahren, sofern sie in der Gruppe zusammenbleiben. Bei 15 bis 50 Teilnehmenden sind Wegkapitäne freiwillig."
+    },
+    "ruleRef": "Art. 43bis"
   }
 ]

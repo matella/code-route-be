@@ -2252,5 +2252,103 @@
       "de": "In Tunneln (Art. 24, Abs. 1, 5°) sind Halten und Parken auf der Fahrbahn streng verboten (außer bei Panne/Notfall). Zudem muss, sobald die natürliche Sichtweite unter rund 200 m fällt, — was in einem Tunnel selbst bei Sonnenschein der Fall ist — das Abblendlicht (nicht bloß Tagfahrlicht) eingeschaltet sein (Art. 30.1)."
     },
     "ruleRef": "Art. 24, al. 1, 5° & Art. 30.1"
+  },
+  {
+    "id": "man_047",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "truck_blind_spot"
+    },
+    "question": {
+      "fr": "Devant vous, un poids lourd ou un autobus actionne son clignotant droit à l'approche d'un virage à droite. Quel comportement est le plus sûr ?",
+      "nl": "Voor je zet een vrachtwagen of autobus zijn rechter richtingaanwijzer aan bij het naderen van een bocht naar rechts. Welk gedrag is het veiligst?",
+      "de": "Vor Ihnen setzt ein LKW oder Bus vor einer Rechtskurve den rechten Blinker. Welches Verhalten ist am sichersten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Ne jamais se placer à sa droite, rester bien en retrait derrière lui et laisser de la place pour son déport",
+        "nl": "Nooit rechts naast hem gaan rijden, ruim achter hem blijven en plaats laten voor zijn uitzwaai",
+        "de": "Sich niemals rechts daneben setzen, deutlich hinter ihm bleiben und Platz für sein Ausschwenken lassen"
+      },
+      {
+        "id": "b",
+        "fr": "Le dépasser rapidement par la droite tant qu'il s'écarte légèrement vers la gauche",
+        "nl": "Hem snel rechts inhalen zolang hij lichtjes naar links uitwijkt",
+        "de": "Ihn schnell rechts überholen, solange er leicht nach links ausholt"
+      },
+      {
+        "id": "c",
+        "fr": "Avancer jusqu'à sa portière avant droite pour être certain qu'il vous voie dans le rétroviseur",
+        "nl": "Doorrijden tot naast zijn rechter voordeur om zeker te zijn dat hij je in de spiegel ziet",
+        "de": "Bis zu seiner rechten Vordertür vorfahren, um sicher zu sein, dass er Sie im Spiegel sieht"
+      },
+      {
+        "id": "d",
+        "fr": "Klaxonner et vous engager en même temps que lui dans le virage",
+        "nl": "Claxonneren en tegelijk met hem de bocht nemen",
+        "de": "Hupen und gleichzeitig mit ihm in die Kurve einbiegen"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Les poids lourds et autobus possèdent d'importants angles morts devant et le long de leur flanc droit, et doivent souvent se déporter vers la gauche avant de tourner à droite. Ne vous glissez jamais à leur droite (risque d'écrasement) : restez nettement en retrait et gardez une marge de sécurité.",
+      "nl": "Vrachtwagens en autobussen hebben grote dode hoeken vooraan en langs hun rechterflank, en moeten vaak naar links uitwijken voordat ze rechtsaf slaan. Duik nooit aan hun rechterzijde (verplettingsgevaar): blijf ruim achter hen en houd voldoende veiligheidsmarge.",
+      "de": "LKW und Busse haben große tote Winkel vorne und entlang ihrer rechten Flanke und müssen vor dem Rechtsabbiegen oft nach links ausholen. Fahren Sie niemals rechts neben sie (Quetschgefahr): Bleiben Sie deutlich zurück und halten Sie Sicherheitsabstand."
+    },
+    "ruleRef": "Art. 7.2 & Art. 10.1"
+  },
+  {
+    "id": "man_048",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "horses_blind_corteges"
+    },
+    "question": {
+      "fr": "Vous vous apprêtez à dépasser des cavaliers ou des animaux de monture circulant le long de la route. Quelle règle devez-vous appliquer ?",
+      "nl": "Je staat op het punt ruiters of rijdieren langs de weg in te halen. Welke regel moet je toepassen?",
+      "de": "Sie sind im Begriff, Reiter oder Reittiere entlang der Straße zu überholen. Welche Regel müssen Sie beachten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Klaxonner brièvement pour avertir le cavalier de votre arrivée",
+        "nl": "Kort claxonneren om de ruiter te waarschuwen dat je eraan komt",
+        "de": "Kurz hupen, um den Reiter vor Ihrem Herannahen zu warnen"
+      },
+      {
+        "id": "b",
+        "fr": "Accélérer franchement pour limiter le temps passé à côté des chevaux",
+        "nl": "Stevig versnellen om zo kort mogelijk naast de paarden te rijden",
+        "de": "Kräftig beschleunigen, um die Zeit neben den Pferden zu verkürzen"
+      },
+      {
+        "id": "c",
+        "fr": "Ralentir fortement, laisser un large écart latéral (et s'arrêter si les chevaux s'effraient), sans jamais klaxonner ni faire vrombir le moteur",
+        "nl": "Sterk vertragen, een ruime zijdelingse afstand laten (en stoppen als de paarden schrikken), zonder ooit te claxonneren of de motor te laten loeien",
+        "de": "Stark verlangsamen, großen seitlichen Abstand halten (und bei scheuenden Pferden anhalten), niemals hupen oder den Motor aufheulen lassen"
+      },
+      {
+        "id": "d",
+        "fr": "Maintenir 50 km/h en serrant la droite de la chaussée si personne ne vient en face",
+        "nl": "50 km/u aanhouden en rechts op de rijbaan blijven als er geen tegenligger is",
+        "de": "50 km/h halten und rechts fahren, wenn kein Gegenverkehr kommt"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Conformément à l'article 10.3 du Code de la route, tout conducteur doit ralentir à l'approche d'animaux de trait, de charge ou de monture et s'arrêter s'ils montrent des signes de frayeur. Laissez toujours un large écart latéral et évitez tout bruit brusque (klaxon interdit près d'animaux qu'il pourrait effrayer, Art. 33.2, et pas de coups d'accélérateur).",
+      "nl": "Overeenkomstig artikel 10.3 van de wegcode moet elke bestuurder vertragen bij het naderen van trek-, last- of rijdieren en stoppen als ze tekenen van angst vertonen. Laat altijd een ruime zijdelingse afstand en vermijd elk bruusk geluid (claxon verboden als die dieren kan doen schrikken, Art. 33.2, en geen gasstoten).",
+      "de": "Gemäß Artikel 10.3 der Straßenverkehrsordnung muss jeder Fahrer beim Annähern an Zug-, Last- oder Reittiere langsamer fahren und anhalten, wenn sie Anzeichen von Scheu zeigen. Halten Sie stets einen großen seitlichen Abstand und vermeiden Sie plötzliche Geräusche (Hupen verboten, wenn es Tiere erschrecken kann, Art. 33.2, und kein Aufheulen des Motors)."
+    },
+    "ruleRef": "Art. 10.3 & Art. 33.2"
   }
 ]

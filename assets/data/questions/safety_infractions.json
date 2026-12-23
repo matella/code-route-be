@@ -2451,5 +2451,495 @@
       "de": "Bei reinem Sachschaden (Art. 52.2) sichern Sie kurz ab und räumen dann schnellstmöglich die Fahrbahn, wenn die Fahrzeuge fahrbereit sind, um Folgeunfälle oder Staus zu vermeiden. Füllen Sie anschließend in Sicherheit den Unfallbericht aus (bei Uneinigkeit oder Verweigerung der Daten die Polizei rufen)."
     },
     "ruleRef": "Art. 52.2 — Accidents à dégâts matériels uniquement"
+  },
+  {
+    "id": "saf_051",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "seatbelt_pregnant_headrest"
+    },
+    "question": {
+      "fr": "Une femme enceinte est conductrice ou passagère d'une voiture. Quelle règle s'applique concernant la ceinture de sécurité (Art. 35) ?",
+      "nl": "Een zwangere vrouw is bestuurster of passagier in een auto. Welke regel geldt voor de veiligheidsgordel (Art. 35)?",
+      "de": "Eine schwangere Frau fährt als Fahrerin oder Beifahrerin in einem Auto mit. Welche Regel gilt für den Sicherheitsgurt (Art. 35)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La ceinture reste obligatoire (sauf dérogation médicale officielle) ; la sangle ventrale doit passer bas, sous le ventre, sur les hanches",
+        "nl": "De gordel blijft verplicht (tenzij officiële medische vrijstelling); de heupband moet laag, onder de buik, over de heupen lopen",
+        "de": "Der Gurt bleibt Pflicht (außer bei offizieller medizinischer Befreiung); der Beckengurt muss tief unter dem Bauch über die Hüften verlaufen"
+      },
+      {
+        "id": "b",
+        "fr": "Elle en est automatiquement dispensée dès le 3e mois de grossesse sans attestation",
+        "nl": "Ze is automatisch vrijgesteld vanaf de 3e zwangerschapsmaand zonder attest",
+        "de": "Sie ist ab dem 3. Schwangerschaftsmonat automatisch ohne Attest befreit"
+      },
+      {
+        "id": "c",
+        "fr": "La ceinture est obligatoire uniquement sur autoroute et doit passer bien tendue au milieu du ventre",
+        "nl": "De gordel is enkel verplicht op de autosnelweg en moet strak over het midden van de buik lopen",
+        "de": "Der Gurt ist nur auf Autobahnen Pflicht und muss straff über die Mitte des Bauches verlaufen"
+      },
+      {
+        "id": "d",
+        "fr": "Seule la sangle diagonale doit être attachée, la sangle inférieure doit rester derrière le dos",
+        "nl": "Alleen de schouderband moet vastgemaakt worden, de onderste band moet achter de rug blijven",
+        "de": "Nur der Schultergurt muss angelegt werden, der untere Gurt muss hinter dem Rücken bleiben"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Selon l'Art. 35, la grossesse ne dispense pas automatiquement du port de la ceinture de sécurité : seule une dérogation médicale officielle (grave contre-indication) en exempte. Pour protéger la mère et le bébé, la sangle abdominale doit passer bas sous le ventre, bien à plat sur les os du bassin (hanches), et la sangle diagonale entre la poitrine.",
+      "nl": "Volgens Art. 35 geeft zwangerschap geen automatische vrijstelling van de gordelplicht: enkel een officiële medische vrijstelling (ernstige medische reden) volstaat. Om moeder en baby te beschermen moet de heupband laag onder de buik over de heupbeenderen liggen, en de diagonale band tussen de borsten.",
+      "de": "Nach Art. 35 befreit eine Schwangerschaft nicht automatisch von der Gurtpflicht: Nur eine offizielle medizinische Befreiung (schwerwiegender Grund) entbindet davon. Zum Schutz von Mutter und Kind muss der Beckengurt tief unter dem Bauch über den Hüftknochen liegen und der Schultergurt zwischen der Brust verlaufen."
+    },
+    "ruleRef": "Art. 35 — Port de la ceinture de sécurité"
+  },
+  {
+    "id": "saf_052",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "seatbelt_pregnant_headrest"
+    },
+    "question": {
+      "fr": "Concernant le nombre maximal de passagers et la responsabilité du port de la ceinture dans une voiture, quelle affirmation est correcte (Art. 35 & 44) ?",
+      "nl": "Wat klopt over het maximale aantal passagiers en de verantwoordelijkheid voor het dragen van de gordel in een auto (Art. 35 & 44)?",
+      "de": "Welche Aussage zur maximalen Anzahl an Fahrgästen und zur Verantwortung für die Gurtpflicht im Auto ist richtig (Art. 35 & 44)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le conducteur est pénalement responsable du non-port de la ceinture par ses passagers adultes",
+        "nl": "De bestuurder is strafrechtelijk verantwoordelijk als volwassen passagiers geen gordel dragen",
+        "de": "Der Fahrer ist strafrechtlich verantwortlich, wenn erwachsene Mitfahrer keinen Gurt tragen"
+      },
+      {
+        "id": "b",
+        "fr": "On ne peut jamais transporter plus de personnes qu'il n'y a de places équipées de ceintures ; chaque adulte est responsable pour lui-même, et le conducteur est responsable des mineurs (< 18 ans)",
+        "nl": "U mag nooit meer personen vervoeren dan er zitplaatsen met gordel zijn; elke volwassene is zelf verantwoordelijk en de bestuurder is verantwoordelijk voor minderjarigen (< 18 jaar)",
+        "de": "Es dürfen nie mehr Personen mitfahren als Sitzplätze mit Gurten vorhanden sind; jeder Erwachsene haftet für sich selbst, der Fahrer für Minderjährige (< 18 Jahre)"
+      },
+      {
+        "id": "c",
+        "fr": "Deux enfants peuvent partager la même ceinture à l'arrière si le trajet reste court en agglomération",
+        "nl": "Twee kinderen mogen achteraan dezelfde gordel delen als de rit kort is binnen de bebouwde kom",
+        "de": "Zwei Kinder dürfen sich hinten denselben Gurt teilen, wenn die Fahrt innerorts kurz ist"
+      },
+      {
+        "id": "d",
+        "fr": "Le conducteur est uniquement responsable des enfants de moins de 12 ans ; au-delà, chacun est responsable de lui-même",
+        "nl": "De bestuurder is enkel verantwoordelijk voor kinderen jonger dan 12 jaar; daarboven is iedereen zelf verantwoordelijk",
+        "de": "Der Fahrer ist nur für Kinder unter 12 Jahren verantwortlich; darüber haftet jeder für sich selbst"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "En voiture, il est interdit de transporter plus d'occupants qu'il n'y a de places munies d'une ceinture (Art. 35 & 44). Une ceinture ne sert jamais à deux personnes. Les passagers majeurs (18 ans et plus) sont personnellement responsables de leur propre amende, tandis que le conducteur est légalement responsable de l'attachement des passagers mineurs (< 18 ans).",
+      "nl": "In een auto mag u niet meer inzittenden vervoeren dan er zitplaatsen met veiligheidsgordel zijn (Art. 35 & 44). Eén gordel mag nooit voor twee personen gebruikt worden. Meerderjarige passagiers (18+) zijn zelf aansprakelijk voor hun boete; de bestuurder is wettelijk verantwoordelijk voor minderjarigen (< 18 jaar).",
+      "de": "Im Auto dürfen nicht mehr Personen befördert werden, als Sitzplätze mit Sicherheitsgurt vorhanden sind (Art. 35 & 44). Ein Gurt darf niemals für zwei Personen genutzt werden. Volljährige Mitfahrer (ab 18) haften selbst für ihr Bußgeld, während der Fahrer gesetzlich für minderjährige Passagiere (< 18 Jahre) verantwortlich ist."
+    },
+    "ruleRef": "Art. 35 & 44 — Places équipées et responsabilité des mineurs"
+  },
+  {
+    "id": "saf_053",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "seatbelt_pregnant_headrest"
+    },
+    "question": {
+      "fr": "Comment faut-il régler correctement son appui-tête pour réduire efficacement le risque de coup du lapin en cas de choc arrière ?",
+      "nl": "Hoe stelt u uw hoofdsteun correct in om het risico op een whiplash bij een kop-staartaanrijding doeltreffend te beperken?",
+      "de": "Wie stellt man die Kopfstütze richtig ein, um das Risiko eines Schleudertraumas bei einem Auffahrunfall wirksam zu verringern?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le plus bas possible, directement contre la nuque et incliné loin vers l'arrière",
+        "nl": "Zo laag mogelijk, rechtstreeks tegen de nek en ver naar achteren gekanteld",
+        "de": "So tief wie möglich, direkt im Nacken und weit nach hinten geneigt"
+      },
+      {
+        "id": "b",
+        "fr": "À hauteur des épaules en laissant environ 15 cm d'espace libre derrière le crâne",
+        "nl": "Op schouderhoogte met ongeveer 15 cm vrije ruimte achter het hoofd",
+        "de": "Auf Schulterhöhe mit etwa 15 cm freiem Abstand hinter dem Kopf"
+      },
+      {
+        "id": "c",
+        "fr": "Le bord supérieur aligné avec le sommet de la tête et le plus proche possible de l'arrière du crâne",
+        "nl": "De bovenrand op gelijke hoogte met de bovenkant van het hoofd en zo dicht mogelijk achter het hoofd",
+        "de": "Die Oberkante auf Höhe der Kopfspitze und so nah wie möglich hinter dem Hinterkopf"
+      },
+      {
+        "id": "d",
+        "fr": "Largement au-dessus de la tête pour pouvoir incliner le dossier à plus de 45°",
+        "nl": "Ruim boven het hoofd zodat de rugleuning meer dan 45° naar achteren kan worden gezet",
+        "de": "Weit über dem Kopf, damit die Rückenlehne um mehr als 45° zurückgestellt werden kann"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'appui-tête n'est pas un coussin de confort mais un élément de sécurité essentiel. Pour éviter le coup du lapin lors d'un choc arrière, son bord supérieur doit arriver au niveau du sommet du crâne (ou au moins au niveau des oreilles/yeux pour son centre) et être placé le plus près possible de l'arrière de la tête (idéalement moins de 4 cm).",
+      "nl": "De hoofdsteun is geen comfortkussen maar een cruciaal veiligheidselement. Om een whiplash bij een aanrijding langs achter te voorkomen, moet de bovenrand gelijk komen met de bovenkant van het hoofd en zo dicht mogelijk achter het achterhoofd zitten (ideaal minder dan 4 cm).",
+      "de": "Die Kopfstütze ist kein Komfortkissen, sondern ein wichtiges Sicherheitselement. Um ein Schleudertrauma bei einem Auffahrunfall zu verhindern, muss ihre Oberkante auf Höhe des oberen Kopfendes liegen und möglichst nah am Hinterkopf positioniert sein (ideal unter 4 cm Abstand)."
+    },
+    "ruleRef": "Sécurité passive — Réglage de l'appui-tête"
+  },
+  {
+    "id": "saf_054",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "aquaplaning_water"
+    },
+    "question": {
+      "fr": "Sous forte pluie, votre voiture perd brusquement l'adhérence et « flotte » sur une pellicule d'eau (aquaplanage). Quelle est la bonne réaction ?",
+      "nl": "Bij hevige regen verliest uw auto plots grip en 'drijft' hij op een laagje water (aquaplaning). Wat is de juiste reactie?",
+      "de": "Bei starkem Regen verliert Ihr Auto plötzlich die Haftung und „schwimmt“ auf einem Wasserfilm (Aquaplaning). Wie reagieren Sie richtig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Freiner brutalement à fond pour forcer les pneus à toucher l'asphalte",
+        "nl": "Bruusk en voluit remmen om de banden weer contact te laten maken met het asfalt",
+        "de": "Brutal voll bremsen, damit die Reifen wieder Kontakt zum Asphalt bekommen"
+      },
+      {
+        "id": "b",
+        "fr": "Accélérer légèrement et braquer vivement à gauche et à droite pour évacuer l'eau",
+        "nl": "Licht versnellen en scherp links en rechts sturen om het water weg te duwen",
+        "de": "Leicht beschleunigen und kräftig nach links und rechts lenken, um das Wasser zu verdrängen"
+      },
+      {
+        "id": "c",
+        "fr": "Tirer le frein à main par à-coups tout en gardant le pied sur l'accélérateur",
+        "nl": "Met schokken aan de handrem trekken terwijl u gas blijft geven",
+        "de": "Die Handbremse ruckartig ziehen und gleichzeitig weiter Gas geben"
+      },
+      {
+        "id": "d",
+        "fr": "Relâcher doucement l'accélérateur, débrayer (boîte manuelle) et tenir le volant bien droit sans freiner brusquement",
+        "nl": "Voorzichtig het gaspedaal loslaten, ontkoppelen (handgeschakeld) en het stuur recht houden zonder bruusk te remmen",
+        "de": "Sanft vom Gas gehen, auskuppeln (Schaltgetriebe) und das Lenkrad gerade halten, ohne abrupt zu bremsen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En cas d'aquaplanage, les pneus ne touchent plus la chaussée : tout freinage brutal ou coup de volant risquerait une violente perte de contrôle dès que l'adhérence revient. Le bon réflexe est de lever doucement le pied de l'accélérateur, de débrayer (boîte manuelle) pour supprimer tout couple moteur et de maintenir fermement le volant droit jusqu'au retour du contact.",
+      "nl": "Bij aquaplaning raken de banden het wegdek niet meer: bruusk remmen of rukken aan het stuur leidt tot zwaar controleverlies zodra de grip terugkeert. Laat het gaspedaal rustig los, druk de koppeling in (manueel) en houd het stuur stevig recht tot de banden weer grip hebben.",
+      "de": "Bei Aquaplaning verlieren die Reifen den Kontakt zur Fahrbahn: Abruptes Bremsen oder heftiges Lenken führt beim Wiedereinsetzen der Haftung zu schwerem Kontrollverlust. Nehmen Sie sanft den Fuß vom Gas, treten Sie die Kupplung (Schaltgetriebe) und halten Sie das Lenkrad fest geradeaus, bis die Reifen wieder greifen."
+    },
+    "ruleRef": "Conduite préventive — Réaction en cas d'aquaplanage"
+  },
+  {
+    "id": "saf_055",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "aquaplaning_water"
+    },
+    "question": {
+      "fr": "Quels sont les principaux facteurs techniques et de conduite qui augmentent fortement le risque d'aquaplanage ?",
+      "nl": "Welke technische en rijfactoren verhogen het risico op aquaplaning het sterkst?",
+      "de": "Welche technischen Faktoren und Fahrfehler erhöhen das Aquaplaning-Risiko am stärksten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Uniquement le type de carburant et le poids des passagers à l'arrière",
+        "nl": "Enkel het type brandstof en het gewicht van de passagiers achteraan",
+        "de": "Nur die Kraftstoffart und das Gewicht der Fahrgäste hinten"
+      },
+      {
+        "id": "b",
+        "fr": "Une vitesse excessive, des rainures de pneus usées et une pression de pneus incorrecte (notamment trop basse)",
+        "nl": "Overdreven snelheid, versleten bandenprofiel en een foutieve (vooral te lage) bandenspanning",
+        "de": "Überhöhte Geschwindigkeit, abgefahrenes Reifenprofil und falscher (insbesondere zu niedriger) Reifendruck"
+      },
+      {
+        "id": "c",
+        "fr": "Des pneus neufs très profonds, une vitesse réduite et des phares de croisement allumés",
+        "nl": "Nieuwe banden met diep profiel, een lage snelheid en brandende dimlichten",
+        "de": "Neue Reifen mit tiefem Profil, niedrige Geschwindigkeit und eingeschaltetes Abblendlicht"
+      },
+      {
+        "id": "d",
+        "fr": "L'utilisation de la climatisation et le réglage bas des appui-têtes",
+        "nl": "Het gebruik van airconditioning en een laag ingestelde hoofdsteun",
+        "de": "Die Nutzung der Klimaanlage und eine tief eingestellte Kopfstütze"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "L'aquaplanage survient quand les rainures du pneu ne parviennent plus à évacuer l'eau assez vite. Ce risque grimpe fortement avec : une vitesse trop élevée, des pneus usés (profondeur minimale légale 1,6 mm, mais l'évacuation chute déjà fortement sous 3 mm) et une mauvaise pression (un pneu sous-gonflé s'écrase et retient un coin d'eau sous la bande de roulement).",
+      "nl": "Aquaplaning ontstaat wanneer de groeven in de band het water niet snel genoeg kunnen afvoeren. Het risico stijgt sterk bij overdreven snelheid, versleten profiel (wettelijk minimum 1,6 mm, maar al sterk minder afvoer onder 3 mm) en een verkeerde spanning (een te zachte band vormt gemakkelijker een waterwig).",
+      "de": "Aquaplaning entsteht, wenn die Reifenrillen das Wasser nicht mehr schnell genug verdrängen können. Das Risiko steigt stark durch überhöhte Geschwindigkeit, abgefahrenes Profil (gesetzliches Minimum 1,6 mm, aber deutlich schlechtere Ableitung unter 3 mm) und falschen Reifendruck (zu wenig Druck fördert den Wasserkeil)."
+    },
+    "ruleRef": "Sécurité routière — Facteurs d'aquaplanage & état des pneus"
+  },
+  {
+    "id": "saf_056",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "horn_flash_lights"
+    },
+    "question": {
+      "fr": "Dans quels cas l'usage du klaxon (avertisseur sonore) est-il autorisé en Belgique selon l'Art. 33 ?",
+      "nl": "In welke gevallen is het gebruik van de claxon (geluidstoestel) in België toegelaten volgens Art. 33?",
+      "de": "In welchen Fällen ist die Benutzung der Hupe (Schallzeichenvorrichtung) in Belgien nach Art. 33 erlaubt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le plus brièvement possible : uniquement pour éviter un accident, et hors agglomération de jour pour avertir un conducteur que l'on va dépasser",
+        "nl": "Zo kort mogelijk: enkel om een ongeval te vermijden, en buiten de bebouwde kom overdag om een bestuurder te waarschuwen vóór het inhalen",
+        "de": "So kurz wie möglich: nur zur Vermeidung eines Unfalls sowie außerorts bei Tag, um einen Fahrer vor dem Überholen zu warnen"
+      },
+      {
+        "id": "b",
+        "fr": "En agglomération pour signaler son arrivée à un ami ou accélérer un conducteur au feu vert",
+        "nl": "Binnen de bebouwde kom om een vriend te begroeten of een bestuurder bij groen licht aan te sporen",
+        "de": "Innerorts, um einen Bekannten zu grüßen oder einen Fahrer bei Grün zum Weiterfahren aufzufordern"
+      },
+      {
+        "id": "c",
+        "fr": "À tout moment dès qu'un autre usager commet une infraction ou roule trop lentement",
+        "nl": "Op elk moment zodra een andere weggebruiker een overtreding begaat of te traag rijdt",
+        "de": "Jederzeit, sobald ein anderer Verkehrsteilnehmer einen Verstoß begeht oder zu langsam fährt"
+      },
+      {
+        "id": "d",
+        "fr": "En agglomération comme hors agglomération avant chaque dépassement de nuit",
+        "nl": "Zowel binnen als buiten de bebouwde kom 's nachts vóór elke inhaalbeweging",
+        "de": "Sowohl innerorts als auch außerorts nachts vor jedem Überholvorgang"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "L'Art. 33 limite strictement l'avertisseur sonore : il doit être le plus bref possible et ne peut servir que pour donner les avertissements nécessaires afin d'éviter un accident. Hors agglomération (et jamais en agglomération sauf danger), il est aussi permis de jour pour prévenir un conducteur que l'on s'apprête à le dépasser.",
+      "nl": "Art. 33 beperkt het gebruik van de claxon strikt: zo kort mogelijk en enkel voor noodzakelijke waarschuwingen om een ongeval te vermijden. Buiten de bebouwde kom mag de claxon overdag ook kort gebruikt worden om een bestuurder te waarschuwen die u wilt inhalen.",
+      "de": "Art. 33 schränkt die Hupe streng ein: Sie darf nur möglichst kurz und ausschließlich für notwendige Warnungen zur Unfallvermeidung genutzt werden. Außerorts ist sie tagsüber zusätzlich erlaubt, um einen Fahrer vor dem Überholen zu warnen."
+    },
+    "ruleRef": "Art. 33 — Emploi des avertisseurs sonores"
+  },
+  {
+    "id": "saf_057",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "horn_flash_lights"
+    },
+    "question": {
+      "fr": "Entre la tombée et le lever du jour (la nuit), hors danger immédiat d'accident, comment devez-vous remplacer le klaxon pour avertir un conducteur avant de le dépasser (Art. 33.2) ?",
+      "nl": "Tussen het vallen van de avond en het aanbreken van de dag ('s nachts), zonder onmiddellijk ongevalsgevaar, hoe vervangt u de claxon om een bestuurder vóór het inhalen te waarschuwen (Art. 33.2)?",
+      "de": "Wie ersetzen Sie nachts (zwischen Einbruch der Dunkelheit und Tagesanbruch), sofern keine unmittelbare Unfallgefahr besteht, die Hupe vor dem Überholen (Art. 33.2)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "En allumant vos feux de détresse pendant toute la manœuvre",
+        "nl": "Door tijdens het hele maneuver de vier richtingaanwijzers aan te zetten",
+        "de": "Indem Sie während des gesamten Überholvorgangs die Warnblinkanlage einschalten"
+      },
+      {
+        "id": "b",
+        "fr": "En donnant deux longs coups de klaxon à l'approche du véhicule",
+        "nl": "Door twee lange claxonstoten te geven bij het naderen",
+        "de": "Indem Sie beim Heranfahren zweimal lang hupen"
+      },
+      {
+        "id": "c",
+        "fr": "En allumant le feu antibrouillard arrière de manière prolongée",
+        "nl": "Door het achtermistlicht langdurig in te schakelen",
+        "de": "Indem Sie die Nebelschlussleuchte längere Zeit einschalten"
+      },
+      {
+        "id": "d",
+        "fr": "Par de brefs appels de phares (allumage court et alternatif des feux de route et/ou de croisement)",
+        "nl": "Door korte lichtsignalen (afwisselend en kort laten branden van de grootlichten en/of dimlichten)",
+        "de": "Durch kurze Lichthupe (kurzes, abwechselndes Aufblenden von Fern- und/oder Abblendlicht)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Selon l'Art. 33.2, entre la tombée et le lever du jour, sauf en cas de danger imminent, les avertissements sonores doivent être remplacés par des avertissements lumineux brefs et intermittents (appels de phares). Cette technique évite les nuisances sonores nocturnes tout en restant très visible.",
+      "nl": "Volgens Art. 33.2 moeten geluidssignalen tussen het vallen van de avond en het aanbreken van de dag, behalve bij dreigend gevaar, vervangen worden door korte, onderbroken lichtsignalen (lichtsignalen met de koplampen). Dat voorkomt geluidshinder en blijft goed zichtbaar.",
+      "de": "Nach Art. 33.2 müssen Schallzeichen zwischen Einbruch der Dunkelheit und Tagesanbruch – außer bei unmittelbarer Gefahr – durch kurze, unterbrochene Lichtzeichen (Lichthupe) ersetzt werden. Das vermeidet nächtlichen Lärm und ist dennoch gut sichtbar."
+    },
+    "ruleRef": "Art. 33.2 — Avertissements lumineux de nuit"
+  },
+  {
+    "id": "saf_058",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "hazard_parking_lights"
+    },
+    "question": {
+      "fr": "Dans quelle situation l'utilisation des quatre feux indicateurs de direction (feux de détresse) est-elle autorisée par le Code de la route (Art. 32bis) ?",
+      "nl": "In welke situatie is het gebruik van de vier richtingaanwijzers (waarschuwingsknipperlichten) toegestaan volgens de wegcode (Art. 32bis)?",
+      "de": "In welcher Situation ist das Einschalten der Warnblinkanlage nach der Straßenverkehrsordnung erlaubt (Art. 32bis)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Pour stationner en double file devant une boulangerie « pour deux minutes »",
+        "nl": "Om 'even twee minuten' in dubbele rij te parkeren voor een bakkerij",
+        "de": "Um „für zwei Minuten“ in zweiter Reihe vor einer Bäckerei zu parken"
+      },
+      {
+        "id": "b",
+        "fr": "Pour remercier un automobiliste qui vous a cédé le passage à un carrefour",
+        "nl": "Om een bestuurder te bedanken die u voorrang gaf op een kruispunt",
+        "de": "Um sich bei einem Fahrer zu bedanken, der einem an einer Kreuzung Vorfahrt gewährt hat"
+      },
+      {
+        "id": "c",
+        "fr": "Pour signaler un véhicule immobilisé par panne/accident, avertir d'un ralentissement brutal ou fin de file, ou lorsqu'un bus scolaire fait monter/descendre des enfants",
+        "nl": "Om een voertuig in panne/ongeval te signaleren, voor een plotse vertraging of file-einde te waarschuwen, of wanneer een schoolbus kinderen laat in- of uitstappen",
+        "de": "Zur Kennzeichnung einer Panne/eines Unfalls, zur Warnung vor plötzlichem Abbremsen oder Stauende oder wenn ein Schulbus Kinder ein-/aussteigen lässt"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement sur autoroute lorsque la vitesse dépasse 90 km/h sous forte pluie",
+        "nl": "Enkel op de autosnelweg wanneer u bij zware regen sneller dan 90 km/u rijdt",
+        "de": "Nur auf Autobahnen bei starkem Regen ab einer Geschwindigkeit von über 90 km/h"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'Art. 32bis réserve les feux de détresse à la signalisation d'un danger réel : véhicule en panne ou accidenté, risque imminent d'accident (ralentissement soudain/queue de bouchon), remorquage, ou montée/descente d'enfants d'un bus scolaire. Ils ne légitiment jamais un arrêt ou stationnement interdit (comme la double file).",
+      "nl": "Art. 32bis reserveert de vier richtingaanwijzers voor een reëel gevaar: voertuig in panne of na een ongeval, dreigend ongevalsgevaar (plotse file/vertraging), slepen, of bij het in- en uitstappen van kinderen bij een schoolbus. Ze rechtvaardigen nooit foutparkeren (zoals in dubbele rij).",
+      "de": "Art. 32bis erlaubt die Warnblinkanlage nur bei echter Gefahr: Panne oder Unfall, unmittelbare Unfallgefahr (plötzliche Bremsung/Stauende), Abschleppen oder beim Ein- und Aussteigen von Kindern an einem Schulbus. Sie rechtfertigt niemals verbotenes Parken (wie in zweiter Reihe)."
+    },
+    "ruleRef": "Art. 32bis — Utilisation des feux de détresse"
+  },
+  {
+    "id": "saf_059",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "hazard_parking_lights"
+    },
+    "question": {
+      "fr": "La nuit, vous stationnez votre voiture sur la chaussée d'une route hors agglomération dépourvue d'éclairage public (visibilité < 100 m). Quels feux doivent rester allumés (Art. 31) ?",
+      "nl": "U parkeert uw auto 's nachts op de rijbaan van een onverlichte weg buiten de bebouwde kom (zichtbaarheid < 100 m). Welke lichten moeten blijven branden (Art. 31)?",
+      "de": "Sie parken Ihr Auto nachts auf der Fahrbahn einer unbeleuchteten Straße außerorts (Sichtweite < 100 m). Welche Lichter müssen eingeschaltet bleiben (Art. 31)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Aucun feu si la voiture est équipée de catadioptres arrière homologués",
+        "nl": "Geen enkel licht als de auto gehomologeerde achterreflectoren heeft",
+        "de": "Gar kein Licht, sofern das Auto zugelassene hintere Rückstrahler besitzt"
+      },
+      {
+        "id": "b",
+        "fr": "Les feux de position (blancs/jaunes à l'avant et rouges à l'arrière), ou en agglomération le feu de stationnement du côté de la chaussée",
+        "nl": "De standlichten (wit/geel vooraan en rood achteraan), of binnen de bebouwde kom het parkeerlicht aan de kant van de rijbaan",
+        "de": "Die Standlichter/Begrenzungsleuchten (vorne weiß/gelb und hinten rot) oder innerorts das Parklicht zur Fahrbahnseite hin"
+      },
+      {
+        "id": "c",
+        "fr": "Les feux de route (grands phares) pour être vu le plus loin possible",
+        "nl": "De grootlichten om van zo ver mogelijk zichtbaar te zijn",
+        "de": "Das Fernlicht, um aus größtmöglicher Entfernung sichtbar zu sein"
+      },
+      {
+        "id": "d",
+        "fr": "Le feu antibrouillard arrière uniquement, feux de position éteints",
+        "nl": "Enkel het achtermistlicht, met uitgeschakelde standlichten",
+        "de": "Nur die Nebelschlussleuchte bei ausgeschaltetem Standlicht"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Selon l'Art. 31, tout véhicule arrêté ou stationné sur la voie publique la nuit (ou lorsque la visibilité est insuffisante, p. ex. < 100 m sans éclairage public) doit être signalé par un ou deux feux blancs ou jaunes à l'avant et un ou deux feux rouges à l'arrière (feux de position). En agglomération, ceux-ci peuvent être remplacés par le feu de stationnement du côté opposé au bord de la chaussée.",
+      "nl": "Volgens Art. 31 moet elk voertuig dat 's nachts (of bij onvoldoende zichtbaarheid, bv. < 100 m zonder straatverlichting) op de openbare weg staat, vooraan één of twee witte/gele en achteraan één of twee rode lichten (standlichten) tonen. Binnen de bebouwde kom mogen die vervangen worden door een parkeerlicht aan de zijde van de rijbaan.",
+      "de": "Nach Art. 31 muss jedes Fahrzeug, das nachts (oder bei schlechter Sicht, z. B. < 100 m ohne Straßenbeleuchtung) auf öffentlichen Straßen abgestellt ist, vorne durch ein oder zwei weiße/gelbe und hinten durch ein oder zwei rote Lichter (Standlicht/Begrenzungsleuchten) gekennzeichnet sein. Innerorts darf dies durch ein Parklicht zur Fahrbahnseite ersetzt werden."
+    },
+    "ruleRef": "Art. 31 — Éclairage des véhicules à l'arrêt et en stationnement"
+  },
+  {
+    "id": "saf_060",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "parking_reverse_cyclist"
+    },
+    "question": {
+      "fr": "Vous êtes garé le long du trottoir et vous vous apprêtez à ouvrir votre portière côté chaussée (côté circulation). Quelle règle impose l'Art. 28 ?",
+      "nl": "U staat langs het trottoir geparkeerd en wilt uw portier openen aan de kant van de rijbaan (verkeerszijde). Welke regel legt Art. 28 op?",
+      "de": "Sie parken am Straßenrand und möchten Ihre Tür zur Fahrbahnseite (Verkehrsseite) hin öffnen. Was schreibt Art. 28 vor?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Les cyclistes doivent toujours rouler à plus de 2 mètres des voitures garées, vous avez donc priorité pour sortir",
+        "nl": "Fietsers moeten altijd meer dan 2 meter van geparkeerde auto's rijden, u hebt dus voorrang om uit te stappen",
+        "de": "Radfahrer müssen stets mehr als 2 Meter Abstand zu parkenden Autos halten, Sie haben also Vorrang beim Aussteigen"
+      },
+      {
+        "id": "b",
+        "fr": "Il suffit d'actionner le clignotant gauche pendant une seconde avant d'ouvrir grand la portière",
+        "nl": "Het volstaat om één seconde de linker richtingaanwijzer te gebruiken voor u het portier wijd opent",
+        "de": "Es genügt, eine Sekunde lang links zu blinken, bevor man die Tür weit öffnet"
+      },
+      {
+        "id": "c",
+        "fr": "Il est uniquement interdit d'ouvrir la portière sur une route nationale où la vitesse dépasse 70 km/h",
+        "nl": "Het portier openen is enkel verboden op een gewestweg waar sneller dan 70 km/u wordt gereden",
+        "de": "Das Öffnen der Tür ist nur auf Landstraßen über 70 km/h verboten"
+      },
+      {
+        "id": "d",
+        "fr": "Il est interdit d'ouvrir la portière, de la laisser ouverte ou de sortir sans s'être assuré au préalable (rétroviseurs + angle mort) qu'aucun danger ou gêne n'est créé pour les autres usagers, notamment les cyclistes",
+        "nl": "Het is verboden het portier te openen, open te laten of uit te stappen zonder vooraf (spiegels + dode hoek) te controleren dat u geen gevaar of hinder veroorzaakt voor andere weggebruikers, in het bijzonder fietsers",
+        "de": "Es ist verboten, die Tür zu öffnen, offen zu lassen oder auszusteigen, ohne vorher (Spiegel + toter Winkel) sicherzustellen, dass kein anderer Verkehrsteilnehmer – insbesondere Radfahrer – gefährdet oder behindert wird"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Selon l'Art. 28 (« emportiérage » / dooring), il est interdit d'ouvrir la portière d'un véhicule, de la laisser ouverte, de descendre ou de monter sans s'être assuré qu'il ne peut en résulter ni danger ni gêne pour les autres usagers — en particulier les piétons et les cyclistes. Utilisez la « poignée hollandaise » (ouvrir avec la main opposée) pour contrôler naturellement votre angle mort.",
+      "nl": "Volgens Art. 28 ('dooring') is het verboden een portier te openen, open te laten, uit te stappen of in te stappen zonder zich ervan te vergewissen dat daaruit geen gevaar of hinder voor andere weggebruikers kan ontstaan — vooral voetgangers en fietsers. De 'Nederlandse greep' (openen met de andere hand) dwingt u automatisch in uw dode hoek te kijken.",
+      "de": "Nach Art. 28 („Dooring“) ist es verboten, eine Fahrzeugtür zu öffnen, offen zu lassen, ein- oder auszusteigen, ohne sich vorher zu vergewissern, dass andere Verkehrsteilnehmer – insbesondere Fußgänger und Radfahrer – weder gefährdet noch behindert werden. Der „holländische Griff“ (Öffnen mit der gegenüberliegenden Hand) erleichtert den Schulterblick."
+    },
+    "ruleRef": "Art. 28 — Ouverture des portières"
   }
 ]

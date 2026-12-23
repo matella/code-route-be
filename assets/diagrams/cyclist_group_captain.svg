@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Background grass/verge -->
+  <rect x="0" y="0" width="320" height="200" fill="#D1D5DB"/>
+  <rect x="0" y="0" width="160" height="58" fill="#E2E8F0"/>
+  <rect x="242" y="0" width="78" height="58" fill="#E2E8F0"/>
+  <rect x="0" y="148" width="160" height="52" fill="#E2E8F0"/>
+  <rect x="242" y="148" width="78" height="52" fill="#E2E8F0"/>
+
+  <!-- Cycle path strip along top edge of horizontal road (ochre Belgian tint) -->
+  <rect x="0" y="42" width="160" height="16" fill="#C2844E"/>
+  <rect x="242" y="42" width="78" height="16" fill="#C2844E"/>
+  <line x1="0" y1="58" x2="160" y2="58" stroke="#F9FAFB" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <line x1="242" y1="58" x2="320" y2="58" stroke="#F9FAFB" stroke-width="1.8" stroke-dasharray="6,5"/>
+
+  <!-- Unsignalized 4-way intersection roads -->
+  <rect x="0" y="58" width="320" height="90" fill="#374151"/>
+  <rect x="160" y="0" width="82" height="200" fill="#374151"/>
+
+  <!-- Road centerlines -->
+  <line x1="0" y1="103" x2="152" y2="103" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="12,10"/>
+  <line x1="250" y1="103" x2="320" y2="103" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="12,10"/>
+  <line x1="201" y1="0" x2="201" y2="52" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="10,8"/>
+  <line x1="201" y1="154" x2="201" y2="200" stroke="#F9FAFB" stroke-width="2" stroke-dasharray="10,8"/>
+
+  <!-- Empty cycle path bicycle pictogram (left side) -->
+  <g transform="translate(30,50)" stroke="#FFFFFF" stroke-width="1.3" fill="none">
+    <circle cx="-5" cy="1" r="3"/>
+    <circle cx="5" cy="1" r="3"/>
+    <polyline points="-5,1 -1,-3 4,-3 5,1"/>
+  </g>
+
+  <!-- Cyclist group riding 2-abreast on the roadway (left -> right) -->
+  <!-- Pair 1 -->
+  <g transform="translate(36,115)">
+    <rect x="-10" y="-1.8" width="20" height="3.6" rx="1.8" fill="#111827"/>
+    <line x1="5" y1="-6" x2="5" y2="6" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="-1" cy="0" rx="5" ry="6" fill="#0052B4" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="2" cy="0" r="3.6" fill="#FFFFFF" stroke="#111827" stroke-width="1.1"/>
+  </g>
+  <g transform="translate(36,133)">
+    <rect x="-10" y="-1.8" width="20" height="3.6" rx="1.8" fill="#111827"/>
+    <line x1="5" y1="-6" x2="5" y2="6" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="-1" cy="0" rx="5" ry="6" fill="#16A34A" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="2" cy="0" r="3.6" fill="#FACC15" stroke="#111827" stroke-width="1.1"/>
+  </g>
+
+  <!-- Pair 2 -->
+  <g transform="translate(68,115)">
+    <rect x="-10" y="-1.8" width="20" height="3.6" rx="1.8" fill="#111827"/>
+    <line x1="5" y1="-6" x2="5" y2="6" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="-1" cy="0" rx="5" ry="6" fill="#F59E0B" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="2" cy="0" r="3.6" fill="#FFFFFF" stroke="#111827" stroke-width="1.1"/>
+  </g>
+  <g transform="translate(68,133)">
+    <rect x="-10" y="-1.8" width="20" height="3.6" rx="1.8" fill="#111827"/>
+    <line x1="5" y1="-6" x2="5" y2="6" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="-1" cy="0" rx="5" ry="6" fill="#D92B2B" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="2" cy="0" r="3.6" fill="#E2E8F0" stroke="#111827" stroke-width="1.1"/>
+  </g>
+
+  <!-- Pair 3 -->
+  <g transform="translate(100,115)">
+    <rect x="-10" y="-1.8" width="20" height="3.6" rx="1.8" fill="#111827"/>
+    <line x1="5" y1="-6" x2="5" y2="6" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="-1" cy="0" rx="5" ry="6" fill="#0EA5E9" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="2" cy="0" r="3.6" fill="#FACC15" stroke="#111827" stroke-width="1.1"/>
+  </g>
+  <g transform="translate(100,133)">
+    <rect x="-10" y="-1.8" width="20" height="3.6" rx="1.8" fill="#111827"/>
+    <line x1="5" y1="-6" x2="5" y2="6" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="-1" cy="0" rx="5" ry="6" fill="#14B8A6" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="2" cy="0" r="3.6" fill="#FFFFFF" stroke="#111827" stroke-width="1.1"/>
+  </g>
+
+  <!-- Pair 4 -->
+  <g transform="translate(132,115)">
+    <rect x="-10" y="-1.8" width="20" height="3.6" rx="1.8" fill="#111827"/>
+    <line x1="5" y1="-6" x2="5" y2="6" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="-1" cy="0" rx="5" ry="6" fill="#8B5CF6" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="2" cy="0" r="3.6" fill="#FFFFFF" stroke="#111827" stroke-width="1.1"/>
+  </g>
+  <g transform="translate(132,133)">
+    <rect x="-10" y="-1.8" width="20" height="3.6" rx="1.8" fill="#111827"/>
+    <line x1="5" y1="-6" x2="5" y2="6" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="-1" cy="0" rx="5" ry="6" fill="#EC4899" stroke="#111827" stroke-width="1.1"/>
+    <circle cx="2" cy="0" r="3.6" fill="#FACC15" stroke="#111827" stroke-width="1.1"/>
+  </g>
+
+  <!-- Subtle direction arrow for cyclists -->
+  <path d="M 148 124 L 180 124" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <polygon points="189,124 176,118 176,130" fill="#94A3B8"/>
+
+  <!-- Approaching red car on vertical cross road (coming from bottom toward intersection) -->
+  <g transform="translate(221,176) scale(0.88)">
+    <rect x="-12" y="-20" width="24" height="40" rx="6" fill="#D92B2B" stroke="#111827" stroke-width="1.5"/>
+    <rect x="-9" y="-11" width="18" height="8" rx="2" fill="#E0F2FE"/>
+    <rect x="-8" y="8" width="16" height="6" rx="2" fill="#E0F2FE"/>
+    <circle cx="-8" cy="-19" r="2" fill="#FACC15"/>
+    <circle cx="8" cy="-19" r="2" fill="#FACC15"/>
+  </g>
+
+  <!-- Road captain standing near intersection edge with Belgian tricolor armband and C3 disc -->
+  <g transform="translate(262,130)">
+    <!-- Shadow -->
+    <ellipse cx="0" cy="22" rx="14" ry="4" fill="#111827" fill-opacity="0.22"/>
+    <!-- Legs -->
+    <rect x="-6" y="6" width="5" height="16" rx="2" fill="#1E293B"/>
+    <rect x="1" y="6" width="5" height="16" rx="2" fill="#1E293B"/>
+    <!-- Torso / high-vis jacket -->
+    <rect x="-10" y="-12" width="20" height="20" rx="4" fill="#FACC15" stroke="#111827" stroke-width="1.4"/>
+    <line x1="-10" y1="-2" x2="10" y2="-2" stroke="#E2E8F0" stroke-width="2.5"/>
+    <!-- Head & helmet -->
+    <circle cx="0" cy="-20" r="6.5" fill="#FDE68A" stroke="#111827" stroke-width="1.3"/>
+    <path d="M -7 -21 A 7 7 0 0 1 7 -21 Z" fill="#0052B4" stroke="#111827" stroke-width="1.2"/>
+    <!-- Left arm with Belgian tricolor armband (black / yellow / red) -->
+    <rect x="-18" y="-10" width="9" height="6" rx="2.5" fill="#FACC15" stroke="#111827" stroke-width="1.1"/>
+    <rect x="-16.5" y="-9.5" width="2" height="5" fill="#111827"/>
+    <rect x="-14.5" y="-9.5" width="2" height="5" fill="#FACC15"/>
+    <rect x="-12.5" y="-9.5" width="2" height="5" fill="#D92B2B"/>
+    <!-- Right arm raised holding C3 disc (pure red-bordered white circle, no text) -->
+    <line x1="10" y1="-6" x2="22" y2="-22" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+    <line x1="22" y1="-22" x2="22" y2="-36" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="22" cy="-50" r="16" fill="#FFFFFF" stroke="#D92B2B" stroke-width="5.5"/>
+  </g>
+
+  <!-- Neutral ? badge near car & intersection -->
+  <circle cx="201" cy="82" r="11" fill="#F59E0B" stroke="#111827" stroke-width="1.5"/>
+  <text x="201" y="86.5" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+</svg>

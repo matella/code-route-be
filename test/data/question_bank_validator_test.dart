@@ -374,7 +374,7 @@ void main() {
       }
     });
 
-    test('all questions have a visual, all visual refs exist on disk, all 64 diagrams are used, and >= 3 sign_group visuals exist', () {
+    test('all questions have a visual, all visual refs exist on disk, all 76 diagrams are used, and >= 3 sign_group visuals exist', () {
       for (final q in questions) {
         expect(
           q.visual,
@@ -418,7 +418,7 @@ void main() {
           .map((f) => f.uri.pathSegments.last.replaceAll('.svg', ''))
           .toSet();
 
-      expect(diagramFiles, hasLength(64));
+      expect(diagramFiles, hasLength(76));
       for (final diagram in diagramFiles) {
         expect(
           referencedDiagrams.contains(diagram),

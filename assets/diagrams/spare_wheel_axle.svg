@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Background -->
+  <rect x="0" y="0" width="320" height="200" fill="#E2E8F0"/>
+
+  <!-- Left Card: Matching Axle + Compact Spare Tire -->
+  <rect x="12" y="12" width="186" height="176" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+
+  <!-- Top sub-section: Matching Axle (same left & right tires) -->
+  <g transform="translate(105,60)">
+    <!-- Axle bar + differential housing -->
+    <rect x="-56" y="-4" width="112" height="8" rx="3" fill="#475569" stroke="#1E293B" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="10" fill="#64748B" stroke="#1E293B" stroke-width="1.6"/>
+    <!-- Left tire (wide, matching tread) -->
+    <rect x="-74" y="-30" width="24" height="60" rx="6" fill="#1F2937" stroke="#0F172A" stroke-width="1.8"/>
+    <g stroke="#64748B" stroke-width="1.6" stroke-linecap="round">
+      <line x1="-70" y1="-20" x2="-62" y2="-16"/>
+      <line x1="-54" y1="-20" x2="-62" y2="-16"/>
+      <line x1="-70" y1="-8" x2="-62" y2="-4"/>
+      <line x1="-54" y1="-8" x2="-62" y2="-4"/>
+      <line x1="-70" y1="4" x2="-62" y2="8"/>
+      <line x1="-54" y1="4" x2="-62" y2="8"/>
+      <line x1="-70" y1="16" x2="-62" y2="20"/>
+      <line x1="-54" y1="16" x2="-62" y2="20"/>
+    </g>
+    <!-- Right tire (exact matching twin) -->
+    <rect x="50" y="-30" width="24" height="60" rx="6" fill="#1F2937" stroke="#0F172A" stroke-width="1.8"/>
+    <g stroke="#64748B" stroke-width="1.6" stroke-linecap="round">
+      <line x1="54" y1="-20" x2="62" y2="-16"/>
+      <line x1="70" y1="-20" x2="62" y2="-16"/>
+      <line x1="54" y1="-8" x2="62" y2="-4"/>
+      <line x1="70" y1="-8" x2="62" y2="-4"/>
+      <line x1="54" y1="4" x2="62" y2="8"/>
+      <line x1="70" y1="4" x2="62" y2="8"/>
+      <line x1="54" y1="16" x2="62" y2="20"/>
+      <line x1="70" y1="16" x2="62" y2="20"/>
+    </g>
+    <!-- Equals sign badge above differential -->
+    <circle cx="0" cy="-22" r="9" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+    <line x1="-4" y1="-24" x2="4" y2="-24" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-4" y1="-20" x2="4" y2="-20" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtle divider line -->
+  <line x1="26" y1="104" x2="184" y2="104" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Bottom sub-section: Compact Temporary Spare Wheel -->
+  <g transform="translate(105,146)">
+    <!-- Compact narrow spare wheel side profile -->
+    <g transform="translate(-44,0)">
+      <circle cx="0" cy="0" r="28" fill="#1F2937" stroke="#0F172A" stroke-width="1.8"/>
+      <circle cx="0" cy="0" r="19" fill="#FACC15" stroke="#854D0E" stroke-width="1.6"/>
+      <circle cx="0" cy="0" r="13" fill="#1E293B"/>
+      <circle cx="0" cy="0" r="4" fill="#CBD5E1"/>
+      <!-- Bolt holes -->
+      <circle cx="0" cy="-8.5" r="1.6" fill="#CBD5E1"/>
+      <circle cx="8" cy="-2.5" r="1.6" fill="#CBD5E1"/>
+      <circle cx="5" cy="7" r="1.6" fill="#CBD5E1"/>
+      <circle cx="-5" cy="7" r="1.6" fill="#CBD5E1"/>
+      <circle cx="-8" cy="-2.5" r="1.6" fill="#CBD5E1"/>
+    </g>
+
+    <!-- Narrow cross-section pill showing compact width vs normal -->
+    <g transform="translate(4,0)">
+      <rect x="-8" y="-22" width="12" height="44" rx="4" fill="#1F2937" stroke="#0F172A" stroke-width="1.4"/>
+      <line x1="-2" y1="-15" x2="-2" y2="15" stroke="#FACC15" stroke-width="2" stroke-dasharray="3,2"/>
+    </g>
+
+    <!-- ? km/h speed limit circle (spoiler-free!) -->
+    <g transform="translate(48,0)">
+      <circle cx="0" cy="0" r="26" fill="#FFFFFF" stroke="#D92B2B" stroke-width="5"/>
+      <text x="0" y="-1" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+      <text x="0" y="13" font-family="sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#334155">km/h</text>
+    </g>
+  </g>
+
+  <!-- Right Card: TWI Tread Wear Indicator Notch -->
+  <rect x="208" y="12" width="100" height="176" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+
+  <!-- TWI badge at top -->
+  <rect x="228" y="24" width="60" height="22" rx="6" fill="#111827"/>
+  <text x="258" y="39" font-family="sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#FACC15">TWI</text>
+
+  <!-- Pointer arrow down to wear bar -->
+  <line x1="258" y1="52" x2="258" y2="86" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="258,92 252,82 264,82" fill="#D97706"/>
+
+  <!-- Zoomed tire tread cross-section with raised TWI notch -->
+  <path d="M 218 142 L 218 98 Q 218 86 228 84 L 242 84 L 242 118 L 250 118 L 250 100 L 266 100 L 266 118 L 274 118 L 274 84 L 288 84 Q 298 86 298 98 L 298 142 Z" fill="#1F2937" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Highlighted amber TWI wear indicator ridge inside groove -->
+  <rect x="250" y="98" width="16" height="6" rx="1.5" fill="#FACC15" stroke="#854D0E" stroke-width="1"/>
+  <!-- Inner carcass stripe -->
+  <rect x="224" y="128" width="68" height="6" rx="2" fill="#475569"/>
+
+  <!-- Dashed measurement line from top of TWI notch to groove floor -->
+  <line x1="286" y1="100" x2="294" y2="100" stroke="#FACC15" stroke-width="1.5"/>
+  <line x1="286" y1="118" x2="294" y2="118" stroke="#FACC15" stroke-width="1.5"/>
+  <line x1="290" y1="100" x2="290" y2="118" stroke="#FACC15" stroke-width="1.8"/>
+
+  <!-- Neutral ? mm pill at bottom -->
+  <rect x="228" y="152" width="60" height="22" rx="11" fill="#111827"/>
+  <text x="258" y="167" font-family="sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#FACC15">? mm</text>
+</svg>

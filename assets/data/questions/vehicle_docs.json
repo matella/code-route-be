@@ -1664,5 +1664,593 @@
       "de": "Die 4-Jahres-Frist gilt für einen Standard-Pkw ohne Anhängerkupplung für Anhänger > 750 kg. Jede Anhängerkupplung muss vor der Nutzung geprüft werden (Teilkontrolle bis 750 kg oder Fahrradträger; vollständige und jährliche Kontrolle, sobald sie für über 750 kg vorgesehen ist)."
     },
     "ruleRef": "AR 15/03/1968 Art. 23ter (Attelage > 750 kg)"
+  },
+  {
+    "id": "veh_035",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "dashboard_warning_colors"
+    },
+    "question": {
+      "fr": "Sur le tableau de bord d'une voiture, quelle correspondance entre la couleur des témoins lumineux et leur signification est exacte ?",
+      "nl": "Welke overeenkomst tussen de kleur van de controlelampjes op het dashboard en hun betekenis is juist?",
+      "de": "Welche Zuordnung zwischen der Farbe der Kontrollleuchten auf dem Armaturenbrett und ihrer Bedeutung ist richtig?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Rouge = feux actifs ; orange = danger immédiat ; vert = feux de route ; bleu = panne moteur",
+        "nl": "Rood = actieve lichten; oranje = onmiddellijk gevaar; groen = grootlichten; blauw = motorpech",
+        "de": "Rot = aktive Beleuchtung; Gelb/Orange = unmittelbare Gefahr; Grün = Fernlicht; Blau = Motorschaden"
+      },
+      {
+        "id": "b",
+        "fr": "Rouge = danger immédiat / arrêt ; orange = avertissement / contrôle rapide ; vert = fonction ou feux actifs ; bleu = feux de route",
+        "nl": "Rood = onmiddellijk gevaar / stoppen; oranje = waarschuwing / spoedige controle; groen = actieve functie of lichten; blauw = grootlichten",
+        "de": "Rot = unmittelbare Gefahr / Anhalten; Gelb/Orange = Warnung / bald prüfen lassen; Grün = aktive Funktion oder Beleuchtung; Blau = Fernlicht"
+      },
+      {
+        "id": "c",
+        "fr": "Rouge et orange signifient toujours qu'il suffit d'attendre l'entretien annuel",
+        "nl": "Rood en oranje betekenen altijd dat u gewoon tot het jaarlijkse onderhoud mag wachten",
+        "de": "Rot und Gelb/Orange bedeuten immer, dass man einfach bis zur jährlichen Wartung warten kann"
+      },
+      {
+        "id": "d",
+        "fr": "Vert = défaut grave ; bleu = niveau de carburant faible ; rouge = climatisation active",
+        "nl": "Groen = ernstig defect; blauw = laag brandstofpeil; rood = airconditioning actief",
+        "de": "Grün = schwerer Defekt; Blau = niedriger Kraftstoffstand; Rot = Klimaanlage aktiv"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le code couleur international est universel : un témoin rouge impose un arrêt immédiat en sécurité (danger mécanique ou de sécurité). Un témoin orange/ambre signale une anomalie ou une alerte à faire vérifier rapidement. Le vert indique un système ou éclairage actif (feux de position, croisement, antibrouillard avant), et le bleu est réservé aux feux de route.",
+      "nl": "De internationale kleurcode is universeel: een rood lampje vereist onmiddellijk veilig stoppen (gevaar voor veiligheid of techniek). Een oranje/geel lampje geeft een waarschuwing of defect aan dat u snel moet laten nakijken. Groen duidt actieve functies of lichten aan (stand-, dim-, mistlichten vooraan) en blauw is voorbehouden aan de grootlichten.",
+      "de": "Der internationale Farbcode ist einheitlich: Eine rote Leuchte verlangt sofortiges sicheres Anhalten (Sicherheits- oder Technikgefahr). Eine gelbe/orange Leuchte warnt vor einer Störung, die bald geprüft werden sollte. Grün zeigt aktive Funktionen oder Beleuchtung an (Stand-, Abblend-, Nebelscheinwerfer), Blau ist dem Fernlicht vorbehalten."
+    },
+    "ruleRef": "Sécurité routière & manuel du constructeur (Code couleur des témoins)"
+  },
+  {
+    "id": "veh_036",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "dashboard_red_oil_temp"
+    },
+    "question": {
+      "fr": "En roulant, le témoin rouge de pression d'huile (burette d'huile) ou le témoin rouge du système de freinage s'allume de façon fixe. Que devez-vous faire ?",
+      "nl": "Tijdens het rijden gaat het rode oliedruklampje (oliekan) of het rode remwaarschuwingslampje constant branden. Wat moet u doen?",
+      "de": "Während der Fahrt leuchtet die rote Öldruckleuchte (Ölkanne) oder die rote Bremswarnleuchte dauerhaft auf. Was müssen Sie tun?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous arrêter dès que possible en sécurité, couper le moteur (en cas d'alerte huile) et ne pas repartir avant diagnostic ou dépannage",
+        "nl": "Zo snel mogelijk veilig stoppen, de motor uitschakelen (bij oliedrukwaarschuwing) en niet verder rijden vóór controle of pechverhelping",
+        "de": "So schnell wie möglich sicher anhalten, den Motor abstellen (bei Öldruckwarnung) und vor einer Prüfung oder Pannenhilfe nicht weiterfahren"
+      },
+      {
+        "id": "b",
+        "fr": "Continuer tranquillement jusqu'à votre destination si la voiture semble encore rouler normalement",
+        "nl": "Rustig verder rijden tot uw bestemming zolang de auto nog normaal lijkt te rijden",
+        "de": "Ruhig bis zum Ziel weiterfahren, solange das Auto scheinbar noch normal fährt"
+      },
+      {
+        "id": "c",
+        "fr": "Accélérer brièvement pour faire monter la pression et éteindre le témoin",
+        "nl": "Even versnellen om de druk te verhogen en het lampje te doven",
+        "de": "Kurz beschleunigen, um den Druck zu erhöhen und die Leuchte auszuschalten"
+      },
+      {
+        "id": "d",
+        "fr": "Ignorer le témoin s'il n'est pas accompagné d'un bruit anormal",
+        "nl": "Het lampje negeren als u geen abnormaal geluid hoort",
+        "de": "Die Leuchte ignorieren, solange kein ungewöhnliches Geräusch zu hören ist"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Un manque de pression d'huile peut détruire le moteur en quelques minutes (absence de lubrification). Un témoin rouge de frein (hors frein à main serré) signale une anomalie grave du freinage. Dans les deux cas : ralentissez prudemment, immobilisez-vous dans un endroit sûr (feux de détresse, gilet fluo et triangle si nécessaire) et coupez le moteur.",
+      "nl": "Een gebrek aan oliedruk kan de motor binnen enkele minuten ernstig beschadigen door gebrek aan smering. Een rood remlampje (buiten de aangetrokken handrem) wijst op een ernstig remdefect. In beide gevallen: vertraag voorzichtig, stop op een veilige plaats (waarschuwingsknipperlichten, fluohesje en gevarendriehoek indien nodig) en schakel de motor uit.",
+      "de": "Fehlender Öldruck kann den Motor durch mangelnde Schmierung innerhalb weniger Minuten zerstören. Eine rote Bremsleuchte (außer bei angezogener Handbremse) weist auf einen schweren Bremsdefekt hin. In beiden Fällen: vorsichtig abbremsen, sicher anhalten (Warnblinkanlage, Warnweste und ggf. Warndreieck) und den Motor abstellen."
+    },
+    "ruleRef": "Sécurité routière & manuel du constructeur (Témoins rouges critiques)"
+  },
+  {
+    "id": "veh_037",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "dashboard_red_oil_temp"
+    },
+    "question": {
+      "fr": "Le témoin rouge de température du liquide de refroidissement (thermomètre dans des vagues) s'allume sur autoroute. Quelle est la bonne réaction ?",
+      "nl": "Het rode waarschuwingslampje van de koelvloeistoftemperatuur (thermometer in golven) gaat branden op de autosnelweg. Wat is de juiste reactie?",
+      "de": "Die rote Kühlmitteltemperatur-Warnleuchte (Thermometer in Wellen) leuchtet auf der Autobahn auf. Was ist die richtige Reaktion?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Garder le moteur en marche à haut régime pour refroidir plus vite le radiateur",
+        "nl": "De motor op hoog toerental laten draaien om de radiator sneller af te koelen",
+        "de": "Den Motor mit hoher Drehzahl weiterlaufen lassen, um den Kühler schneller abzukühlen"
+      },
+      {
+        "id": "b",
+        "fr": "S'arrêter et ouvrir immédiatement le bouchon du vase d'expansion pour verser de l'eau froide",
+        "nl": "Stoppen en onmiddellijk de dop van het koelvloeistofreservoir opendraaien om koud water bij te gieten",
+        "de": "Anhalten und sofort den Deckel des Ausgleichsbehälters öffnen, um kaltes Wasser nachzufüllen"
+      },
+      {
+        "id": "c",
+        "fr": "Poursuivre encore 50 km jusqu'à la sortie suivante sans adapter sa vitesse",
+        "nl": "Nog 50 km verder rijden tot de volgende afrit zonder snelheid aan te passen",
+        "de": "Ohne Geschwindigkeitsanpassung noch 50 km bis zur nächsten Ausfahrt weiterfahren"
+      },
+      {
+        "id": "d",
+        "fr": "S'arrêter en sécurité, couper le moteur, laisser refroidir complètement et ne jamais ouvrir le bouchon du réservoir tant qu'il est chaud",
+        "nl": "Veilig stoppen, de motor uitzetten, volledig laten afkoelen en nooit de dop van het reservoir openen zolang het heet is",
+        "de": "Sicher anhalten, den Motor abstellen, vollständig abkühlen lassen und den Behälterdeckel niemals öffnen, solange er heiß ist"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Ce témoin rouge indique une surchauffe moteur pouvant causer de graves dommages (joint de culasse, casse moteur). Immobilisez-vous en sécurité, coupez le moteur et attendez son refroidissement complet. Le circuit de refroidissement est sous pression : ouvrir le bouchon à chaud expose à des projections brûlantes.",
+      "nl": "Dit rode lampje wijst op oververhitting van de motor met risico op zware schade (koppakking, motorschade). Stop veilig, schakel de motor uit en laat hem volledig afkoelen. Het koelsysteem staat onder druk: de dop openen bij warme motor kan ernstige brandwonden veroorzaken.",
+      "de": "Diese rote Leuchte signalisiert eine Überhitzung des Motors mit Gefahr schwerer Schäden (Zylinderkopfdichtung, Motorschaden). Halten Sie sicher an, stellen Sie den Motor ab und lassen Sie ihn vollständig abkühlen. Das Kühlsystem steht unter Druck: Ein Öffnen im heißen Zustand führt zu schweren Verbrühungen."
+    },
+    "ruleRef": "Sécurité routière & manuel du constructeur (Surchauffe refroidissement)"
+  },
+  {
+    "id": "veh_038",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "dashboard_abs_tpms"
+    },
+    "question": {
+      "fr": "En conduite, le témoin orange « ABS » reste allumé en continu (sans autre témoin rouge). Que signifie-t-il ?",
+      "nl": "Tijdens het rijden blijft het oranje lampje \"ABS\" continu branden (zonder ander rood lampje). Wat betekent dit?",
+      "de": "Während der Fahrt leuchtet die gelbe/orange Kontrollleuchte \"ABS\" dauerhaft (ohne weitere rote Leuchte). Was bedeutet das?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La voiture n'a plus aucun frein : vous ne pouvez plus ralentir",
+        "nl": "De auto heeft helemaal geen remmen meer: u kunt niet meer vertragen",
+        "de": "Das Auto hat überhaupt keine Bremsen mehr: Sie können nicht mehr verzögern"
+      },
+      {
+        "id": "b",
+        "fr": "L'antiblocage est activé en mode optimal pour la conduite sportive",
+        "nl": "Het antiblokkeersysteem werkt optimaal in sportmodus",
+        "de": "Das Antiblockiersystem ist im optimalen Sportmodus aktiviert"
+      },
+      {
+        "id": "c",
+        "fr": "Le freinage classique fonctionne encore, mais l'antiblocage des roues (ABS) est désactivé : adaptez votre conduite et faites contrôler le véhicule rapidement",
+        "nl": "De gewone remmen werken nog, maar het antiblokkeersysteem (ABS) is uitgeschakeld: pas uw rijstijl aan en laat het voertuig snel nakijken",
+        "de": "Die normale Bremsanlage funktioniert weiterhin, aber das Antiblockiersystem (ABS) ist abgeschaltet: Fahrweise anpassen und bald prüfen lassen"
+      },
+      {
+        "id": "d",
+        "fr": "La ceinture de sécurité arrière est débouclée",
+        "nl": "De achterste veiligheidsgordel is niet vastgeklikt",
+        "de": "Der hintere Sicherheitsgurt ist nicht angelegt"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Si seul le témoin orange ABS est allumé, le système de freinage hydraulique standard reste opérationnel, mais les roues risquent de se bloquer lors d'un freinage d'urgence (perte de pouvoir directionnel). Gardez plus de distance, réduisez votre vitesse et passez rapidement au garage. Si le témoin rouge de frein s'allume en même temps, arrêtez-vous immédiatement.",
+      "nl": "Brandt enkel het oranje ABS-lampje, dan blijft de gewone hydraulische remwerking behouden, maar de wielen kunnen blokkeren bij een noodstop (verlies van stuurbaarheid). Houd extra afstand, vertraag en laat de wagen snel nazien in de garage. Brandt het rode remlampje tegelijk, stop dan onmiddellijk.",
+      "de": "Leuchtet nur die gelbe ABS-Leuchte, bleibt die normale hydraulische Bremswirkung erhalten, doch die Räder können bei einer Notbremsung blockieren (Verlust der Lenkbarkeit). Halten Sie mehr Abstand, reduzieren Sie die Geschwindigkeit und suchen Sie bald eine Werkstatt auf. Leuchtet gleichzeitig die rote Bremsleuchte, müssen Sie sofort anhalten."
+    },
+    "ruleRef": "Sécurité routière & manuel du constructeur (Témoin ABS)"
+  },
+  {
+    "id": "veh_039",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "dashboard_warning_colors"
+    },
+    "question": {
+      "fr": "Quel éclairage est activé lorsque le témoin lumineux bleu reste allumé sur votre tableau de bord ?",
+      "nl": "Welke verlichting is ingeschakeld wanneer het blauwe controlelampje op uw dashboard brandt?",
+      "de": "Welche Beleuchtung ist eingeschaltet, wenn die blaue Kontrollleuchte auf Ihrem Armaturenbrett leuchtet?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Les feux de croisement",
+        "nl": "De dimlichten",
+        "de": "Das Abblendlicht"
+      },
+      {
+        "id": "b",
+        "fr": "Les feux de route (grands phares)",
+        "nl": "De grootlichten (grote lichten)",
+        "de": "Das Fernlicht"
+      },
+      {
+        "id": "c",
+        "fr": "Les feux antibrouillard avant",
+        "nl": "De mistlichten vooraan",
+        "de": "Die Nebelscheinwerfer"
+      },
+      {
+        "id": "d",
+        "fr": "Le feu antibrouillard arrière",
+        "nl": "Het mistachterlicht",
+        "de": "Die Nebelschlussleuchte"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le témoin bleu (avec des rayons horizontaux) signale exclusivement que les feux de route (grands phares) sont allumés. N'oubliez pas de repasser en feux de croisement (témoin vert) dès qu'un autre usager risque d'être ébloui (véhicule croisé ou suivi, agglomération suffisamment éclairée).",
+      "nl": "Het blauwe controlelampje (met horizontale lichtstralen) geeft uitsluitend aan dat de grootlichten aanstaan. Schakel terug naar dimlichten (groen lampje) zodra u een andere weggebruiker kunt verblinden (tegenligger, voorligger of voldoende verlichte bebouwde kom).",
+      "de": "Die blaue Kontrollleuchte (mit waagerechten Lichtstrahlen) zeigt ausschließlich das eingeschaltete Fernlicht an. Blenden Sie rechtzeitig auf Abblendlicht (grüne Leuchte) ab, sobald andere Verkehrsteilnehmer geblendet werden könnten (Gegenverkehr, Vorausfahrende oder ausreichend beleuchtete Ortschaft)."
+    },
+    "ruleRef": "AR 01/12/1975 Art. 30 (Feux de route / témoin bleu)"
+  },
+  {
+    "id": "veh_040",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "dashboard_abs_tpms"
+    },
+    "question": {
+      "fr": "Le témoin orange TPMS (coupe de pneu avec un point d'exclamation) s'allume pendant votre trajet. Quelle action est la plus appropriée ?",
+      "nl": "Het oranje TPMS-lampje (bandprofiel met uitroepteken) gaat branden tijdens uw rit. Welke actie is het meest aangewezen?",
+      "de": "Die gelbe/orange TPMS-Leuchte (Reifenquerschnitt mit Ausrufezeichen) leuchtet während der Fahrt auf. Was ist die sinnvollste Maßnahme?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Réduire la vitesse sans freinage brusque, s'arrêter dès que possible en sécurité et contrôler la pression (et une éventuelle crevaison) des quatre pneus",
+        "nl": "De snelheid verlagen zonder bruusk te remmen, zo snel mogelijk veilig stoppen en de spanning (en een mogelijke lekke band) van alle vier banden controleren",
+        "de": "Ohne ruckartiges Bremsen langsamer fahren, baldmöglichst sicher anhalten und den Druck (sowie eine mögliche Panne) aller vier Reifen prüfen"
+      },
+      {
+        "id": "b",
+        "fr": "Rouler plus vite pour réchauffer le pneu et faire monter sa pression",
+        "nl": "Sneller rijden om de band op te warmen en de druk te laten stijgen",
+        "de": "Schneller fahren, damit sich der Reifen erwärmt und der Druck steigt"
+      },
+      {
+        "id": "c",
+        "fr": "Appuyer uniquement sur le bouton de réinitialisation sans regarder les roues",
+        "nl": "Enkel op de resetknop drukken zonder de wielen te bekijken",
+        "de": "Einfach die Reset-Taste drücken, ohne die Räder zu kontrollieren"
+      },
+      {
+        "id": "d",
+        "fr": "Dégonfler volontairement les trois autres pneus pour équilibrer le système",
+        "nl": "De drie andere banden opzettelijk laten leeglopen om het systeem in balans te brengen",
+        "de": "Absichtlich die anderen drei Reifen ablassen, um das System auszugleichen"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le système TPMS détecte une baisse de pression significative dans au moins un pneu (ou une crevaison lente). Un pneu sous-gonflé augmente fortement la distance de freinage, dégrade la stabilité et risque d'éclater. Arrêtez-vous rapidement en lieu sûr pour inspecter visuellement les pneus et rétablir la pression à froid (ou faire réparer).",
+      "nl": "Het TPMS-systeem detecteert een duidelijk drukverlies in minstens één band (of een trage lek). Een te zachte band verlengt de remafstand, tast de stabiliteit aan en kan klappen. Stop snel op een veilige plek om de banden te inspecteren en de druk op peil te brengen (of te laten herstellen).",
+      "de": "Das TPMS-System erkennt einen deutlichen Druckverlust in mindestens einem Reifen (oder einen schleichenden Plattfuß). Zu wenig Luftdruck verlängert den Bremsweg, verschlechtert die Fahrstabilität und erhöht die Gefahr eines Reifenplatzers. Halten Sie bald sicher an, prüfen Sie alle Reifen und korrigieren Sie den Druck (bzw. lassen Sie den Schaden beheben)."
+    },
+    "ruleRef": "Sécurité routière & manuel du constructeur (Système TPMS)"
+  },
+  {
+    "id": "veh_041",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "engine_bay_checks"
+    },
+    "question": {
+      "fr": "Dans quelles conditions devez-vous vérifier le niveau d'huile moteur à l'aide de la jauge (tirette) ?",
+      "nl": "Onder welke voorwaarden moet u het motoroliepeil controleren met de peilstok?",
+      "de": "Unter welchen Bedingungen sollten Sie den Motorölstand mit dem Ölmessstab prüfen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Moteur tournant au ralenti, voiture garée en côte, niveau idéalement au-dessus de MAX",
+        "nl": "Met draaiende motor, auto op een helling geparkeerd, peil bij voorkeur boven MAX",
+        "de": "Bei laufendem Motor, am Hang geparkt, Ölstand idealerweise über MAX"
+      },
+      {
+        "id": "b",
+        "fr": "En pleine montée, immédiatement après un freinage d'urgence",
+        "nl": "Op een steile helling, onmiddellijk na een noodstop",
+        "de": "Auf einer Steigung, unmittelbar nach einer Notbremsung"
+      },
+      {
+        "id": "c",
+        "fr": "Véhicule à plat, moteur arrêté depuis quelques minutes : le film d'huile (après essuyage et réinsertion de la jauge) doit se situer entre MIN et MAX",
+        "nl": "Voertuig waterpas, motor enkele minuten uit: het oliepeil (na afvegen en opnieuw insteken van de peilstok) moet tussen MIN en MAX liggen",
+        "de": "Fahrzeug waagerecht, Motor einige Minuten abgestellt: Der Ölstand (nach Abwischen und erneutem Eintauchen des Messstabs) muss zwischen MIN und MAX liegen"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement lorsque le voyant rouge de pression d'huile s'allume en roulant",
+        "nl": "Enkel wanneer het rode oliedruklampje tijdens het rijden gaat branden",
+        "de": "Nur wenn die rote Öldruckleuchte während der Fahrt aufleuchtet"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Pour une mesure fiable, garez la voiture sur un sol horizontal et laissez reposer le moteur éteint quelques minutes afin que l'huile redescende dans le carter. Sortez la jauge, essuyez-la, replongez-la complètement puis lisez le niveau : il doit se trouver entre MIN et MAX (trop peu d'huile abîme le moteur, un excès au-dessus de MAX aussi).",
+      "nl": "Voor een betrouwbare meting zet u de auto op een vlakke ondergrond en laat u de uitgeschakelde motor enkele minuten rusten zodat de olie terugzakt naar het carter. Trek de peilstok uit, veeg hem schoon, steek hem volledig terug en lees af: het peil moet tussen MIN en MAX staan (te weinig én te veel olie is schadelijk).",
+      "de": "Für eine zuverlässige Messung stellen Sie das Auto eben ab und lassen den abgestellten Motor einige Minuten ruhen, damit das Öl in die Ölwanne zurückläuft. Messstab ziehen, abwischen, vollständig wieder einführen und ablesen: Der Stand muss zwischen MIN und MAX liegen (zu wenig wie auch zu viel Öl schadet dem Motor)."
+    },
+    "ruleRef": "Entretien du véhicule & sécurité routière (Jauge d'huile moteur)"
+  },
+  {
+    "id": "veh_042",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "engine_bay_checks"
+    },
+    "question": {
+      "fr": "Pourquoi ne faut-il JAMAIS ouvrir le bouchon du vase d'expansion (liquide de refroidissement) tant que le moteur est chaud ?",
+      "nl": "Waarom mag u de dop van het koelvloeistofreservoir NOOIT openen zolang de motor warm is?",
+      "de": "Warum darf der Deckel des Ausgleichsbehälters (Kühlmittel) NIEMALS geöffnet werden, solange der Motor heiß ist?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Parce que le liquide gèlerait instantanément au contact de l'air extérieur",
+        "nl": "Omdat de vloeistof meteen zou bevriezen bij contact met de buitenlucht",
+        "de": "Weil die Flüssigkeit bei Kontakt mit der Außenluft sofort gefrieren würde"
+      },
+      {
+        "id": "b",
+        "fr": "Parce que cela viderait immédiatement la batterie de démarrage",
+        "nl": "Omdat dat de startbatterij onmiddellijk zou leegtrekken",
+        "de": "Weil sich dadurch die Starterbatterie sofort entladen würde"
+      },
+      {
+        "id": "c",
+        "fr": "Parce que la garantie ne couvre que l'ouverture en station-service",
+        "nl": "Omdat de garantie enkel geldt als u hem bij een tankstation opent",
+        "de": "Weil die Garantie nur beim Öffnen an einer Tankstelle gilt"
+      },
+      {
+        "id": "d",
+        "fr": "Parce que le circuit est sous pression : de la vapeur et du liquide bouillant peuvent jaillir brutalement et provoquer de graves brûlures",
+        "nl": "Omdat het circuit onder druk staat: kokende vloeistof en stoom kunnen plots opspuiten en ernstige brandwonden veroorzaken",
+        "de": "Weil das System unter Druck steht: Kochende Flüssigkeit und Dampf können schlagartig herausspritzen und schwere Verbrühungen verursachen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "À température de fonctionnement, le liquide de refroidissement peut atteindre environ 90 à 100 °C et reste maintenu sous pression dans le vase d'expansion. Ouvrir le bouchon brutalement fait chuter la pression d'un coup, ce qui déclenche une ébullition violente avec jets de vapeur brûlante. Attendez toujours le refroidissement complet avant tout contrôle.",
+      "nl": "Op bedrijfstemperatuur kan de koelvloeistof zo'n 90 à 100 °C bereiken onder druk in het expansievat. Draait u de dop open, dan valt de druk plots weg en kookt de vloeistof heftig over met gevaarlijk hete stoom. Wacht altijd tot de motor volledig is afgekoeld.",
+      "de": "Bei Betriebstemperatur kann das Kühlmittel rund 90 bis 100 °C erreichen und steht im Ausgleichsbehälter unter Druck. Durch das Öffnen fällt der Druck schlagartig ab, sodass heiße Flüssigkeit und Dampf herausschießen können. Warten Sie vor jeder Kontrolle stets, bis der Motor vollständig abgekühlt ist."
+    },
+    "ruleRef": "Sécurité routière & manuel du constructeur (Vase d'expansion sous pression)"
+  },
+  {
+    "id": "veh_043",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "engine_bay_checks"
+    },
+    "question": {
+      "fr": "Vous constatez que le niveau du liquide de frein est descendu sous le repère MIN (et un témoin rouge de frein s'est allumé). Que devez-vous en déduire et faire ?",
+      "nl": "U stelt vast dat het remvloeistofpeil onder het MIN-merkteken staat (en een rood remlampje brandt). Wat moet u hieruit afleiden en doen?",
+      "de": "Sie stellen fest, dass der Bremsflüssigkeitsstand unter die MIN-Markierung gesunken ist (und eine rote Bremswarnleuchte leuchtet). Was schließen Sie daraus und was tun Sie?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "C'est tout à fait normal : il suffit d'ajouter de l'eau déminéralisée jusqu'à MAX",
+        "nl": "Dat is heel normaal: het volstaat gedemineraliseerd water bij te vullen tot MAX",
+        "de": "Das ist völlig normal: Einfach destilliertes Wasser bis MAX nachfüllen"
+      },
+      {
+        "id": "b",
+        "fr": "Cela révèle un risque sérieux pour le freinage (fuite ou plaquettes fortement usées) : ne continuez pas à rouler sans inspection professionnelle",
+        "nl": "Dit wijst op een ernstig risico voor het remmen (lek of sterk versleten remblokken): rijd niet verder zonder professionele controle",
+        "de": "Dies deutet auf ein ernstes Bremsrisiko hin (Leck oder stark abgefahrene Bremsbeläge): Nicht ohne fachkundige Prüfung weiterfahren"
+      },
+      {
+        "id": "c",
+        "fr": "Vous pouvez mélanger de l'huile moteur dans le bocal de frein pour dépanner",
+        "nl": "U mag als noodoplossing motorolie in het remvloeistofreservoir gieten",
+        "de": "Sie können im Notfall Motoröl in den Bremsflüssigkeitsbehälter mischen"
+      },
+      {
+        "id": "d",
+        "fr": "Le liquide de frein baisse naturellement de moitié chaque mois sans conséquence",
+        "nl": "Remvloeistof zakt vanzelf elke maand met de helft zonder enig gevolg",
+        "de": "Bremsflüssigkeit sinkt von selbst jeden Monat um die Hälfte ohne Folgen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le circuit de freinage est fermé : le niveau de liquide de frein ne doit jamais baisser nettement. Une baisse sous MIN signale soit une usure avancée des plaquettes, soit une fuite dangereuse. N'ajoutez jamais d'eau ni d'huile et ne reprenez pas la route avant un contrôle en atelier (dépannage).",
+      "nl": "Het remsysteem is een gesloten circuit: het vloeistofpeil mag niet sterk dalen. Een peil onder MIN wijst op ver versleten remblokken of een gevaarlijk lek. Voeg nooit water of olie toe en rijd niet verder vóór nazicht door een vakman (pechverhelping).",
+      "de": "Das Bremssystem ist ein geschlossener Kreislauf: Der Stand darf nicht deutlich absinken. Ein Stand unter MIN deutet auf stark abgefahrene Bremsbeläge oder ein gefährliches Leck hin. Niemals Wasser oder Öl nachfüllen und nicht vor einer Prüfung durch eine Fachwerkstatt weiterfahren."
+    },
+    "ruleRef": "Sécurité routière & AR 15/03/1968 (Système de freinage)"
+  },
+  {
+    "id": "veh_044",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "spare_wheel_axle"
+    },
+    "question": {
+      "fr": "Après une crevaison, vous montez une roue de secours temporaire compacte (roue « galette »). Quelle limitation s'applique en règle générale ?",
+      "nl": "Na een lekke band monteert u een compact tijdelijk reservewiel (\"thuiskomer\"). Welke beperking geldt als algemene regel?",
+      "de": "Nach einer Reifenpanne montieren Sie ein kompaktes Notrad. Welche Einschränkung gilt in der Regel?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vitesse maximale limitée à 80 km/h (ou moins si indiqué sur le pneu/la jante) et trajet direct vers un garage pour réparer ou remplacer la roue normale",
+        "nl": "Maximale snelheid beperkt tot 80 km/u (of lager indien aangeduid op de band/velg) en rechtstreeks naar de garage om het gewone wiel te herstellen of te vervangen",
+        "de": "Höchstgeschwindigkeit auf 80 km/h begrenzt (oder niedriger, falls auf Reifen/Felge angegeben) und direkter Weg zur Werkstatt zur Reparatur bzw. zum Wechsel des normalen Rades"
+      },
+      {
+        "id": "b",
+        "fr": "Vous pouvez rouler à 120 km/h sur autoroute pendant plusieurs semaines",
+        "nl": "U mag wekenlang aan 120 km/u op de autosnelweg blijven rijden",
+        "de": "Sie dürfen mehrere Wochen lang mit 120 km/h auf der Autobahn fahren"
+      },
+      {
+        "id": "c",
+        "fr": "Aucune limite de vitesse ne s'applique si la roue est placée à l'arrière",
+        "nl": "Er geldt geen snelheidsbeperking als het wiel achteraan wordt gemonteerd",
+        "de": "Es gilt keine Geschwindigkeitsbegrenzung, wenn das Rad hinten montiert wird"
+      },
+      {
+        "id": "d",
+        "fr": "Elle peut remplacer définitivement un pneu normal jusqu'au contrôle technique suivant",
+        "nl": "Het mag een gewone band definitief vervangen tot de volgende autokeuring",
+        "de": "Es darf einen normalen Reifen dauerhaft bis zur nächsten technischen Kontrolle ersetzen"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Une roue de secours compacte (galette) est plus étroite et possède une adhérence et une stabilité réduites. Elle est strictement réservée à un dépannage temporaire : respectez la vitesse maximale inscrite (généralement 80 km/h maximum), évitez les manœuvres brusques et rendez-vous sans délai chez un spécialiste pour réparer ou remplacer le pneu crevé.",
+      "nl": "Een compact reservewiel (thuiskomer) is smaller en biedt minder grip en stabiliteit. Het dient enkel voor tijdelijk gebruik: respecteer de aangegeven maximumsnelheid (meestal max. 80 km/u), vermijd bruuske manoeuvres en rijd meteen naar een garage om de lekke band te herstellen of te vervangen.",
+      "de": "Ein kompaktes Notrad ist schmaler und bietet geringere Haftung und Stabilität. Es ist ausschließlich für den vorübergehenden Notfall gedacht: Halten Sie die aufgedruckte Höchstgeschwindigkeit ein (meist max. 80 km/h), vermeiden Sie abrupte Fahrmanöver und fahren Sie direkt in eine Werkstatt zur Reparatur oder zum Austausch."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 34 & prescription constructeur (Roue temporaire)"
+  },
+  {
+    "id": "veh_045",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "spare_wheel_axle"
+    },
+    "question": {
+      "fr": "En Belgique, quelle règle impose la réglementation pour les pneus montés sur un même essieu (gauche et droite) ?",
+      "nl": "Welke regel legt de Belgische reglementering op voor de banden op dezelfde as (links en rechts)?",
+      "de": "Welche Vorschrift gilt in Belgien für die Reifen auf derselben Achse (links und rechts)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Aucune règle : on peut monter un pneu été à gauche et un pneu hiver à droite",
+        "nl": "Geen enkele regel: u mag links een zomerband en rechts een winterband monteren",
+        "de": "Keine Regel: Man darf links einen Sommerreifen und rechts einen Winterreifen montieren"
+      },
+      {
+        "id": "b",
+        "fr": "Seule la couleur des jantes doit être identique",
+        "nl": "Enkel de kleur van de velgen moet identiek zijn",
+        "de": "Nur die Farbe der Felgen muss identisch sein"
+      },
+      {
+        "id": "c",
+        "fr": "Ils doivent avoir les mêmes dimensions, la même structure (radiale/diagonale), le même type (été/hiver) et respecter le sens de rotation indiqué",
+        "nl": "Ze moeten dezelfde afmetingen, dezelfde structuur (radiaal/diagonaal), hetzelfde type (zomer/winter) hebben en de aangeduide draairichting respecteren",
+        "de": "Sie müssen dieselbe Größe, dieselbe Bauart (radial/diagonal), denselben Typ (Sommer/Winter) aufweisen und die vorgegebene Laufrichtung einhalten"
+      },
+      {
+        "id": "d",
+        "fr": "Il suffit que la pression d'air soit différente entre la roue gauche et la roue droite",
+        "nl": "Het volstaat dat de luchtdruk links en rechts verschilt",
+        "de": "Es genügt, wenn der Luftdruck links und rechts unterschiedlich ist"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Pour garantir un freinage droit et un comportement équilibré, les pneus d'un même essieu (hors roue de secours temporaire) doivent être assortis : mêmes dimensions, même structure (ex. radiale), même catégorie d'usage (été ou hiver/M+S) et respect strict des flèches de sens de rotation.",
+      "nl": "Voor rechtlijnig remmen en stabiel weggedrag moeten de banden op dezelfde as (uitgezonderd een tijdelijk reservewiel) overeenstemmen: zelfde afmetingen, zelfde structuur (bv. radiaal), zelfde gebruikscategorie (zomer of winter/M+S) en naleving van de draairichting.",
+      "de": "Für ein spurtreues Bremsverhalten und stabile Fahreigenschaften müssen die Reifen auf derselben Achse (außer beim Notrad) übereinstimmen: gleiche Dimensionen, gleiche Bauart (z. B. radial), gleiche Reifenart (Sommer oder Winter/M+S) sowie korrekte Laufrichtung."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 34 (Pneumatiques — même essieu)"
+  },
+  {
+    "id": "veh_046",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "spare_wheel_axle"
+    },
+    "question": {
+      "fr": "Que signifie le repère « TWI » (Tread Wear Indicator) gravé sur le flanc d'un pneu et matérialisé par de petites bosses au fond des rainures principales ?",
+      "nl": "Wat betekent de markering \"TWI\" (Tread Wear Indicator) op de zijwand van een band, aangegeven door kleine verhogingen in de hoofdgroeven?",
+      "de": "Was bedeutet die Markierung \"TWI\" (Tread Wear Indicator) auf der Reifenflanke, die durch kleine Stege in den Hauptprofilrillen sichtbar ist?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La pression maximale recommandée sur autoroute (en bars)",
+        "nl": "De maximaal aanbevolen bandenspanning op de autosnelweg (in bar)",
+        "de": "Der empfohlene maximale Reifendruck auf Autobahnen (in bar)"
+      },
+      {
+        "id": "b",
+        "fr": "La semaine et l'année de fabrication du pneu",
+        "nl": "De productieweek en het bouwjaar van de band",
+        "de": "Die Produktionswoche und das Herstellungsjahr des Reifens"
+      },
+      {
+        "id": "c",
+        "fr": "L'obligation de monter le pneu uniquement sur l'essieu avant",
+        "nl": "De verplichting om de band enkel op de vooras te monteren",
+        "de": "Die Pflicht, den Reifen ausschließlich auf der Vorderachse zu montieren"
+      },
+      {
+        "id": "d",
+        "fr": "Le témoin d'usure signalant la profondeur minimale légale de sculpture de 1,6 mm",
+        "nl": "De slijtage-indicator die de wettelijke minimumprofieldiepte van 1,6 mm aangeeft",
+        "de": "Die Verschleißanzeige, die die gesetzliche Mindestprofiltiefe von 1,6 mm markiert"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Les repères TWI situés dans les rainures principales ont une hauteur de 1,6 mm. Dès que la bande de roulement arrive à leur niveau (même sur une seule zone de la circonférence), le pneu a atteint la limite légale d'usure en Belgique et doit être remplacé immédiatement pour éviter l'aquaplaning.",
+      "nl": "De TWI-blokjes in de hoofdgroeven zijn 1,6 mm hoog. Zodra het loopvlak gelijk komt met deze indicatoren, heeft de band in België de wettelijke slijtagegrens bereikt en moet hij onmiddellijk vervangen worden om aquaplaning te voorkomen.",
+      "de": "Die TWI-Stege in den Hauptprofilrillen sind 1,6 mm hoch. Sobald die Lauffläche bündig mit ihnen abschließt, hat der Reifen in Belgien die gesetzliche Verschleißgrenze erreicht und muss umgehend ersetzt werden, um Aquaplaning zu vermeiden."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 34 (Profondeur minimale 1,6 mm / TWI)"
   }
 ]
