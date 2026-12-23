@@ -27,10 +27,14 @@ class ProgressScreen extends StatelessWidget {
       onLaunchSupportUrl!();
       return;
     }
-    await launchUrl(
-      Uri.parse(AppStrings.supportUrl),
-      mode: LaunchMode.externalApplication,
-    );
+    try {
+      await launchUrl(
+        Uri.parse(AppStrings.supportUrl),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      // Ignore platform or headless URL launcher errors.
+    }
   }
 
   Future<void> _confirmAndResetProgress(BuildContext context) async {

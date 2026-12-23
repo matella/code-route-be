@@ -57,26 +57,16 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
     return hasMistakes ? ExamReviewFilter.mistakes : ExamReviewFilter.all;
   }
 
-  List<ExamQuestionItem> _buildMistakeDeck() {
-    final items = <ExamQuestionItem>[];
-    for (final answer in widget.result.answers) {
-      if (!answer.isCorrect) {
-        final choices = answer.presentedChoices.isNotEmpty
-            ? answer.presentedChoices
-            : answer.question.choices;
-        items.add(
-          ExamQuestionItem(
-            question: answer.question,
-            shuffledChoices: List<Choice>.unmodifiable(choices),
-          ),
-        );
-      }
-    }
-    return List<ExamQuestionItem>.unmodifiable(items);
+  List<Question> _missedQuestions() {
+    return List<Question>.unmodifiable(
+      widget.result.answers
+          .where((answer) => !answer.isCorrect)
+          .map((answer) => answer.question),
+    );
   }
 
-  void _launchMistakesInFlashcards(List<ExamQuestionItem> mistakeDeck) {
-    if (mistakeDeck.isEmpty) {
+  void _launchMistakesInFlashcards(List<Question> missedQuestions) {
+    if (missedQuestions.isEmpty) {
       return;
     }
     final navigator = Navigator.of(context);
@@ -85,12 +75,18 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
       if (!navigator.mounted) {
         return;
       }
+      final drillDeck = FlashcardEngine.buildFlashcardDeck(
+        pool: missedQuestions,
+        progress: widget.appState.progress,
+        random: widget.random,
+      );
+      if (drillDeck.isEmpty) {
+        return;
+      }
       final route = MaterialPageRoute<void>(
         builder: (_) => FlashcardPlayScreen(
-          deck: mistakeDeck,
-          deckTitle: widget.appState.strings.missedDeckTitle(
-            mistakeDeck.length,
-          ),
+          deck: drillDeck,
+          deckTitle: widget.appState.strings.missedDeckTitle(drillDeck.length),
           appState: widget.appState,
           onReplay: () => open(replace: true),
         ),
@@ -155,7 +151,7 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
         final earnedXp =
             FlashcardEngine.examCompletionBonus +
             (result.passed ? FlashcardEngine.examPassBonus : 0);
-        final mistakeDeck = _buildMistakeDeck();
+        final missedQuestions = _missedQuestions();
 
         final indexedAnswers = <({int number, ExamAnswer answer})>[
           for (var i = 0; i < result.answers.length; i++)
@@ -253,7 +249,7 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
                     _buildActionButtons(
                       context: context,
                       strings: strings,
-                      mistakeDeck: mistakeDeck,
+                      missedQuestions: missedQuestions,
                     ),
                     const SizedBox(height: 22),
 
@@ -347,14 +343,14 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
   Widget _buildActionButtons({
     required BuildContext context,
     required AppStrings strings,
-    required List<ExamQuestionItem> mistakeDeck,
+    required List<Question> missedQuestions,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        if (mistakeDeck.isNotEmpty) ...<Widget>[
+        if (missedQuestions.isNotEmpty) ...<Widget>[
           FilledButton.icon(
-            onPressed: () => _launchMistakesInFlashcards(mistakeDeck),
+            onPressed: () => _launchMistakesInFlashcards(missedQuestions),
             style: FilledButton.styleFrom(
               backgroundColor: AppTheme.belgianBlue,
               foregroundColor: Colors.white,
@@ -918,11 +914,18 @@ class _ExamReviewQuestionCard extends StatelessWidget {
                 ),
               ),
               RegionBadge(region: question.region, strings: strings),
-              if (question.isMajorInfraction)
+              if (!isCorrect && question.isMajorInfraction)
                 _SeverityChip(
                   label: strings.reviewMajorPenaltyChip,
                   background: AppTheme.dangerRed,
                   foreground: Colors.white,
+                ),
+              if (isCorrect && question.isMajorInfraction)
+                _SeverityChip(
+                  label: strings.reviewMajorInfoChip,
+                  background: AppTheme.signalAmberSoft,
+                  foreground: const Color(0xFFB45309),
+                  borderColor: const Color(0xFFFCD34D),
                 ),
               if (!isCorrect && !question.isMajorInfraction)
                 _SeverityChip(

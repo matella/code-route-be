@@ -7,6 +7,7 @@ import 'package:code_route_be/data/progress_repository.dart';
 import 'package:code_route_be/data/question_repository.dart';
 import 'package:code_route_be/domain/exam_generator.dart';
 import 'package:code_route_be/domain/exam_scorer.dart';
+import 'package:code_route_be/domain/flashcard_engine.dart';
 import 'package:code_route_be/state/app_state.dart';
 import 'package:code_route_be/state/feedback_service.dart';
 import 'package:code_route_be/ui/screens/app_shell.dart';
@@ -643,6 +644,8 @@ void main() {
         expect(find.text('Question maj_miss_2 en français ?'), findsOneWidget);
         expect(find.text('Question std_ok en français ?'), findsNothing);
         expect(find.text('Question maj_ok en français ?'), findsNothing);
+        expect(find.text('Faute grave -5'), findsNWidgets(2));
+        expect(find.text('Faute grave'), findsNothing);
         expect(
           find.text('Explication officielle pour maj_miss_1.'),
           findsOneWidget,
@@ -660,6 +663,11 @@ void main() {
         expect(find.text('Question maj_miss_2 en français ?'), findsOneWidget);
         expect(find.text('Question std_miss en français ?'), findsNothing);
         expect(find.text('Question std_ok en français ?'), findsNothing);
+        // Missed major infractions keep solid '-5' badge; answered-correct major
+        // infraction shows non-penalty 'Faute grave' chip alongside 'Correct'.
+        expect(find.text('Faute grave -5'), findsNWidgets(2));
+        expect(find.text('Faute grave'), findsOneWidget);
+        expect(find.text('Correct'), findsOneWidget);
 
         // 4. Switch filter to All ('Toutes')
         await tester.tap(find.text('Toutes'));
@@ -706,6 +714,8 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.text('GEZAKT'), findsOneWidget);
         expect(find.text('Zware overtredingen (-5)'), findsOneWidget);
+        expect(find.text('Zware overtreding -5'), findsNWidgets(2));
+        expect(find.text('Zware overtreding'), findsOneWidget);
 
         await tester.tap(find.text('FR'));
         await tester.pumpAndSettle();
@@ -847,6 +857,149 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Quitter l’examen'));
         await tester.pumpAndSettle();
+      },
+    );
+
+    testWidgets(
+      'ExamResultScreen mistake drill shuffles questions and choices via FlashcardEngine.buildFlashcardDeck on launch and replay',
+      (tester) async {
+        final qOk = _makeQuestion(id: 'drill_ok');
+        final qMiss1 = _makeQuestion(id: 'drill_miss_1');
+        final qMiss2 = _makeQuestion(
+          id: 'drill_miss_2',
+          isMajorInfraction: true,
+        );
+
+        final result = ExamScorer.score(<ExamAnswer>[
+          ExamAnswer(
+            question: qOk,
+            presentedChoices: qOk.choices,
+            selectedChoiceId: 'a',
+          ),
+          ExamAnswer(
+            question: qMiss1,
+            presentedChoices: qMiss1.choices,
+            selectedChoiceId: 'b',
+          ),
+          ExamAnswer(
+            question: qMiss2,
+            presentedChoices: qMiss2.choices,
+            selectedChoiceId: 'c',
+          ),
+        ]);
+
+        final appState = await _createAppState(
+          questions: <Question>[qOk, qMiss1, qMiss2],
+        );
+
+        const seed = 7;
+        final expectedRng = Random(seed);
+        final missedPool = <Question>[qMiss1, qMiss2];
+        final expectedFirstDeck = FlashcardEngine.buildFlashcardDeck(
+          pool: missedPool,
+          progress: appState.progress,
+          random: expectedRng,
+        );
+
+        await tester.pumpWidget(
+          _wrapWithApp(
+            ExamResultScreen(
+              result: result,
+              appState: appState,
+              random: Random(seed),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final practiceBtn = find.text('Réviser mes erreurs en Flashcards');
+        await tester.ensureVisible(practiceBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(practiceBtn);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(FlashcardPlayScreen), findsOneWidget);
+        final firstPlay = tester.widget<FlashcardPlayScreen>(
+          find.byType(FlashcardPlayScreen),
+        );
+
+        expect(
+          firstPlay.deck.map((item) => item.question.id).toList(),
+          equals(expectedFirstDeck.map((item) => item.question.id).toList()),
+        );
+        final firstChoiceSignatures = <String>[];
+        for (var i = 0; i < firstPlay.deck.length; i++) {
+          final actualIds = firstPlay.deck[i].shuffledChoices
+              .map((c) => c.id)
+              .toList();
+          final expectedIds = expectedFirstDeck[i].shuffledChoices
+              .map((c) => c.id)
+              .toList();
+          expect(actualIds, equals(expectedIds));
+          firstChoiceSignatures.add(
+            '${firstPlay.deck[i].question.id}:${actualIds.join()}',
+          );
+        }
+        // Choices must not statically reuse the unshuffled ['a','b','c','d'] exam order.
+        expect(
+          firstPlay.deck.any(
+            (item) => item.shuffledChoices.map((c) => c.id).join() != 'abcd',
+          ),
+          isTrue,
+        );
+
+        // Complete the 2-card drill round to reach FlashcardSummaryScreen.
+        await tester.tap(find.byType(ChoiceTile).first);
+        await tester.pumpAndSettle();
+        final nextBtn = find.text('Suivant');
+        await tester.ensureVisible(nextBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(nextBtn);
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byType(ChoiceTile).first);
+        await tester.pumpAndSettle();
+        final summaryBtn = find.text('Voir le bilan');
+        await tester.ensureVisible(summaryBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(summaryBtn);
+        await tester.pumpAndSettle();
+
+        // Compute expected replay deck with updated progress and advancing RNG stream.
+        final expectedReplayDeck = FlashcardEngine.buildFlashcardDeck(
+          pool: missedPool,
+          progress: appState.progress,
+          random: expectedRng,
+        );
+
+        final replayBtn = find.text('Rejouer');
+        await tester.ensureVisible(replayBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(replayBtn);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(FlashcardPlayScreen), findsOneWidget);
+        final replayPlay = tester.widget<FlashcardPlayScreen>(
+          find.byType(FlashcardPlayScreen),
+        );
+        expect(
+          replayPlay.deck.map((item) => item.question.id).toList(),
+          equals(expectedReplayDeck.map((item) => item.question.id).toList()),
+        );
+        final replayChoiceSignatures = <String>[];
+        for (var i = 0; i < replayPlay.deck.length; i++) {
+          final actualIds = replayPlay.deck[i].shuffledChoices
+              .map((c) => c.id)
+              .toList();
+          final expectedIds = expectedReplayDeck[i].shuffledChoices
+              .map((c) => c.id)
+              .toList();
+          expect(actualIds, equals(expectedIds));
+          replayChoiceSignatures.add(
+            '${replayPlay.deck[i].question.id}:${actualIds.join()}',
+          );
+        }
+        expect(replayChoiceSignatures, isNot(equals(firstChoiceSignatures)));
       },
     );
   });

@@ -409,6 +409,8 @@ class AppStrings {
   String get reviewMajorPenaltyChip =>
       _isNl ? 'Zware overtreding -5' : 'Faute grave -5';
 
+  String get reviewMajorInfoChip => _isNl ? 'Zware overtreding' : 'Faute grave';
+
   String get reviewStandardPenaltyChip => '-1';
 
   String get reviewCorrectChip => _isNl ? 'Juist' : 'Correct';

@@ -12,15 +12,15 @@
 
 - **100% Offline-First & Private**: No account, no ads, no analytics, and zero network calls required to study. All questions, vector signs, intersection diagrams, and study progress live locally on your device.
 - **Instant Bilingual Toggle (`FR` / `NL`)**: Switch between French and Dutch at any moment — every UI label, question prompt, choice, pedagogical explanation, and legal article citation (`ruleRef`) updates immediately.
-- **All 3 Belgian Regions + Federal Code**: Explicit regional coverage and badges for **Brussels-Capital** (*Bruxelles-Capitale / Brussel* — e.g. *Ville 30 / Stad 30*), **Wallonia** (*Wallonie / Wallonië* — e.g. 90 km/h outside built-up areas), and **Flanders** (*Flandre / Vlaanderen* — e.g. 70 km/h outside built-up areas), alongside federal traffic rules.
+- **All 3 Belgian Regions + Federal Code**: Explicit regional coverage and badges across all three regional built-up-area / outside-built-up-area speed regimes — **Brussels (30 / 70 km/h)** (*Bruxelles-Capitale / Brussel*, *Ville 30 / Stad 30*), **Flanders (50 / 70 km/h)** (*Flandre / Vlaanderen*), and **Wallonia (50 / 90 km/h)** (*Wallonie / Wallonië*) — alongside federal traffic rules.
 - **Arcade Flashcards Mini-Game**:
-  - **Quick Mix (15 cards)** prioritizing unseen and previously missed cards, **8 Topic Decks**, and a dedicated **Missed-Cards Drill** queue.
-  - Combo streaks (`x2`, `x3` XP multipliers), optional synthesized sound & haptic cues, immediate legal explanations, and a 6-tier bilingual Belgian rank ladder (*Piéton Curieux / Nieuwsgierige Voetganger* -> *Permis en Poche / Rijbewijs op Zak*).
+  - **Quick Mix (10 cards)** prioritizing unseen and previously missed cards, **8 Topic Decks**, and a dedicated **Missed-Cards Drill** queue.
+  - **Combo streaks (`x1.5`, `x2`, `x3` XP multipliers) and optional haptic feedback**, immediate legal explanations, and a 6-tier bilingual Belgian rank ladder (*Piéton Curieux / Nieuwsgierige Voetganger* -> *Permis en Poche / Rijbewijs op Zak*).
 - **Official 50-Question Belgian Exam Simulation**:
   - Quota-balanced 50-question generator drawing across all 8 official syllabus topics, all 3 regions, and realistic major-infraction (*faute grave / zware overtreding*) proportions.
   - **15-second timer** per question with automatic progression.
-  - Authentic Belgian exam scoring: **`+1`** per correct answer, **`0`** per ordinary mistake or unanswered question, **`-5`** per major infraction (3rd/4th degree or critical priority/safety violation), with **`41 / 50`** required to pass.
-  - Post-exam review filterable by mistakes and `-5` major infractions.
+  - Authentic Belgian exam scoring: start at **`50 / 50`**, **`-1`** per ordinary mistake or timeout, **`-5`** per major infraction (*faute grave* / *zware overtreding*) mistake or timeout (floored at `0`), with **`41 / 50`** required to pass.
+  - Post-exam review filterable by mistakes, major infractions, and all questions.
 - **Crisp Vector Road Signs & Diagrams**: Bundled SVG Belgian road signs (`assets/signs/*.svg`, series A–F & sub-panels) and multi-vehicle traffic scenarios (`assets/diagrams/*.svg`).
 
 ---
@@ -157,7 +157,7 @@ To migrate the question bank to **`be-2028-cvp`** (or incorporate interim federa
 Questions, regional speed rules, sign codes, and article citations (`ruleRef`) are grounded in:
 
 - **Federal Belgian Highway Code**: *Arrêté royal du 1er décembre 1975 portant règlement général sur la police de la circulation routière et de l'usage de la voie publique* (*Code de la route*) / *Koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en van het gebruik van de openbare weg* (*Wegcode*), as amended through 2023–2026.
-- **Regional Traffic Decrees**: Active regional traffic regulations in **Brussels-Capital** (*Région de Bruxelles-Capitale / Brussels Hoofdstedelijk Gewest*), **Wallonia** (*Région wallonne / Waals Gewest*), and **Flanders** (*Région flamande / Vlaams Gewest*).
+- **Regional Traffic Decrees**: Active regional traffic regulations and default city / outside-built-up-area speed limits in **Brussels (30 / 70 km/h)** (*Région de Bruxelles-Capitale / Brussels Hoofdstedelijk Gewest*), **Flanders (50 / 70 km/h)** (*Région flamande / Vlaams Gewest*), and **Wallonia (50 / 90 km/h)** (*Région wallonne / Waals Gewest*).
 - **Official Public Portals**: [codedelaroute.be](https://www.codedelaroute.be) (FR) and [wegcode.be](https://www.wegcode.be) (NL), alongside official publications in the *Moniteur belge / Belgisch Staatsblad*.
 
 ### Disclaimer
