@@ -715,7 +715,7 @@
     "rulesetVersion": "be-1975-2026",
     "topic": "signals_agents",
     "region": "all",
-    "isMajorInfraction": false,
+    "isMajorInfraction": true,
     "visual": {
       "type": "sign",
       "ref": "F49"
@@ -748,9 +748,9 @@
     ],
     "correctChoiceId": "d",
     "explanation": {
-      "fr": "Tout conducteur qui change de direction doit céder le passage aux piétons (et cyclistes) qui traversent la chaussée dans laquelle il s'engage, même avec un feu vert plein.",
-      "nl": "Elke bestuurder die van richting verandert, moet voorrang verlenen aan voetgangers (en fietsers) die de rijbaan oversteken die hij oprijdt, ook bij vol groen licht."
+      "fr": "Tout conducteur qui change de direction doit céder le passage aux piétons (et cyclistes) qui traversent la chaussée dans laquelle il s'engage, même avec un feu vert plein (Art. 19.4 — infraction du 3e degré en cas de non-respect).",
+      "nl": "Elke bestuurder die van richting verandert, moet voorrang verlenen aan voetgangers (en fietsers) die de rijbaan oversteken die hij oprijdt, ook bij vol groen licht (Art. 19.4 — overtreding van de 3e graad)."
     },
-    "ruleRef": "Art. 19.4"
+    "ruleRef": "Art. 19.4 & AR 30/09/2005 (3e degré)"
   }
 ]

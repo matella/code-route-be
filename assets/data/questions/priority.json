@@ -176,7 +176,7 @@
     "rulesetVersion": "be-1975-2026",
     "topic": "priority",
     "region": "all",
-    "isMajorInfraction": true,
+    "isMajorInfraction": false,
     "visual": {
       "type": "sign",
       "ref": "B5"
@@ -188,8 +188,8 @@
     "choices": [
       {
         "id": "a",
-        "fr": "Marquer obligatoirement un arrêt complet avant la ligne d'arrêt : ne pas s'arrêter est une infraction du 3e degré",
-        "nl": "Verplicht volledig tot stilstand komen vóór de stopstreep: niet stoppen is een overtreding van de 3e graad"
+        "fr": "Marquer obligatoirement un arrêt complet avant la ligne d'arrêt : ne pas s'arrêter est une infraction du 2e degré",
+        "nl": "Verplicht volledig tot stilstand komen vóór de stopstreep: niet stoppen is een overtreding van de 2e graad"
       },
       {
         "id": "b",
@@ -209,17 +209,17 @@
     ],
     "correctChoiceId": "a",
     "explanation": {
-      "fr": "Le panneau B5 impose toujours un arrêt complet (roues immobilisées) avant la ligne d'arrêt ou à l'endroit offrant une bonne visibilité, suivi de la cession de passage. Brûler un STOP est une infraction du 3e degré.",
-      "nl": "Het bord B5 verplicht altijd volledig te stoppen (wielen stil) vóór de stopstreep of op een plaats met goed uitzicht, en voorrang te verlenen. Een STOP negeren is een overtreding van de 3e graad."
+      "fr": "Le panneau B5 impose toujours un arrêt complet (roues immobilisées) avant la ligne d'arrêt ou à l'endroit offrant une bonne visibilité, suivi de la cession de passage. Ne pas respecter le signal B5 constitue une infraction du 2e degré (AR 30/09/2005, Art. 2).",
+      "nl": "Het bord B5 verplicht altijd volledig te stoppen (wielen stil) vóór de stopstreep of op een plaats met goed uitzicht, en voorrang te verlenen. Het bord B5 negeren is een overtreding van de 2e graad (KB 30/09/2005, Art. 2)."
     },
-    "ruleRef": "Art. 67.3 (B5) & AR 30/09/2005 (3e degré)"
+    "ruleRef": "Art. 67.3 (B5) & AR 30/09/2005, Art. 2 (2e degré)"
   },
   {
     "id": "pri_006",
     "rulesetVersion": "be-1975-2026",
     "topic": "priority",
     "region": "all",
-    "isMajorInfraction": true,
+    "isMajorInfraction": false,
     "visual": {
       "type": "sign_group",
       "refs": [
@@ -255,10 +255,10 @@
     ],
     "correctChoiceId": "b",
     "explanation": {
-      "fr": "Un panneau B5 complété par une distance (150 m) pré-signale l'arrêt obligatoire au carrefour situé à 150 m. Ignorer ensuite le STOP au carrefour constitue une infraction du 3e degré.",
-      "nl": "Een bord B5 aangevuld met een afstand (150 m) kondigt het verplichte STOP-bord aan het kruispunt op 150 m aan. Het STOP-bord negeren is een overtreding van de 3e graad."
+      "fr": "Un panneau B5 complété par une distance (150 m) pré-signale l'arrêt obligatoire au carrefour situé à 150 m. Ignorer ensuite le signal STOP au carrefour constitue une infraction du 2e degré (AR 30/09/2005, Art. 2).",
+      "nl": "Een bord B5 aangevuld met een afstand (150 m) kondigt het verplichte STOP-bord aan het kruispunt op 150 m aan. Het STOP-bord negeren is een overtreding van de 2e graad (KB 30/09/2005, Art. 2)."
     },
-    "ruleRef": "Art. 67.3 — B5 + distance (3e degré)"
+    "ruleRef": "Art. 67.3 — B5 + distance & AR 30/09/2005, Art. 2 (2e degré)"
   },
   {
     "id": "pri_007",
@@ -772,7 +772,7 @@
     "rulesetVersion": "be-1975-2026",
     "topic": "priority",
     "region": "all",
-    "isMajorInfraction": false,
+    "isMajorInfraction": true,
     "question": {
       "fr": "À un carrefour, vous voulez tourner à gauche tandis qu'un conducteur arrive en sens inverse et continue tout droit. Qui a priorité ?",
       "nl": "Op een kruispunt wilt u links afslaan, terwijl een tegenligger rechtdoor rijdt. Wie heeft voorrang?"
@@ -801,10 +801,10 @@
     ],
     "correctChoiceId": "c",
     "explanation": {
-      "fr": "Le conducteur qui tourne à gauche doit toujours céder le passage aux conducteurs venant en sens inverse sur la chaussée qu'il s'apprête à quitter (Art. 19.3, 3°).",
-      "nl": "De bestuurder die links afslaat, moet altijd voorrang verlenen aan tegenliggers op de rijbaan die hij gaat verlaten (Art. 19.3, 3°)."
+      "fr": "Le conducteur qui tourne à gauche doit toujours céder le passage aux conducteurs venant en sens inverse sur la chaussée qu'il s'apprête à quitter (Art. 19.3, 3° — infraction du 3e degré en cas de non-respect).",
+      "nl": "De bestuurder die links afslaat, moet altijd voorrang verlenen aan tegenliggers op de rijbaan die hij gaat verlaten (Art. 19.3, 3° — overtreding van de 3e graad bij negeren)."
     },
-    "ruleRef": "Art. 19.3, 3°"
+    "ruleRef": "Art. 19.3, 3° & AR 30/09/2005 (3e degré)"
   },
   {
     "id": "pri_020",
@@ -854,7 +854,7 @@
     "rulesetVersion": "be-1975-2026",
     "topic": "priority",
     "region": "all",
-    "isMajorInfraction": false,
+    "isMajorInfraction": true,
     "visual": {
       "type": "sign",
       "ref": "D7"
@@ -887,24 +887,24 @@
     ],
     "correctChoiceId": "a",
     "explanation": {
-      "fr": "Tout conducteur qui change de direction doit céder le passage aux conducteurs (y compris cyclistes et cyclomotoristes) et piétons qui suivent la même voie publique et continuent tout droit.",
-      "nl": "Elke bestuurder die van richting verandert, moet voorrang verlenen aan bestuurders (inclusief fietsers en bromfietsers) en voetgangers die dezelfde openbare weg rechtdoor blijven volgen."
+      "fr": "Tout conducteur qui change de direction doit céder le passage aux conducteurs (y compris cyclistes et cyclomotoristes) et piétons qui suivent la même voie publique et continuent tout droit (Art. 19.4 — infraction du 3e degré).",
+      "nl": "Elke bestuurder die van richting verandert, moet voorrang verlenen aan bestuurders (inclusief fietsers en bromfietsers) en voetgangers die dezelfde openbare weg rechtdoor blijven volgen (Art. 19.4 — overtreding van de 3e graad)."
     },
-    "ruleRef": "Art. 19.4"
+    "ruleRef": "Art. 19.4 & AR 30/09/2005 (3e degré)"
   },
   {
     "id": "pri_022",
     "rulesetVersion": "be-1975-2026",
     "topic": "priority",
     "region": "all",
-    "isMajorInfraction": true,
+    "isMajorInfraction": false,
     "visual": {
       "type": "sign",
       "ref": "B5"
     },
     "question": {
-      "fr": "Un conducteur franchit un signal STOP (B5) sans marquer l'arrêt et oblige un véhicule prioritaire sur la chaussée transversale à freiner brusquement. De quelle infraction s'agit-il ?",
-      "nl": "Een bestuurder rijdt een STOP-bord (B5) voorbij zonder te stoppen en dwingt een voorranghebbend voertuig op de dwarsweg bruusk te remmen. Welke overtreding is dit?"
+      "fr": "Un conducteur franchit un signal STOP (B5) sans marquer l'arrêt et oblige un véhicule prioritaire sur la chaussée transversale à freiner brusquement. De quelle infraction s'agit-il en Belgique ?",
+      "nl": "Een bestuurder rijdt een STOP-bord (B5) voorbij zonder te stoppen en dwingt een voorranghebbend voertuig op de dwarsweg bruusk te remmen. Welke overtreding is dit in België?"
     },
     "choices": [
       {
@@ -914,8 +914,8 @@
       },
       {
         "id": "b",
-        "fr": "Une infraction du 3e degré (faute grave)",
-        "nl": "Een overtreding van de 3e graad (zware fout)"
+        "fr": "Une infraction du 2e degré",
+        "nl": "Een overtreding van de 2e graad"
       },
       {
         "id": "c",
@@ -930,9 +930,9 @@
     ],
     "correctChoiceId": "b",
     "explanation": {
-      "fr": "Ne pas s'arrêter devant un signal B5 (STOP) et ne pas céder le passage est expressément classé parmi les infractions du 3e degré en Belgique.",
-      "nl": "Niet stoppen voor een bord B5 (STOP) en geen voorrang verlenen is in België uitdrukkelijk ingedeeld als een overtreding van de 3e graad."
+      "fr": "En Belgique, ne pas s'arrêter devant un signal B5 (STOP) et ne pas céder le passage est classé parmi les infractions du 2e degré (AR 30/09/2005, Art. 2), au même titre que le non-respect du panneau B1 ou de la priorité de droite.",
+      "nl": "In België is niet stoppen voor een bord B5 (STOP) en geen voorrang verlenen ingedeeld als een overtreding van de 2e graad (KB 30/09/2005, Art. 2), net als het negeren van bord B1 of voorrang van rechts."
     },
-    "ruleRef": "Art. 67.3 (B5) & AR 30/09/2005 (3e degré)"
+    "ruleRef": "Art. 67.3 (B5) & AR 30/09/2005, Art. 2 (2e degré)"
   }
 ]

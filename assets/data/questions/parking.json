@@ -629,7 +629,7 @@
     "rulesetVersion": "be-1975-2026",
     "topic": "parking",
     "region": "all",
-    "isMajorInfraction": true,
+    "isMajorInfraction": false,
     "visual": {
       "type": "sign",
       "ref": "F5"
@@ -656,16 +656,16 @@
       },
       {
         "id": "d",
-        "fr": "Non, l'arrêt et le stationnement sur autoroute (hors aires dédiées ou panne/urgence réelle) sont strictement interdits (3e degré)",
-        "nl": "Nee, stilstaan en parkeren op de autosnelweg (buiten parkings of echte pech/noodgeval) zijn strikt verboden (3e graad)"
+        "fr": "Non, l'arrêt et le stationnement sur autoroute (hors aires dédiées ou panne/urgence réelle) sont strictement interdits (2e degré)",
+        "nl": "Nee, stilstaan en parkeren op de autosnelweg (buiten parkings of echte pech/noodgeval) zijn strikt verboden (2e graad)"
       }
     ],
     "correctChoiceId": "d",
     "explanation": {
-      "fr": "Sur autoroute, il est strictement interdit de s'arrêter ou de stationner ailleurs que sur les aires de parcage signalées (E9a), sauf en cas de panne ou d'accident (Art. 21.4, 2° — infraction du 3e degré).",
-      "nl": "Op de autosnelweg is stilstaan en parkeren buiten de aangegeven parkeerterreinen (E9a) strikt verboden, behalve bij pech of ongeval (Art. 21.4, 2° — overtreding van de 3e graad)."
+      "fr": "Sur autoroute, il est strictement interdit de s'arrêter ou de stationner ailleurs que sur les aires de parcage signalées (E9a), sauf en cas de panne ou d'accident (Art. 21.4, 4° — infraction du 2e degré).",
+      "nl": "Op de autosnelweg is stilstaan en parkeren buiten de aangegeven parkeerterreinen (E9a) strikt verboden, behalve bij pech of ongeval (Art. 21.4, 4° — overtreding van de 2e graad)."
     },
-    "ruleRef": "Art. 21.4, 2° & AR 30/09/2005 (3e degré)"
+    "ruleRef": "Art. 21.4, 4° & AR 30/09/2005 (2e degré)"
   },
   {
     "id": "par_017",

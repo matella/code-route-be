@@ -632,7 +632,7 @@
     "rulesetVersion": "be-1975-2026",
     "topic": "safety_infractions",
     "region": "all",
-    "isMajorInfraction": false,
+    "isMajorInfraction": true,
     "visual": {
       "type": "sign",
       "ref": "A21"
@@ -665,10 +665,10 @@
     ],
     "correctChoiceId": "c",
     "explanation": {
-      "fr": "L'article 40.4.2 impose de ne s'approcher d'un passage pour piétons qu'à allure modérée et de céder le passage aux piétons qui y sont engagés OU sont sur le point de s'y engager.",
-      "nl": "Artikel 40.4.2 verplicht een zebrapad slechts met matige snelheid te naderen en voorrang te verlenen aan voetgangers die zich erop bevinden OF op het punt staan zich erop te begeven."
+      "fr": "L'article 40.4.2 impose de ne s'approcher d'un passage pour piétons qu'à allure modérée et de céder le passage aux piétons qui y sont engagés OU sont sur le point de s'y engager (infraction du 3e degré en cas de refus de priorité).",
+      "nl": "Artikel 40.4.2 verplicht een zebrapad slechts met matige snelheid te naderen en voorrang te verlenen aan voetgangers die zich erop bevinden OF op het punt staan zich erop te begeven (overtreding van de 3e graad)."
     },
-    "ruleRef": "Art. 40.4.2"
+    "ruleRef": "Art. 40.4.2 & AR 30/09/2005 (3e degré)"
   },
   {
     "id": "saf_018",

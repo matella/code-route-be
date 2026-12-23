@@ -78,8 +78,8 @@ Every question carries a `region` metadata tag:
 
 **Key regional rules that MUST be accurately represented and tested:**
 - **Inside built-up areas (`F1a`–`F3a`):** Brussels = **30 km/h** default (unless signed 50/70 on structural axes); Wallonia & Flanders = **50 km/h** default.
-- **Outside built-up areas (ordinary road, not 2×2 separated):** Flanders = **70 km/h** default; Wallonia & Brussels = **90 km/h** default.
-- **2×2 lanes separated by a physical central reservation** (or motorways `F5`): **120 km/h** across all 3 regions (without physical separation, reverts to regional ordinary road limit: 70 in Flanders, 90 in Wallonia/Brussels).
+- **Outside built-up areas (ordinary road, not 2×2 separated):** Flanders & Brussels = **70 km/h** default (Brussels lowered from 90 to 70 km/h via Arrêté Gouv. RBC 16/07/2020, in force 1 Jan 2021); Wallonia = **90 km/h** default.
+- **2×2 lanes separated by a physical central reservation** (or motorways `F5`): **120 km/h** across all 3 regions (without physical separation, reverts to regional ordinary road limit: 70 in Flanders/Brussels, 90 in Wallonia).
 - **Motorways (`F5`):** Max **120 km/h**, min **70 km/h** (normal conditions, flat road).
 - **Low-Emission Zones (`F117`/`F118`):** Brussels, Antwerp, Ghent (and Wallonia framework).
 - **Federal universal rules:** Residential/meeting zone `F12a` (20 km/h), cycle street `F111` (30 km/h, no overtaking cyclists), emergency corridor (*couloir de secours* / *reddingsstrook*), zipper merging (*tirette* / *ritsen*), lateral passing distance for cyclists/pedestrians (1 m in built-up area, 1.5 m outside).

@@ -78,12 +78,12 @@
         "nl": "120 km/u"
       }
     ],
-    "correctChoiceId": "b",
+    "correctChoiceId": "c",
     "explanation": {
-      "fr": "Contrairement à la Flandre (70 km/h), la vitesse maximale par défaut hors agglomération sur une route ordinaire reste fixée à 90 km/h à Bruxelles et en Wallonie.",
-      "nl": "In tegenstelling tot Vlaanderen (70 km/u) blijft de standaard maximumsnelheid buiten de bebouwde kom op een gewone weg 90 km/u in Brussel en Wallonië."
+      "fr": "Depuis le 1er janvier 2021 (Arrêté Gouv. RBC du 16/07/2020), la vitesse maximale par défaut hors agglomération sur une route ordinaire en Région de Bruxelles-Capitale est de 70 km/h (comme en Flandre ; seule la Wallonie conserve 90 km/h).",
+      "nl": "Sinds 1 januari 2021 (Besluit Brusselse Regering van 16/07/2020) bedraagt de standaard maximumsnelheid buiten de bebouwde kom op een gewone weg in het Brussels Hoofdstedelijk Gewest 70 km/u (net zoals in Vlaanderen; enkel Wallonië behoudt 90 km/u)."
     },
-    "ruleRef": "Art. 11.2, 2° (Bruxelles)"
+    "ruleRef": "Art. 11.2, 2° (Bruxelles — Arrêté 16/07/2020)"
   },
   {
     "id": "spd_003",
@@ -715,8 +715,8 @@
       },
       {
         "id": "d",
-        "fr": "70 km/h en Flandre et 90 km/h ailleurs",
-        "nl": "70 km/u in Vlaanderen en 90 km/u elders"
+        "fr": "70 km/h en Flandre et à Bruxelles, 90 km/h en Wallonie",
+        "nl": "70 km/u in Vlaanderen en Brussel, 90 km/u in Wallonië"
       }
     ],
     "correctChoiceId": "a",

@@ -209,10 +209,10 @@
     ],
     "correctChoiceId": "a",
     "explanation": {
-      "fr": "Le dépassement par la gauche à l'approche du sommet d'une côte ou dans un virage lorsque la visibilité est insuffisante (en quittant sa partie de chaussée) est une infraction du 4e degré (Art. 17.2, 2° a).",
-      "nl": "Links inhalen bij het naderen van de top van een helling of in een bocht bij onvoldoende zichtbaarheid (waarbij u de tegenliggerstrook gebruikt) is een overtreding van de 4e graad (Art. 17.2, 2° a)."
+      "fr": "Le dépassement par la gauche à l'approche du sommet d'une côte ou dans un virage lorsque la visibilité est insuffisante (en quittant sa partie de chaussée) est une infraction du 4e degré (Art. 17.2, 3°).",
+      "nl": "Links inhalen bij het naderen van de top van een helling of in een bocht bij onvoldoende zichtbaarheid (waarbij u de tegenliggerstrook gebruikt) is een overtreding van de 4e graad (Art. 17.2, 3°)."
     },
-    "ruleRef": "Art. 17.2, 2° a & AR 30/09/2005 (4e degré)"
+    "ruleRef": "Art. 17.2, 3° & AR 30/09/2005 (4e degré)"
   },
   {
     "id": "man_006",
@@ -252,10 +252,10 @@
     ],
     "correctChoiceId": "b",
     "explanation": {
-      "fr": "Sur autoroute et route pour automobiles, faire demi-tour, faire marche arrière ou rouler en sens inverse constitue une infraction du 4e degré (Art. 21.4, 4°). Continuez toujours jusqu'à la sortie suivante.",
-      "nl": "Op autosnelwegen en autowegen is rechtsomkeer maken, achteruitrijden of spookrijden een overtreding van de 4e graad (Art. 21.4, 4°). Rijd altijd door tot de volgende afrit."
+      "fr": "Sur autoroute et route pour automobiles, faire marche arrière ou rouler en sens inverse constitue une infraction du 4e degré (Art. 21.4, 3°). Continuez toujours jusqu'à la sortie suivante.",
+      "nl": "Op autosnelwegen en autowegen is achteruitrijden of spookrijden een overtreding van de 4e graad (Art. 21.4, 3°). Rijd altijd door tot de volgende afrit."
     },
-    "ruleRef": "Art. 21.4, 4° & AR 30/09/2005 (4e degré)"
+    "ruleRef": "Art. 21.4, 3° & AR 30/09/2005 (4e degré)"
   },
   {
     "id": "man_007",
@@ -295,10 +295,10 @@
     ],
     "correctChoiceId": "c",
     "explanation": {
-      "fr": "Franchir les raccordements transversaux ou faire demi-tour sur autoroute est formellement interdit (Art. 21.4, 1° et 4°) et sanctionné comme une infraction du 4e degré.",
-      "nl": "Dwarsverbindingen gebruiken of rechtsomkeer maken op een autosnelweg is strikt verboden (Art. 21.4, 1° en 4°) en wordt bestraft als een overtreding van de 4e graad."
+      "fr": "Franchir les raccordements transversaux ou faire demi-tour sur autoroute est formellement interdit (Art. 21.4, 1° et 2°) et sanctionné comme une infraction du 4e degré.",
+      "nl": "Dwarsverbindingen gebruiken of rechtsomkeer maken op een autosnelweg is strikt verboden (Art. 21.4, 1° en 2°) en wordt bestraft als een overtreding van de 4e graad."
     },
-    "ruleRef": "Art. 21.4, 1° & 4° (4e degré)"
+    "ruleRef": "Art. 21.4, 1° & 2° (4e degré)"
   },
   {
     "id": "man_008",
@@ -341,7 +341,7 @@
       "fr": "La bande d'arrêt d'urgence ne fait pas partie de la chaussée destinée à la circulation normale : y rouler pour contourner une file constitue une infraction du 3e degré et gêne l'accès des secours.",
       "nl": "De pechstrook maakt geen deel uit van de normale rijbaan: erover rijden om een file voorbij te steken is een overtreding van de 3e graad en hindert de hulpdiensten."
     },
-    "ruleRef": "Art. 9.1 & AR 30/09/2005 (3e degré)"
+    "ruleRef": "Art. 9.7 & AR 30/09/2005 (3e degré)"
   },
   {
     "id": "man_009",
@@ -381,10 +381,10 @@
     ],
     "correctChoiceId": "a",
     "explanation": {
-      "fr": "L'article 17.2, 2° b interdit le dépassement par la gauche d'un véhicule attelé ou d'un véhicule à plus de deux roues dans les carrefours où la priorité de droite est applicable (infraction du 3e degré).",
-      "nl": "Artikel 17.2, 2° b verbiedt het links inhalen van een gespan of een voertuig met meer dan twee wielen op kruispunten waar voorrang van rechts geldt (overtreding van de 3e graad)."
+      "fr": "L'article 17.2, 2° a interdit le dépassement par la gauche d'un véhicule attelé ou d'un véhicule à plus de deux roues dans les carrefours où la priorité de droite est applicable (infraction du 3e degré).",
+      "nl": "Artikel 17.2, 2° a verbiedt het links inhalen van een gespan of een voertuig met meer dan twee wielen op kruispunten waar voorrang van rechts geldt (overtreding van de 3e graad)."
     },
-    "ruleRef": "Art. 17.2, 2° b & AR 30/09/2005 (3e degré)"
+    "ruleRef": "Art. 17.2, 2° a & AR 30/09/2005 (3e degré)"
   },
   {
     "id": "man_010",
