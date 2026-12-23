@@ -2,6 +2,8 @@
 
 **Offline-first bilingual (FR / NL) Belgian Category B driving theory revision mini-game — Flashcards & Official 50-Question Exam Simulation.**
 
+[![Live Web App](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-0055A4?style=flat-square&logo=github)](https://matella.github.io/code-route-be/)
+[![CI](https://github.com/matella/code-route-be/actions/workflows/ci.yml/badge.svg)](https://github.com/matella/code-route-be/actions/workflows/ci.yml)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20CodeRoute%20BE-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/matella)
 
 ---
@@ -56,11 +58,11 @@ flutter build web --release --base-href "/code-route-be/"
 
 `.github/workflows/deploy-pages.yml` automatically tests, builds, and deploys the Flutter Web app on every push to `main` (and supports manual runs via **Run workflow**).
 
-1. Push the repository to GitHub (for example `https://github.com/<your-user>/code-route-be`).
+1. Push the repository to GitHub (`https://github.com/matella/code-route-be`).
 2. In your GitHub repository, open **Settings -> Pages**.
 3. Under **Build and deployment -> Source**, select **GitHub Actions**.
 4. Push to `main` (or open **Actions -> Deploy to GitHub Pages -> Run workflow**).
-5. The workflow builds with `--base-href "/${{ github.event.repository.name }}/"` (preserving `<base href="$FLUTTER_BASE_HREF">` in `web/index.html`) and publishes the app at `https://<your-user>.github.io/<repo-name>/`.
+5. The workflow builds with `--base-href "/${{ github.event.repository.name }}/"` (preserving `<base href="$FLUTTER_BASE_HREF">` in `web/index.html`) and publishes the app at `https://matella.github.io/code-route-be/`.
 
 ---
 
