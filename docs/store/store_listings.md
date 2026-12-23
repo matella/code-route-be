@@ -40,13 +40,13 @@ Ready-to-paste trilingual (**FR / NL / DE**) storefront metadata for **Google Pl
 
 ```text
 AVERTISSEMENT (APPLICATION INDÉPENDANTE)
-CodeRoute BE est une application pédagogique indépendante et ne représente aucune entité gouvernementale. Elle n'est affiliée ni au SPF Mobilité et Transports, ni à Bruxelles Mobilité, ni à la Vlaamse overheid, ni au SPW Mobilité, ni à GOCA Vlaanderen, ni à AUTOSÉCURITÉ, ni à aucun centre d'examen.
+Code de la route - Belgique est une application pédagogique indépendante et ne représente aucune entité gouvernementale. Elle n'est affiliée ni au SPF Mobilité et Transports, ni à Bruxelles Mobilité, ni à la Vlaamse overheid, ni au SPW Mobilité, ni à GOCA Vlaanderen, ni à AUTOSÉCURITÉ, ni à aucun centre d'examen.
 
-Réussissez votre permis théorique B en Belgique avec CodeRoute BE — l'application de révision gratuite, sans publicité et 100 % hors-ligne, disponible instantanément en français, néerlandais et allemand (FR / NL / DE).
+Réussissez votre permis théorique B en Belgique avec Code de la route - Belgique — l'application de révision gratuite, sans publicité et 100 % hors-ligne, disponible instantanément en français, néerlandais et allemand (FR / NL / DE).
 
 Conçue spécifiquement pour le Code de la route belge, l'application couvre les 8 thèmes du programme ainsi que les particularités de chaque région.
 
-CE QUE VOUS TROUVEREZ DANS CODEROUTE BE
+CE QUE VOUS TROUVEREZ DANS CODE DE LA ROUTE - BELGIQUE
 
 • 436 questions multi-variantes (anti-mémorisation)
 Plusieurs formulations pour chaque règle clé, réponses équilibrées et ordre des propositions mélangé à chaque session pour tester votre vraie compréhension.
@@ -94,7 +94,7 @@ Les textes publiés par les autorités belges compétentes font toujours foi :
 ### What's New (`v1.0.1` — `FR`)
 
 ```text
-Mise à jour v1.0.1 de CodeRoute BE !
+Mise à jour v1.0.1 de Code de la route - Belgique !
 • Banque enrichie : 436 questions multi-variantes, 68 panneaux vectoriels et 84 schémas de circulation
 • Ajout des liens directs vers les 5 sources gouvernementales officielles belges et mention explicite d'indépendance dans l'application
 • Couverture des 3 régions : Bruxelles (30/70), Flandre (50/70), Wallonie (50/90)
@@ -119,13 +119,13 @@ Mise à jour v1.0.1 de CodeRoute BE !
 
 ```text
 DISCLAIMER (ONAFHANKELIJKE APP)
-CodeRoute BE is een onafhankelijke educatieve app en vertegenwoordigt geen enkele overheidsinstantie. De app is niet verbonden aan FOD Mobiliteit en Vervoer, Brussel Mobiliteit, de Vlaamse overheid, SPW Mobilité, GOCA Vlaanderen, AUTOSÉCURITÉ of enig examencentrum.
+Belgische Wegcode - Rijbewijs is een onafhankelijke educatieve app en vertegenwoordigt geen enkele overheidsinstantie. De app is niet verbonden aan FOD Mobiliteit en Vervoer, Brussel Mobiliteit, de Vlaamse overheid, SPW Mobilité, GOCA Vlaanderen, AUTOSÉCURITÉ of enig examencentrum.
 
-Slaag voor uw theoretisch rijbewijs B in België met CodeRoute BE — de gratis, reclamevrije en 100% offline oefenapp, direct beschikbaar in het Nederlands, Frans en Duits (NL / FR / DE).
+Slaag voor uw theoretisch rijbewijs B in België met Belgische Wegcode - Rijbewijs — de gratis, reclamevrije en 100% offline oefenapp, direct beschikbaar in het Nederlands, Frans en Duits (NL / FR / DE).
 
 Speciaal ontwikkeld voor de Belgische wegcode, met volledige dekking van de 8 thema's van het leerplan en alle gewestelijke snelheidsregels.
 
-WAT U VINDT IN CODEROUTE BE
+WAT U VINDT IN BELGISCHE WEGCODE - RIJBEWIJS
 
 • 436 meerkeuzevragen met varianten (tegen uit het hoofd leren)
 Meerdere formuleringen voor belangrijke regels, evenwichtige antwoorden en geschudde antwoordopties bij elke sessie.
@@ -173,7 +173,7 @@ De teksten gepubliceerd door de bevoegde Belgische overheden zijn steeds leidend
 ### What's New (`v1.0.1` — `NL`)
 
 ```text
-Update v1.0.1 van CodeRoute BE!
+Update v1.0.1 van Belgische Wegcode - Rijbewijs!
 • Uitgebreide vragenbank: 436 vragen met varianten, 68 vectoriële verkeersborden en 84 verkeersschema's
 • Directe links naar de 5 officiële Belgische overheidsbronnen en duidelijke onafhankelijkheidsverklaring in de app
 • Alle 3 gewesten: Brussel (30/70), Vlaanderen (50/70), Wallonië (50/90)
@@ -198,13 +198,13 @@ Update v1.0.1 van CodeRoute BE!
 
 ```text
 HINWEIS (UNABHÄNGIGE APP)
-CodeRoute BE ist eine unabhängige Lern-App und vertritt keine staatliche Stelle oder Behörde. Die App steht in keiner Verbindung zum FÖD Mobilität und Transportwesen, zu Brüssel Mobilität, zur Flämischen Regierung, zu SPW Mobilité, zu GOCA Vlaanderen, zu AUTOSÉCURITÉ oder zu einem Prüfungszentrum.
+Führerschein B - Belgien ist eine unabhängige Lern-App und vertritt keine staatliche Stelle oder Behörde. Die App steht in keiner Verbindung zum FÖD Mobilität und Transportwesen, zu Brüssel Mobilität, zur Flämischen Regierung, zu SPW Mobilité, zu GOCA Vlaanderen, zu AUTOSÉCURITÉ oder zu einem Prüfungszentrum.
 
-Bestehen Sie Ihre theoretische Führerscheinprüfung der Klasse B in Belgien mit CodeRoute BE — der kostenlosen, werbefreien und 100 % offline nutzbaren Lern-App in Deutsch, Französisch und Niederländisch (DE / FR / NL).
+Bestehen Sie Ihre theoretische Führerscheinprüfung der Klasse B in Belgien mit Führerschein B - Belgien — der kostenlosen, werbefreien und 100 % offline nutzbaren Lern-App in Deutsch, Französisch und Niederländisch (DE / FR / NL).
 
 Speziell für die belgischen Verkehrsregeln entwickelt, deckt die App alle 8 Themenbereiche des Lehrplans sowie die regionalen Besonderheiten ab.
 
-DAS BIETET CODEROUTE BE
+DAS BIETET FÜHRERSCHEIN B - BELGIEN
 
 • 436 Multi-Varianten-Fragen (gegen Auswendiglernen)
 Mehrere Formulierungen pro Kernregel, ausgewogene Antwortverteilung und zufällige Reihenfolge der Antwortoptionen in jeder Sitzung.
@@ -252,7 +252,7 @@ Maßgeblich sind stets die von den zuständigen belgischen Behörden veröffentl
 ### What's New (`v1.0.1` — `DE`)
 
 ```text
-Update v1.0.1 von CodeRoute BE!
+Update v1.0.1 von Führerschein B - Belgien!
 • Erweiterter Fragenkatalog: 436 Multi-Varianten-Fragen, 68 Vektor-Verkehrszeichen und 84 Verkehrsskizzen
 • Direkte Links zu den 5 offiziellen belgischen Behördenquellen sowie klarer Unabhängigkeitshinweis in der App
 • Alle 3 Regionen: Brüssel (30/70), Flandern (50/70), Wallonie (50/90)
