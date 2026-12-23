@@ -153,9 +153,9 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
       if (explanationCtx != null) {
         Scrollable.ensureVisible(
           explanationCtx,
-          duration: const Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
-          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+          alignment: 1.0,
         );
       }
     });
@@ -377,7 +377,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                           fit: FlexFit.loose,
                           child: SingleChildScrollView(
                             controller: _scrollController,
-                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 36),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: <Widget>[
@@ -419,19 +419,22 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                                 ],
                                 if (_answered) ...<Widget>[
                                   const SizedBox(height: 14),
-                                  _RuleExplanationCard(
+                                  Padding(
                                     key: _explanationKey,
-                                    question: question,
-                                    isCorrect:
-                                        _selectedChoiceId ==
-                                        question.correctChoiceId,
-                                    awardedXp: _lastAwardedXp,
-                                    missedConsecutiveCount:
-                                        _missedConsecutiveAfterAnswer,
-                                    didGraduateFromMissed:
-                                        _didGraduateFromMissed,
-                                    locale: widget.appState.locale,
-                                    strings: strings,
+                                    padding: const EdgeInsets.only(bottom: 12),
+                                    child: _RuleExplanationCard(
+                                      question: question,
+                                      isCorrect:
+                                          _selectedChoiceId ==
+                                          question.correctChoiceId,
+                                      awardedXp: _lastAwardedXp,
+                                      missedConsecutiveCount:
+                                          _missedConsecutiveAfterAnswer,
+                                      didGraduateFromMissed:
+                                          _didGraduateFromMissed,
+                                      locale: widget.appState.locale,
+                                      strings: strings,
+                                    ),
                                   ),
                                 ],
                                 if (showKeyboardHint) ...<Widget>[
@@ -620,10 +623,17 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
         color: colors.card,
         border: Border(top: BorderSide(color: colors.border, width: 1)),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: colors.shadowColor,
+            blurRadius: 12,
+            offset: const Offset(0, -4),
+          ),
+        ],
       ),
       child: FilledButton.icon(
         onPressed: _isCompletingRound ? null : _handleNext,
@@ -703,9 +713,10 @@ class _QuestionPromptCard extends StatelessWidget {
             Text(
               question.prompt.of(locale),
               style: TextStyle(
-                fontSize: 16.5,
-                fontWeight: FontWeight.w700,
-                height: 1.38,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                height: 1.44,
+                letterSpacing: -0.15,
                 color: colors.ink,
               ),
             ),
@@ -718,7 +729,6 @@ class _QuestionPromptCard extends StatelessWidget {
 
 class _RuleExplanationCard extends StatelessWidget {
   const _RuleExplanationCard({
-    super.key,
     required this.question,
     required this.isCorrect,
     required this.awardedXp,
@@ -901,8 +911,8 @@ class _RuleExplanationCard extends StatelessWidget {
               question.explanation.of(locale),
               style: TextStyle(
                 fontSize: 14,
-                height: 1.4,
-                fontWeight: FontWeight.w600,
+                height: 1.5,
+                fontWeight: FontWeight.w400,
                 color: colors.ink,
               ),
             ),

@@ -147,14 +147,14 @@ void main() {
           );
 
           if (state == ChoiceTileState.correct) {
-            expect(find.byIcon(Icons.check_circle), findsOneWidget);
-            expect(find.byIcon(Icons.cancel), findsNothing);
+            expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+            expect(find.byIcon(Icons.cancel_rounded), findsNothing);
           } else if (state == ChoiceTileState.wrong) {
-            expect(find.byIcon(Icons.cancel), findsOneWidget);
-            expect(find.byIcon(Icons.check_circle), findsNothing);
+            expect(find.byIcon(Icons.cancel_rounded), findsOneWidget);
+            expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
           } else {
-            expect(find.byIcon(Icons.check_circle), findsNothing);
-            expect(find.byIcon(Icons.cancel), findsNothing);
+            expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
+            expect(find.byIcon(Icons.cancel_rounded), findsNothing);
           }
         }
 

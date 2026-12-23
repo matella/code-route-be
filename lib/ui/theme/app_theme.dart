@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// Semantic theme tokens that adapt seamlessly between Light and Dark modes
-/// while preserving authentic Belgian road-sign clarity and WCAG contrast.
+/// Semantic theme tokens delivering two distinct, curated palettes:
+/// - **Belgian Studio Paper** (Light): warm architectural `#F6F5F1` paper canvas,
+///   crisp `#FFFFFF` cards, warm `#E5E2DA` hairlines, charcoal `#14151A` ink,
+///   and authentic Belgian Cobalt `#0052B4`.
+/// - **Night Drive Obsidian** (Dark): carbon-asphalt `#0D0F14` canvas,
+///   graphite `#161922` cards, `#262B38` hairlines, warm `#F4F5F7` ink,
+///   and luminous cobalt `#4B8BFF`.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
@@ -32,6 +37,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.examCtaBg,
     required this.examCtaFg,
     required this.progressTrack,
+    required this.shadowColor,
   });
 
   final Color canvas;
@@ -61,66 +67,69 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color examCtaBg;
   final Color examCtaFg;
   final Color progressTrack;
+  final Color shadowColor;
 
   static const AppColors light = AppColors(
-    canvas: Color(0xFFF8FAFC),
+    canvas: Color(0xFFF6F5F1),
     card: Color(0xFFFFFFFF),
-    cardElevated: Color(0xFFF1F5F9),
-    border: Color(0xFFE2E8F0),
-    ink: Color(0xFF0F172A),
-    inkMuted: Color(0xFF475569),
+    cardElevated: Color(0xFFEFECE5),
+    border: Color(0xFFE5E2DA),
+    ink: Color(0xFF14151A),
+    inkMuted: Color(0xFF5B616E),
     primaryAccent: AppTheme.belgianBlue,
-    primarySoft: Color(0xFFEFF6FF),
-    primaryBorder: Color(0xFFBFDBFE),
+    primarySoft: Color(0xFFEBF2FC),
+    primaryBorder: Color(0xFFC5D9F4),
     primaryText: AppTheme.belgianBlue,
     green: AppTheme.safeGreen,
-    greenSoft: Color(0xFFF0FDF4),
-    greenBorder: Color(0xFFBBF7D0),
-    greenText: Color(0xFF15803D),
+    greenSoft: Color(0xFFECF8F0),
+    greenBorder: Color(0xFFBCE6C9),
+    greenText: Color(0xFF146C35),
     amber: AppTheme.signalAmber,
-    amberSoft: Color(0xFFFFFBEB),
-    amberBorder: Color(0xFFFCD34D),
-    amberText: Color(0xFF92400E),
+    amberSoft: Color(0xFFFFF8E6),
+    amberBorder: Color(0xFFF6D273),
+    amberText: Color(0xFF8A4B08),
     red: AppTheme.dangerRed,
-    redSoft: Color(0xFFFEF2F2),
-    redBorder: Color(0xFFFECACA),
-    redText: AppTheme.dangerRed,
+    redSoft: Color(0xFFFEF1F1),
+    redBorder: Color(0xFFF8C6C6),
+    redText: Color(0xFFB91C1C),
     signPlateBg: Colors.transparent,
     signPlateBorder: Colors.transparent,
-    examCtaBg: Color(0xFF0F172A),
+    examCtaBg: Color(0xFF14151A),
     examCtaFg: Color(0xFFFFFFFF),
-    progressTrack: Color(0xFFE2E8F0),
+    progressTrack: Color(0xFFE7E4DC),
+    shadowColor: Color(0x0D14151A),
   );
 
   static const AppColors dark = AppColors(
-    canvas: Color(0xFF0B1120),
-    card: Color(0xFF111827),
-    cardElevated: Color(0xFF1E293B),
-    border: Color(0xFF283548),
-    ink: Color(0xFFF1F5F9),
-    inkMuted: Color(0xFF94A3B8),
-    primaryAccent: Color(0xFF3B82F6),
-    primarySoft: Color(0xFF172554),
-    primaryBorder: Color(0xFF1E40AF),
-    primaryText: Color(0xFF93C5FD),
+    canvas: Color(0xFF0D0F14),
+    card: Color(0xFF161922),
+    cardElevated: Color(0xFF1E222E),
+    border: Color(0xFF262B38),
+    ink: Color(0xFFF4F5F7),
+    inkMuted: Color(0xFF98A0B3),
+    primaryAccent: Color(0xFF4B8BFF),
+    primarySoft: Color(0xFF14213A),
+    primaryBorder: Color(0xFF25447A),
+    primaryText: Color(0xFF89B4FF),
     green: Color(0xFF22C55E),
-    greenSoft: Color(0xFF052E16),
-    greenBorder: Color(0xFF166534),
-    greenText: Color(0xFF86EFAC),
+    greenSoft: Color(0xFF0B2518),
+    greenBorder: Color(0xFF185C37),
+    greenText: Color(0xFF7BE0A0),
     amber: Color(0xFFFBBF24),
-    amberSoft: Color(0xFF451A03),
-    amberBorder: Color(0xFF92400E),
-    amberText: Color(0xFFFDE68A),
+    amberSoft: Color(0xFF2B1C08),
+    amberBorder: Color(0xFF7A4B0A),
+    amberText: Color(0xFFFCD977),
     red: Color(0xFFEF4444),
-    redSoft: Color(0xFF450A0A),
-    redBorder: Color(0xFF991B1B),
-    redText: Color(0xFFFCA5A5),
+    redSoft: Color(0xFF2D1214),
+    redBorder: Color(0xFF7A2024),
+    redText: Color(0xFFFDA4A4),
     // Light matte plate keeps white-ground/dark-stroke Belgian road signs crisp.
-    signPlateBg: Color(0xFFF1F5F9),
-    signPlateBorder: Color(0xFF334155),
-    examCtaBg: Color(0xFFF1F5F9),
-    examCtaFg: Color(0xFF0F172A),
-    progressTrack: Color(0xFF1E293B),
+    signPlateBg: Color(0xFFF4F5F7),
+    signPlateBorder: Color(0xFF2E3444),
+    examCtaBg: Color(0xFFF4F5F7),
+    examCtaFg: Color(0xFF0D0F14),
+    progressTrack: Color(0xFF222735),
+    shadowColor: Color(0x33000000),
   );
 
   static AppColors of(BuildContext context) {
@@ -160,6 +169,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? examCtaBg,
     Color? examCtaFg,
     Color? progressTrack,
+    Color? shadowColor,
   }) {
     return AppColors(
       canvas: canvas ?? this.canvas,
@@ -189,6 +199,7 @@ class AppColors extends ThemeExtension<AppColors> {
       examCtaBg: examCtaBg ?? this.examCtaBg,
       examCtaFg: examCtaFg ?? this.examCtaFg,
       progressTrack: progressTrack ?? this.progressTrack,
+      shadowColor: shadowColor ?? this.shadowColor,
     );
   }
 
@@ -225,28 +236,31 @@ class AppColors extends ThemeExtension<AppColors> {
       examCtaBg: Color.lerp(examCtaBg, other.examCtaBg, t)!,
       examCtaFg: Color.lerp(examCtaFg, other.examCtaFg, t)!,
       progressTrack: Color.lerp(progressTrack, other.progressTrack, t)!,
+      shadowColor: Color.lerp(shadowColor, other.shadowColor, t)!,
     );
   }
 }
 
-/// Belgian road-sign & arcade-inspired design system for CodeRoute BE.
+/// Curated Belgian editorial-arcade design system for CodeRoute BE.
 class AppTheme {
   const AppTheme._();
 
-  static const Color belgianBlue = Color(0xFF0055A4);
+  static const String fontFamily = 'PlusJakartaSans';
+
+  static const Color belgianBlue = Color(0xFF0052B4);
   static const Color dangerRed = Color(0xFFD92B2B);
   static const Color signalAmber = Color(0xFFF59E0B);
   static const Color safeGreen = Color(0xFF16A34A);
-  static const Color surfaceBg = Color(0xFFF8FAFC);
-  static const Color inkDark = Color(0xFF0F172A);
+  static const Color surfaceBg = Color(0xFFF6F5F1);
+  static const Color inkDark = Color(0xFF14151A);
 
-  static const Color belgianBlueDeep = Color(0xFF003870);
-  static const Color belgianBlueSoft = Color(0xFFEFF6FF);
-  static const Color dangerRedSoft = Color(0xFFFEF2F2);
-  static const Color signalAmberSoft = Color(0xFFFFFBEB);
-  static const Color safeGreenSoft = Color(0xFFF0FDF4);
-  static const Color cardBorder = Color(0xFFE2E8F0);
-  static const Color inkMuted = Color(0xFF475569);
+  static const Color belgianBlueDeep = Color(0xFF003275);
+  static const Color belgianBlueSoft = Color(0xFFEBF2FC);
+  static const Color dangerRedSoft = Color(0xFFFEF1F1);
+  static const Color signalAmberSoft = Color(0xFFFFF8E6);
+  static const Color safeGreenSoft = Color(0xFFECF8F0);
+  static const Color cardBorder = Color(0xFFE5E2DA);
+  static const Color inkMuted = Color(0xFF5B616E);
 
   static const double maxContentWidth = 560.0;
 
@@ -283,54 +297,74 @@ class AppTheme {
       onSurface: palette.ink,
       onSurfaceVariant: palette.inkMuted,
       surfaceContainerHighest: palette.cardElevated,
-      outline: isDark ? const Color(0xFF475569) : const Color(0xFFCBD5E1),
+      outline: isDark ? const Color(0xFF394155) : const Color(0xFFCBC6BA),
       outlineVariant: palette.border,
     );
 
     final appliedText = baseText.apply(
+      fontFamily: fontFamily,
       bodyColor: palette.ink,
       displayColor: palette.ink,
     );
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: fontFamily,
       brightness: brightness,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: palette.canvas,
       extensions: <ThemeExtension<dynamic>>[palette],
       textTheme: appliedText.copyWith(
         headlineMedium: appliedText.headlineMedium?.copyWith(
+          fontSize: 26,
           fontWeight: FontWeight.w800,
-          letterSpacing: -0.5,
+          letterSpacing: -0.7,
+          height: 1.15,
           color: palette.ink,
         ),
         titleLarge: appliedText.titleLarge?.copyWith(
-          fontWeight: FontWeight.w800,
-          letterSpacing: -0.3,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.4,
+          height: 1.22,
           color: palette.ink,
         ),
         titleMedium: appliedText.titleMedium?.copyWith(
+          fontSize: 16,
           fontWeight: FontWeight.w700,
+          letterSpacing: -0.2,
+          height: 1.28,
           color: palette.ink,
         ),
         titleSmall: appliedText.titleSmall?.copyWith(
-          fontWeight: FontWeight.w700,
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.1,
+          height: 1.3,
           color: palette.ink,
         ),
         bodyLarge: appliedText.bodyLarge?.copyWith(
-          height: 1.4,
+          fontSize: 15,
+          fontWeight: FontWeight.w400,
+          height: 1.48,
           color: palette.ink,
         ),
         bodyMedium: appliedText.bodyMedium?.copyWith(
-          height: 1.4,
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+          height: 1.45,
           color: palette.ink,
         ),
         bodySmall: appliedText.bodySmall?.copyWith(
-          height: 1.35,
+          fontSize: 12.5,
+          fontWeight: FontWeight.w400,
+          height: 1.4,
           color: palette.inkMuted,
         ),
         labelLarge: appliedText.labelLarge?.copyWith(
-          fontWeight: FontWeight.w700,
+          fontSize: 14.5,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.1,
         ),
       ),
       appBarTheme: AppBarTheme(
@@ -344,21 +378,28 @@ class AppTheme {
       ),
       cardTheme: CardThemeData(
         color: palette.card,
-        elevation: 0,
+        elevation: isDark ? 0 : 0,
         surfaceTintColor: Colors.transparent,
+        shadowColor: palette.shadowColor,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: palette.border, width: 1.5),
+          side: BorderSide(color: palette.border, width: 1.15),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: isDark ? palette.primaryAccent : belgianBlue,
           foregroundColor: Colors.white,
-          minimumSize: const Size(64, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+          elevation: 0,
+          minimumSize: const Size(64, 50),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontWeight: FontWeight.w600,
+            fontSize: 14.5,
+            letterSpacing: -0.1,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
@@ -367,10 +408,15 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: palette.primaryText,
-          minimumSize: const Size(64, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          side: BorderSide(color: palette.primaryAccent, width: 1.5),
-          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+          minimumSize: const Size(64, 50),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+          side: BorderSide(color: palette.primaryBorder, width: 1.25),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontWeight: FontWeight.w600,
+            fontSize: 14.5,
+            letterSpacing: -0.1,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
@@ -380,19 +426,20 @@ class AppTheme {
         backgroundColor: palette.card,
         surfaceTintColor: Colors.transparent,
         indicatorColor: palette.primarySoft,
-        height: 68,
+        height: 66,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return TextStyle(
-            fontSize: 12,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+            fontFamily: fontFamily,
+            fontSize: 11.5,
+            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
             color: isSelected ? palette.primaryText : palette.inkMuted,
           );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return IconThemeData(
-            size: 24,
+            size: 23,
             color: isSelected ? palette.primaryText : palette.inkMuted,
           );
         }),
@@ -400,14 +447,18 @@ class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: palette.card,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: palette.border),
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: isDark ? const Color(0xFF1E293B) : inkDark,
+        backgroundColor: isDark ? const Color(0xFF1E222E) : inkDark,
         contentTextStyle: const TextStyle(
+          fontFamily: fontFamily,
           color: Colors.white,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w500,
           fontSize: 13.5,
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

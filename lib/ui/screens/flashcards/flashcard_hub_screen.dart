@@ -545,7 +545,7 @@ class _TopicDeckCard extends StatelessWidget {
       color: colors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: colors.border, width: 1.5),
+        side: BorderSide(color: colors.border, width: 1.15),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -584,8 +584,9 @@ class _TopicDeckCard extends StatelessWidget {
                           child: Text(
                             strings.topicTitle(topic),
                             style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: -0.15,
                               color: colors.ink,
                             ),
                           ),
@@ -603,7 +604,9 @@ class _TopicDeckCard extends StatelessWidget {
                       strings.topicDescription(topic),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        height: 1.42,
+                      ),
                     ),
                     const SizedBox(height: 10),
                     Row(

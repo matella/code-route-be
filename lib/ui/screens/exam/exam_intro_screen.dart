@@ -308,8 +308,8 @@ class _ExamRuleRow extends StatelessWidget {
               text,
               style: TextStyle(
                 fontSize: 13.5,
-                height: 1.38,
-                fontWeight: FontWeight.w600,
+                height: 1.44,
+                fontWeight: FontWeight.w500,
                 color: colors.ink,
               ),
             ),

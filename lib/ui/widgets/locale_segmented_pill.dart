@@ -21,9 +21,9 @@ class LocaleSegmentedPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Container(
-      padding: EdgeInsets.all(compact ? 2 : 3),
+      padding: EdgeInsets.all(compact ? 2.5 : 3),
       decoration: BoxDecoration(
-        color: colors.canvas,
+        color: colors.cardElevated,
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: colors.border),
       ),
@@ -64,23 +64,32 @@ class _LocaleSegmentOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    return Material(
-      color: isSelected ? colors.primaryAccent : Colors.transparent,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 140),
+      curve: Curves.easeOutCubic,
+      decoration: BoxDecoration(
+        color: isSelected ? colors.primaryAccent : Colors.transparent,
         borderRadius: BorderRadius.circular(999),
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: compact ? 8 : 9.5,
-            vertical: compact ? 3.5 : 5,
-          ),
-          child: Text(
-            code,
-            style: TextStyle(
-              fontSize: compact ? 11 : 12,
-              fontWeight: FontWeight.w800,
-              color: isSelected ? Colors.white : colors.inkMuted,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(999),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(999),
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: compact ? 8 : 10,
+              vertical: compact ? 3.5 : 5,
+            ),
+            child: Text(
+              code,
+              style: TextStyle(
+                fontSize: compact ? 11 : 12,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.2,
+                color: isSelected ? Colors.white : colors.inkMuted,
+              ),
             ),
           ),
         ),
@@ -103,9 +112,11 @@ class BelgianTricolorBar extends StatelessWidget implements PreferredSizeWidget 
   Widget build(BuildContext context) {
     return SizedBox(
       height: height,
+      width: double.infinity,
       child: const Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Expanded(child: ColoredBox(color: Color(0xFF111827))),
+          Expanded(child: ColoredBox(color: Color(0xFF14151A))),
           Expanded(child: ColoredBox(color: Color(0xFFFACC15))),
           Expanded(child: ColoredBox(color: Color(0xFFD92B2B))),
         ],
@@ -117,11 +128,7 @@ class BelgianTricolorBar extends StatelessWidget implements PreferredSizeWidget 
 /// Displays the bundled CodeRoute BE launcher icon cleanly with rounded corners
 /// and a graceful fallback if the image fails to load in minimal test bundles.
 class AppBrandIcon extends StatelessWidget {
-  const AppBrandIcon({
-    super.key,
-    required this.size,
-    this.borderRadius,
-  });
+  const AppBrandIcon({super.key, required this.size, this.borderRadius});
 
   final double size;
   final double? borderRadius;
@@ -151,7 +158,7 @@ class AppBrandIcon extends StatelessWidget {
               'B',
               style: TextStyle(
                 fontSize: size * 0.54,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w800,
                 color: Colors.white,
                 height: 1.0,
               ),

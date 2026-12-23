@@ -90,8 +90,8 @@ class AppStrings {
             : 'Limites à Bruxelles (30), Flandre (70), Wallonie (90), zone de rencontre et rue cyclable.',
       TopicId.roadSigns =>
         _isNl
-            ? 'Gevaar (A), voorrang (B), verbod (C), gebod (D), parkeren (E), aanwijzing (F) en onderborden.'
-            : 'Danger (A), priorité (B), interdiction (C), obligation (D), stationnement (E), indication (F) et additionnels.',
+            ? 'Borden A t.e.m. F en onderborden (gevaar, voorrang, verbod, parkeren).'
+            : 'Signaux A à F et panneaux additionnels (danger, priorité, interdiction).',
       TopicId.signalsAgents =>
         _isNl
             ? 'Hiërarchie van verkeersregels, bevelen van agenten, verkeerslichten en wegmarkeringen.'
@@ -190,8 +190,8 @@ class AppStrings {
       _isNl ? 'Proefexamen (50 vragen)' : 'Examen Blanc (50 questions)';
 
   String get homeExamSubtitle => _isNl
-      ? '15 s/vraag • Slaaggrens 41/50 • Zware overtreding = -5 ptn'
-      : '15 s/question • Seuil 41/50 • Faute grave = -5 pts';
+      ? '15 s/vraag • 41/50 nodig • Zware fout -5'
+      : '15 s/question • 41/50 requis • Faute grave -5';
 
   String get startExamButton => _isNl ? 'Start examen' : 'Lancer l’examen';
 

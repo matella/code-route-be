@@ -1059,9 +1059,10 @@ class _ExamReviewQuestionCard extends StatelessWidget {
           Text(
             question.prompt.of(locale),
             style: TextStyle(
-              fontSize: 15.5,
-              fontWeight: FontWeight.w700,
-              height: 1.38,
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              height: 1.42,
+              letterSpacing: -0.1,
               color: colors.ink,
             ),
           ),
@@ -1099,8 +1100,8 @@ class _ExamReviewQuestionCard extends StatelessWidget {
             question.explanation.of(locale),
             style: TextStyle(
               fontSize: 13.5,
-              height: 1.4,
-              fontWeight: FontWeight.w600,
+              height: 1.48,
+              fontWeight: FontWeight.w400,
               color: colors.ink,
             ),
           ),

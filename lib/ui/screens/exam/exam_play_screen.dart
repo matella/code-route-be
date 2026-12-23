@@ -669,9 +669,10 @@ class _ExamQuestionCard extends StatelessWidget {
             Text(
               question.prompt.of(locale),
               style: TextStyle(
-                fontSize: 16.5,
-                fontWeight: FontWeight.w700,
-                height: 1.38,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                height: 1.44,
+                letterSpacing: -0.15,
                 color: colors.ink,
               ),
             ),
