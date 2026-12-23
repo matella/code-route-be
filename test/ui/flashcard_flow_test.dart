@@ -659,9 +659,9 @@ void main() {
         expect(find.byType(FlashcardPlayScreen), findsOneWidget);
         expect(find.text('1 / 10'), findsOneWidget);
 
-        // Verify centered maxWidth <= 560 on 1280x800 desktop web
+        // Verify centered maxWidth <= maxStudyWidth (680) on 1280x800 desktop web
         final choiceRect = tester.getRect(find.byType(ChoiceTile).first);
-        expect(choiceRect.width, lessThanOrEqualTo(AppTheme.maxContentWidth));
+        expect(choiceRect.width, lessThanOrEqualTo(AppTheme.maxStudyWidth));
         expect(choiceRect.center.dx, closeTo(640.0, 2.0));
 
         await tester.tap(find.byIcon(Icons.close_rounded));

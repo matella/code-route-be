@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 /// Semantic theme tokens delivering two distinct, curated palettes:
@@ -263,6 +264,9 @@ class AppTheme {
   static const Color inkMuted = Color(0xFF5B616E);
 
   static const double maxContentWidth = 560.0;
+  static const double maxStudyWidth = 680.0;
+  static const double maxReviewWidth = 920.0;
+  static const double maxWebContentWidth = 1040.0;
 
   static ThemeData light() => _build(
     brightness: Brightness.light,
@@ -313,7 +317,28 @@ class AppTheme {
       brightness: brightness,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: palette.canvas,
+      hoverColor: palette.cardElevated.withValues(alpha: 0.65),
       extensions: <ThemeExtension<dynamic>>[palette],
+      cupertinoOverrideTheme: CupertinoThemeData(
+        brightness: brightness,
+        primaryColor: palette.primaryAccent,
+        scaffoldBackgroundColor: palette.canvas,
+        barBackgroundColor: palette.card.withValues(alpha: 0.90),
+        textTheme: CupertinoTextThemeData(
+          primaryColor: palette.primaryAccent,
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            color: palette.ink,
+          ),
+        ),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+        },
+      ),
       textTheme: appliedText.copyWith(
         headlineMedium: appliedText.headlineMedium?.copyWith(
           fontSize: 26,
@@ -426,7 +451,7 @@ class AppTheme {
         backgroundColor: palette.card,
         surfaceTintColor: Colors.transparent,
         indicatorColor: palette.primarySoft,
-        height: 66,
+        height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return TextStyle(
@@ -448,7 +473,7 @@ class AppTheme {
         backgroundColor: palette.card,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(22),
           side: BorderSide(color: palette.border),
         ),
       ),

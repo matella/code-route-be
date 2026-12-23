@@ -6,6 +6,7 @@ import '../../../domain/flashcard_engine.dart';
 import '../../../l10n/app_strings.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/platform_adaptive.dart';
 import '../../widgets/locale_segmented_pill.dart';
 import 'flashcard_play_screen.dart';
 
@@ -59,7 +60,8 @@ class FlashcardSummaryScreen extends StatelessWidget {
       if (drillDeck.isEmpty) {
         return;
       }
-      final route = MaterialPageRoute<void>(
+      final route = PlatformAdaptive.adaptivePageRoute<void>(
+        context: navigator.context,
         builder: (_) => FlashcardPlayScreen(
           deck: drillDeck,
           deckTitle: appState.strings.missedDeckTitle(drillDeck.length),
@@ -96,11 +98,18 @@ class FlashcardSummaryScreen extends StatelessWidget {
             ? colors.green
             : (accuracyPercent >= 70 ? colors.primaryAccent : colors.amber);
 
+        final windowWidth = MediaQuery.sizeOf(context).width;
+        final isWide = windowWidth >= 840;
+        final contentWidth =
+            isWide ? AppTheme.maxStudyWidth : AppTheme.maxContentWidth;
+        final isCupertino = PlatformAdaptive.isCupertino(context);
+
         return Scaffold(
           appBar: AppBar(
+            centerTitle: isCupertino,
             bottom: const BelgianTricolorBar(height: 3),
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back_rounded),
+              icon: Icon(PlatformAdaptive.backIcon(context)),
               tooltip: strings.backToDecksButton,
               onPressed: () => Navigator.of(context).maybePop(),
             ),
@@ -127,15 +136,14 @@ class FlashcardSummaryScreen extends StatelessWidget {
             child: Align(
               alignment: Alignment.topCenter,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppTheme.maxContentWidth,
-                ),
+                constraints: BoxConstraints(maxWidth: contentWidth),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Flexible(
                       fit: FlexFit.loose,
                       child: SingleChildScrollView(
+                        physics: PlatformAdaptive.scrollPhysics(context),
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -378,51 +386,119 @@ class FlashcardSummaryScreen extends StatelessWidget {
                     // Pinned Action Buttons Footer
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                      margin: isWide
+                          ? const EdgeInsets.fromLTRB(16, 0, 16, 14)
+                          : EdgeInsets.zero,
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
                       decoration: BoxDecoration(
                         color: colors.card,
-                        border: Border(
-                          top: BorderSide(color: colors.border, width: 1),
-                        ),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          if (missedInRound.isNotEmpty) ...<Widget>[
-                            FilledButton.icon(
-                              onPressed: () => _launchMissedInRound(context),
-                              style: FilledButton.styleFrom(
-                                backgroundColor: const Color(0xFFD97706),
-                                foregroundColor: Colors.white,
+                        borderRadius: isWide
+                            ? BorderRadius.circular(16)
+                            : BorderRadius.zero,
+                        border: isWide
+                            ? Border.all(color: colors.border, width: 1)
+                            : Border(
+                                top: BorderSide(color: colors.border, width: 1),
                               ),
-                              icon: const Icon(Icons.replay_rounded, size: 20),
-                              label: Text(
-                                strings.drillMissedCardsButton(
-                                  missedInRound.length,
+                      ),
+                      child: isWide
+                          ? Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    onPressed: () =>
+                                        Navigator.of(context).maybePop(),
+                                    icon: Icon(
+                                      PlatformAdaptive.backIcon(context),
+                                      size: 19,
+                                    ),
+                                    label: Text(strings.backToDecksButton),
+                                  ),
                                 ),
-                              ),
+                                if (onPlayAgain != null) ...<Widget>[
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: FilledButton.icon(
+                                      onPressed: onPlayAgain,
+                                      icon: const Icon(
+                                        Icons.refresh_rounded,
+                                        size: 20,
+                                      ),
+                                      label: Text(strings.playAgainButton),
+                                    ),
+                                  ),
+                                ],
+                                if (missedInRound.isNotEmpty) ...<Widget>[
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: FilledButton.icon(
+                                      onPressed: () =>
+                                          _launchMissedInRound(context),
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor:
+                                            const Color(0xFFD97706),
+                                        foregroundColor: Colors.white,
+                                      ),
+                                      icon: const Icon(
+                                        Icons.replay_rounded,
+                                        size: 20,
+                                      ),
+                                      label: Text(
+                                        strings.drillMissedCardsButton(
+                                          missedInRound.length,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            )
+                          : Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                if (missedInRound.isNotEmpty) ...<Widget>[
+                                  FilledButton.icon(
+                                    onPressed: () =>
+                                        _launchMissedInRound(context),
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: const Color(0xFFD97706),
+                                      foregroundColor: Colors.white,
+                                    ),
+                                    icon: const Icon(
+                                      Icons.replay_rounded,
+                                      size: 20,
+                                    ),
+                                    label: Text(
+                                      strings.drillMissedCardsButton(
+                                        missedInRound.length,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                ],
+                                if (onPlayAgain != null) ...<Widget>[
+                                  FilledButton.icon(
+                                    onPressed: onPlayAgain,
+                                    icon: const Icon(
+                                      Icons.refresh_rounded,
+                                      size: 20,
+                                    ),
+                                    label: Text(strings.playAgainButton),
+                                  ),
+                                  const SizedBox(height: 8),
+                                ],
+                                OutlinedButton.icon(
+                                  onPressed: () =>
+                                      Navigator.of(context).maybePop(),
+                                  icon: Icon(
+                                    PlatformAdaptive.backIcon(context),
+                                    size: 19,
+                                  ),
+                                  label: Text(strings.backToDecksButton),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 8),
-                          ],
-                          if (onPlayAgain != null) ...<Widget>[
-                            FilledButton.icon(
-                              onPressed: onPlayAgain,
-                              icon: const Icon(Icons.refresh_rounded, size: 20),
-                              label: Text(strings.playAgainButton),
-                            ),
-                            const SizedBox(height: 8),
-                          ],
-                          OutlinedButton.icon(
-                            onPressed: () => Navigator.of(context).maybePop(),
-                            icon: const Icon(
-                              Icons.arrow_back_rounded,
-                              size: 19,
-                            ),
-                            label: Text(strings.backToDecksButton),
-                          ),
-                        ],
-                      ),
                     ),
                   ],
                 ),

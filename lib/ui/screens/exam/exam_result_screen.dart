@@ -10,6 +10,7 @@ import '../../../domain/flashcard_engine.dart';
 import '../../../l10n/app_strings.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/platform_adaptive.dart';
 import '../../widgets/locale_segmented_pill.dart';
 import '../../widgets/region_badge.dart';
 import '../../widgets/road_sign_view.dart';
@@ -105,7 +106,8 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
       if (drillDeck.isEmpty) {
         return;
       }
-      final route = MaterialPageRoute<void>(
+      final route = PlatformAdaptive.adaptivePageRoute<void>(
+        context: navigator.context,
         builder: (_) => FlashcardPlayScreen(
           deck: drillDeck,
           deckTitle: widget.appState.strings.missedDeckTitle(drillDeck.length),
@@ -154,7 +156,8 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
       }),
     );
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(
+      PlatformAdaptive.adaptivePageRoute<void>(
+        context: context,
         builder: (_) =>
             ExamPlayScreen(questions: items, appState: widget.appState),
       ),
@@ -200,13 +203,23 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
             })
             .toList(growable: false);
 
+        final windowWidth = MediaQuery.sizeOf(context).width;
+        final isWide = windowWidth >= 760;
+        final contentWidth = windowWidth >= 900
+            ? AppTheme.maxReviewWidth
+            : (windowWidth >= 840
+                  ? AppTheme.maxStudyWidth
+                  : AppTheme.maxContentWidth);
+        final isCupertino = PlatformAdaptive.isCupertino(context);
+
         return Scaffold(
           appBar: AppBar(
+            centerTitle: isCupertino,
             bottom: const BelgianTricolorBar(height: 3),
             leading: IconButton(
               tooltip: strings.backButton,
               onPressed: () => Navigator.of(context).maybePop(),
-              icon: const Icon(Icons.arrow_back_rounded),
+              icon: Icon(PlatformAdaptive.backIcon(context)),
             ),
             title: Text(
               strings.appName,
@@ -231,13 +244,17 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
           body: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppTheme.maxContentWidth,
-              ),
+              constraints: BoxConstraints(maxWidth: contentWidth),
               child: CustomScrollView(
+                physics: PlatformAdaptive.scrollPhysics(context),
                 slivers: <Widget>[
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+                    padding: EdgeInsets.fromLTRB(
+                      isWide ? 24 : 16,
+                      isWide ? 20 : 16,
+                      isWide ? 24 : 16,
+                      14,
+                    ),
                     sliver: SliverToBoxAdapter(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -250,27 +267,54 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
                           ),
                           const SizedBox(height: 14),
 
-                          // 2. Penalty Breakdown Strip (2x2 grid)
+                          // 2. Penalty Breakdown Strip (4-col row on wide, 2x2 grid on mobile)
                           _PenaltyBreakdownGrid(
                             result: result,
                             strings: strings,
+                            isWide: isWide,
                           ),
                           const SizedBox(height: 14),
 
-                          // 3. Per-Topic & Per-Region Accuracy Bars
-                          if (result.byTopic.isNotEmpty) ...<Widget>[
-                            _TopicBreakdownCard(
-                              byTopic: result.byTopic,
-                              strings: strings,
+                          // 3. Per-Topic & Per-Region Accuracy Bars (side-by-side on wide)
+                          if (windowWidth >= 860 &&
+                              result.byTopic.isNotEmpty &&
+                              result.byRegion.isNotEmpty) ...<Widget>[
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Expanded(
+                                  flex: 6,
+                                  child: _TopicBreakdownCard(
+                                    byTopic: result.byTopic,
+                                    strings: strings,
+                                  ),
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  flex: 6,
+                                  child: _RegionBreakdownCard(
+                                    byRegion: result.byRegion,
+                                    strings: strings,
+                                  ),
+                                ),
+                              ],
                             ),
                             const SizedBox(height: 14),
-                          ],
-                          if (result.byRegion.isNotEmpty) ...<Widget>[
-                            _RegionBreakdownCard(
-                              byRegion: result.byRegion,
-                              strings: strings,
-                            ),
-                            const SizedBox(height: 14),
+                          ] else ...<Widget>[
+                            if (result.byTopic.isNotEmpty) ...<Widget>[
+                              _TopicBreakdownCard(
+                                byTopic: result.byTopic,
+                                strings: strings,
+                              ),
+                              const SizedBox(height: 14),
+                            ],
+                            if (result.byRegion.isNotEmpty) ...<Widget>[
+                              _RegionBreakdownCard(
+                                byRegion: result.byRegion,
+                                strings: strings,
+                              ),
+                              const SizedBox(height: 14),
+                            ],
                           ],
 
                           // 4. Weakest Topic Focus Callout (H9: help recognize & act on errors)
@@ -381,7 +425,12 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
                   ),
                   if (filteredEntries.isEmpty)
                     SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                      padding: EdgeInsets.fromLTRB(
+                        isWide ? 24 : 16,
+                        0,
+                        isWide ? 24 : 16,
+                        32,
+                      ),
                       sliver: SliverToBoxAdapter(
                         child: Card(
                           child: Padding(
@@ -401,7 +450,12 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
                     )
                   else
                     SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                      padding: EdgeInsets.fromLTRB(
+                        isWide ? 24 : 16,
+                        0,
+                        isWide ? 24 : 16,
+                        32,
+                      ),
                       sliver: SliverList.separated(
                         itemCount: filteredEntries.length,
                         separatorBuilder: (_, _) => const SizedBox(height: 12),
@@ -581,57 +635,76 @@ class _HeroResultBanner extends StatelessWidget {
 }
 
 class _PenaltyBreakdownGrid extends StatelessWidget {
-  const _PenaltyBreakdownGrid({required this.result, required this.strings});
+  const _PenaltyBreakdownGrid({
+    required this.result,
+    required this.strings,
+    this.isWide = false,
+  });
 
   final ExamResult result;
   final AppStrings strings;
+  final bool isWide;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    final correctTile = _StatTile(
+      label: strings.correctCountLabel,
+      value: '${result.correctCount}',
+      accentColor: colors.greenText,
+      bgColor: colors.greenSoft,
+    );
+    final standardTile = _StatTile(
+      label: strings.standardMistakesLabel,
+      value: '${result.standardMistakeCount}',
+      accentColor: colors.amberText,
+      bgColor: colors.amberSoft,
+    );
+    final majorTile = _StatTile(
+      label: strings.majorInfractionsLabel,
+      value: '${result.majorInfractionCount}',
+      accentColor: colors.redText,
+      bgColor: colors.redSoft,
+    );
+    final timeoutTile = _StatTile(
+      label: strings.timeoutsCountLabel,
+      value: '${result.timeoutCount}',
+      accentColor: colors.inkMuted,
+      bgColor: colors.card,
+    );
+
+    if (isWide) {
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Expanded(child: correctTile),
+            const SizedBox(width: 10),
+            Expanded(child: standardTile),
+            const SizedBox(width: 10),
+            Expanded(child: majorTile),
+            const SizedBox(width: 10),
+            Expanded(child: timeoutTile),
+          ],
+        ),
+      );
+    }
+
     return Column(
       children: <Widget>[
         Row(
           children: <Widget>[
-            Expanded(
-              child: _StatTile(
-                label: strings.correctCountLabel,
-                value: '${result.correctCount}',
-                accentColor: colors.greenText,
-                bgColor: colors.greenSoft,
-              ),
-            ),
+            Expanded(child: correctTile),
             const SizedBox(width: 10),
-            Expanded(
-              child: _StatTile(
-                label: strings.standardMistakesLabel,
-                value: '${result.standardMistakeCount}',
-                accentColor: colors.amberText,
-                bgColor: colors.amberSoft,
-              ),
-            ),
+            Expanded(child: standardTile),
           ],
         ),
         const SizedBox(height: 10),
         Row(
           children: <Widget>[
-            Expanded(
-              child: _StatTile(
-                label: strings.majorInfractionsLabel,
-                value: '${result.majorInfractionCount}',
-                accentColor: colors.redText,
-                bgColor: colors.redSoft,
-              ),
-            ),
+            Expanded(child: majorTile),
             const SizedBox(width: 10),
-            Expanded(
-              child: _StatTile(
-                label: strings.timeoutsCountLabel,
-                value: '${result.timeoutCount}',
-                accentColor: colors.inkMuted,
-                bgColor: colors.card,
-              ),
-            ),
+            Expanded(child: timeoutTile),
           ],
         ),
       ],
@@ -821,23 +894,18 @@ class _RegionBreakdownCard extends StatelessWidget {
                     stat.accuracy,
                     colors,
                   );
-                  return Row(
-                    children: <Widget>[
-                      RegionBadge(region: region, strings: strings),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(999),
-                          child: LinearProgressIndicator(
-                            value: stat.accuracy.clamp(0.0, 1.0),
-                            minHeight: 7,
-                            color: barColor,
-                            backgroundColor: colors.progressTrack,
-                          ),
+                  return LayoutBuilder(
+                    builder: (context, rowConstraints) {
+                      final bar = ClipRRect(
+                        borderRadius: BorderRadius.circular(999),
+                        child: LinearProgressIndicator(
+                          value: stat.accuracy.clamp(0.0, 1.0),
+                          minHeight: 7,
+                          color: barColor,
+                          backgroundColor: colors.progressTrack,
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
+                      );
+                      final scoreText = Text(
                         '${stat.correct} / ${stat.total}',
                         style: TextStyle(
                           fontSize: 12.5,
@@ -847,8 +915,33 @@ class _RegionBreakdownCard extends StatelessWidget {
                             FontFeature.tabularFigures(),
                           ],
                         ),
-                      ),
-                    ],
+                      );
+                      if (rowConstraints.maxWidth < 280) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Row(
+                              children: <Widget>[
+                                RegionBadge(region: region, strings: strings),
+                                const Spacer(),
+                                scoreText,
+                              ],
+                            ),
+                            const SizedBox(height: 5),
+                            bar,
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: <Widget>[
+                          RegionBadge(region: region, strings: strings),
+                          const SizedBox(width: 10),
+                          Expanded(child: bar),
+                          const SizedBox(width: 10),
+                          scoreText,
+                        ],
+                      );
+                    },
                   );
                 },
               ),

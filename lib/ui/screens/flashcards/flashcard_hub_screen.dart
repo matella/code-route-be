@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../data/models/question.dart';
@@ -8,6 +9,7 @@ import '../../../domain/flashcard_engine.dart';
 import '../../../l10n/app_strings.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/platform_adaptive.dart';
 import 'flashcard_play_screen.dart';
 
 /// Flashcards mini-game hub offering Quick Mix (10), Missed Cards Drill,
@@ -88,7 +90,8 @@ class FlashcardHubScreen extends StatefulWidget {
       if (deck.isEmpty) {
         return;
       }
-      final route = MaterialPageRoute<void>(
+      final route = PlatformAdaptive.adaptivePageRoute<void>(
+        context: navigator.context,
         builder: (_) => FlashcardPlayScreen(
           deck: deck,
           deckTitle: titleBuilder(),
@@ -166,28 +169,21 @@ class _FlashcardHubScreenState extends State<FlashcardHubScreen> {
           }
         }
 
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-          children: <Widget>[
-            Text(
-              strings.flashcardsHubTitle,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 12),
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            final isWide = constraints.maxWidth >= 720;
+            final hPad = isWide ? 28.0 : 16.0;
 
-            // 1. Quick Mix (10 cards) Hero Card
-            _QuickMixHeroCard(
+            final quickMixCard = _QuickMixHeroCard(
               strings: strings,
               onTap: () => FlashcardHubScreen.launchQuickMix(
                 context,
                 appState: widget.appState,
                 random: widget.random,
               ),
-            ),
-            const SizedBox(height: 12),
+            );
 
-            // 2. Missed Cards Drill Card
-            _MissedCardsDrillCard(
+            final missedCard = _MissedCardsDrillCard(
               missedCount: missedCount,
               strings: strings,
               onTap: missedCount > 0
@@ -197,16 +193,9 @@ class _FlashcardHubScreenState extends State<FlashcardHubScreen> {
                       random: widget.random,
                     )
                   : null,
-            ),
-            const SizedBox(height: 20),
+            );
 
-            // 3. Topics Section Header + Sprint (10) vs Full Deck Mode Selector Pill
-            Text(
-              strings.topicsSectionTitle,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 10),
-            _DeckModeSelectorPill(
+            final modeSelector = _DeckModeSelectorPill(
               isSprintMode: _isSprintMode,
               strings: strings,
               onChanged: (isSprint) {
@@ -216,23 +205,104 @@ class _FlashcardHubScreenState extends State<FlashcardHubScreen> {
                   });
                 }
               },
-            ),
-            const SizedBox(height: 12),
+            );
 
-            // 4. All 8 Official Category B Topic Decks
-            for (var i = 0; i < TopicId.values.length; i++) ...<Widget>[
-              if (i > 0) const SizedBox(height: 10),
-              _TopicDeckCard(
-                topic: TopicId.values[i],
-                icon: _iconForTopic(TopicId.values[i]),
-                mastered: masteredByTopic[TopicId.values[i]] ?? 0,
-                total: totalByTopic[TopicId.values[i]] ?? 0,
+            Widget buildTopicCard(TopicId topic) {
+              return _TopicDeckCard(
+                topic: topic,
+                icon: _iconForTopic(topic),
+                mastered: masteredByTopic[topic] ?? 0,
+                total: totalByTopic[topic] ?? 0,
                 isSprintMode: _isSprintMode,
                 strings: strings,
-                onTap: () => _launchTopic(context, TopicId.values[i]),
-              ),
-            ],
-          ],
+                onTap: () => _launchTopic(context, topic),
+              );
+            }
+
+            return ListView(
+              physics: PlatformAdaptive.scrollPhysics(context),
+              padding: EdgeInsets.fromLTRB(hPad, isWide ? 24 : 16, hPad, 28),
+              children: <Widget>[
+                Text(
+                  strings.flashcardsHubTitle,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 14),
+
+                // 1 & 2. Hero row: 2-column on desktop, stacked on mobile
+                if (isWide)
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Expanded(child: quickMixCard),
+                        const SizedBox(width: 14),
+                        Expanded(child: missedCard),
+                      ],
+                    ),
+                  )
+                else ...<Widget>[
+                  quickMixCard,
+                  const SizedBox(height: 12),
+                  missedCard,
+                ],
+                SizedBox(height: isWide ? 24 : 20),
+
+                // 3. Topics Section Header + Sprint (10) vs Full Deck Mode Selector Pill
+                if (isWide)
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          strings.topicsSectionTitle,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      SizedBox(width: 240, child: modeSelector),
+                    ],
+                  )
+                else ...<Widget>[
+                  Text(
+                    strings.topicsSectionTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 10),
+                  modeSelector,
+                ],
+                const SizedBox(height: 14),
+
+                // 4. All 8 Official Category B Topic Decks (2-col grid on desktop)
+                if (isWide)
+                  for (
+                    var i = 0;
+                    i < TopicId.values.length;
+                    i += 2
+                  ) ...<Widget>[
+                    if (i > 0) const SizedBox(height: 12),
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Expanded(child: buildTopicCard(TopicId.values[i])),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: i + 1 < TopicId.values.length
+                                ? buildTopicCard(TopicId.values[i + 1])
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ]
+                else
+                  for (var i = 0; i < TopicId.values.length; i++) ...<Widget>[
+                    if (i > 0) const SizedBox(height: 10),
+                    buildTopicCard(TopicId.values[i]),
+                  ],
+              ],
+            );
+          },
         );
       },
     );
@@ -431,6 +501,52 @@ class _DeckModeSelectorPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    if (PlatformAdaptive.isCupertino(context)) {
+      return SizedBox(
+        width: double.infinity,
+        child: CupertinoSlidingSegmentedControl<bool>(
+          groupValue: isSprintMode,
+          backgroundColor: colors.cardElevated,
+          thumbColor: colors.card,
+          onValueChanged: (value) {
+            if (value != null) {
+              onChanged(value);
+            }
+          },
+          children: <bool, Widget>{
+            true: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+              child: Text(
+                strings.sprint10Button,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: 13,
+                  fontWeight: isSprintMode ? FontWeight.w700 : FontWeight.w500,
+                  color: isSprintMode ? colors.ink : colors.inkMuted,
+                ),
+              ),
+            ),
+            false: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+              child: Text(
+                strings.fullDeckModeLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: 13,
+                  fontWeight: !isSprintMode ? FontWeight.w700 : FontWeight.w500,
+                  color: !isSprintMode ? colors.ink : colors.inkMuted,
+                ),
+              ),
+            ),
+          },
+        ),
+      );
+    }
+
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
@@ -516,7 +632,7 @@ class _ModeOptionButton extends StatelessWidget {
   }
 }
 
-class _TopicDeckCard extends StatelessWidget {
+class _TopicDeckCard extends StatefulWidget {
   const _TopicDeckCard({
     required this.topic,
     required this.icon,
@@ -536,135 +652,158 @@ class _TopicDeckCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_TopicDeckCard> createState() => _TopicDeckCardState();
+}
+
+class _TopicDeckCardState extends State<_TopicDeckCard> {
+  bool _isHovered = false;
+
+  @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    final fraction = total <= 0 ? 0.0 : (mastered / total).clamp(0.0, 1.0);
-    final isComplete = total > 0 && mastered >= total;
+    final isCupertino = PlatformAdaptive.isCupertino(context);
+    final fraction = widget.total <= 0
+        ? 0.0
+        : (widget.mastered / widget.total).clamp(0.0, 1.0);
+    final isComplete = widget.total > 0 && widget.mastered >= widget.total;
 
-    return Material(
-      color: colors.card,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: colors.border, width: 1.15),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: total > 0 ? onTap : null,
-        child: Padding(
-          padding: const EdgeInsets.all(15),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: isComplete ? colors.greenSoft : colors.primarySoft,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: isComplete
-                        ? colors.greenBorder
-                        : colors.primaryBorder,
+    return MouseRegion(
+      cursor: widget.total > 0
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: Material(
+        color: colors.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(
+            color: (_isHovered && widget.total > 0)
+                ? colors.primaryBorder
+                : colors.border,
+            width: 1.15,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          splashFactory: isCupertino ? NoSplash.splashFactory : null,
+          onTap: widget.total > 0 ? widget.onTap : null,
+          child: Padding(
+            padding: const EdgeInsets.all(15),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: isComplete ? colors.greenSoft : colors.primarySoft,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: isComplete
+                          ? colors.greenBorder
+                          : colors.primaryBorder,
+                    ),
+                  ),
+                  child: Icon(
+                    widget.icon,
+                    size: 22,
+                    color: isComplete ? colors.green : colors.primaryText,
                   ),
                 ),
-                child: Icon(
-                  icon,
-                  size: 22,
-                  color: isComplete ? colors.green : colors.primaryText,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                            strings.topicTitle(topic),
-                            style: TextStyle(
-                              fontSize: 14.5,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.15,
-                              color: colors.ink,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          size: 20,
-                          color: colors.inkMuted,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      strings.topicDescription(topic),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        height: 1.42,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(999),
-                            child: LinearProgressIndicator(
-                              value: fraction,
-                              minHeight: 7,
-                              color: isComplete
-                                  ? colors.green
-                                  : colors.primaryAccent,
-                              backgroundColor: colors.progressTrack,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        if (isSprintMode)
-                          Padding(
-                            padding: const EdgeInsets.only(right: 4),
-                            child: Icon(
-                              Icons.bolt_rounded,
-                              size: 15,
-                              color: colors.primaryText,
-                            ),
-                          )
-                        else
-                          Padding(
-                            padding: const EdgeInsets.only(right: 6),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Expanded(
                             child: Text(
-                              strings.fullDeckButton(total),
+                              widget.strings.topicTitle(widget.topic),
                               style: TextStyle(
-                                fontSize: 11.5,
+                                fontSize: 14.5,
                                 fontWeight: FontWeight.w700,
-                                color: colors.primaryText,
+                                letterSpacing: -0.15,
+                                color: colors.ink,
                               ),
                             ),
                           ),
-                        Text(
-                          '$mastered / $total',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: isComplete
-                                ? colors.greenText
-                                : colors.inkMuted,
-                            fontFeatures: const <FontFeature>[
-                              FontFeature.tabularFigures(),
-                            ],
+                          const SizedBox(width: 6),
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            size: 20,
+                            color: colors.inkMuted,
                           ),
+                        ],
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        widget.strings.topicDescription(widget.topic),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          height: 1.42,
                         ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(999),
+                              child: LinearProgressIndicator(
+                                value: fraction,
+                                minHeight: 7,
+                                color: isComplete
+                                    ? colors.green
+                                    : colors.primaryAccent,
+                                backgroundColor: colors.progressTrack,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          if (widget.isSprintMode)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 4),
+                              child: Icon(
+                                Icons.bolt_rounded,
+                                size: 15,
+                                color: colors.primaryText,
+                              ),
+                            )
+                          else
+                            Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: Text(
+                                widget.strings.fullDeckButton(widget.total),
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: colors.primaryText,
+                                ),
+                              ),
+                            ),
+                          Text(
+                            '${widget.mastered} / ${widget.total}',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              color: isComplete
+                                  ? colors.greenText
+                                  : colors.inkMuted,
+                              fontFeatures: const <FontFeature>[
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

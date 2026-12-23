@@ -45,6 +45,93 @@ class RankProgressCard extends StatelessWidget {
         ? 0
         : ((safeMastered * 100) / totalQuestions).round();
 
+    final levelBadge = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppTheme.signalAmber,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        strings.levelBadge(currentRank.level),
+        style: const TextStyle(
+          fontSize: 11.5,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.2,
+          color: AppTheme.inkDark,
+        ),
+      ),
+    );
+
+    final xpPill = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          const Icon(
+            Icons.bolt_rounded,
+            size: 15,
+            color: AppTheme.signalAmber,
+          ),
+          const SizedBox(width: 3),
+          Text(
+            strings.xpAmount(progress.xp),
+            style: const TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              fontFeatures: <FontFeature>[FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final progressBar = ClipRRect(
+      borderRadius: BorderRadius.circular(999),
+      child: LinearProgressIndicator(
+        value: rankFraction,
+        minHeight: 7,
+        color: AppTheme.signalAmber,
+        backgroundColor: Colors.white.withValues(alpha: 0.18),
+      ),
+    );
+
+    final metricBar = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: _BentoMetric(
+              icon: Icons.local_fire_department_rounded,
+              iconColor: const Color(0xFFFB923C),
+              label: strings.streakDays(progress.dailyStreak),
+            ),
+          ),
+          Container(
+            width: 1,
+            height: 18,
+            margin: const EdgeInsets.symmetric(horizontal: 10),
+            color: Colors.white.withValues(alpha: 0.18),
+          ),
+          Expanded(
+            child: _BentoMetric(
+              icon: Icons.verified_rounded,
+              iconColor: const Color(0xFF4ADE80),
+              label: strings.masteryPercent(masteryPercent),
+            ),
+          ),
+        ],
+      ),
+    );
+
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -72,128 +159,116 @@ class RankProgressCard extends StatelessWidget {
         ],
       ),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppTheme.signalAmber,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  strings.levelBadge(currentRank.level),
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.2,
-                    color: AppTheme.inkDark,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.maxWidth >= 640) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: <Widget>[
+                  Expanded(
+                    flex: 6,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            levelBadge,
+                            const SizedBox(width: 10),
+                            Flexible(
+                              child: Text(
+                                nextRankCaption,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.white.withValues(alpha: 0.80),
+                                  fontFeatures: const <FontFeature>[
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          currentRank.title.of(strings.locale),
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.6,
+                            color: Colors.white,
+                            height: 1.15,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        progressBar,
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 24),
+                  Expanded(
+                    flex: 4,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        xpPill,
+                        const SizedBox(height: 14),
+                        metricBar,
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: <Widget>[
+                  levelBadge,
+                  const Spacer(),
+                  xpPill,
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                currentRank.title.of(strings.locale),
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
+                  color: Colors.white,
+                  height: 1.15,
                 ),
               ),
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4.5,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    const Icon(
-                      Icons.bolt_rounded,
-                      size: 15,
-                      color: AppTheme.signalAmber,
-                    ),
-                    const SizedBox(width: 3),
-                    Text(
-                      strings.xpAmount(progress.xp),
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                        fontFeatures: <FontFeature>[
-                          FontFeature.tabularFigures(),
-                        ],
-                      ),
-                    ),
+              const SizedBox(height: 4),
+              Text(
+                nextRankCaption,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white.withValues(alpha: 0.78),
+                  fontFeatures: const <FontFeature>[
+                    FontFeature.tabularFigures(),
                   ],
                 ),
               ),
+              const SizedBox(height: 14),
+              progressBar,
+              const SizedBox(height: 14),
+              metricBar,
             ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            currentRank.title.of(strings.locale),
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.5,
-              color: Colors.white,
-              height: 1.15,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            nextRankCaption,
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w500,
-              color: Colors.white.withValues(alpha: 0.78),
-              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-            ),
-          ),
-          const SizedBox(height: 14),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: LinearProgressIndicator(
-              value: rankFraction,
-              minHeight: 7,
-              color: AppTheme.signalAmber,
-              backgroundColor: Colors.white.withValues(alpha: 0.18),
-            ),
-          ),
-          const SizedBox(height: 14),
-          // Clean 2-column Bento metric bar
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: <Widget>[
-                Expanded(
-                  child: _BentoMetric(
-                    icon: Icons.local_fire_department_rounded,
-                    iconColor: const Color(0xFFFB923C),
-                    label: strings.streakDays(progress.dailyStreak),
-                  ),
-                ),
-                Container(
-                  width: 1,
-                  height: 18,
-                  margin: const EdgeInsets.symmetric(horizontal: 10),
-                  color: Colors.white.withValues(alpha: 0.18),
-                ),
-                Expanded(
-                  child: _BentoMetric(
-                    icon: Icons.verified_rounded,
-                    iconColor: const Color(0xFF4ADE80),
-                    label: strings.masteryPercent(masteryPercent),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }

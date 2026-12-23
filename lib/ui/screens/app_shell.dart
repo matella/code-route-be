@@ -1,17 +1,28 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../domain/exam_generator.dart';
+import '../../l10n/app_strings.dart';
 import '../../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../theme/platform_adaptive.dart';
 import '../widgets/locale_segmented_pill.dart';
 import 'exam/exam_intro_screen.dart';
 import 'flashcards/flashcard_hub_screen.dart';
 import 'home_screen.dart';
 import 'progress_screen.dart';
 
-/// Responsive portrait-first application shell with bespoke icon, live `FR | NL`
-/// pill, Light/Dark theme toggle, sound toggle, centered 560dp content column,
-/// and 4-destination bottom bar.
+/// Platform-adaptive application shell delivering three genuinely distinct
+/// native experiences:
+/// - **Desktop Web (`>= 1024px`)**: Fixed 248px left sidebar with brand header,
+///   missed-card badge pill, hover feedback, pinned utility dock, and wide
+///   1040px Bento workspace (no bottom bar, no mobile AppBar).
+/// - **Tablet / Medium (`720–1023px`)**: Slim top bar + 88px compact left rail.
+/// - **Native iOS (`< 720px`)**: Centered iOS navigation bar with leading
+///   `CupertinoSlidingSegmentedControl` and frosted `CupertinoTabBar`.
+/// - **Native Android & Compact Web (`< 720px`)**: Material 3 `AppBar` and
+///   tonal `NavigationBar` with M3 missed-card `Badge`.
 class AppShell extends StatefulWidget {
   const AppShell({
     super.key,
@@ -84,6 +95,9 @@ class AppShellState extends State<AppShell> {
         final brightness = Theme.of(context).brightness;
         final isDark = brightness == Brightness.dark;
         final soundEnabled = widget.appState.soundEnabled;
+        final missedCount = widget.appState.progress.missedQueue.length;
+        final layoutClass = PlatformAdaptive.layoutClassOf(context);
+        final isCupertino = PlatformAdaptive.isCupertino(context);
 
         final Widget activeTab = switch (_selectedIndex) {
           0 => HomeScreen(
@@ -102,112 +116,863 @@ class AppShellState extends State<AppShell> {
           _ => ProgressScreen(appState: widget.appState),
         };
 
-        return Scaffold(
-          appBar: AppBar(
-            titleSpacing: 12,
-            bottom: const BelgianTricolorBar(height: 3),
-            title: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                const AppBrandIcon(size: 30, borderRadius: 8),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    strings.appName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 16.5,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.3,
-                      color: colors.ink,
-                    ),
+        final destinations = <_NavDestinationSpec>[
+          _NavDestinationSpec(
+            label: strings.navHome,
+            icon: Icons.home_outlined,
+            selectedIcon: Icons.home_rounded,
+            cupertinoIcon: CupertinoIcons.house,
+            cupertinoSelectedIcon: CupertinoIcons.house_fill,
+          ),
+          _NavDestinationSpec(
+            label: strings.navFlashcards,
+            icon: Icons.style_outlined,
+            selectedIcon: Icons.style_rounded,
+            cupertinoIcon: CupertinoIcons.rectangle_stack,
+            cupertinoSelectedIcon: CupertinoIcons.rectangle_stack_fill,
+            badgeCount: missedCount,
+          ),
+          _NavDestinationSpec(
+            label: strings.navExam,
+            icon: Icons.fact_check_outlined,
+            selectedIcon: Icons.fact_check_rounded,
+            cupertinoIcon: CupertinoIcons.checkmark_shield,
+            cupertinoSelectedIcon: CupertinoIcons.checkmark_shield_fill,
+          ),
+          _NavDestinationSpec(
+            label: strings.navProgress,
+            icon: Icons.insights_outlined,
+            selectedIcon: Icons.insights_rounded,
+            cupertinoIcon: CupertinoIcons.chart_bar,
+            cupertinoSelectedIcon: CupertinoIcons.chart_bar_fill,
+          ),
+        ];
+
+        final Widget scaffold = switch (layoutClass) {
+          AppLayoutClass.expanded => _buildDesktopSidebarScaffold(
+            context: context,
+            colors: colors,
+            strings: strings,
+            destinations: destinations,
+            activeTab: activeTab,
+            brightness: brightness,
+            isDark: isDark,
+            soundEnabled: soundEnabled,
+          ),
+          AppLayoutClass.medium => _buildMediumRailScaffold(
+            context: context,
+            colors: colors,
+            strings: strings,
+            destinations: destinations,
+            activeTab: activeTab,
+            brightness: brightness,
+            isDark: isDark,
+            soundEnabled: soundEnabled,
+          ),
+          AppLayoutClass.compact =>
+            isCupertino
+                ? _buildCupertinoMobileScaffold(
+                    context: context,
+                    colors: colors,
+                    strings: strings,
+                    destinations: destinations,
+                    activeTab: activeTab,
+                    brightness: brightness,
+                    isDark: isDark,
+                    soundEnabled: soundEnabled,
+                  )
+                : _buildMaterialMobileScaffold(
+                    context: context,
+                    colors: colors,
+                    strings: strings,
+                    destinations: destinations,
+                    activeTab: activeTab,
+                    brightness: brightness,
+                    isDark: isDark,
+                    soundEnabled: soundEnabled,
                   ),
-                ),
-              ],
-            ),
-            actions: <Widget>[
-              Tooltip(
-                message: strings.languageToggleTooltip,
-                child: LocaleSegmentedPill(
-                  currentLocale: widget.appState.locale,
-                  onSelect: widget.appState.setLocale,
-                  compact: true,
-                ),
-              ),
-              IconButton(
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                padding: EdgeInsets.zero,
-                onPressed: () => widget.appState.toggleDarkTheme(brightness),
-                tooltip: strings.toggleThemeTooltip,
-                icon: Icon(
-                  isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                  size: 20,
-                  color: isDark ? colors.amber : colors.inkMuted,
-                ),
-              ),
-              IconButton(
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                padding: EdgeInsets.zero,
-                onPressed: widget.appState.toggleSound,
-                tooltip: soundEnabled
-                    ? strings.soundEnabledTooltip
-                    : strings.soundDisabledTooltip,
-                icon: Icon(
-                  soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-                  size: 20,
-                  color: soundEnabled ? colors.primaryText : colors.inkMuted,
-                ),
-              ),
-              const SizedBox(width: 6),
-            ],
-          ),
-          body: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppTheme.maxContentWidth,
-              ),
-              child: SizedBox.expand(child: activeTab),
-            ),
-          ),
-          bottomNavigationBar: Container(
-            decoration: BoxDecoration(
-              border: Border(
-                top: BorderSide(color: colors.border, width: 1),
-              ),
-            ),
-            child: NavigationBar(
-              selectedIndex: _selectedIndex,
-              onDestinationSelected: selectTab,
-              destinations: <NavigationDestination>[
-                NavigationDestination(
-                  icon: const Icon(Icons.home_outlined),
-                  selectedIcon: const Icon(Icons.home_rounded),
-                  label: strings.navHome,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.style_outlined),
-                  selectedIcon: const Icon(Icons.style_rounded),
-                  label: strings.navFlashcards,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.fact_check_outlined),
-                  selectedIcon: const Icon(Icons.fact_check_rounded),
-                  label: strings.navExam,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.insights_outlined),
-                  selectedIcon: const Icon(Icons.insights_rounded),
-                  label: strings.navProgress,
-                ),
-              ],
-            ),
-          ),
+        };
+
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: PlatformAdaptive.systemUiOverlayStyle(context),
+          child: scaffold,
         );
       },
+    );
+  }
+
+  Widget _buildDesktopSidebarScaffold({
+    required BuildContext context,
+    required AppColors colors,
+    required AppStrings strings,
+    required List<_NavDestinationSpec> destinations,
+    required Widget activeTab,
+    required Brightness brightness,
+    required bool isDark,
+    required bool soundEnabled,
+  }) {
+    return Scaffold(
+      body: Row(
+        children: <Widget>[
+          Container(
+            width: 248,
+            decoration: BoxDecoration(
+              color: colors.card,
+              border: Border(
+                right: BorderSide(color: colors.border, width: 1),
+              ),
+            ),
+            child: SafeArea(
+              right: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  const BelgianTricolorBar(height: 3),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+                    child: Row(
+                      children: <Widget>[
+                        const AppBrandIcon(size: 36, borderRadius: 10),
+                        const SizedBox(width: 11),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(
+                                strings.appName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 16.5,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: -0.35,
+                                  color: colors.ink,
+                                ),
+                              ),
+                              const SizedBox(height: 1),
+                              Text(
+                                strings.appTagline,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w500,
+                                  color: colors.inkMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
+                      children: <Widget>[
+                        for (var i = 0; i < destinations.length; i++) ...<Widget>[
+                          if (i > 0) const SizedBox(height: 4),
+                          _WebSidebarNavItem(
+                            spec: destinations[i],
+                            selected: i == _selectedIndex,
+                            onTap: () => selectTab(i),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            Tooltip(
+                              message: strings.languageToggleTooltip,
+                              child: LocaleSegmentedPill(
+                                currentLocale: widget.appState.locale,
+                                onSelect: widget.appState.setLocale,
+                                compact: true,
+                              ),
+                            ),
+                            const Spacer(),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              constraints: const BoxConstraints(
+                                minWidth: 34,
+                                minHeight: 34,
+                              ),
+                              padding: EdgeInsets.zero,
+                              onPressed: () =>
+                                  widget.appState.toggleDarkTheme(brightness),
+                              tooltip: strings.toggleThemeTooltip,
+                              icon: Icon(
+                                isDark
+                                    ? Icons.light_mode_rounded
+                                    : Icons.dark_mode_rounded,
+                                size: 19,
+                                color: isDark ? colors.amber : colors.inkMuted,
+                              ),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              constraints: const BoxConstraints(
+                                minWidth: 34,
+                                minHeight: 34,
+                              ),
+                              padding: EdgeInsets.zero,
+                              onPressed: widget.appState.toggleSound,
+                              tooltip: soundEnabled
+                                  ? strings.soundEnabledTooltip
+                                  : strings.soundDisabledTooltip,
+                              icon: Icon(
+                                soundEnabled
+                                    ? Icons.volume_up_rounded
+                                    : Icons.volume_off_rounded,
+                                size: 19,
+                                color: soundEnabled
+                                    ? colors.primaryText
+                                    : colors.inkMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: <Widget>[
+                            Icon(
+                              Icons.verified_outlined,
+                              size: 13,
+                              color: colors.inkMuted,
+                            ),
+                            const SizedBox(width: 5),
+                            Expanded(
+                              child: Text(
+                                AppStrings.activeRulesetVersion,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w500,
+                                  color: colors.inkMuted,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppTheme.maxWebContentWidth,
+                ),
+                child: SizedBox.expand(child: activeTab),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMediumRailScaffold({
+    required BuildContext context,
+    required AppColors colors,
+    required AppStrings strings,
+    required List<_NavDestinationSpec> destinations,
+    required Widget activeTab,
+    required Brightness brightness,
+    required bool isDark,
+    required bool soundEnabled,
+  }) {
+    return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 54,
+        titleSpacing: 14,
+        bottom: const BelgianTricolorBar(height: 3),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const AppBrandIcon(size: 28, borderRadius: 8),
+            const SizedBox(width: 9),
+            Flexible(
+              child: Text(
+                strings.appName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.3,
+                  color: colors.ink,
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: _buildMaterialAppBarActions(
+          colors: colors,
+          strings: strings,
+          brightness: brightness,
+          isDark: isDark,
+          soundEnabled: soundEnabled,
+        ),
+      ),
+      body: Row(
+        children: <Widget>[
+          Container(
+            width: 88,
+            decoration: BoxDecoration(
+              color: colors.card,
+              border: Border(
+                right: BorderSide(color: colors.border, width: 1),
+              ),
+            ),
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 14),
+              children: <Widget>[
+                for (var i = 0; i < destinations.length; i++) ...<Widget>[
+                  if (i > 0) const SizedBox(height: 6),
+                  _CompactRailNavItem(
+                    spec: destinations[i],
+                    selected: i == _selectedIndex,
+                    onTap: () => selectTab(i),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Expanded(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppTheme.maxWebContentWidth,
+                ),
+                child: SizedBox.expand(child: activeTab),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCupertinoMobileScaffold({
+    required BuildContext context,
+    required AppColors colors,
+    required AppStrings strings,
+    required List<_NavDestinationSpec> destinations,
+    required Widget activeTab,
+    required Brightness brightness,
+    required bool isDark,
+    required bool soundEnabled,
+  }) {
+    return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 48,
+        centerTitle: true,
+        leadingWidth: 96,
+        bottom: const BelgianTricolorBar(height: 2),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 10),
+          child: Center(
+            child: Tooltip(
+              message: strings.languageToggleTooltip,
+              child: LocaleSegmentedPill(
+                currentLocale: widget.appState.locale,
+                onSelect: widget.appState.setLocale,
+                compact: true,
+              ),
+            ),
+          ),
+        ),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const AppBrandIcon(size: 24, borderRadius: 6),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                strings.appName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.3,
+                  color: colors.ink,
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: <Widget>[
+          Tooltip(
+            message: strings.toggleThemeTooltip,
+            child: CupertinoButton(
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(36, 36),
+              onPressed: () => widget.appState.toggleDarkTheme(brightness),
+              child: Icon(
+                isDark
+                    ? CupertinoIcons.sun_max_fill
+                    : CupertinoIcons.moon_fill,
+                size: 19,
+                color: isDark ? colors.amber : colors.inkMuted,
+              ),
+            ),
+          ),
+          Tooltip(
+            message: soundEnabled
+                ? strings.soundEnabledTooltip
+                : strings.soundDisabledTooltip,
+            child: CupertinoButton(
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(36, 36),
+              onPressed: widget.appState.toggleSound,
+              child: Icon(
+                soundEnabled
+                    ? CupertinoIcons.volume_up
+                    : CupertinoIcons.volume_off,
+                size: 19,
+                color: soundEnabled ? colors.primaryText : colors.inkMuted,
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+        ],
+      ),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: SizedBox.expand(child: activeTab),
+        ),
+      ),
+      bottomNavigationBar: CupertinoTabBar(
+        currentIndex: _selectedIndex,
+        onTap: selectTab,
+        backgroundColor: colors.card.withValues(alpha: 0.90),
+        activeColor: colors.primaryAccent,
+        inactiveColor: colors.inkMuted,
+        iconSize: 23,
+        border: Border(
+          top: BorderSide(color: colors.border, width: 0.5),
+        ),
+        items: <BottomNavigationBarItem>[
+          for (final spec in destinations)
+            BottomNavigationBarItem(
+              icon: _buildCupertinoTabIcon(
+                icon: spec.cupertinoIcon,
+                badgeCount: spec.badgeCount,
+                colors: colors,
+              ),
+              activeIcon: _buildCupertinoTabIcon(
+                icon: spec.cupertinoSelectedIcon,
+                badgeCount: spec.badgeCount,
+                colors: colors,
+              ),
+              label: spec.label,
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCupertinoTabIcon({
+    required IconData icon,
+    required int badgeCount,
+    required AppColors colors,
+  }) {
+    final baseIcon = Icon(icon);
+    if (badgeCount <= 0) {
+      return baseIcon;
+    }
+    return Stack(
+      clipBehavior: Clip.none,
+      children: <Widget>[
+        baseIcon,
+        Positioned(
+          top: -4,
+          right: -10,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+            constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: colors.amber,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              badgeCount > 99 ? '99+' : '$badgeCount',
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.inkDark,
+                height: 1.0,
+                fontFeatures: <FontFeature>[FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMaterialMobileScaffold({
+    required BuildContext context,
+    required AppColors colors,
+    required AppStrings strings,
+    required List<_NavDestinationSpec> destinations,
+    required Widget activeTab,
+    required Brightness brightness,
+    required bool isDark,
+    required bool soundEnabled,
+  }) {
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: 12,
+        centerTitle: false,
+        bottom: const BelgianTricolorBar(height: 3),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const AppBrandIcon(size: 30, borderRadius: 8),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                strings.appName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.3,
+                  color: colors.ink,
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: _buildMaterialAppBarActions(
+          colors: colors,
+          strings: strings,
+          brightness: brightness,
+          isDark: isDark,
+          soundEnabled: soundEnabled,
+        ),
+      ),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: SizedBox.expand(child: activeTab),
+        ),
+      ),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: colors.border, width: 1),
+          ),
+        ),
+        child: NavigationBar(
+          selectedIndex: _selectedIndex,
+          onDestinationSelected: selectTab,
+          destinations: <NavigationDestination>[
+            for (final spec in destinations)
+              NavigationDestination(
+                icon: Badge.count(
+                  isLabelVisible: spec.badgeCount > 0,
+                  count: spec.badgeCount,
+                  backgroundColor: colors.amber,
+                  textColor: AppTheme.inkDark,
+                  child: Icon(spec.icon),
+                ),
+                selectedIcon: Badge.count(
+                  isLabelVisible: spec.badgeCount > 0,
+                  count: spec.badgeCount,
+                  backgroundColor: colors.amber,
+                  textColor: AppTheme.inkDark,
+                  child: Icon(spec.selectedIcon),
+                ),
+                label: spec.label,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _buildMaterialAppBarActions({
+    required AppColors colors,
+    required AppStrings strings,
+    required Brightness brightness,
+    required bool isDark,
+    required bool soundEnabled,
+  }) {
+    return <Widget>[
+      Tooltip(
+        message: strings.languageToggleTooltip,
+        child: LocaleSegmentedPill(
+          currentLocale: widget.appState.locale,
+          onSelect: widget.appState.setLocale,
+          compact: true,
+        ),
+      ),
+      IconButton(
+        visualDensity: VisualDensity.compact,
+        constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+        padding: EdgeInsets.zero,
+        onPressed: () => widget.appState.toggleDarkTheme(brightness),
+        tooltip: strings.toggleThemeTooltip,
+        icon: Icon(
+          isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+          size: 20,
+          color: isDark ? colors.amber : colors.inkMuted,
+        ),
+      ),
+      IconButton(
+        visualDensity: VisualDensity.compact,
+        constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+        padding: EdgeInsets.zero,
+        onPressed: widget.appState.toggleSound,
+        tooltip: soundEnabled
+            ? strings.soundEnabledTooltip
+            : strings.soundDisabledTooltip,
+        icon: Icon(
+          soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+          size: 20,
+          color: soundEnabled ? colors.primaryText : colors.inkMuted,
+        ),
+      ),
+      const SizedBox(width: 6),
+    ];
+  }
+}
+
+class _NavDestinationSpec {
+  const _NavDestinationSpec({
+    required this.label,
+    required this.icon,
+    required this.selectedIcon,
+    required this.cupertinoIcon,
+    required this.cupertinoSelectedIcon,
+    this.badgeCount = 0,
+  });
+
+  final String label;
+  final IconData icon;
+  final IconData selectedIcon;
+  final IconData cupertinoIcon;
+  final IconData cupertinoSelectedIcon;
+  final int badgeCount;
+}
+
+class _WebSidebarNavItem extends StatefulWidget {
+  const _WebSidebarNavItem({
+    required this.spec,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final _NavDestinationSpec spec;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  State<_WebSidebarNavItem> createState() => _WebSidebarNavItemState();
+}
+
+class _WebSidebarNavItemState extends State<_WebSidebarNavItem> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final selected = widget.selected;
+    final bgColor = selected
+        ? colors.primarySoft
+        : (_isHovered ? colors.cardElevated.withValues(alpha: 0.72) : Colors.transparent);
+    final fgColor = selected ? colors.primaryText : colors.inkMuted;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 140),
+          curve: Curves.easeOutCubic,
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: widget.onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              child: Row(
+                children: <Widget>[
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 140),
+                    width: 3,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? colors.primaryAccent
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                  const SizedBox(width: 9),
+                  Icon(
+                    selected ? widget.spec.selectedIcon : widget.spec.icon,
+                    size: 21,
+                    color: fgColor,
+                  ),
+                  const SizedBox(width: 11),
+                  Expanded(
+                    child: Text(
+                      widget.spec.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                        color: selected ? colors.primaryText : colors.ink,
+                      ),
+                    ),
+                  ),
+                  if (widget.spec.badgeCount > 0) ...<Widget>[
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.amberSoft,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: colors.amberBorder),
+                      ),
+                      child: Text(
+                        widget.spec.badgeCount > 99
+                            ? '99+'
+                            : '${widget.spec.badgeCount}',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: colors.amberText,
+                          fontFeatures: const <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CompactRailNavItem extends StatefulWidget {
+  const _CompactRailNavItem({
+    required this.spec,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final _NavDestinationSpec spec;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  State<_CompactRailNavItem> createState() => _CompactRailNavItemState();
+}
+
+class _CompactRailNavItemState extends State<_CompactRailNavItem> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final selected = widget.selected;
+    final pillColor = selected
+        ? colors.primarySoft
+        : (_isHovered ? colors.cardElevated.withValues(alpha: 0.72) : Colors.transparent);
+    final fgColor = selected ? colors.primaryText : colors.inkMuted;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: widget.onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 140),
+                width: 52,
+                height: 32,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: pillColor,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Badge.count(
+                  isLabelVisible: widget.spec.badgeCount > 0,
+                  count: widget.spec.badgeCount,
+                  backgroundColor: colors.amber,
+                  textColor: AppTheme.inkDark,
+                  child: Icon(
+                    selected ? widget.spec.selectedIcon : widget.spec.icon,
+                    size: 22,
+                    color: fgColor,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                widget.spec.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: fgColor,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

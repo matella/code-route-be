@@ -6,6 +6,7 @@ import 'l10n/app_strings.dart';
 import 'state/app_state.dart';
 import 'ui/screens/app_shell.dart';
 import 'ui/theme/app_theme.dart';
+import 'ui/theme/platform_adaptive.dart';
 import 'ui/widgets/locale_segmented_pill.dart';
 
 void main() {
@@ -129,13 +130,9 @@ class _BelgianRoadLoadingScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 24),
-              SizedBox(
-                width: 28,
-                height: 28,
-                child: CircularProgressIndicator(
-                  strokeWidth: 3,
-                  color: colors.primaryAccent,
-                ),
+              PlatformAdaptive.loadingIndicator(
+                context,
+                color: colors.primaryAccent,
               ),
             ],
           ),

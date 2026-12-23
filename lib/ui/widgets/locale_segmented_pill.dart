@@ -1,7 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/models/question.dart';
 import '../theme/app_theme.dart';
+import '../theme/platform_adaptive.dart';
 
 /// Shared theme-aware `FR | NL` segmented toggle used across the app shell,
 /// flashcards gameplay/summary, and exam gameplay/review headers.
@@ -20,6 +22,60 @@ class LocaleSegmentedPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    if (PlatformAdaptive.isCupertino(context)) {
+      return CupertinoSlidingSegmentedControl<AppLocale>(
+        groupValue: currentLocale,
+        backgroundColor: colors.cardElevated,
+        thumbColor: colors.card,
+        padding: EdgeInsets.all(compact ? 2 : 2.5),
+        onValueChanged: (value) {
+          if (value != null && value != currentLocale) {
+            onSelect(value);
+          }
+        },
+        children: <AppLocale, Widget>{
+          AppLocale.fr: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: compact ? 6 : 10,
+              vertical: compact ? 2 : 4,
+            ),
+            child: Text(
+              'FR',
+              style: TextStyle(
+                fontFamily: AppTheme.fontFamily,
+                fontSize: compact ? 11.5 : 12.5,
+                fontWeight: currentLocale == AppLocale.fr
+                    ? FontWeight.w700
+                    : FontWeight.w600,
+                color: currentLocale == AppLocale.fr
+                    ? colors.ink
+                    : colors.inkMuted,
+              ),
+            ),
+          ),
+          AppLocale.nl: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: compact ? 6 : 10,
+              vertical: compact ? 2 : 4,
+            ),
+            child: Text(
+              'NL',
+              style: TextStyle(
+                fontFamily: AppTheme.fontFamily,
+                fontSize: compact ? 11.5 : 12.5,
+                fontWeight: currentLocale == AppLocale.nl
+                    ? FontWeight.w700
+                    : FontWeight.w600,
+                color: currentLocale == AppLocale.nl
+                    ? colors.ink
+                    : colors.inkMuted,
+              ),
+            ),
+          ),
+        },
+      );
+    }
+
     return Container(
       padding: EdgeInsets.all(compact ? 2.5 : 3),
       decoration: BoxDecoration(
@@ -64,31 +120,34 @@ class _LocaleSegmentOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 140),
-      curve: Curves.easeOutCubic,
-      decoration: BoxDecoration(
-        color: isSelected ? colors.primaryAccent : Colors.transparent,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(999),
-        child: InkWell(
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 140),
+        curve: Curves.easeOutCubic,
+        decoration: BoxDecoration(
+          color: isSelected ? colors.primaryAccent : Colors.transparent,
           borderRadius: BorderRadius.circular(999),
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: compact ? 8 : 10,
-              vertical: compact ? 3.5 : 5,
-            ),
-            child: Text(
-              code,
-              style: TextStyle(
-                fontSize: compact ? 11 : 12,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.2,
-                color: isSelected ? Colors.white : colors.inkMuted,
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(999),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(999),
+            onTap: onTap,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: compact ? 8 : 10,
+                vertical: compact ? 3.5 : 5,
+              ),
+              child: Text(
+                code,
+                style: TextStyle(
+                  fontSize: compact ? 11 : 12,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.2,
+                  color: isSelected ? Colors.white : colors.inkMuted,
+                ),
               ),
             ),
           ),

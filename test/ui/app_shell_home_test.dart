@@ -12,10 +12,12 @@ import 'package:code_route_be/ui/screens/app_shell.dart';
 import 'package:code_route_be/ui/screens/home_screen.dart';
 import 'package:code_route_be/ui/screens/progress_screen.dart';
 import 'package:code_route_be/ui/theme/app_theme.dart';
+import 'package:code_route_be/ui/theme/platform_adaptive.dart';
 import 'package:code_route_be/ui/widgets/choice_tile.dart';
 import 'package:code_route_be/ui/widgets/rank_progress_card.dart';
 import 'package:code_route_be/ui/widgets/region_badge.dart';
 import 'package:code_route_be/ui/widgets/timer_bar.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -481,15 +483,17 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // 2. Desktop web 1280x800 centered with maxWidth <= 560
+        // 2. Desktop web 1280x800 uses Left Sidebar (no bottom bar) and wide Bento layout
         tester.view.devicePixelRatio = 1.0;
         tester.view.physicalSize = const Size(1280, 800);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        expect(find.byType(NavigationBar), findsNothing);
+        expect(find.byType(CupertinoTabBar), findsNothing);
 
         final homeRect = tester.getRect(find.byType(HomeScreen));
-        expect(homeRect.width, lessThanOrEqualTo(AppTheme.maxContentWidth));
-        expect(homeRect.center.dx, closeTo(640.0, 2.0));
+        expect(homeRect.width, greaterThan(AppTheme.maxContentWidth));
+        expect(homeRect.width, lessThanOrEqualTo(AppTheme.maxWebContentWidth));
       },
     );
 
@@ -712,7 +716,7 @@ void main() {
         expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
 
         // Toggle dark mode from top bar
-        await tester.tap(find.byIcon(Icons.dark_mode_rounded));
+        await tester.tap(find.byIcon(Icons.dark_mode_rounded).first);
         await tester.pumpAndSettle();
         expect(appState.themeMode, ThemeMode.dark);
         expect(tester.takeException(), isNull);
@@ -772,6 +776,246 @@ void main() {
           expect(file.existsSync(), isTrue, reason: 'Missing icon file: $path');
           expect(file.lengthSync(), greaterThan(0), reason: 'Empty icon file: $path');
         }
+      },
+    );
+
+    testWidgets(
+      'Desktop Web (1280x800) shows left sidebar with missed badge, sidebar toggles, and wide 2-column Bento tabs',
+      (tester) async {
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(1280, 800);
+
+        final appState = await _createInitializedAppState(
+          progress: UserProgress.initial().copyWith(
+            xp: 900,
+            dailyStreak: 6,
+            missedQueue: const <String, int>{
+              'speed_regions_001': 0,
+              'priority_001': 1,
+            },
+          ),
+        );
+
+        await tester.pumpWidget(CodeRouteApp(appState: appState));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // Desktop sidebar replaces bottom NavigationBar and mobile AppBar
+        expect(find.byType(NavigationBar), findsNothing);
+        expect(find.byType(CupertinoTabBar), findsNothing);
+        expect(find.byType(AppBar), findsNothing);
+        expect(find.text('2'), findsOneWidget); // missed badge pill in sidebar
+
+        // Walk all 4 tabs in Light Mode
+        await tester.tap(find.text('Flashcards'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Mix Rapide (10 cartes)'), findsOneWidget);
+
+        await tester.tap(find.text('Examen'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Examen Théorique Blanc — Permis B'), findsOneWidget);
+
+        await tester.tap(find.text('Progrès'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Maîtrise par thème'), findsOneWidget);
+
+        // Sidebar footer toggles work live
+        await tester.tap(find.text('NL'));
+        await tester.pumpAndSettle();
+        expect(appState.locale, AppLocale.nl);
+        expect(find.text('Voortgang'), findsOneWidget);
+
+        await tester.tap(find.byIcon(Icons.dark_mode_rounded).first);
+        await tester.pumpAndSettle();
+        expect(appState.themeMode, ThemeMode.dark);
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.text('Home'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'Tablet viewport (820x1180) renders compact left rail without bottom navigation bar',
+      (tester) async {
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(820, 1180);
+
+        final appState = await _createInitializedAppState(
+          progress: UserProgress.initial().copyWith(
+            xp: 400,
+            missedQueue: const <String, int>{'speed_regions_001': 0},
+          ),
+        );
+
+        await tester.pumpWidget(_wrapWithApp(AppShell(appState: appState)));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byType(NavigationBar), findsNothing);
+        expect(find.byType(CupertinoTabBar), findsNothing);
+        expect(find.byType(AppBar), findsOneWidget);
+
+        for (final label in <String>['Flashcards', 'Examen', 'Progrès', 'Accueil']) {
+          await tester.tap(find.text(label));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        }
+      },
+    );
+
+    testWidgets(
+      'Native iOS (390x844) renders CupertinoTabBar, CupertinoSlidingSegmentedControl, centered nav bar, CupertinoActivityIndicator, and CupertinoAlertDialog',
+      (tester) async {
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(390, 844);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light().copyWith(platform: TargetPlatform.iOS),
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: Center(
+                  child: PlatformAdaptive.loadingIndicator(context),
+                ),
+              ),
+            ),
+          ),
+        );
+        expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+
+        final iosAppState = await _createInitializedAppState(
+          progress: UserProgress.initial().copyWith(
+            xp: 520,
+            missedQueue: const <String, int>{'speed_regions_001': 0},
+          ),
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light().copyWith(platform: TargetPlatform.iOS),
+            home: AppShell(appState: iosAppState),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        expect(find.byType(CupertinoTabBar), findsOneWidget);
+        expect(find.byType(NavigationBar), findsNothing);
+        expect(
+          find.byType(CupertinoSlidingSegmentedControl<AppLocale>),
+          findsOneWidget,
+        );
+        final appBar = tester.widget<AppBar>(find.byType(AppBar));
+        expect(appBar.centerTitle, isTrue);
+
+        // Flashcards tab shows CupertinoSlidingSegmentedControl for Sprint/Full
+        await tester.tap(find.text('Flashcards'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(
+          find.byType(CupertinoSlidingSegmentedControl<bool>),
+          findsOneWidget,
+        );
+
+        // Progress tab shows CupertinoSlidingSegmentedControl for ThemeMode & CupertinoAlertDialog on reset
+        await tester.tap(find.text('Progrès'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(
+          find.byType(CupertinoSlidingSegmentedControl<ThemeMode>),
+          findsOneWidget,
+        );
+
+        final scrollable = find.descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        );
+        final resetBtn = find.text('Réinitialiser la progression');
+        await tester.scrollUntilVisible(resetBtn, 200, scrollable: scrollable);
+        await tester.ensureVisible(resetBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(resetBtn);
+        await tester.pumpAndSettle();
+        expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+        expect(find.byType(AlertDialog), findsNothing);
+        await tester.tap(find.text('Annuler'));
+        await tester.pumpAndSettle();
+
+        // Dark mode iOS renders cleanly with zero overflow
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.dark().copyWith(platform: TargetPlatform.iOS),
+            home: AppShell(appState: iosAppState),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byType(CupertinoTabBar), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Native Android (360x640) renders Material 3 NavigationBar with missed Badge and Material AlertDialog',
+      (tester) async {
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        tester.view.devicePixelRatio = 1.0;
+        tester.view.physicalSize = const Size(360, 640);
+
+        final appState = await _createInitializedAppState(
+          progress: UserProgress.initial().copyWith(
+            xp: 300,
+            missedQueue: const <String, int>{'speed_regions_001': 0},
+          ),
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light().copyWith(platform: TargetPlatform.android),
+            home: AppShell(appState: appState),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        expect(find.byType(NavigationBar), findsOneWidget);
+        expect(find.byType(CupertinoTabBar), findsNothing);
+        expect(find.byType(Badge), findsWidgets);
+
+        await tester.tap(find.text('Progrès'));
+        await tester.pumpAndSettle();
+        final scrollable = find.descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        );
+        final resetBtn = find.text('Réinitialiser la progression');
+        await tester.scrollUntilVisible(resetBtn, 200, scrollable: scrollable);
+        await tester.ensureVisible(resetBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(resetBtn);
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(find.byType(CupertinoAlertDialog), findsNothing);
+        await tester.tap(find.text('Annuler'));
+        await tester.pumpAndSettle();
       },
     );
   });

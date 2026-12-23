@@ -10,6 +10,7 @@ import '../../../domain/flashcard_engine.dart';
 import '../../../l10n/app_strings.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/platform_adaptive.dart';
 import '../../widgets/choice_tile.dart';
 import '../../widgets/locale_segmented_pill.dart';
 import '../../widgets/region_badge.dart';
@@ -201,7 +202,8 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
 
     final newRank = FlashcardEngine.rankForXp(widget.appState.progress.xp);
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(
+      PlatformAdaptive.adaptivePageRoute<void>(
+        context: context,
         builder: (_) => FlashcardSummaryScreen(
           deckTitle: widget.deckTitle,
           totalCards: widget.deck.length,
@@ -230,33 +232,14 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     }
 
     _isExitDialogOpen = true;
-    final shouldExit = await showDialog<bool>(
+    final strings = widget.appState.strings;
+    final shouldExit = await PlatformAdaptive.showConfirmDialog(
       context: context,
-      builder: (dialogContext) => ListenableBuilder(
-        listenable: widget.appState,
-        builder: (context, _) {
-          final strings = widget.appState.strings;
-          final colors = AppColors.of(context);
-          return AlertDialog(
-            title: Text(strings.exitFlashcardsDialogTitle),
-            content: Text(strings.exitFlashcardsDialogMessage),
-            actions: <Widget>[
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: Text(strings.keepPlayingButton),
-              ),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.red,
-                  foregroundColor: Colors.white,
-                ),
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: Text(strings.confirmExitFlashcardsButton),
-              ),
-            ],
-          );
-        },
-      ),
+      title: strings.exitFlashcardsDialogTitle,
+      message: strings.exitFlashcardsDialogMessage,
+      cancelLabel: strings.keepPlayingButton,
+      confirmLabel: strings.confirmExitFlashcardsButton,
+      isDestructive: true,
     );
     _isExitDialogOpen = false;
     if (shouldExit == true && mounted) {
@@ -342,7 +325,11 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
           builder: (context, _) {
             final strings = widget.appState.strings;
             final colors = AppColors.of(context);
-            final showKeyboardHint = MediaQuery.sizeOf(context).width >= 720;
+            final windowWidth = MediaQuery.sizeOf(context).width;
+            final isWide = windowWidth >= 840;
+            final contentWidth =
+                isWide ? AppTheme.maxStudyWidth : AppTheme.maxContentWidth;
+            final showKeyboardHint = windowWidth >= 720;
 
             if (widget.deck.isEmpty) {
               return Scaffold(
@@ -365,17 +352,16 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: AppTheme.maxContentWidth,
-                    ),
+                    constraints: BoxConstraints(maxWidth: contentWidth),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        _buildTopHud(context, strings),
-                        _buildProgressBar(colors),
+                        _buildTopHud(context, strings, isWide: isWide),
+                        _buildProgressBar(colors, isWide: isWide),
                         Flexible(
                           fit: FlexFit.loose,
                           child: SingleChildScrollView(
+                            physics: PlatformAdaptive.scrollPhysics(context),
                             controller: _scrollController,
                             padding: const EdgeInsets.fromLTRB(16, 14, 16, 36),
                             child: Column(
@@ -460,6 +446,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                             context: context,
                             strings: strings,
                             isLastCard: isLastCard,
+                            isWide: isWide,
                           ),
                       ],
                     ),
@@ -473,7 +460,11 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     );
   }
 
-  Widget _buildTopHud(BuildContext context, AppStrings strings) {
+  Widget _buildTopHud(
+    BuildContext context,
+    AppStrings strings, {
+    required bool isWide,
+  }) {
     final colors = AppColors.of(context);
     final multiplier = FlashcardEngine.multiplierForStreak(_comboStreak);
     final isHotCombo = _comboStreak >= 3;
@@ -522,7 +513,20 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
         : comboBadge;
 
     return Container(
-      color: colors.card,
+      margin: isWide ? const EdgeInsets.fromLTRB(16, 14, 16, 0) : EdgeInsets.zero,
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: isWide
+            ? const BorderRadius.vertical(top: Radius.circular(16))
+            : BorderRadius.zero,
+        border: isWide
+            ? Border(
+                top: BorderSide(color: colors.border),
+                left: BorderSide(color: colors.border),
+                right: BorderSide(color: colors.border),
+              )
+            : null,
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       child: Row(
         children: <Widget>[
@@ -533,7 +537,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
             tooltip: strings.closeFlashcardsTooltip,
             onPressed: _requestExit,
             icon: Icon(
-              Icons.close_rounded,
+              PlatformAdaptive.closeIcon(context),
               color: colors.ink,
               size: 22,
             ),
@@ -597,17 +601,27 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     );
   }
 
-  Widget _buildProgressBar(AppColors colors) {
+  Widget _buildProgressBar(AppColors colors, {required bool isWide}) {
     final completedSteps = _currentIndex + (_answered ? 1 : 0);
     final progress = widget.deck.isEmpty
         ? 0.0
         : (completedSteps / widget.deck.length).clamp(0.0, 1.0);
 
-    return LinearProgressIndicator(
+    final bar = LinearProgressIndicator(
       value: progress,
       minHeight: 4,
       backgroundColor: colors.border,
       color: colors.primaryAccent,
+    );
+    if (!isWide) {
+      return bar;
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: ClipRRect(
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(6)),
+        child: bar,
+      ),
     );
   }
 
@@ -615,6 +629,7 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     required BuildContext context,
     required AppStrings strings,
     required bool isLastCard,
+    required bool isWide,
   }) {
     final colors = AppColors.of(context);
     final label = isLastCard
@@ -623,10 +638,14 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
 
     return Container(
       width: double.infinity,
+      margin: isWide ? const EdgeInsets.fromLTRB(16, 0, 16, 14) : EdgeInsets.zero,
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
         color: colors.card,
-        border: Border(top: BorderSide(color: colors.border, width: 1)),
+        borderRadius: isWide ? BorderRadius.circular(16) : BorderRadius.zero,
+        border: isWide
+            ? Border.all(color: colors.border, width: 1)
+            : Border(top: BorderSide(color: colors.border, width: 1)),
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: colors.shadowColor,

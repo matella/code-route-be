@@ -19,6 +19,7 @@ import 'package:code_route_be/ui/theme/app_theme.dart';
 import 'package:code_route_be/ui/widgets/choice_tile.dart';
 import 'package:code_route_be/ui/widgets/road_sign_view.dart';
 import 'package:code_route_be/ui/widgets/timer_bar.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -876,7 +877,7 @@ void main() {
         expect(find.text('Question 1 / 50'), findsOneWidget);
 
         final tileRect = tester.getRect(find.byType(ChoiceTile).first);
-        expect(tileRect.width, lessThanOrEqualTo(AppTheme.maxContentWidth));
+        expect(tileRect.width, lessThanOrEqualTo(AppTheme.maxStudyWidth));
         expect(tileRect.center.dx, closeTo(640.0, 2.0));
 
         // Exit exam cleanly before test ends
@@ -1068,6 +1069,47 @@ void main() {
 
         // Clean exit so no countdown timer remains pending.
         await tester.tap(find.byIcon(Icons.close_rounded));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Quitter l’examen'));
+        await tester.pumpAndSettle();
+      },
+    );
+
+    testWidgets(
+      'ExamPlayScreen on iOS uses CupertinoAlertDialog and pauses timer while open',
+      (tester) async {
+        final q1 = _makeQuestion(id: 'ios_ex_1');
+        final appState = await _createAppState(questions: <Question>[q1]);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light().copyWith(platform: TargetPlatform.iOS),
+            home: ExamPlayScreen(
+              questions: <ExamQuestionItem>[_unshuffledItem(q1)],
+              appState: appState,
+              questionDuration: const Duration(seconds: 10),
+            ),
+          ),
+        );
+
+        await tester.pump(const Duration(seconds: 3));
+        expect(find.text('7s'), findsOneWidget);
+
+        await tester.tap(find.byIcon(CupertinoIcons.xmark));
+        await tester.pumpAndSettle();
+        expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+        expect(find.byType(AlertDialog), findsNothing);
+
+        // Wait 15s while dialog is open -> timer MUST stay paused!
+        await tester.pump(const Duration(seconds: 15));
+        expect(find.text('Temps écoulé'), findsNothing);
+
+        await tester.tap(find.text('Continuer'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.text('7s'), findsOneWidget);
+
+        await tester.tap(find.byIcon(CupertinoIcons.xmark));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Quitter l’examen'));
         await tester.pumpAndSettle();

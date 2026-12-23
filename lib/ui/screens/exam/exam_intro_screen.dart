@@ -7,6 +7,7 @@ import '../../../data/models/question.dart';
 import '../../../domain/exam_generator.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/platform_adaptive.dart';
 import '../../widgets/region_badge.dart';
 import 'exam_play_screen.dart';
 
@@ -31,7 +32,8 @@ class ExamIntroScreen extends StatelessWidget {
     final examQuestions = ExamGenerator(
       random: random,
     ).generate(appState.questions);
-    final route = MaterialPageRoute<void>(
+    final route = PlatformAdaptive.adaptivePageRoute<void>(
+      context: context,
       builder: (_) =>
           ExamPlayScreen(questions: examQuestions, appState: appState),
     );
@@ -66,13 +68,14 @@ class ExamIntroScreen extends StatelessWidget {
         final lastExam = _latestExam(appState.progress.examHistory);
         final canStart = appState.questions.length >= ExamGenerator.examLength;
 
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-          children: <Widget>[
-            // Hero Exam Header & Start CTA Card
-            Card(
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            final isWide = constraints.maxWidth >= 720;
+            final hPad = isWide ? 28.0 : 16.0;
+
+            final heroCard = Card(
               child: Padding(
-                padding: const EdgeInsets.all(18),
+                padding: EdgeInsets.all(isWide ? 22 : 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -113,7 +116,7 @@ class ExamIntroScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 14),
                     Wrap(
                       spacing: 6,
                       runSpacing: 6,
@@ -132,7 +135,7 @@ class ExamIntroScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 14),
                     if (lastExam != null)
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -190,7 +193,7 @@ class ExamIntroScreen extends StatelessWidget {
                         style: Theme.of(context).textTheme.bodySmall
                             ?.copyWith(fontStyle: FontStyle.italic),
                       ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 18),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton.icon(
@@ -212,13 +215,11 @@ class ExamIntroScreen extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 14),
+            );
 
-            // Official Belgian Category B Rules Card
-            Card(
+            final rulesCard = Card(
               child: Padding(
-                padding: const EdgeInsets.all(18),
+                padding: EdgeInsets.all(isWide ? 22 : 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -264,8 +265,29 @@ class ExamIntroScreen extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-          ],
+            );
+
+            return ListView(
+              physics: PlatformAdaptive.scrollPhysics(context),
+              padding: EdgeInsets.fromLTRB(hPad, isWide ? 24 : 16, hPad, 28),
+              children: <Widget>[
+                if (isWide)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Expanded(flex: 5, child: heroCard),
+                      const SizedBox(width: 18),
+                      Expanded(flex: 7, child: rulesCard),
+                    ],
+                  )
+                else ...<Widget>[
+                  heroCard,
+                  const SizedBox(height: 14),
+                  rulesCard,
+                ],
+              ],
+            );
+          },
         );
       },
     );

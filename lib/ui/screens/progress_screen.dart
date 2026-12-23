@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -7,6 +8,7 @@ import '../../domain/flashcard_engine.dart';
 import '../../l10n/app_strings.dart';
 import '../../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../theme/platform_adaptive.dart';
 import '../widgets/locale_segmented_pill.dart';
 import '../widgets/rank_progress_card.dart';
 
@@ -40,50 +42,27 @@ class ProgressScreen extends StatelessWidget {
 
   Future<void> _confirmAndResetProgress(BuildContext context) async {
     final strings = appState.strings;
-    final colors = AppColors.of(context);
 
-    final firstConfirmed = await showDialog<bool>(
+    final firstConfirmed = await PlatformAdaptive.showConfirmDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(strings.resetConfirmFirstTitle),
-        content: Text(strings.resetConfirmFirstMessage),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(strings.cancelAction),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(strings.resetConfirmFirstAction),
-          ),
-        ],
-      ),
+      title: strings.resetConfirmFirstTitle,
+      message: strings.resetConfirmFirstMessage,
+      cancelLabel: strings.cancelAction,
+      confirmLabel: strings.resetConfirmFirstAction,
+      isDestructive: false,
     );
 
     if (firstConfirmed != true || !context.mounted) {
       return;
     }
 
-    final secondConfirmed = await showDialog<bool>(
+    final secondConfirmed = await PlatformAdaptive.showConfirmDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(strings.resetConfirmSecondTitle),
-        content: Text(strings.resetConfirmSecondMessage),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(strings.cancelAction),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: colors.red,
-              foregroundColor: Colors.white,
-            ),
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(strings.resetConfirmSecondAction),
-          ),
-        ],
-      ),
+      title: strings.resetConfirmSecondTitle,
+      message: strings.resetConfirmSecondMessage,
+      cancelLabel: strings.cancelAction,
+      confirmLabel: strings.resetConfirmSecondAction,
+      isDestructive: true,
     );
 
     if (secondConfirmed == true) {
@@ -127,267 +106,306 @@ class ProgressScreen extends StatelessWidget {
     final sortedHistory = List<ExamSummary>.of(progress.examHistory)
       ..sort((a, b) => b.completedAt.compareTo(a.completedAt));
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-      children: <Widget>[
-        // 1. RankProgressCard + 6-Tier Rank Ladder
-        RankProgressCard(
-          progress: progress,
-          strings: strings,
-          totalQuestions: appState.questions.length,
-        ),
-        const SizedBox(height: 16),
+    final rankCard = RankProgressCard(
+      progress: progress,
+      strings: strings,
+      totalQuestions: appState.questions.length,
+    );
 
-        // 2. Appearance Card (System / Light / Dark)
-        _AppearanceSelectorCard(
-          themeMode: appState.themeMode,
-          strings: strings,
-          onSelect: appState.setThemeMode,
-        ),
-        const SizedBox(height: 16),
+    final appearanceCard = _AppearanceSelectorCard(
+      themeMode: appState.themeMode,
+      strings: strings,
+      onSelect: appState.setThemeMode,
+    );
 
-        // 3. 6-Tier Rank Ladder
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    final rankLadderCard = Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Icon(
-                      Icons.emoji_events_rounded,
-                      color: colors.amber,
-                      size: 20,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        strings.rankLadderTitle,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ),
-                  ],
+                Icon(
+                  Icons.emoji_events_rounded,
+                  color: colors.amber,
+                  size: 20,
                 ),
-                const SizedBox(height: 12),
-                for (
-                  var i = 0;
-                  i < FlashcardEngine.ranks.length;
-                  i++
-                ) ...<Widget>[
-                  if (i > 0) const SizedBox(height: 8),
-                  _RankLadderRow(
-                    rankLevel: FlashcardEngine.ranks[i].level,
-                    title: FlashcardEngine.ranks[i].title.of(strings.locale),
-                    minXp: FlashcardEngine.ranks[i].minXp,
-                    isCurrent:
-                        FlashcardEngine.ranks[i].level == currentRank.level,
-                    isUnlocked: progress.xp >= FlashcardEngine.ranks[i].minXp,
-                    strings: strings,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    strings.rankLadderTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
-                ],
+                ),
               ],
             ),
-          ),
+            const SizedBox(height: 12),
+            for (var i = 0; i < FlashcardEngine.ranks.length; i++) ...<Widget>[
+              if (i > 0) const SizedBox(height: 8),
+              _RankLadderRow(
+                rankLevel: FlashcardEngine.ranks[i].level,
+                title: FlashcardEngine.ranks[i].title.of(strings.locale),
+                minXp: FlashcardEngine.ranks[i].minXp,
+                isCurrent: FlashcardEngine.ranks[i].level == currentRank.level,
+                isUnlocked: progress.xp >= FlashcardEngine.ranks[i].minXp,
+                strings: strings,
+              ),
+            ],
+          ],
         ),
-        const SizedBox(height: 16),
+      ),
+    );
 
-        // 4. Per-Topic Mastery across all 8 TopicId.values
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    final topicMasteryCard = Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Icon(
-                      Icons.bar_chart_rounded,
-                      color: colors.primaryText,
-                      size: 20,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        strings.topicMasteryTitle,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ),
-                  ],
+                Icon(
+                  Icons.bar_chart_rounded,
+                  color: colors.primaryText,
+                  size: 20,
                 ),
-                const SizedBox(height: 14),
-                for (var i = 0; i < TopicId.values.length; i++) ...<Widget>[
-                  if (i > 0) const SizedBox(height: 14),
-                  _TopicMasteryRow(
-                    topic: TopicId.values[i],
-                    mastered: masteredByTopic[TopicId.values[i]] ?? 0,
-                    total: totalByTopic[TopicId.values[i]] ?? 0,
-                    strings: strings,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    strings.topicMasteryTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
-                ],
+                ),
               ],
             ),
-          ),
+            const SizedBox(height: 14),
+            for (var i = 0; i < TopicId.values.length; i++) ...<Widget>[
+              if (i > 0) const SizedBox(height: 14),
+              _TopicMasteryRow(
+                topic: TopicId.values[i],
+                mastered: masteredByTopic[TopicId.values[i]] ?? 0,
+                total: totalByTopic[TopicId.values[i]] ?? 0,
+                strings: strings,
+              ),
+            ],
+          ],
         ),
-        const SizedBox(height: 16),
+      ),
+    );
 
-        // 5. Past 50-question Exam History
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    final examHistoryCard = Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Icon(
-                      Icons.history_edu_rounded,
-                      color: colors.primaryText,
-                      size: 20,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        strings.examHistoryTitle,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ),
-                  ],
+                Icon(
+                  Icons.history_edu_rounded,
+                  color: colors.primaryText,
+                  size: 20,
                 ),
-                const SizedBox(height: 12),
-                if (sortedHistory.isEmpty)
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: colors.canvas,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: colors.border),
-                    ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    strings.examHistoryTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (sortedHistory.isEmpty)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: colors.canvas,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: colors.border),
+                ),
+                child: Text(
+                  strings.examHistoryEmpty,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              )
+            else
+              for (var i = 0; i < sortedHistory.length; i++) ...<Widget>[
+                if (i > 0) const Divider(height: 20),
+                _ExamHistoryTile(
+                  summary: sortedHistory[i],
+                  strings: strings,
+                ),
+              ],
+          ],
+        ),
+      ),
+    );
+
+    final aboutCard = Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                const AppBrandIcon(size: 32, borderRadius: 9),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    strings.aboutSectionTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: colors.primarySoft,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: colors.primaryBorder),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Icon(
+                    Icons.verified_outlined,
+                    size: 15,
+                    color: colors.primaryText,
+                  ),
+                  const SizedBox(width: 6),
+                  Flexible(
                     child: Text(
-                      strings.examHistoryEmpty,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  )
-                else
-                  for (var i = 0; i < sortedHistory.length; i++) ...<Widget>[
-                    if (i > 0) const Divider(height: 20),
-                    _ExamHistoryTile(
-                      summary: sortedHistory[i],
-                      strings: strings,
-                    ),
-                  ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-
-        // 6. About & Support Card (Active ruleset version + Buy Me a Coffee)
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    const AppBrandIcon(size: 32, borderRadius: 9),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        strings.aboutSectionTitle,
-                        style: Theme.of(context).textTheme.titleMedium,
+                      strings.rulesetBadgeLabel(
+                        AppStrings.activeRulesetVersion,
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.primarySoft,
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: colors.primaryBorder),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Icon(
-                        Icons.verified_outlined,
-                        size: 15,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
                         color: colors.primaryText,
                       ),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          strings.rulesetBadgeLabel(
-                            AppStrings.activeRulesetVersion,
-                          ),
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: colors.primaryText,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  strings.legalBaselineNote,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 14),
-                  child: Divider(),
-                ),
-                Text(
-                  strings.supportCardTitle,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  strings.supportCardMessage,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: _handleSupportTap,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFFFFDD00),
-                      foregroundColor: AppTheme.inkDark,
                     ),
-                    icon: const Icon(Icons.coffee_rounded, size: 20),
-                    label: Text(strings.buyMeACoffeeButton),
                   ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              strings.legalBaselineNote,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 14),
+              child: Divider(),
+            ),
+            Text(
+              strings.supportCardTitle,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              strings.supportCardMessage,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _handleSupportTap,
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFFFFDD00),
+                  foregroundColor: AppTheme.inkDark,
                 ),
-              ],
+                icon: const Icon(Icons.coffee_rounded, size: 20),
+                label: Text(strings.buyMeACoffeeButton),
+              ),
             ),
-          ),
+          ],
         ),
-        const SizedBox(height: 16),
+      ),
+    );
 
-        // 7. Reset Progress behind double confirmation
-        SizedBox(
-          width: double.infinity,
-          child: OutlinedButton.icon(
-            onPressed: () => _confirmAndResetProgress(context),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: colors.redText,
-              side: BorderSide(color: colors.red, width: 1.5),
-            ),
-            icon: const Icon(Icons.delete_outline_rounded, size: 20),
-            label: Text(strings.resetProgressButton),
-          ),
+    final resetButton = SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: () => _confirmAndResetProgress(context),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: colors.redText,
+          side: BorderSide(color: colors.red, width: 1.5),
         ),
-      ],
+        icon: const Icon(Icons.delete_outline_rounded, size: 20),
+        label: Text(strings.resetProgressButton),
+      ),
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth >= 760;
+        final hPad = isWide ? 28.0 : 16.0;
+
+        return ListView(
+          physics: PlatformAdaptive.scrollPhysics(context),
+          padding: EdgeInsets.fromLTRB(hPad, isWide ? 24 : 16, hPad, 32),
+          children: <Widget>[
+            rankCard,
+            SizedBox(height: isWide ? 20 : 16),
+            if (isWide)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Expanded(
+                    flex: 11,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        topicMasteryCard,
+                        const SizedBox(height: 16),
+                        examHistoryCard,
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    flex: 9,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        appearanceCard,
+                        const SizedBox(height: 16),
+                        rankLadderCard,
+                        const SizedBox(height: 16),
+                        aboutCard,
+                        const SizedBox(height: 16),
+                        resetButton,
+                      ],
+                    ),
+                  ),
+                ],
+              )
+            else ...<Widget>[
+              appearanceCard,
+              const SizedBox(height: 16),
+              rankLadderCard,
+              const SizedBox(height: 16),
+              topicMasteryCard,
+              const SizedBox(height: 16),
+              examHistoryCard,
+              const SizedBox(height: 16),
+              aboutCard,
+              const SizedBox(height: 16),
+              resetButton,
+            ],
+          ],
+        );
+      },
     );
   }
 }
@@ -429,44 +447,124 @@ class _AppearanceSelectorCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: colors.canvas,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: colors.border),
+            if (PlatformAdaptive.isCupertino(context))
+              SizedBox(
+                width: double.infinity,
+                child: CupertinoSlidingSegmentedControl<ThemeMode>(
+                  groupValue: themeMode,
+                  backgroundColor: colors.cardElevated,
+                  thumbColor: colors.card,
+                  onValueChanged: (value) {
+                    if (value != null) {
+                      onSelect(value);
+                    }
+                  },
+                  children: <ThemeMode, Widget>{
+                    ThemeMode.system: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 6,
+                      ),
+                      child: Text(
+                        strings.themeSystem,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 12.5,
+                          fontWeight: themeMode == ThemeMode.system
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: themeMode == ThemeMode.system
+                              ? colors.ink
+                              : colors.inkMuted,
+                        ),
+                      ),
+                    ),
+                    ThemeMode.light: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 6,
+                      ),
+                      child: Text(
+                        strings.themeLight,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 12.5,
+                          fontWeight: themeMode == ThemeMode.light
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: themeMode == ThemeMode.light
+                              ? colors.ink
+                              : colors.inkMuted,
+                        ),
+                      ),
+                    ),
+                    ThemeMode.dark: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 6,
+                      ),
+                      child: Text(
+                        strings.themeDark,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 12.5,
+                          fontWeight: themeMode == ThemeMode.dark
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: themeMode == ThemeMode.dark
+                              ? colors.ink
+                              : colors.inkMuted,
+                        ),
+                      ),
+                    ),
+                  },
+                ),
+              )
+            else
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: colors.canvas,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: colors.border),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: _ThemeOptionButton(
+                        icon: Icons.brightness_auto_rounded,
+                        label: strings.themeSystem,
+                        selected: themeMode == ThemeMode.system,
+                        onTap: () => onSelect(ThemeMode.system),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: _ThemeOptionButton(
+                        icon: Icons.light_mode_rounded,
+                        label: strings.themeLight,
+                        selected: themeMode == ThemeMode.light,
+                        onTap: () => onSelect(ThemeMode.light),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: _ThemeOptionButton(
+                        icon: Icons.dark_mode_rounded,
+                        label: strings.themeDark,
+                        selected: themeMode == ThemeMode.dark,
+                        onTap: () => onSelect(ThemeMode.dark),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: Row(
-                children: <Widget>[
-                  Expanded(
-                    child: _ThemeOptionButton(
-                      icon: Icons.brightness_auto_rounded,
-                      label: strings.themeSystem,
-                      selected: themeMode == ThemeMode.system,
-                      onTap: () => onSelect(ThemeMode.system),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: _ThemeOptionButton(
-                      icon: Icons.light_mode_rounded,
-                      label: strings.themeLight,
-                      selected: themeMode == ThemeMode.light,
-                      onTap: () => onSelect(ThemeMode.light),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: _ThemeOptionButton(
-                      icon: Icons.dark_mode_rounded,
-                      label: strings.themeDark,
-                      selected: themeMode == ThemeMode.dark,
-                      onTap: () => onSelect(ThemeMode.dark),
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ],
         ),
       ),

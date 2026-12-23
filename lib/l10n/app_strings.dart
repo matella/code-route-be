@@ -86,8 +86,8 @@ class AppStrings {
     return switch (topic) {
       TopicId.speedRegions =>
         _isNl
-            ? 'Limieten in Brussel (30), Vlaanderen (70), Wallonië (90), woonerf en fietsstraat.'
-            : 'Limites à Bruxelles (30), Flandre (70), Wallonie (90), zone de rencontre et rue cyclable.',
+            ? 'Brussel (30/70), Vlaanderen (50/70), Wallonië (50/90) en speciale zones.'
+            : 'Bruxelles (30/70), Flandre (50/70), Wallonie (50/90) et zones spéciales.',
       TopicId.roadSigns =>
         _isNl
             ? 'Borden A t.e.m. F en onderborden (gevaar, voorrang, verbod, parkeren).'

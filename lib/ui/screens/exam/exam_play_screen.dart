@@ -10,6 +10,7 @@ import '../../../domain/exam_scorer.dart';
 import '../../../l10n/app_strings.dart';
 import '../../../state/app_state.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/platform_adaptive.dart';
 import '../../widgets/choice_tile.dart';
 import '../../widgets/locale_segmented_pill.dart';
 import '../../widgets/region_badge.dart';
@@ -264,7 +265,8 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
     }
 
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(
+      PlatformAdaptive.adaptivePageRoute<void>(
+        context: context,
         builder: (_) =>
             ExamResultScreen(result: result, appState: widget.appState),
       ),
@@ -283,36 +285,15 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
     _countdownTimer?.cancel();
     _countdownTimer = null;
 
-    final shouldExit = await showDialog<bool>(
+    final strings = widget.appState.strings;
+    final shouldExit = await PlatformAdaptive.showConfirmDialog(
       context: context,
+      title: strings.exitExamDialogTitle,
+      message: strings.exitExamDialogMessage,
+      cancelLabel: strings.keepPlayingButton,
+      confirmLabel: strings.confirmExitExamButton,
+      isDestructive: true,
       barrierDismissible: true,
-      builder: (dialogContext) {
-        return ListenableBuilder(
-          listenable: widget.appState,
-          builder: (context, _) {
-            final strings = widget.appState.strings;
-            final colors = AppColors.of(context);
-            return AlertDialog(
-              title: Text(strings.exitExamDialogTitle),
-              content: Text(strings.exitExamDialogMessage),
-              actions: <Widget>[
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(false),
-                  child: Text(strings.keepPlayingButton),
-                ),
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: colors.red,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: () => Navigator.of(dialogContext).pop(true),
-                  child: Text(strings.confirmExitExamButton),
-                ),
-              ],
-            );
-          },
-        );
-      },
     );
 
     _isExitDialogOpen = false;
@@ -406,7 +387,11 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
           builder: (context, _) {
             final strings = widget.appState.strings;
             final colors = AppColors.of(context);
-            final showKeyboardHint = MediaQuery.sizeOf(context).width >= 720;
+            final windowWidth = MediaQuery.sizeOf(context).width;
+            final isWide = windowWidth >= 840;
+            final contentWidth =
+                isWide ? AppTheme.maxStudyWidth : AppTheme.maxContentWidth;
+            final showKeyboardHint = windowWidth >= 720;
 
             if (widget.questions.isEmpty) {
               return Scaffold(
@@ -432,9 +417,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: AppTheme.maxContentWidth,
-                    ),
+                    constraints: BoxConstraints(maxWidth: contentWidth),
                     child: Column(
                       children: <Widget>[
                         _buildTopHud(
@@ -442,10 +425,12 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
                           strings: strings,
                           remainingSeconds: remainingSeconds,
                           totalSeconds: totalSeconds,
+                          isWide: isWide,
                         ),
                         if (_timedOutNotice) _buildTimeoutBanner(strings),
                         Expanded(
                           child: SingleChildScrollView(
+                            physics: PlatformAdaptive.scrollPhysics(context),
                             controller: _scrollController,
                             padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
                             child: Column(
@@ -516,18 +501,24 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
     required AppStrings strings,
     required double remainingSeconds,
     required double totalSeconds,
+    required bool isWide,
   }) {
     final macroFraction = widget.questions.isEmpty
         ? 0.0
         : ((_currentIndex + 1) / widget.questions.length).clamp(0.0, 1.0);
 
     return Container(
+      margin: isWide ? const EdgeInsets.fromLTRB(16, 14, 16, 0) : EdgeInsets.zero,
       decoration: BoxDecoration(
         color: colors.card,
-        border: Border(
-          bottom: BorderSide(color: colors.border, width: 1),
-        ),
+        borderRadius: isWide ? BorderRadius.circular(16) : BorderRadius.zero,
+        border: isWide
+            ? Border.all(color: colors.border, width: 1)
+            : Border(
+                bottom: BorderSide(color: colors.border, width: 1),
+              ),
       ),
+      clipBehavior: isWide ? Clip.antiAlias : Clip.none,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
@@ -554,7 +545,7 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
                       tooltip: strings.confirmExitExamButton,
                       onPressed: _requestExit,
                       icon: Icon(
-                        Icons.close_rounded,
+                        PlatformAdaptive.closeIcon(context),
                         color: colors.ink,
                         size: 22,
                       ),

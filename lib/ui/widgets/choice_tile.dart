@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
+import '../theme/platform_adaptive.dart';
 
 enum ChoiceTileState { idle, selected, correct, wrong, dimmed }
 
@@ -29,10 +30,17 @@ class ChoiceTile extends StatefulWidget {
 
 class _ChoiceTileState extends State<ChoiceTile> {
   bool _isPressed = false;
+  bool _isHovered = false;
 
   void _setPressed(bool pressed) {
     if (_isPressed != pressed && mounted) {
       setState(() => _isPressed = pressed);
+    }
+  }
+
+  void _setHovered(bool hovered) {
+    if (_isHovered != hovered && mounted) {
+      setState(() => _isHovered = hovered);
     }
   }
 
@@ -41,6 +49,13 @@ class _ChoiceTileState extends State<ChoiceTile> {
     final colors = AppColors.of(context);
     final palette = _paletteFor(widget.state, colors);
     final isInteractive = widget.onTap != null;
+    final isCupertino = PlatformAdaptive.isCupertino(context);
+    final showHover =
+        widget.state == ChoiceTileState.idle && isInteractive && _isHovered;
+    final background = showHover
+        ? Color.lerp(colors.card, colors.primarySoft, 0.35)!
+        : palette.background;
+    final borderColor = showHover ? colors.primaryBorder : palette.border;
     final stateSuffix = switch (widget.state) {
       ChoiceTileState.idle || ChoiceTileState.dimmed => '',
       ChoiceTileState.selected =>
@@ -57,94 +72,102 @@ class _ChoiceTileState extends State<ChoiceTile> {
       selected: widget.state == ChoiceTileState.selected,
       excludeSemantics: true,
       label: '${widget.letter}: ${widget.text}$stateSuffix',
-      child: AnimatedScale(
-        scale: (isInteractive && _isPressed) ? 0.985 : 1.0,
-        duration: const Duration(milliseconds: 90),
-        curve: Curves.easeOutCubic,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56.0),
-          child: Material(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(14),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 160),
-              curve: Curves.easeOutCubic,
-              decoration: BoxDecoration(
-                color: palette.background,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: palette.border,
-                  width: palette.borderWidth,
-                ),
-                boxShadow:
-                    widget.state == ChoiceTileState.idle &&
-                        Theme.of(context).brightness == Brightness.light
-                    ? <BoxShadow>[
-                        BoxShadow(
-                          color: colors.shadowColor,
-                          blurRadius: 8,
-                          offset: const Offset(0, 2),
-                        ),
-                      ]
-                    : null,
-              ),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: widget.onTap,
-                onTapDown: isInteractive ? (_) => _setPressed(true) : null,
-                onTapUp: isInteractive ? (_) => _setPressed(false) : null,
-                onTapCancel: isInteractive ? () => _setPressed(false) : null,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
+      child: MouseRegion(
+        cursor: isInteractive
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.basic,
+        onEnter: isInteractive ? (_) => _setHovered(true) : null,
+        onExit: isInteractive ? (_) => _setHovered(false) : null,
+        child: AnimatedScale(
+          scale: (isInteractive && _isPressed) ? 0.985 : 1.0,
+          duration: const Duration(milliseconds: 90),
+          curve: Curves.easeOutCubic,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56.0),
+            child: Material(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(14),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 160),
+                curve: Curves.easeOutCubic,
+                decoration: BoxDecoration(
+                  color: background,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: borderColor,
+                    width: palette.borderWidth,
                   ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        width: 32,
-                        height: 32,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: palette.badgeFill,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: palette.badgeBorder,
-                            width: 1.25,
+                  boxShadow:
+                      widget.state == ChoiceTileState.idle &&
+                          Theme.of(context).brightness == Brightness.light
+                      ? <BoxShadow>[
+                          BoxShadow(
+                            color: colors.shadowColor,
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  splashFactory: isCupertino ? NoSplash.splashFactory : null,
+                  onTap: widget.onTap,
+                  onTapDown: isInteractive ? (_) => _setPressed(true) : null,
+                  onTapUp: isInteractive ? (_) => _setPressed(false) : null,
+                  onTapCancel: isInteractive ? () => _setPressed(false) : null,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: <Widget>[
+                        Container(
+                          width: 32,
+                          height: 32,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: palette.badgeFill,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: palette.badgeBorder,
+                              width: 1.25,
+                            ),
+                          ),
+                          child: Text(
+                            widget.letter,
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: palette.badgeText,
+                            ),
                           ),
                         ),
-                        child: Text(
-                          widget.letter,
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w700,
-                            color: palette.badgeText,
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            widget.text,
+                            softWrap: true,
+                            style: TextStyle(
+                              fontSize: 14.5,
+                              height: 1.42,
+                              fontWeight: palette.textWeight,
+                              color: palette.textColor,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          widget.text,
-                          softWrap: true,
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            height: 1.42,
-                            fontWeight: palette.textWeight,
-                            color: palette.textColor,
+                        if (palette.trailingIcon != null) ...<Widget>[
+                          const SizedBox(width: 10),
+                          Icon(
+                            palette.trailingIcon,
+                            color: palette.trailingIconColor,
+                            size: 22,
                           ),
-                        ),
-                      ),
-                      if (palette.trailingIcon != null) ...<Widget>[
-                        const SizedBox(width: 10),
-                        Icon(
-                          palette.trailingIcon,
-                          color: palette.trailingIconColor,
-                          size: 22,
-                        ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),
