@@ -1,0 +1,943 @@
+[
+  {
+    "id": "spd_001",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F1a"
+    },
+    "question": {
+      "fr": "Vous entrez dans une agglomération en Région de Bruxelles-Capitale. En l'absence d'autre signalisation de vitesse, quelle est la vitesse maximale autorisée ?",
+      "nl": "U rijdt een bebouwde kom binnen in het Brussels Hoofdstedelijk Gewest. Wat is de toegestane maximumsnelheid als er geen ander snelheidsbord staat?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "30 km/h",
+        "nl": "30 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "20 km/h",
+        "nl": "20 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "50 km/h",
+        "nl": "50 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "À Bruxelles (Ville 30), la vitesse maximale générale en agglomération est limitée à 30 km/h, sauf sur les axes structurants où un signal C43 autorise 50 ou 70 km/h.",
+      "nl": "In Brussel (Stad 30) bedraagt de algemene maximumsnelheid binnen de bebouwde kom 30 km/u, behalve op structurerende assen waar een bord C43 50 of 70 km/u toestaat."
+    },
+    "ruleRef": "Art. 11.1 (Bruxelles — Ville 30)"
+  },
+  {
+    "id": "spd_002",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F3a"
+    },
+    "question": {
+      "fr": "En Région de Bruxelles-Capitale, vous quittez l'agglomération (F3a) sur une route ordinaire à deux bandes sans séparation centrale ni autre panneau. Quelle est la limite générale ?",
+      "nl": "In het Brussels Hoofdstedelijk Gewest verlaat u de bebouwde kom (F3a) op een gewone tweebaansweg zonder middenberm en zonder ander bord. Wat is de algemene limiet?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "50 km/h",
+        "nl": "50 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "90 km/h",
+        "nl": "90 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "120 km/h",
+        "nl": "120 km/u"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Contrairement à la Flandre (70 km/h), la vitesse maximale par défaut hors agglomération sur une route ordinaire reste fixée à 90 km/h à Bruxelles et en Wallonie.",
+      "nl": "In tegenstelling tot Vlaanderen (70 km/u) blijft de standaard maximumsnelheid buiten de bebouwde kom op een gewone weg 90 km/u in Brussel en Wallonië."
+    },
+    "ruleRef": "Art. 11.2, 2° (Bruxelles)"
+  },
+  {
+    "id": "spd_003",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C43_50"
+    },
+    "question": {
+      "fr": "Sur un boulevard en agglomération à Bruxelles, vous croisez ce panneau C43 (50). Après le prochain carrefour sans rappel du panneau, quelle vitesse s'applique ?",
+      "nl": "Op een laan binnen de bebouwde kom in Brussel passeert u dit bord C43 (50). Welke snelheid geldt na het volgende kruispunt zonder herhalingsbord?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "50 km/h jusqu'à la sortie d'agglomération",
+        "nl": "50 km/u tot aan het einde van de bebouwde kom"
+      },
+      {
+        "id": "b",
+        "fr": "70 km/h sur les axes à deux bandes",
+        "nl": "70 km/u op wegen met twee rijstroken"
+      },
+      {
+        "id": "c",
+        "fr": "30 km/h, la règle générale bruxelloise reprend",
+        "nl": "30 km/u, de algemene Brusselse regel geldt opnieuw"
+      },
+      {
+        "id": "d",
+        "fr": "20 km/h à l'approche de tout carrefour",
+        "nl": "20 km/u bij het naderen van elk kruispunt"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Un signal C43 n'est valable que jusqu'au prochain carrefour inclus (sauf mention zonale). Sans rappel à Bruxelles, la limite générale d'agglomération de 30 km/h s'applique à nouveau.",
+      "nl": "Een bord C43 geldt slechts tot en met het volgende kruispunt (tenzij zonaal). Zonder herhaling geldt in Brussel opnieuw de algemene limiet van 30 km/u binnen de bebouwde kom."
+    },
+    "ruleRef": "Art. 68.3 & Art. 11.1 (Bruxelles)"
+  },
+  {
+    "id": "spd_004",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "brussels",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "C43_30"
+    },
+    "question": {
+      "fr": "À Bruxelles, vous circulez à 65 km/h dans une rue d'agglomération limitée à 30 km/h. Quelle sanction majeure risquez-vous ?",
+      "nl": "In Brussel rijdt u 65 km/u in een straat binnen de bebouwde kom waar 30 km/u geldt. Welke zware sanctie riskeert u?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une simple perception immédiate de 53 € sans retrait",
+        "nl": "Een gewone onmiddellijke inning van € 53 zonder rijverbod"
+      },
+      {
+        "id": "b",
+        "fr": "Un avertissement administratif uniquement",
+        "nl": "Enkel een administratieve waarschuwing"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement un rappel théorique gratuit",
+        "nl": "Enkel een gratis theoretische opfrissing"
+      },
+      {
+        "id": "d",
+        "fr": "Une citation devant le tribunal de police et une déchéance obligatoire du droit de conduire",
+        "nl": "Een dagvaarding voor de politierechtbank en een verplicht rijverbod"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En agglomération ou en zone 30, un excès de plus de 30 km/h entraîne une convocation devant le tribunal de police et une déchéance obligatoire du droit de conduire (infraction grave).",
+      "nl": "Binnen de bebouwde kom of in een zone 30 leidt een snelheidsovertreding van meer dan 30 km/u tot een dagvaarding voor de politierechtbank en een verplicht rijverbod (zware overtreding)."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 29 §3 & Art. 38 (Bruxelles)"
+  },
+  {
+    "id": "spd_005",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F117"
+    },
+    "question": {
+      "fr": "À Bruxelles, quel territoire est couvert par la Zone de Basses Émissions (LEZ) annoncée par le signal F117 ?",
+      "nl": "Welk gebied valt in Brussel onder de Lage-emissiezone (LEZ) die wordt aangekondigd door het bord F117?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "L'ensemble des 19 communes de la Région de Bruxelles-Capitale, à l'exception du Ring R0 et de certains accès P+R",
+        "nl": "Alle 19 gemeenten van het Brussels Hoofdstedelijk Gewest, uitgezonderd de Ring R0 en bepaalde P+R-toegangswegen"
+      },
+      {
+        "id": "b",
+        "fr": "Uniquement le Pentagone (centre historique)",
+        "nl": "Enkel de Vijfhoek (historisch centrum)"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement les voies limitées à 30 km/h",
+        "nl": "Enkel de straten met een snelheidslimiet van 30 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement les jours ouvrables entre 7 h et 19 h",
+        "nl": "Enkel op werkdagen tussen 7 en 19 uur"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "La LEZ bruxelloise s'applique 24 h/24 et 7 j/7 aux 19 communes de la Région, hormis le Ring R0 et quelques voiries d'accès aux parkings de transit.",
+      "nl": "De Brusselse LEZ geldt 24/7 in alle 19 gemeenten van het Gewest, met uitzondering van de Ring R0 en enkele toegangswegen naar transitparkings."
+    },
+    "ruleRef": "Arrêté Gouv. RBC LEZ & Art. 71 (F117)"
+  },
+  {
+    "id": "spd_006",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "flanders",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F3a"
+    },
+    "question": {
+      "fr": "En Flandre, vous franchissez le signal de fin d'agglomération (F3a) sur une route ordinaire sans autre panneau de vitesse. Quelle est la vitesse maximale autorisée ?",
+      "nl": "In Vlaanderen passeert u het bord einde bebouwde kom (F3a) op een gewone weg zonder ander snelheidsbord. Wat is de toegestane maximumsnelheid?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "50 km/h",
+        "nl": "50 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "90 km/h",
+        "nl": "90 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "100 km/h",
+        "nl": "100 km/u"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "En Région flamande, la vitesse maximale par défaut hors agglomération sur une route ordinaire est de 70 km/h depuis le 1er janvier 2017.",
+      "nl": "In het Vlaams Gewest bedraagt de standaard maximumsnelheid buiten de bebouwde kom op een gewone weg 70 km/u sinds 1 januari 2017."
+    },
+    "ruleRef": "Art. 11.2, 2° (Vlaanderen)"
+  },
+  {
+    "id": "spd_007",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "flanders",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F1a"
+    },
+    "question": {
+      "fr": "En Flandre, vous passez ce signal F1a d'entrée d'agglomération sans autre panneau de vitesse. À quelle vitesse maximale pouvez-vous rouler ?",
+      "nl": "In Vlaanderen rijdt u dit bord F1a (begin bebouwde kom) voorbij zonder ander snelheidsbord. Hoe snel mag u maximaal rijden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "30 km/h",
+        "nl": "30 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "50 km/h",
+        "nl": "50 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "60 km/h",
+        "nl": "60 km/u"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En Flandre (comme en Wallonie), la limite générale à l'intérieur d'une agglomération est de 50 km/h, sauf signalisation différente (par exemple zone 30).",
+      "nl": "In Vlaanderen (net als in Wallonië) geldt binnen de bebouwde kom standaard 50 km/u, tenzij anders aangeduid (bijvoorbeeld zone 30)."
+    },
+    "ruleRef": "Art. 11.1 (Vlaanderen)"
+  },
+  {
+    "id": "spd_008",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "flanders",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C43_90"
+    },
+    "question": {
+      "fr": "En Flandre, hors agglomération sur une route ordinaire, vous croisez ce panneau C43 (90). Après avoir franchi le carrefour suivant sans nouveau panneau, quelle est la limite ?",
+      "nl": "In Vlaanderen ziet u buiten de bebouwde kom op een gewone weg dit bord C43 (90). Welke snelheidslimiet geldt na het volgende kruispunt als er geen nieuw bord staat?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "90 km/h jusqu'à la prochaine agglomération",
+        "nl": "90 km/u tot de volgende bebouwde kom"
+      },
+      {
+        "id": "b",
+        "fr": "50 km/h",
+        "nl": "50 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "120 km/h",
+        "nl": "120 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "70 km/h, car le C43 cesse d'agir après le carrefour",
+        "nl": "70 km/u, want het bord C43 geldt maar tot en met het kruispunt"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En Flandre, un panneau C43 (90) autorise 90 km/h uniquement jusqu'au prochain carrefour inclus. Sans panneau répété après le carrefour, la règle générale flamande de 70 km/h reprend.",
+      "nl": "In Vlaanderen laat een bord C43 (90) enkel 90 km/u toe tot en met het volgende kruispunt. Zonder herhaling na het kruispunt geldt opnieuw de Vlaamse standaardregel van 70 km/u."
+    },
+    "ruleRef": "Art. 11.2 & Art. 68.3 (Vlaanderen)"
+  },
+  {
+    "id": "spd_009",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "flanders",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F4a"
+    },
+    "question": {
+      "fr": "En Flandre, vous roulez à 66 km/h dans une zone 30 signalée par F4a. Quelle conséquence entraîne cet excès de plus de 30 km/h ?",
+      "nl": "In Vlaanderen rijdt u 66 km/u in een zone 30 aangeduid door F4a. Wat is het gevolg van deze snelheidsovertreding van meer dan 30 km/u?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une poursuite devant le tribunal de police et une déchéance obligatoire du droit de conduire",
+        "nl": "Vervolging voor de politierechtbank en een verplicht rijverbod"
+      },
+      {
+        "id": "b",
+        "fr": "Uniquement une amende forfaitaire légère",
+        "nl": "Enkel een lichte forfaitaire geldboete"
+      },
+      {
+        "id": "c",
+        "fr": "Aucune sanction si aucun piéton n'est présent",
+        "nl": "Geen sanctie als er geen voetgangers aanwezig zijn"
+      },
+      {
+        "id": "d",
+        "fr": "Seulement une immobilisation de 2 heures",
+        "nl": "Enkel een inhouding van het voertuig voor 2 uur"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Dans une zone 30, une zone scolaire ou une agglomération, dépasser la limite de plus de 30 km/h constitue un excès de vitesse grave entraînant citation au tribunal et déchéance obligatoire.",
+      "nl": "In een zone 30, schoolomgeving of bebouwde kom is meer dan 30 km/u te snel rijden een zware overtreding met dagvaarding voor de politierechtbank en verplicht rijverbod."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 29 §3 & Art. 38 (Vlaanderen)"
+  },
+  {
+    "id": "spd_010",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "flanders",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F9"
+    },
+    "question": {
+      "fr": "En Flandre, vous roulez sur une route pour automobiles (F9) hors agglomération ne comportant qu'une seule bande par sens de circulation et aucun panneau de vitesse. Quelle est la limite ?",
+      "nl": "In Vlaanderen rijdt u buiten de bebouwde kom op een autoweg (F9) met slechts één rijstrook per rijrichting en zonder snelheidsbord. Wat is de maximumsnelheid?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "120 km/h",
+        "nl": "120 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "90 km/h",
+        "nl": "90 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "100 km/h",
+        "nl": "100 km/u"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le panneau F9 ne fixe pas à lui seul 120 km/h : sans au moins 2×2 bandes séparées par une berme centrale, c'est la vitesse générale régionale hors agglomération qui s'applique (70 km/h en Flandre).",
+      "nl": "Het bord F9 betekent op zich geen 120 km/u: zonder minstens 2×2 rijstroken gescheiden door een middenberm geldt de gewestelijke standaardlimiet buiten de bebouwde kom (70 km/u in Vlaanderen)."
+    },
+    "ruleRef": "Art. 11.2 & Art. 22 (Vlaanderen)"
+  },
+  {
+    "id": "spd_011",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "wallonia",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F3a"
+    },
+    "question": {
+      "fr": "En Wallonie, vous quittez une agglomération (F3a) et empruntez une route ordinaire sans panneau de vitesse particulier. À quelle vitesse maximale pouvez-vous rouler ?",
+      "nl": "In Wallonië verlaat u een bebouwde kom (F3a) op een gewone weg zonder specifiek snelheidsbord. Wat is uw toegestane maximumsnelheid?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "80 km/h",
+        "nl": "80 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "90 km/h",
+        "nl": "90 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "110 km/h",
+        "nl": "110 km/u"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En Région wallonne, la limite générale hors agglomération sur les routes ordinaires sans signalisation contraire est de 90 km/h.",
+      "nl": "In het Waals Gewest bedraagt de algemene snelheidslimiet buiten de bebouwde kom op gewone wegen 90 km/u, tenzij anders aangeduid."
+    },
+    "ruleRef": "Art. 11.2, 2° (Wallonie)"
+  },
+  {
+    "id": "spd_012",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "wallonia",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F1a"
+    },
+    "question": {
+      "fr": "En Wallonie, vous entrez dans une agglomération annoncée par le signal F1a. Sans autre panneau de vitesse, quelle limite s'applique ?",
+      "nl": "In Wallonië rijdt u een bebouwde kom binnen, aangeduid met bord F1a. Welke limiet geldt zonder ander snelheidsbord?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "30 km/h",
+        "nl": "30 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "40 km/h",
+        "nl": "40 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "50 km/h",
+        "nl": "50 km/u"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En Wallonie, la vitesse maximale par défaut en agglomération est de 50 km/h, sauf indication d'une zone 30 ou d'une autre limitation par signal C43.",
+      "nl": "In Wallonië geldt binnen de bebouwde kom standaard 50 km/u, behalve bij een zone 30 of een ander snelheidsbord C43."
+    },
+    "ruleRef": "Art. 11.1 (Wallonie)"
+  },
+  {
+    "id": "spd_013",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "wallonia",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F9"
+    },
+    "question": {
+      "fr": "En Wallonie, vous circulez sur une route pour automobiles (F9) hors agglomération à 1 bande par sens (sans terre-plein central) et sans panneau C43. Quelle est la limite ?",
+      "nl": "In Wallonië rijdt u buiten de bebouwde kom op een autoweg (F9) met 1 rijstrook per richting (zonder middenberm) en zonder bord C43. Wat is de limiet?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "90 km/h",
+        "nl": "90 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "110 km/h",
+        "nl": "110 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "120 km/h",
+        "nl": "120 km/u"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Une route pour automobiles (F9) sans 2×2 bandes séparées matériellement suit la limite régionale hors agglomération : 90 km/h en Wallonie.",
+      "nl": "Een autoweg (F9) zonder fysiek gescheiden 2×2 rijstroken volgt de gewestelijke limiet buiten de bebouwde kom: 90 km/u in Wallonië."
+    },
+    "ruleRef": "Art. 11.2 & Art. 22 (Wallonie)"
+  },
+  {
+    "id": "spd_014",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "wallonia",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "C43_50"
+    },
+    "question": {
+      "fr": "En Wallonie, un conducteur est flashé à 86 km/h (vitesse corrigée) dans une agglomération limitée à 50 km/h. Quelle sanction s'applique ?",
+      "nl": "In Wallonië wordt een bestuurder geflitst tegen 86 km/u (gecorrigeerde snelheid) binnen een bebouwde kom met limiet 50 km/u. Welke sanctie volgt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un simple avertissement sans amende",
+        "nl": "Een gewone waarschuwing zonder boete"
+      },
+      {
+        "id": "b",
+        "fr": "Une convocation devant le tribunal de police et une déchéance obligatoire du droit de conduire",
+        "nl": "Een dagvaarding voor de politierechtbank en een verplicht rijverbod"
+      },
+      {
+        "id": "c",
+        "fr": "Une perception immédiate sans passage au tribunal",
+        "nl": "Een onmiddellijke inning zonder politierechtbank"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement un retrait du certificat d'immatriculation",
+        "nl": "Enkel de intrekking van het inschrijvingsbewijs"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Un excès de vitesse corrigé supérieur à 30 km/h en agglomération (ici +36 km/h) entraîne obligatoirement le renvoi au tribunal de police et une déchéance du droit de conduire.",
+      "nl": "Een gecorrigeerde snelheidsovertreding van meer dan 30 km/u binnen de bebouwde kom (hier +36 km/u) leidt verplicht tot een dagvaarding voor de politierechtbank en een rijverbod."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 29 §3 & Art. 38 (Wallonie)"
+  },
+  {
+    "id": "spd_015",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "wallonia",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C43_70"
+    },
+    "question": {
+      "fr": "En Wallonie, hors agglomération, vous passez un panneau C43 (70). Après le carrefour suivant, aucun nouveau panneau de vitesse n'est placé sur cette route ordinaire. À quelle vitesse maximale pouvez-vous rouler ?",
+      "nl": "In Wallonië passeert u buiten de bebouwde kom een bord C43 (70). Na het volgende kruispunt staat geen nieuw snelheidsbord op deze gewone weg. Hoe snel mag u maximaal rijden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "50 km/h",
+        "nl": "50 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "90 km/h",
+        "nl": "90 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "120 km/h",
+        "nl": "120 km/u"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "La limitation imposée par un signal C43 isolé prend fin après le premier carrefour. En Wallonie, la vitesse générale hors agglomération de 90 km/h s'applique donc à nouveau.",
+      "nl": "De snelheidsbeperking van een gewoon bord C43 eindigt na het eerstvolgende kruispunt. In Wallonië geldt dan opnieuw de algemene limiet van 90 km/u buiten de bebouwde kom."
+    },
+    "ruleRef": "Art. 11.2 & Art. 68.3 (Wallonie)"
+  },
+  {
+    "id": "spd_016",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "En Belgique, par conditions normales de circulation sur autoroute (F5), quelle est la vitesse minimale obligatoire ?",
+      "nl": "Wat is in België bij normale verkeersomstandigheden de verplichte minimumsnelheid op een autosnelweg (F5)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "50 km/h",
+        "nl": "50 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "60 km/h",
+        "nl": "60 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "90 km/h",
+        "nl": "90 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "70 km/h",
+        "nl": "70 km/u"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Sur autoroute, tout conducteur doit pouvoir circuler à au moins 70 km/h en palier lorsque la circulation, la météo et l'état de la route le permettent (vitesse maximale : 120 km/h).",
+      "nl": "Op een autosnelweg moet u bij normale verkeers- en weersomstandigheden minstens 70 km/u rijden (maximumsnelheid: 120 km/u)."
+    },
+    "ruleRef": "Art. 21.2 (Autoroute)"
+  },
+  {
+    "id": "spd_017",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Dans toute la Belgique, hors agglomération, quelle est la vitesse maximale par défaut sur une chaussée divisée en 2×2 bandes séparées matériellement par une berme centrale (sans autre panneau) ?",
+      "nl": "Wat is in heel België buiten de bebouwde kom de standaard maximumsnelheid op een weg met 2×2 rijstroken, fysiek gescheiden door een middenberm (zonder ander bord)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "120 km/h",
+        "nl": "120 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "90 km/h",
+        "nl": "90 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "100 km/h",
+        "nl": "100 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "70 km/h en Flandre et 90 km/h ailleurs",
+        "nl": "70 km/u in Vlaanderen en 90 km/u elders"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Dans les trois Régions, une route hors agglomération comportant au moins 4 bandes (2 par sens) séparées par autre chose que des marques routières (berme centrale) est limitée à 120 km/h, sauf panneau C43 inférieur.",
+      "nl": "In alle drie de gewesten geldt buiten de bebouwde kom 120 km/u op wegen met minstens 2×2 rijstroken gescheiden door iets anders dan wegmarkeringen (een middenberm), tenzij een bord C43 anders bepaalt."
+    },
+    "ruleRef": "Art. 11.2, 1° b"
+  },
+  {
+    "id": "spd_018",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign_group",
+      "refs": [
+        "C43_70",
+        "G_rain"
+      ]
+    },
+    "question": {
+      "fr": "Que signifie cette combinaison de panneaux placée au bord d'une route ?",
+      "nl": "Wat betekent deze combinatie van verkeersborden langs de weg?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Il est obligatoire de rouler à au moins 70 km/h sous la pluie",
+        "nl": "Het is verplicht minstens 70 km/u te rijden bij regen"
+      },
+      {
+        "id": "b",
+        "fr": "La vitesse est limitée à 70 km/h par temps de pluie",
+        "nl": "De maximumsnelheid bedraagt 70 km/u bij regenweer"
+      },
+      {
+        "id": "c",
+        "fr": "La limite de 70 km/h est levée lorsqu'il pleut",
+        "nl": "De limiet van 70 km/u vervalt wanneer het regent"
+      },
+      {
+        "id": "d",
+        "fr": "Les feux antibrouillard arrière sont obligatoires dès 70 km/h",
+        "nl": "Het achtermistlicht is verplicht vanaf 70 km/u"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le panneau additionnel représentant un nuage de pluie précise que la limitation C43 (70 km/h) s'applique spécifiquement en cas de pluie.",
+      "nl": "Het onderbord met de regenwolk geeft aan dat de snelheidsbeperking C43 (70 km/u) specifiek geldt wanneer het regent."
+    },
+    "ruleRef": "Art. 68.3 — C43 + panneau additionnel"
+  },
+  {
+    "id": "spd_019",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F12a"
+    },
+    "question": {
+      "fr": "Vous entrez dans une zone résidentielle / zone de rencontre indiquée par le signal F12a. Quelle est la vitesse maximale autorisée ?",
+      "nl": "U rijdt een woonerf of erf binnen, aangeduid met het bord F12a. Wat is de toegestane maximumsnelheid?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "10 km/h",
+        "nl": "10 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "30 km/h",
+        "nl": "30 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "20 km/h",
+        "nl": "20 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "5 km/h (allure du pas)",
+        "nl": "5 km/u (stapvoets)"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Dans une zone résidentielle ou de rencontre (F12a), la vitesse est limitée à 20 km/h, les piétons peuvent utiliser toute la largeur de la voie publique et les jeux y sont autorisés.",
+      "nl": "In een woonerf of erf (F12a) is de snelheid beperkt tot 20 km/u, mogen voetgangers de hele breedte van de openbare weg gebruiken en is spelen toegelaten."
+    },
+    "ruleRef": "Art. 22bis (F12a)"
+  },
+  {
+    "id": "spd_020",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F111"
+    },
+    "question": {
+      "fr": "Vous circulez en voiture dans une zone cyclable annoncée par ce signal F111. Quelle double règle devez-vous respecter ?",
+      "nl": "U rijdt met de auto in een fietszone, aangeduid door dit bord F111. Welke dubbele regel moet u naleven?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Maximum 20 km/h et interdiction d'accès aux voitures",
+        "nl": "Maximaal 20 km/u en toegangsverbod voor auto's"
+      },
+      {
+        "id": "b",
+        "fr": "Maximum 50 km/h en laissant 1 mètre aux cyclistes",
+        "nl": "Maximaal 50 km/u met 1 meter zijdelingse afstand tot fietsers"
+      },
+      {
+        "id": "c",
+        "fr": "Maximum 30 km/h, dépassement autorisé uniquement par la droite",
+        "nl": "Maximaal 30 km/u, inhalen enkel rechts toegestaan"
+      },
+      {
+        "id": "d",
+        "fr": "Maximum 30 km/h et interdiction de dépasser les cyclistes",
+        "nl": "Maximaal 30 km/u en verbod om fietsers in te halen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Dans une zone cyclable (F111), la vitesse ne peut jamais dépasser 30 km/h et les véhicules à moteur ne peuvent jamais dépasser les cyclistes (ni les speed pedelecs assimilés).",
+      "nl": "In een fietszone (F111) mag de snelheid nooit hoger zijn dan 30 km/u en mogen motorvoertuigen nooit fietsers (noch speedpedelecs) inhalen."
+    },
+    "ruleRef": "Art. 22novies (Zone cyclable F111)"
+  },
+  {
+    "id": "spd_021",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Sur une autoroute belge limitée à 120 km/h, à partir de quel dépassement de vitesse corrigée la déchéance du droit de conduire devient-elle obligatoire ?",
+      "nl": "Vanaf welke gecorrigeerde snelheidsoverschrijding op een Belgische autosnelweg met limiet 120 km/u wordt een rijverbod verplicht?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Plus de 40 km/h au-dessus de la limite",
+        "nl": "Meer dan 40 km/u boven de limiet"
+      },
+      {
+        "id": "b",
+        "fr": "Plus de 20 km/h au-dessus de la limite",
+        "nl": "Meer dan 20 km/u boven de limiet"
+      },
+      {
+        "id": "c",
+        "fr": "Plus de 30 km/h au-dessus de la limite",
+        "nl": "Meer dan 30 km/u boven de limiet"
+      },
+      {
+        "id": "d",
+        "fr": "Plus de 50 km/h au-dessus de la limite",
+        "nl": "Meer dan 50 km/u boven de limiet"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Hors agglomération (y compris sur autoroute), dépasser la limite de plus de 40 km/h (soit plus de 160 km/h corrigés sur une zone 120) entraîne obligatoirement tribunal et déchéance du droit de conduire.",
+      "nl": "Buiten de bebouwde kom (ook op de autosnelweg) leidt meer dan 40 km/u te snel rijden (meer dan 160 km/u gecorrigeerd bij limiet 120) verplicht tot een dagvaarding en rijverbod."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 29 §3 & Art. 38"
+  },
+  {
+    "id": "spd_022",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "speed_regions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Deux conducteurs s'affrontent dans une course de vitesse improvisée la nuit sur une voie publique. De quelle catégorie d'infraction s'agit-il ?",
+      "nl": "Twee bestuurders houden 's nachts een geïmproviseerde snelheidswedstrijd op de openbare weg. Tot welke graad van overtreding behoort dit?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 1er degré",
+        "nl": "Overtreding van de 1e graad"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 4e degré (faute très grave)",
+        "nl": "Overtreding van de 4e graad (zeer zware fout)"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad"
+      },
+      {
+        "id": "d",
+        "fr": "Simple infraction administrative communale",
+        "nl": "Gewone gemeentelijke administratieve sanctie"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Inciter à rouler à une vitesse excessive ou participer à une course de vitesse non autorisée sur la voie publique est une infraction du 4e degré (très grave, -5 points à l'examen).",
+      "nl": "Aanzetten tot overdreven snelheid of deelnemen aan een niet-toegelaten snelheidswedstrijd op de openbare weg is een overtreding van de 4e graad (zeer zwaar, -5 punten op het examen)."
+    },
+    "ruleRef": "Art. 50 & AR 30/09/2005 (4e degré)"
+  }
+]

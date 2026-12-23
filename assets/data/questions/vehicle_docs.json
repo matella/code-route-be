@@ -1,0 +1,552 @@
+[
+  {
+    "id": "veh_001",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelles sont les limites standards de masse maximale autorisée (MMA) et de places d'un véhicule conduit avec un permis B ordinaire (hors dérogation électrique) ?",
+      "nl": "Wat zijn de standaardgrenzen voor de maximaal toegelaten massa (MTM) en zitplaatsen voor een voertuig met een gewoon rijbewijs B (buiten de elektrische uitzondering)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "MMA jusqu'à 2 500 kg et maximum 5 places assises conducteur compris",
+        "nl": "MTM tot 2.500 kg en maximaal 5 zitplaatsen inclusief bestuurder"
+      },
+      {
+        "id": "b",
+        "fr": "MMA jusqu'à 5 000 kg et maximum 12 places assises",
+        "nl": "MTM tot 5.000 kg en maximaal 12 zitplaatsen"
+      },
+      {
+        "id": "c",
+        "fr": "MMA jusqu'à 3 500 kg et maximum 8 places assises hors conducteur (9 personnes au total)",
+        "nl": "MTM tot 3.500 kg en maximaal 8 zitplaatsen buiten de bestuurder (9 personen in totaal)"
+      },
+      {
+        "id": "d",
+        "fr": "MMA jusqu'à 3 500 kg et aucune limite sur le nombre de passagers",
+        "nl": "MTM tot 3.500 kg zonder limiet op het aantal passagiers"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le permis B autorise la conduite de véhicules dont la MMA n'excède pas 3 500 kg, conçus pour le transport de 8 passagers au maximum (non compris le conducteur), avec une remorque jusqu'à 750 kg (ou plus si la MMA de l'ensemble reste <= 3 500 kg).",
+      "nl": "Rijbewijs B laat voertuigen toe met een MTM tot 3.500 kg en maximaal 8 passagiers (bestuurder niet meegerekend), met een aanhangwagen tot 750 kg (of zwaarder zolang de totale MTM <= 3.500 kg blijft)."
+    },
+    "ruleRef": "AR 23/03/1998 Art. 2 (Catégorie B)"
+  },
+  {
+    "id": "veh_002",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Belgique, à quelles conditions un titulaire du permis B peut-il conduire un utilitaire électrique ou à hydrogène dont la MMA dépasse 3 500 kg ?",
+      "nl": "Onder welke voorwaarden mag een houder van rijbewijs B in België een elektrische of waterstofbestelwagen met een MTM boven 3.500 kg besturen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Jusqu'à 7 500 kg dès le premier jour d'obtention du permis B",
+        "nl": "Tot 7.500 kg vanaf de eerste dag van het rijbewijs B"
+      },
+      {
+        "id": "b",
+        "fr": "C'est impossible sans permis C1",
+        "nl": "Dat is onmogelijk zonder rijbewijs C1"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement jusqu'à 3 800 kg et exclusivement en agglomération",
+        "nl": "Enkel tot 3.800 kg en uitsluitend binnen de bebouwde kom"
+      },
+      {
+        "id": "d",
+        "fr": "Jusqu'à 4 250 kg de MMA (sans remorque), si le permis B est détenu depuis au moins 2 ans et que le surpoids provient uniquement du système de propulsion alternatif",
+        "nl": "Tot 4.250 kg MTM (zonder aanhangwagen), als u het rijbewijs B minstens 2 jaar bezit en het extra gewicht uitsluitend te wijten is aan de alternatieve aandrijving"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "La dérogation belge en vigueur autorise les titulaires d'un permis B depuis au moins 2 ans à conduire des véhicules de transport de marchandises à carburant alternatif (électrique, hydrogène, GNL/GNC) jusqu'à 4 250 kg de MMA sans remorque, si le dépassement des 3 500 kg résulte uniquement du système de propulsion.",
+      "nl": "De geldende Belgische afwijking laat houders van een rijbewijs B (minstens 2 jaar) toe om voertuigen voor goederenvervoer op alternatieve brandstof (elektrisch, waterstof, LNG/CNG) tot 4.250 kg MTM zonder aanhangwagen te besturen, als het meergewicht louter door de aandrijving komt."
+    },
+    "ruleRef": "AR 23/03/1998 Art. 20 §2 (Dérogation 4 250 kg)"
+  },
+  {
+    "id": "veh_003",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Le certificat d'immatriculation belge d'une voiture se compose de deux volets (Partie I et Partie II). Où devez-vous les conserver ?",
+      "nl": "Het Belgische inschrijvingsbewijs (kentekenbewijs) van een auto bestaat uit twee delen (Deel I en Deel II). Waar moet u ze bewaren?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La Partie I à bord du véhicule ; la Partie II en lieu sûr à domicile",
+        "nl": "Deel I in het voertuig; Deel II op een veilige plaats thuis"
+      },
+      {
+        "id": "b",
+        "fr": "Les deux parties doivent rester ensemble dans la boîte à gants",
+        "nl": "Beide delen moeten samen in het handschoenkastje blijven"
+      },
+      {
+        "id": "c",
+        "fr": "Les deux parties restent à domicile, une photo sur smartphone suffit à bord",
+        "nl": "Beide delen blijven thuis, een foto op de smartphone volstaat in de auto"
+      },
+      {
+        "id": "d",
+        "fr": "La Partie II à bord et la Partie I à la commune",
+        "nl": "Deel II in het voertuig en Deel I bij de gemeente"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Pour lutter contre le vol et la revente frauduleuse, seule la Partie I du certificat d'immatriculation doit se trouver à bord du véhicule ; la Partie II doit impérativement être conservée à domicile.",
+      "nl": "Om diefstal en frauduleuze doorverkoop tegen te gaan, moet enkel Deel I van het inschrijvingsbewijs in het voertuig liggen; Deel II bewaart u verplicht thuis."
+    },
+    "ruleRef": "AR 20/07/2001 Art. 16 (Certificat d'immatriculation)"
+  },
+  {
+    "id": "veh_004",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quel ensemble d'accessoires de sécurité est légalement obligatoire à bord d'une voiture immatriculée en Belgique ?",
+      "nl": "Welke set veiligheidsuitrusting is wettelijk verplicht aan boord van een in België ingeschreven personenwagen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Uniquement un triangle de danger et un gilet fluo",
+        "nl": "Enkel een gevarendriehoek en een fluohesje"
+      },
+      {
+        "id": "b",
+        "fr": "Un triangle de danger, un gilet rétroréfléchissant, un extincteur conforme et une trousse de secours",
+        "nl": "Een gevarendriehoek, een fluohesje, een goedgekeurde brandblusser en een verbanddoos"
+      },
+      {
+        "id": "c",
+        "fr": "Des chaînes à neige, un bidon d'essence et deux éthylotests",
+        "nl": "Sneeuwkettingen, een jerrycan en twee blaastesten"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement une roue de secours et un cric",
+        "nl": "Enkel een reservewiel en een krik"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Toute voiture particulière immatriculée en Belgique doit disposer à bord de 4 équipements obligatoires : triangle de danger, gilet rétroréfléchissant, extincteur homologué (non périmé) et trousse de secours.",
+      "nl": "Elke in België ingeschreven personenwagen moet 4 verplichte uitrustingen aan boord hebben: gevarendriehoek, reflecterend veiligheidsvest, goedgekeurde brandblusser (niet vervallen) en verbanddoos."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 70 & Art. 51.4"
+  },
+  {
+    "id": "veh_005",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelle est la profondeur minimale légale des rainures principales des pneus d'une voiture particulière en Belgique ?",
+      "nl": "Wat is in België de wettelijke minimale profieldiepte van de hoofdgroeven van de banden van een personenwagen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "0,8 mm",
+        "nl": "0,8 mm"
+      },
+      {
+        "id": "b",
+        "fr": "3,0 mm",
+        "nl": "3,0 mm"
+      },
+      {
+        "id": "c",
+        "fr": "1,6 mm",
+        "nl": "1,6 mm"
+      },
+      {
+        "id": "d",
+        "fr": "4,0 mm obligatoire toute l'année",
+        "nl": "4,0 mm verplicht het hele jaar door"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "La profondeur des rainures principales des pneumatiques d'une voiture particulière doit atteindre au minimum 1,6 mm sur toute la circonférence (pour les pneus hiver, 4 mm est recommandé pour l'adhérence, mais le minimum légal reste 1,6 mm).",
+      "nl": "De hoofdgroeven van de banden van een personenwagen moeten over de hele omtrek minstens 1,6 mm diep zijn (voor winterbanden is 4 mm aanbevolen voor grip, maar het wettelijk minimum blijft 1,6 mm)."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 34 §4 (Pneumatiques)"
+  },
+  {
+    "id": "veh_006",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "À quel âge une voiture particulière neuve (sans dispositif d'attelage pour remorque > 750 kg) doit-elle passer son tout premier contrôle technique périodique en Belgique ?",
+      "nl": "Op welke leeftijd moet een nieuwe personenwagen (zonder trekhaak voor aanhangwagen > 750 kg) in België voor het eerst naar de periodieke autokeuring?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "À 2 ans",
+        "nl": "Op 2 jaar"
+      },
+      {
+        "id": "b",
+        "fr": "À 3 ans",
+        "nl": "Op 3 jaar"
+      },
+      {
+        "id": "c",
+        "fr": "À 6 ans",
+        "nl": "Op 6 jaar"
+      },
+      {
+        "id": "d",
+        "fr": "À 4 ans (à partir de la date de première mise en circulation)",
+        "nl": "Op 4 jaar (vanaf de datum van eerste inschrijving)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Une voiture particulière neuve doit être présentée au premier contrôle technique périodique le jour où elle atteint l'âge de 4 ans (au plus tôt 2 mois avant cette date).",
+      "nl": "Een nieuwe personenwagen moet voor het eerst naar de periodieke autokeuring op de dag dat het voertuig 4 jaar oud wordt (ten vroegste 2 maanden voordien)."
+    },
+    "ruleRef": "AR 15/03/1968 Art. 23ter (Contrôle technique)"
+  },
+  {
+    "id": "veh_007",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Un conducteur circule sur la voie publique avec une voiture qui n'est couverte par aucune assurance Responsabilité Civile (RC Auto) valable. Quelle est la nature de cette infraction ?",
+      "nl": "Een bestuurder rijdt op de openbare weg met een auto zonder geldige verplichte verzekering Burgerlijke Aansprakelijkheid (BA Auto). Wat voor overtreding is dit?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une infraction pénale grave : citation devant le tribunal, lourde amende, déchéance du droit de conduire et saisie possible du véhicule",
+        "nl": "Een zwaar strafrechtelijk misdrijf: dagvaarding voor de politierechtbank, zware boete, rijverbod en mogelijke inbeslagname van het voertuig"
+      },
+      {
+        "id": "b",
+        "fr": "Une simple perception immédiate de 58 €",
+        "nl": "Een gewone onmiddellijke inning van € 58"
+      },
+      {
+        "id": "c",
+        "fr": "Autorisé tant que le véhicule est en ordre de contrôle technique",
+        "nl": "Toegelaten zolang het voertuig gekeurd is"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement une majoration de prime l'année suivante",
+        "nl": "Enkel een premieverhoging het volgende jaar"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "L'assurance RC Auto est strictement obligatoire pour tout véhicule automoteur admis à la circulation (Loi du 21 novembre 1989). Rouler sans assurance valable est une infraction grave entraînant poursuites pénales, saisie du véhicule et déchéance du droit de conduire.",
+      "nl": "De BA-autoverzekering is strikt verplicht voor elk motorrijtuig op de openbare weg (Wet van 21 november 1989). Onverzekerd rijden is een zwaar misdrijf met strafvervolging, mogelijke inbeslagname en rijverbod."
+    },
+    "ruleRef": "Loi 21/11/1989 Art. 2 & Art. 22 (Assurance RC)"
+  },
+  {
+    "id": "veh_008",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Que risque un conducteur qui prend le volant d'une voiture alors qu'il est sous le coup d'une déchéance du droit de conduire (retrait de permis) ?",
+      "nl": "Wat riskeert een bestuurder die toch met de auto rijdt terwijl hij onder een rijverbod (verval van het recht tot sturen) staat?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un simple avertissement s'il conduit prudemment",
+        "nl": "Een gewone waarschuwing als hij voorzichtig rijdt"
+      },
+      {
+        "id": "b",
+        "fr": "Une sanction pénale très lourde : amende élevée, nouvelle déchéance et peine de prison possible (infraction grave)",
+        "nl": "Een zeer zware strafsanctie: hoge geldboete, nieuw rijverbod en mogelijke gevangenisstraf (zware overtreding)"
+      },
+      {
+        "id": "c",
+        "fr": "Une amende forfaitaire de 116 € sans tribunal",
+        "nl": "Een forfaitaire boete van € 116 zonder rechtbank"
+      },
+      {
+        "id": "d",
+        "fr": "Autorisé pour se rendre au travail uniquement",
+        "nl": "Enkel toegelaten voor woon-werkverkeer"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Conduire malgré une déchéance du droit de conduire (Art. 48 de la loi du 16 mars 1968) est une infraction pénale grave punie d'une lourde amende, d'une peine d'emprisonnement possible et d'une nouvelle déchéance (sans compter le recours de l'assureur en cas d'accident).",
+      "nl": "Rijden ondanks een verval van het recht tot sturen (Art. 48 Wegverkeerswet) is een zwaar misdrijf bestraft met hoge geldboete, mogelijke gevangenisstraf en een nieuw rijverbod."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 48"
+  },
+  {
+    "id": "veh_009",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Région de Bruxelles-Capitale, quelle formation spécifique obligatoire devez-vous suivre avant de pouvoir présenter l'examen pratique du permis B ?",
+      "nl": "Welke specifieke verplichte opleiding moet u in het Brussels Hoofdstedelijk Gewest volgen voordat u het praktijkexamen rijbewijs B mag afleggen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un stage de conduite sur neige de 2 jours",
+        "nl": "Een tweedaagse stage rijden op sneeuw"
+      },
+      {
+        "id": "b",
+        "fr": "Aucune formation spécifique n'est requise à Bruxelles",
+        "nl": "In Brussel is geen enkele specifieke opleiding vereist"
+      },
+      {
+        "id": "c",
+        "fr": "Une formation aux premiers secours (théorie en ligne et pratique en présentiel)",
+        "nl": "Een verplichte EHBO-opleiding (eerstehulpopleiding: online theorie en praktijk)"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement un examen médical chez un cardiologue",
+        "nl": "Enkel een medisch onderzoek bij een cardioloog"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En Région de Bruxelles-Capitale, tout candidat au permis B doit valider une formation gratuite aux premiers secours (EHBO) ainsi que le test de perception des risques avant l'examen pratique.",
+      "nl": "In het Brussels Hoofdstedelijk Gewest moet elke kandidaat voor rijbewijs B een gratis EHBO-opleiding en de risicoperceptietest voltooien vóór het praktijkexamen."
+    },
+    "ruleRef": "Arrêté Gouv. RBC — Formation permis B (Bruxelles)"
+  },
+  {
+    "id": "veh_010",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Région de Bruxelles-Capitale, vous passez et réussissez votre examen théorique dans un centre bruxellois. Pouvez-vous choisir librement de passer votre examen pratique en Flandre ou en Wallonie sans déménager ?",
+      "nl": "In het Brussels Hoofdstedelijk Gewest slaagt u voor uw theorie-examen in een Brussels examencentrum. Mag u vrij kiezen om uw praktijkexamen in Vlaanderen of Wallonië af te leggen zonder te verhuizen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, on peut librement changer de Région entre la théorie et la pratique",
+        "nl": "Ja, u mag vrij van gewest wisselen tussen theorie en praktijk"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, uniquement si vous prenez 6 heures d'auto-école",
+        "nl": "Ja, enkel als u 6 uur rijschool volgt"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, mais uniquement en langue néerlandaise",
+        "nl": "Ja, maar enkel in het Nederlands"
+      },
+      {
+        "id": "d",
+        "fr": "Non, les examens du permis B doivent en principe être passés dans la même Région (la Région de résidence / du centre d'examen)",
+        "nl": "Nee, de examens voor rijbewijs B moeten in principe in hetzelfde gewest worden afgelegd (gewest van woonplaats / examencentrum)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Depuis la régionalisation de la formation à la conduite, la règle de territorialité impose de poursuivre son parcours d'examen dans la même Région (Bruxelles-Capitale pour les candidats bruxellois), sauf changement effectif de résidence principale.",
+      "nl": "Sinds de regionalisering van de rijopleiding geldt de territorialiteitsregel: u legt uw examens in principe af in hetzelfde gewest (Brussel voor Brusselse kandidaten), behoudens een officiële verhuizing."
+    },
+    "ruleRef": "Règle régionale de territorialité (Bruxelles)"
+  },
+  {
+    "id": "veh_011",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "flanders",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Flandre (depuis le 1er mars 2024), quelle est la durée minimale obligatoire du stage de conduite sous permis provisoire B avant de pouvoir présenter l'examen pratique ?",
+      "nl": "Wat is in Vlaanderen (sinds 1 maart 2024) de verplichte minimale oefenperiode met een voorlopig rijbewijs B voordat u het praktijkexamen mag afleggen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "5 mois",
+        "nl": "5 maanden"
+      },
+      {
+        "id": "b",
+        "fr": "1 mois",
+        "nl": "1 maand"
+      },
+      {
+        "id": "c",
+        "fr": "3 mois",
+        "nl": "3 maanden"
+      },
+      {
+        "id": "d",
+        "fr": "12 mois",
+        "nl": "12 maanden"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En Région flamande, la période de stage minimale sous permis provisoire B a été portée de 3 mois à 5 mois depuis le 1er mars 2024 afin d'améliorer l'expérience de conduite avant l'examen pratique.",
+      "nl": "In het Vlaams Gewest bedraagt de minimale oefenperiode met een voorlopig rijbewijs B sinds 1 maart 2024 opnieuw 5 maanden (verlengd van 3 naar 5 maanden)."
+    },
+    "ruleRef": "Arrêté Gouv. flamand (Vlaanderen — 5 maanden)"
+  },
+  {
+    "id": "veh_012",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "flanders",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Flandre, pour accompagner un candidat titulaire d'un permis provisoire B avec guide (M36), quelle obligation spécifique le guide (begeleider) doit-il remplir ?",
+      "nl": "Aan welke specifieke verplichting moet een begeleider in Vlaanderen voldoen om een kandidaat met een voorlopig rijbewijs B met begeleider (M36) te begeleiden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Détenir un permis B depuis 2 ans sans aucune formation",
+        "nl": "2 jaar houder zijn van rijbewijs B zonder opleiding"
+      },
+      {
+        "id": "b",
+        "fr": "Détenir un permis B depuis au moins 8 ans ET avoir suivi le « vormingsmoment » obligatoire (3 heures)",
+        "nl": "Minstens 8 jaar houder zijn van rijbewijs B ÉN het verplichte vormingsmoment (3 uur) gevolgd hebben"
+      },
+      {
+        "id": "c",
+        "fr": "Être obligatoirement un parent au premier degré",
+        "nl": "Verplicht een ouder in de eerste graad zijn"
+      },
+      {
+        "id": "d",
+        "fr": "Détenir un permis C ou D",
+        "nl": "Houder zijn van een rijbewijs C of D"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "En Flandre, le guide d'un permis provisoire M36 doit être titulaire d'un permis B belge ou européen depuis au moins 8 ans (sans déchéance ces 3 dernières années) ET avoir suivi le « vormingsmoment » obligatoire de 3 heures.",
+      "nl": "In Vlaanderen moet de begeleider van een voorlopig rijbewijs M36 minstens 8 jaar een Belgisch/Europees rijbewijs B bezitten (zonder verval de laatste 3 jaar) ÉN het verplichte vormingsmoment van 3 uur gevolgd hebben."
+    },
+    "ruleRef": "Décret flamand — Vormingsmoment (Vlaanderen)"
+  },
+  {
+    "id": "veh_013",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "wallonia",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Wallonie, dans le cadre de la filière libre (permis provisoire M36 avec guide), quelles conditions minimales devez-vous remplir avant l'examen pratique ?",
+      "nl": "Aan welke minimumvoorwaarden moet u in Wallonië in de vrije begeleiding (voorlopig rijbewijs M36 met begeleider) voldoen vóór het praktijkexamen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Au moins 12 mois de stage et 5 000 km sans rendez-vous pédagogique",
+        "nl": "Minstens 12 maanden oefenperiode en 5.000 km zonder vormingsmoment"
+      },
+      {
+        "id": "b",
+        "fr": "Aucun minimum de kilomètres ni de durée de stage",
+        "nl": "Geen minimum aantal kilometers noch oefenperiode"
+      },
+      {
+        "id": "c",
+        "fr": "Au moins 3 mois de stage, au moins 1 500 km parcourus inscrits dans le roadbook et le rendez-vous pédagogique obligatoire avec le guide",
+        "nl": "Minstens 3 maanden oefenperiode, minstens 1.500 km geregistreerd in het logboek (roadbook) en het verplichte pedagogisch vormingsmoment met de begeleider"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement 1 mois de stage sans roadbook",
+        "nl": "Enkel 1 maand oefenperiode zonder logboek"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En Wallonie, la filière libre (M36) requiert un stage minimal de 3 mois, la réalisation d'au moins 1 500 km consignés dans le carnet de route (roadbook) et le suivi du rendez-vous pédagogique de 3 heures avec le guide.",
+      "nl": "In Wallonië vereist de vrije begeleiding (M36) minstens 3 maanden stage, minstens 1.500 km vastgelegd in het roadbook en het verplichte pedagogisch moment van 3 uur met de begeleider."
+    },
+    "ruleRef": "AGW Formation à la conduite (Wallonie — M36)"
+  },
+  {
+    "id": "veh_014",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "vehicle_docs",
+    "region": "wallonia",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F117"
+    },
+    "question": {
+      "fr": "En Wallonie, qu'en est-il des Zones de Basses Émissions (LEZ — panneau F117) par rapport à Bruxelles et à la Flandre ?",
+      "nl": "Hoe zit het in Wallonië met Lage-emissiezones (LEZ — bord F117) in vergelijking met Brussel en Vlaanderen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La Wallonie applique une LEZ régionale généralisée dans toutes ses communes",
+        "nl": "Wallonië past een veralgemeende gewestelijke LEZ toe in alle gemeenten"
+      },
+      {
+        "id": "b",
+        "fr": "Tous les véhicules diesel sont interdits en Wallonie depuis 2023",
+        "nl": "Alle dieselvoertuigen zijn sinds 2023 verboden in Wallonië"
+      },
+      {
+        "id": "c",
+        "fr": "Le panneau F117 signifie « zone 90 km/h » en Wallonie",
+        "nl": "Het bord F117 betekent 'zone 90 km/u' in Wallonië"
+      },
+      {
+        "id": "d",
+        "fr": "Contrairement à Bruxelles et à Anvers/Gand en Flandre, la Wallonie a abandonné son projet de LEZ régionale généralisée : aucune LEZ régionale permanente n'y est active",
+        "nl": "In tegenstelling tot Brussel en Antwerpen/Gent in Vlaanderen heeft Wallonië zijn algemene gewestelijke LEZ stopgezet: er is geen permanente gewestelijke LEZ actief"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Contrairement à la Région de Bruxelles-Capitale (19 communes) et à la Flandre (Anvers et Gand), la Wallonie a renoncé à instaurer une LEZ régionale généralisée. Vérifiez néanmoins toujours la réglementation locale si vous entrez à Bruxelles ou en Flandre.",
+      "nl": "In tegenstelling tot het Brussels Gewest (19 gemeenten) en Vlaanderen (Antwerpen en Gent) zag Wallonië af van een algemene gewestelijke LEZ. Controleer wel steeds de toegangsvoorwaarden zodra u naar Brussel of Antwerpen/Gent rijdt."
+    },
+    "ruleRef": "Décret wallon Qualité de l'air (Wallonie — LEZ)"
+  }
+]

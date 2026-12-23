@@ -1,0 +1,798 @@
+[
+  {
+    "id": "saf_001",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Vous êtes arrêté à un feu rouge et saisissez votre smartphone en main pour répondre à un message. Quelle est la règle actuelle en Belgique ?",
+      "nl": "U staat stil voor een rood verkeerslicht en neemt uw smartphone in de hand om een bericht te beantwoorden. Wat is de huidige regel in België?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Autorisé tant que la voiture ne roule pas",
+        "nl": "Toegelaten zolang de auto niet rijdt"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 1er degré uniquement",
+        "nl": "Enkel een overtreding van de 1e graad"
+      },
+      {
+        "id": "c",
+        "fr": "Interdit : tenir ou manipuler un appareil électronique mobile avec écran hors support fixe est une infraction du 3e degré (sauf véhicule à l'arrêt ou en stationnement)",
+        "nl": "Verboden: een mobiel elektronisch apparaat met scherm vasthouden of bedienen buiten een vaste houder is een overtreding van de 3e graad (behalve bij stilstaand of geparkeerd voertuig)"
+      },
+      {
+        "id": "d",
+        "fr": "Autorisé si la boîte de vitesses est au point mort",
+        "nl": "Toegelaten als de versnellingsbak in neutraal staat"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Depuis le 3 mars 2022 (Art. 8.4), il est interdit d'utiliser, de tenir en main ou de manipuler tout appareil électronique mobile doté d'un écran (smartphone, tablette...) sauf s'il est fixé dans un support adapté ou si le véhicule est à l'arrêt/en stationnement. Attendre au feu rouge ou dans un bouchon fait partie de la conduite : infraction du 3e degré (-5 points).",
+      "nl": "Sinds 3 maart 2022 (Art. 8.4) is het verboden een mobiel elektronisch apparaat met scherm te gebruiken, vast te houden of te bedienen, tenzij in een daartoe bestemde houder of wanneer het voertuig stilstaat of geparkeerd is. Wachten voor een rood licht of in de file telt als rijden: overtreding van de 3e graad (-5 punten)."
+    },
+    "ruleRef": "Art. 8.4 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "saf_002",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "En conduisant, votre téléphone est posé sur vos genoux (ou sur le siège passager) et vous tapez une adresse dans le GPS sans le soulever. Commettez-vous une infraction ?",
+      "nl": "Tijdens het rijden ligt uw smartphone op uw schoot (of op de passagierszetel) en typt u een adres in de gps zonder hem op te tillen. Begaat u een overtreding?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, car vous ne le tenez pas en main",
+        "nl": "Nee, want u houdt hem niet in de hand"
+      },
+      {
+        "id": "b",
+        "fr": "Non, s'il s'agit uniquement d'une application de navigation",
+        "nl": "Nee, als het enkel een navigatie-app is"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement sur autoroute",
+        "nl": "Enkel op de autosnelweg"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, c'est une infraction du 3e degré : un appareil mobile utilisé en conduisant doit impérativement être fixé dans un support dédié",
+        "nl": "Ja, een overtreding van de 3e graad: een mobiel apparaat dat u tijdens het rijden gebruikt moet verplicht in een vaste houder zitten"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "L'article 8.4 interdit toute utilisation ou manipulation d'un appareil électronique mobile avec écran qui n'est pas fixé au véhicule dans un support prévu à cet effet (même posé sur les genoux, la console ou le siège passager) : infraction du 3e degré.",
+      "nl": "Artikel 8.4 verbiedt elk gebruik of bediening van een mobiel apparaat met scherm dat niet in een vaste houder aan het voertuig bevestigd is (zelfs op de schoot of passagierszetel): overtreding van de 3e graad."
+    },
+    "ruleRef": "Art. 8.4 (3e degré)"
+  },
+  {
+    "id": "saf_003",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Pour un conducteur non professionnel (permis B ordinaire), à partir de quel taux d'alcoolémie êtes-vous en infraction en Belgique ?",
+      "nl": "Vanaf welk alcoholgehalte bent u in België als niet-professioneel bestuurder (gewoon rijbewijs B) in overtreding?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "0,5 g/l dans le sang (0,22 mg/l d'air alvéolaire expiré)",
+        "nl": "0,5 g/l in het bloed (0,22 mg/l uitgeademde alveolaire lucht)"
+      },
+      {
+        "id": "b",
+        "fr": "0,2 g/l dans le sang (0,09 mg/l d'air alvéolaire expiré)",
+        "nl": "0,2 g/l in het bloed (0,09 mg/l uitgeademde alveolaire lucht)"
+      },
+      {
+        "id": "c",
+        "fr": "0,8 g/l dans le sang (0,35 mg/l d'air alvéolaire expiré)",
+        "nl": "0,8 g/l in het bloed (0,35 mg/l uitgeademde alveolaire lucht)"
+      },
+      {
+        "id": "d",
+        "fr": "1,0 g/l dans le sang (0,44 mg/l d'air alvéolaire expiré)",
+        "nl": "1,0 g/l in het bloed (0,44 mg/l uitgeademde alveolaire lucht)"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En Belgique, le seuil légal d'imprégnation alcoolique punissable pour un conducteur ordinaire de catégorie B est de 0,5 g/l de sang, ce qui correspond à 0,22 mg par litre d'air alvéolaire expiré.",
+      "nl": "In België ligt de strafbare grens voor een gewone bestuurder categorie B op 0,5 g/l (promille) in het bloed, wat overeenkomt met 0,22 mg per liter uitgeademde alveolaire lucht."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 34 §1"
+  },
+  {
+    "id": "saf_004",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quel est le seuil légal d'alcoolémie maximal autorisé en Belgique pour les conducteurs professionnels (taxi, bus, poids lourd, moniteur en leçon) ?",
+      "nl": "Wat is in België de strengere wettelijke alcohollimiet voor professionele bestuurders (taxi, bus, vrachtwagen, rijinstructeur tijdens les)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Moins de 0,5 g/l de sang (0,22 mg/l d'air expiré)",
+        "nl": "Minder dan 0,5 g/l bloed (0,22 mg/l uitgeademde lucht)"
+      },
+      {
+        "id": "b",
+        "fr": "Moins de 0,2 g/l de sang (0,09 mg/l d'air expiré)",
+        "nl": "Minder dan 0,2 g/l bloed (0,09 mg/l uitgeademde lucht)"
+      },
+      {
+        "id": "c",
+        "fr": "Moins de 0,8 g/l de sang",
+        "nl": "Minder dan 0,8 g/l bloed"
+      },
+      {
+        "id": "d",
+        "fr": "Il n'existe aucune limite spécifique pour les professionnels",
+        "nl": "Er bestaat geen specifieke limiet voor professionele bestuurders"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Pour les conducteurs professionnels (transports rémunérés de personnes, permis C/D, etc.), la limite est abaissée à 0,2 g/l de sang (0,09 mg/l d'air expiré).",
+      "nl": "Voor professionele bestuurders (bezoldigd personenvervoer, rijbewijs C/D enz.) is de limiet verlaagd tot 0,2 g/l bloed (0,09 mg/l uitgeademde lucht)."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 34 §3"
+  },
+  {
+    "id": "saf_005",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Depuis le 1er juillet 2026 en Belgique, quelle est la durée harmonisée de l'interdiction temporaire de conduire imposée sur place à un conducteur testé positif à l'alcool (dès 0,5 g/l / 0,22 mg/l) ?",
+      "nl": "Hoe lang duurt sinds 1 juli 2026 in België het geharmoniseerde tijdelijke rijverbod dat ter plaatse wordt opgelegd bij een positieve alcoholtest (vanaf 0,5 g/l / 0,22 mg/l)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "3 heures uniquement",
+        "nl": "Enkel 3 uur"
+      },
+      {
+        "id": "b",
+        "fr": "6 heures uniquement",
+        "nl": "Enkel 6 uur"
+      },
+      {
+        "id": "c",
+        "fr": "12 heures (durée harmonisée remplaçant l'ancien régime 3 h / 6 h)",
+        "nl": "12 uur (geharmoniseerde duur ter vervanging van het vroegere 3u/6u-regime)"
+      },
+      {
+        "id": "d",
+        "fr": "1 heure avant un nouveau contrôle",
+        "nl": "1 uur voor een nieuwe controle"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Depuis le 1er juillet 2026, l'interdiction temporaire de conduire liée à l'alcool est harmonisée à 12 heures en Belgique dès le dépassement du seuil légal (avec en outre un retrait immédiat de 15 jours en cas de taux élevé). Conduire malgré cette interdiction est une infraction grave.",
+      "nl": "Sinds 1 juli 2026 is het tijdelijke rijverbod bij alcohol in België geharmoniseerd op 12 uur zodra de wettelijke grens wordt overschreden (bovenop een onmiddellijke intrekking van 15 dagen bij een hoog promillage). Toch rijden is een zware overtreding."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 60 (Réforme 1er juillet 2026)"
+  },
+  {
+    "id": "saf_006",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Lors d'un contrôle routier, vous refusez sans motif médical légitime de souffler dans l'éthylotest ou de subir le test salivaire. Que risquez-vous ?",
+      "nl": "Bij een wegcontrole weigert u zonder geldige medische reden om te blazen of een speekseltest af te leggen. Wat riskeert u?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une simple amende administrative de 58 €",
+        "nl": "Een gewone administratieve boete van € 58"
+      },
+      {
+        "id": "b",
+        "fr": "Rien : vous avez le droit de refuser un contrôle préventif",
+        "nl": "Niets: u hebt het recht een preventieve controle te weigeren"
+      },
+      {
+        "id": "c",
+        "fr": "Seulement 3 heures d'attente sur place",
+        "nl": "Enkel 3 uur ter plaatse wachten"
+      },
+      {
+        "id": "d",
+        "fr": "Les mêmes lourdes sanctions qu'une forte alcoolémie ou conduite sous stupéfiants (retrait immédiat, tribunal, déchéance)",
+        "nl": "Dezelfde zware sancties als bij een hoog alcoholpromillage of rijden onder invloed van drugs (onmiddellijke intrekking, rechtbank, rijverbod)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Refuser sans motif légitime un test d'haleine, une analyse d'haleine, un test salivaire ou une prise de sang expose à un retrait immédiat du permis et aux lourdes sanctions pénales prévues par la loi sur la police de la circulation routière.",
+      "nl": "Zonder wettige reden een ademtest, ademanalyse, speekseltest of bloedproef weigeren leidt tot een onmiddellijke intrekking van het rijbewijs en zware strafrechtelijke sancties."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 34 §2 & Art. 37bis"
+  },
+  {
+    "id": "saf_007",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Jusqu'à quelle taille un enfant doit-il obligatoirement être transporté dans un dispositif de retenue homologué adapté (siège enfant ou rehausseur) ?",
+      "nl": "Tot welke lichaamslengte moet een kind verplicht worden vervoerd in een goedgekeurd en aangepast kinderbeveiligingssysteem (kinderzitje of verhogingskussen)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Moins de 1,35 mètre (ne pas l'utiliser est une infraction du 3e degré)",
+        "nl": "Kleiner dan 1,35 meter (dit nalaten is een overtreding van de 3e graad)"
+      },
+      {
+        "id": "b",
+        "fr": "Moins de 1,00 mètre",
+        "nl": "Kleiner dan 1,00 meter"
+      },
+      {
+        "id": "c",
+        "fr": "Moins de 1,20 mètre",
+        "nl": "Kleiner dan 1,20 meter"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement jusqu'à l'âge de 6 ans, quelle que soit la taille",
+        "nl": "Enkel tot de leeftijd van 6 jaar, ongeacht de lengte"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Tout enfant mesurant moins de 1,35 m doit être attaché dans un dispositif de retenue homologué adapté à sa taille et à son poids (Art. 35.1.1). Ne pas respecter cette obligation constitue une infraction du 3e degré.",
+      "nl": "Elk kind kleiner dan 1,35 m moet vastgegespt zitten in een goedgekeurd kinderbeveiligingssysteem aangepast aan lengte en gewicht (Art. 35.1.1). Dit niet naleven is een overtreding van de 3e graad."
+    },
+    "ruleRef": "Art. 35.1.1 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "saf_008",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "À quelle condition pouvez-vous installer un siège bébé dos à la route sur le siège passager avant ?",
+      "nl": "Onder welke voorwaarde mag u een babyzitje tegen de rijrichting op de voorste passagierszetel plaatsen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Toujours, même avec l'airbag frontal actif",
+        "nl": "Altijd, ook met een ingeschakelde frontale airbag"
+      },
+      {
+        "id": "b",
+        "fr": "Uniquement si l'airbag frontal passager est désactivé (ou inexistant)",
+        "nl": "Enkel als de frontale passagiersairbag uitgeschakeld (of afwezig) is"
+      },
+      {
+        "id": "c",
+        "fr": "C'est strictement interdit dans tous les cas",
+        "nl": "Dat is in alle gevallen strikt verboden"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement sur les trajets de moins de 5 km",
+        "nl": "Enkel voor ritten korter dan 5 km"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Il est strictement interdit de placer un dispositif de retenue pour enfant dos à la route sur une place protégée par un coussin gonflable frontal actif : l'airbag doit impérativement être désactivé.",
+      "nl": "Het is strikt verboden een kinderzitje met de rug naar de rijrichting op een zitplaats met actieve frontale airbag te plaatsen: de airbag moet altijd uitgeschakeld zijn."
+    },
+    "ruleRef": "Art. 35.1.1"
+  },
+  {
+    "id": "saf_009",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Dans quel cas le conducteur est-il dispensé du port de la ceinture de sécurité ?",
+      "nl": "In welk geval is de bestuurder vrijgesteld van het dragen van de veiligheidsgordel?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "En zone 30 uniquement",
+        "nl": "Enkel in een zone 30"
+      },
+      {
+        "id": "b",
+        "fr": "Lorsqu'il effectue un trajet de moins de 2 km",
+        "nl": "Wanneer hij een rit van minder dan 2 km maakt"
+      },
+      {
+        "id": "c",
+        "fr": "Lorsqu'il effectue une marche arrière",
+        "nl": "Wanneer hij achteruitrijdt"
+      },
+      {
+        "id": "d",
+        "fr": "Lorsqu'il conduit une voiture équipée d'airbags",
+        "nl": "Wanneer hij met een auto met airbags rijdt"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le port de la ceinture est obligatoire à l'avant comme à l'arrière ; parmi les rares exemptions légales figurent le conducteur qui fait marche arrière, les chauffeurs de taxi transportant un client et les personnes titulaires d'une dispense médicale officielle.",
+      "nl": "De gordelplicht geldt vooraan en achteraan; zeldzame wettelijke uitzonderingen zijn onder meer bestuurders die achteruitrijden, taxichauffeurs met een klant en houders van een officiële medische vrijstelling."
+    },
+    "ruleRef": "Art. 35.2"
+  },
+  {
+    "id": "saf_010",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Lors d'un contrôle routier, un conducteur est testé positif au cannabis (THC) au test salivaire. Quelle mesure immédiate la police impose-t-elle ?",
+      "nl": "Bij een wegcontrole test een bestuurder positief op cannabis (THC) met een speekseltest. Welke onmiddellijke maatregel legt de politie op?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une interdiction de 2 heures uniquement",
+        "nl": "Enkel een rijverbod van 2 uur"
+      },
+      {
+        "id": "b",
+        "fr": "Aucun retrait si le conducteur semble lucide",
+        "nl": "Geen maatregel als de bestuurder nuchter lijkt"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement une perception immédiate de 116 €",
+        "nl": "Enkel een onmiddellijke inning van € 116"
+      },
+      {
+        "id": "d",
+        "fr": "Une interdiction temporaire de conduire immédiate de 12 heures (et possibilité de retrait immédiat de 15 jours + poursuites)",
+        "nl": "Een onmiddellijk tijdelijk rijverbod van 12 uur (met mogelijke onmiddellijke intrekking van 15 dagen + vervolging)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "La conduite sous l'influence de drogues (THC, cocaïne, amphétamines, MDMA, opiacés) entraîne au minimum une interdiction immédiate de conduire de 12 heures, une analyse salivaire et de lourdes sanctions judiciaires.",
+      "nl": "Rijden onder invloed van drugs (THC, cocaïne, amfetamines, MDMA, opiaten) leidt minstens tot een onmiddellijk rijverbod van 12 uur, een speekselanalyse en zware gerechtelijke sancties."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 37bis & Art. 61ter"
+  },
+  {
+    "id": "saf_011",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Vous accrochez le rétroviseur d'une voiture garée, ne causez aucun blessé, et quittez les lieux sans laisser vos coordonnées ni prévenir la police. Quelle infraction commettez-vous ?",
+      "nl": "U raakt de spiegel van een geparkeerde auto, er zijn geen gewonden, en u rijdt weg zonder uw gegevens achter te laten of de politie te verwittigen. Welke overtreding begaat u?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un délit de fuite (infraction pénale grave passible d'amende lourde, déchéance et peine de prison)",
+        "nl": "Vluchtmisdrijf (zwaar misdrijf met hoge geldboete, rijverbod en mogelijke gevangenisstraf)"
+      },
+      {
+        "id": "b",
+        "fr": "Aucune infraction puisqu'il n'y a pas de blessé",
+        "nl": "Geen overtreding omdat er geen gewonden zijn"
+      },
+      {
+        "id": "c",
+        "fr": "Une simple infraction du 1er degré",
+        "nl": "Een gewone overtreding van de 1e graad"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement un litige civil d'assurance sans sanction pénale",
+        "nl": "Enkel een burgerlijk verzekeringsgeschil zonder straf"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Quitter les lieux d'un accident — même purement matériel — pour se soustraire aux constatations utiles constitue un délit de fuite (Art. 33 de la loi du 16 mars 1968), lourdement sanctionné par le tribunal de police.",
+      "nl": "De plaats van een ongeval verlaten — zelfs bij uitsluitend stoffelijke schade — om zich aan de dienstige vaststellingen te onttrekken, is vluchtmisdrijf (Art. 33 Wegverkeerswet) en wordt zwaar bestraft."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 33 (Délit de fuite)"
+  },
+  {
+    "id": "saf_012",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Belgique, quel est l'âge minimal requis pour circuler sur la voie publique au guidon d'une trottinette électrique (engin de déplacement motorisé) ?",
+      "nl": "Wat is in België de minimumleeftijd om met een elektrische step (gemotoriseerd voortbewegingstoestel) op de openbare weg te rijden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "12 ans",
+        "nl": "12 jaar"
+      },
+      {
+        "id": "b",
+        "fr": "16 ans (sauf exceptions limitées telles que zones résidentielles ou rues réservées au jeu)",
+        "nl": "16 jaar (behoudens beperkte uitzonderingen zoals woonerven of speelstraten)"
+      },
+      {
+        "id": "c",
+        "fr": "14 ans",
+        "nl": "14 jaar"
+      },
+      {
+        "id": "d",
+        "fr": "18 ans avec permis AM obligatoire",
+        "nl": "18 jaar met verplicht rijbewijs AM"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Depuis le 1er juillet 2022, il faut avoir au moins 16 ans pour conduire un engin de déplacement motorisé (trottinette électrique) sur la voie publique (sauf zones résidentielles, rues réservées au jeu ou chemins réservés).",
+      "nl": "Sinds 1 juli 2022 moet men minstens 16 jaar oud zijn om met een gemotoriseerd voortbewegingstoestel (elektrische step) op de openbare weg te rijden (behalve in woonerven, speelstraten of voorbehouden wegen)."
+    },
+    "ruleRef": "Art. 8.2, 5° (Engins de déplacement motorisés)"
+  },
+  {
+    "id": "saf_013",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelles règles actives s'appliquent aux utilisateurs de trottinettes électriques (engins de déplacement motorisés) en Belgique ?",
+      "nl": "Welke actieve regels gelden voor bestuurders van elektrische steps (gemotoriseerde voortbewegingstoestellen) in België?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vitesse maximale 45 km/h et circulation libre sur les trottoirs",
+        "nl": "Maximumsnelheid 45 km/u en vrij rijden op trottoirs"
+      },
+      {
+        "id": "b",
+        "fr": "Transport d'un passager autorisé à moins de 15 km/h",
+        "nl": "Vervoer van één passagier toegelaten onder 15 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "Vitesse maximale par construction 25 km/h, interdiction de rouler sur le trottoir et interdiction de transporter un passager",
+        "nl": "Maximumsnelheid door constructie 25 km/u, verbod op het trottoir te rijden en verbod een passagier te vervoeren"
+      },
+      {
+        "id": "d",
+        "fr": "Circulation autorisée sur les routes pour automobiles (F9)",
+        "nl": "Toegelaten op autowegen (F9)"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Les trottinettes électriques sont limitées à 25 km/h par construction, assimilées aux cycles pour leur place sur la voirie (piste cyclable ou chaussée, jamais sur le trottoir) et ne peuvent transporter aucun passager.",
+      "nl": "Elektrische steps zijn begrensd op 25 km/u, volgen de plaatsregels van fietsers (fietspad of rijbaan, nooit op het trottoir) en mogen geen enkele passagier vervoeren."
+    },
+    "ruleRef": "Art. 2.15.2, Art. 7bis & Art. 44.4"
+  },
+  {
+    "id": "saf_014",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Vous circulez de nuit (entre la tombée et le lever du jour) sans aucun feu allumé sur votre voiture. Quelle est la gravité de cette infraction ?",
+      "nl": "U rijdt 's nachts (tussen het vallen van de avond en het aanbreken van de dag) zonder enige verlichting op uw auto. Hoe zwaar is deze overtreding?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 1er degré",
+        "nl": "Overtreding van de 1e graad"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad"
+      },
+      {
+        "id": "c",
+        "fr": "Toléré en agglomération si l'éclairage public fonctionne",
+        "nl": "Toegelaten binnen de bebouwde kom als de straatverlichting brandt"
+      },
+      {
+        "id": "d",
+        "fr": "Infraction du 3e degré (danger grave pour la sécurité routière)",
+        "nl": "Overtreding van de 3e graad (ernstig gevaar voor de verkeersveiligheid)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Entre la tombée et le lever du jour (ou dès que la visibilité tombe sous 200 m), les feux de croisement (ou de route) doivent être utilisés, même si la rue est éclairée. Rouler sans feux la nuit est une infraction du 3e degré.",
+      "nl": "Tussen valavond en dageraad (of wanneer het zicht minder dan 200 m bedraagt) moet u uw dimlichten (of grootlichten) gebruiken, ook bij brandende straatverlichting. 's Nachts zonder lichten rijden is een overtreding van de 3e graad."
+    },
+    "ruleRef": "Art. 30.1, 1° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "saf_015",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "G_rain"
+    },
+    "question": {
+      "fr": "Dans quelles conditions météorologiques l'utilisation du feu antibrouillard ARRIÈRE est-elle obligatoire en Belgique ?",
+      "nl": "In welke weersomstandigheden is het gebruik van het ACHTERMISTLICHT verplicht in België?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "En cas de brouillard ou de chute de neige réduisant la visibilité à moins de 100 mètres, ainsi qu'en cas de forte pluie",
+        "nl": "Bij mist of sneeuwval die het zicht beperken tot minder dan 100 meter, en bij felle regen"
+      },
+      {
+        "id": "b",
+        "fr": "Dès qu'il pleut légèrement ou à la tombée du jour",
+        "nl": "Zodra het lichtjes regent of bij schemering"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement lorsque la visibilité tombe sous 30 mètres",
+        "nl": "Enkel wanneer het zicht minder dan 30 meter bedraagt"
+      },
+      {
+        "id": "d",
+        "fr": "Son utilisation est toujours facultative",
+        "nl": "Het gebruik ervan is altijd facultatief"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le feu antibrouillard arrière est OBLIGATOIRE en cas de brouillard ou de neige réduisant la visibilité à moins de 100 m ET en cas de forte pluie (Art. 30.1, 2°). En dehors de ces cas, il doit être éteint pour éviter d'éblouir.",
+      "nl": "Het achtermistlicht is VERPLICHT bij mist of sneeuwval met zichtbaarheid minder dan 100 m ÉN bij felle regen (Art. 30.1, 2°). In andere omstandigheden moet het uit om verblinding te voorkomen."
+    },
+    "ruleRef": "Art. 30.1, 2° (Feu antibrouillard arrière)"
+  },
+  {
+    "id": "saf_016",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Si vous doublez votre vitesse (par exemple en passant de 50 km/h à 100 km/h) sur une chaussée identique, par combien votre distance de FREINAGE est-elle multipliée ?",
+      "nl": "Als u uw snelheid verdubbelt (bijvoorbeeld van 50 km/u naar 100 km/u) op eenzelfde wegdek, met hoeveel wordt uw REMAFSTAND vermenigvuldigd?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Par 2",
+        "nl": "Met 2"
+      },
+      {
+        "id": "b",
+        "fr": "Par 4 (elle augmente avec le carré de la vitesse)",
+        "nl": "Met 4 (ze neemt kwadratisch toe met de snelheid)"
+      },
+      {
+        "id": "c",
+        "fr": "Par 3",
+        "nl": "Met 3"
+      },
+      {
+        "id": "d",
+        "fr": "Par 8",
+        "nl": "Met 8"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "L'énergie cinétique dépend du carré de la vitesse : doubler la vitesse multiplie la distance de freinage par 4 (et sur chaussée mouillée, la distance de freinage s'allonge encore fortement).",
+      "nl": "De kinetische energie is evenredig met het kwadraat van de snelheid: uw snelheid verdubbelen maakt de remafstand 4 keer langer (en op een nat wegdek nog veel langer)."
+    },
+    "ruleRef": "Art. 10.1 (Maîtrise de la vitesse)"
+  },
+  {
+    "id": "saf_017",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A21"
+    },
+    "question": {
+      "fr": "Vous approchez d'un passage pour piétons (A21) sans feux ni agent. Un piéton se tient sur le bord du trottoir et s'apprête clairement à traverser. Que devez-vous faire ?",
+      "nl": "U nadert een oversteekplaats voor voetgangers (A21) zonder lichten of agent. Een voetganger staat op de rand van het trottoir op het punt over te steken. Wat moet u doen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Continuer tant qu'il n'a pas commencé à marcher sur la chaussée",
+        "nl": "Doorrijden zolang hij nog geen voet op de rijbaan heeft gezet"
+      },
+      {
+        "id": "b",
+        "fr": "Klaxonner pour lui signaler votre arrivée",
+        "nl": "Claxonneren om uw aankomst aan te kondigen"
+      },
+      {
+        "id": "c",
+        "fr": "Modérer votre vitesse et lui céder le passage, même s'il n'a pas encore posé le pied sur les bandes blanches",
+        "nl": "Uw snelheid matigen en hem voorrang verlenen, ook al staat hij nog net niet op het zebrapad"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement ralentir s'il s'agit d'un enfant ou d'une personne âgée",
+        "nl": "Enkel vertragen als het om een kind of oudere gaat"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "L'article 40.4.2 impose de ne s'approcher d'un passage pour piétons qu'à allure modérée et de céder le passage aux piétons qui y sont engagés OU sont sur le point de s'y engager.",
+      "nl": "Artikel 40.4.2 verplicht een zebrapad slechts met matige snelheid te naderen en voorrang te verlenen aan voetgangers die zich erop bevinden OF op het punt staan zich erop te begeven."
+    },
+    "ruleRef": "Art. 40.4.2"
+  },
+  {
+    "id": "saf_018",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F117"
+    },
+    "question": {
+      "fr": "En Région de Bruxelles-Capitale, que risque le conducteur d'un véhicule ne répondant pas aux normes d'accès qui circule dans la LEZ (F117) sans pass journalier ni dérogation ?",
+      "nl": "Wat riskeert in het Brussels Hoofdstedelijk Gewest de bestuurder van een voertuig dat niet voldoet aan de toegangsnormen en zonder dagpas of vrijstelling de LEZ (F117) binnenrijdt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un retrait immédiat du permis de conduire pour 15 jours",
+        "nl": "Een onmiddellijke intrekking van het rijbewijs voor 15 dagen"
+      },
+      {
+        "id": "b",
+        "fr": "Aucune sanction pour les véhicules immatriculés en Belgique",
+        "nl": "Geen sanctie voor in België ingeschreven voertuigen"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement un avertissement écrit la première année",
+        "nl": "Enkel een schriftelijke waarschuwing het eerste jaar"
+      },
+      {
+        "id": "d",
+        "fr": "Une amende administrative régionale de 350 € (constatée par caméras ANPR)",
+        "nl": "Een gewestelijke administratieve boete van € 350 (vastgesteld via ANPR-camera's)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Dans la LEZ de la Région de Bruxelles-Capitale, des caméras ANPR contrôlent automatiquement les plaques ; circuler avec un véhicule non autorisé sans pass journalier (achetable à l'avance ou jusqu'au lendemain minuit) entraîne une amende régionale de 350 €.",
+      "nl": "In de Brusselse LEZ controleren ANPR-camera's automatisch de nummerplaten; binnenrijden met een niet-toegelaten voertuig zonder geldige dagpas leidt tot een gewestelijke boete van € 350."
+    },
+    "ruleRef": "Arrêté Gouv. RBC LEZ (Bruxelles)"
+  },
+  {
+    "id": "saf_019",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "flanders",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En Flandre, après avoir obtenu votre permis de conduire définitif de catégorie B, quelle obligation de formation complémentaire à la sécurité routière devez-vous remplir ?",
+      "nl": "Welke verplichte aanvullende verkeersveiligheidsopleiding moet u in Vlaanderen volgen nadat u uw definitief rijbewijs categorie B hebt behaald?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Suivre le moment de retour obligatoire (« terugkommoment » de 4 heures) entre 6 et 9 mois après l'obtention du permis",
+        "nl": "Het verplichte terugkommoment (4 uur) volgen tussen 6 en 9 maanden na het behalen van het rijbewijs"
+      },
+      {
+        "id": "b",
+        "fr": "Repasser l'examen théorique au bout de 2 ans",
+        "nl": "Het theorie-examen opnieuw afleggen na 2 jaar"
+      },
+      {
+        "id": "c",
+        "fr": "Aucune formation complémentaire n'existe en Flandre",
+        "nl": "In Vlaanderen bestaat geen verplichte vervolgopleiding"
+      },
+      {
+        "id": "d",
+        "fr": "Suivre 20 heures de conduite sur circuit",
+        "nl": "20 uur op een circuit rijden"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En Région flamande, tout nouveau titulaire d'un permis B doit suivre le « terugkommoment » (4 heures de sensibilisation aux risques et exercices pratiques) entre 6 et 9 mois après la délivrance du permis.",
+      "nl": "In het Vlaams Gewest moet elke nieuwe houder van een rijbewijs B tussen 6 en 9 maanden na het behalen van het rijbewijs het verplichte terugkommoment (4 uur risico-inschatting en praktijkoefeningen) volgen."
+    },
+    "ruleRef": "Décret flamand — Terugkommoment (Vlaanderen)"
+  },
+  {
+    "id": "saf_020",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "wallonia",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F1a"
+    },
+    "question": {
+      "fr": "En Wallonie, un conducteur titulaire d'un permis B depuis moins de 2 ans (jeune conducteur) commet une infraction du 3e ou 4e degré (par exemple téléphone en main ou feu rouge). Quelle conséquence particulière la loi belge prévoit-elle ?",
+      "nl": "In Wallonië begaat een beginnend bestuurder (minder dan 2 jaar houder van rijbewijs B) een overtreding van de 3e of 4e graad (bijvoorbeeld gsm in de hand of rood licht). Welk bijzonder gevolg voorziet de wet?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le jeune conducteur bénéficie d'une demi-amende pour sa première faute",
+        "nl": "De beginnende bestuurder krijgt een halve boete voor zijn eerste fout"
+      },
+      {
+        "id": "b",
+        "fr": "Le juge doit en principe prononcer une déchéance du droit de conduire et imposer la réussite d'au moins un examen (théorique ou pratique) pour récupérer le permis",
+        "nl": "De rechter moet in principe een rijverbod uitspreken en het herstel afhankelijk maken van het slagen voor minstens een theoretisch of praktisch examen"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement un courrier d'avertissement de la Région wallonne",
+        "nl": "Enkel een waarschuwingsbrief van het Waals Gewest"
+      },
+      {
+        "id": "d",
+        "fr": "Aucune règle plus stricte ne s'applique aux jeunes conducteurs",
+        "nl": "Er gelden geen strengere regels voor beginnende bestuurders"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "En Wallonie comme ailleurs en Belgique (Art. 38 §5 de la loi du 16 mars 1968), les jeunes conducteurs (< 2 ans de permis B) sont soumis à un régime plus sévère : pour une infraction du 3e ou 4e degré, le tribunal prononce en principe une déchéance assortie de la réussite obligatoire d'un examen théorique ou pratique.",
+      "nl": "In Wallonië (net als in de rest van België, Art. 38 §5 Wegverkeerswet) geldt voor beginnende bestuurders (< 2 jaar rijbewijs B) een strengere regeling: bij een overtreding van de 3e of 4e graad legt de rechter in principe een rijverbod op met verplicht herexamen."
+    },
+    "ruleRef": "Loi 16/03/1968 Art. 38 §5 (Wallonie — Jeunes conducteurs)"
+  }
+]

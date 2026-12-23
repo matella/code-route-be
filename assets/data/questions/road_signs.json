@@ -1,0 +1,1212 @@
+[
+  {
+    "id": "sgn_001",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A1a"
+    },
+    "question": {
+      "fr": "Que vous annonce ce panneau de danger A1a ?",
+      "nl": "Wat kondigt dit gevaarsbord A1a aan?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une obligation de tourner à gauche",
+        "nl": "Een verplichting om links af te slaan"
+      },
+      {
+        "id": "b",
+        "fr": "Un virage dangereux à droite",
+        "nl": "Een gevaarlijke bocht naar rechts"
+      },
+      {
+        "id": "c",
+        "fr": "Un virage dangereux à gauche",
+        "nl": "Een gevaarlijke bocht naar links"
+      },
+      {
+        "id": "d",
+        "fr": "Une chaussée glissante",
+        "nl": "Een slipgevaar op de rijbaan"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le signal triangulaire A1a annonce un virage dangereux vers la gauche, en principe placé environ 150 m avant le danger (sauf panneau additionnel de distance).",
+      "nl": "Het driehoekige gevaarsbord A1a kondigt een gevaarlijke bocht naar links aan, doorgaans op ongeveer 150 m vóór het gevaar (tenzij een onderbord anders aangeeft)."
+    },
+    "ruleRef": "Art. 66.4 — Panneau A1a"
+  },
+  {
+    "id": "sgn_002",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A7a"
+    },
+    "question": {
+      "fr": "Quel danger signale ce panneau A7a ?",
+      "nl": "Welk gevaar duidt dit bord A7a aan?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Rétrécissement de la chaussée par la droite uniquement",
+        "nl": "Versmalling van de rijbaan enkel langs rechts"
+      },
+      {
+        "id": "b",
+        "fr": "Fin d'autoroute",
+        "nl": "Einde van de autosnelweg"
+      },
+      {
+        "id": "c",
+        "fr": "Pont mobile",
+        "nl": "Beweegbare brug"
+      },
+      {
+        "id": "d",
+        "fr": "Rétrécissement de la chaussée des deux côtés",
+        "nl": "Versmalling van de rijbaan langs beide kanten"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le signal A7a prévient d'un rétrécissement symétrique de la chaussée des deux côtés. Adaptez votre vitesse et anticipez le croisement.",
+      "nl": "Het bord A7a waarschuwt voor een rijbaanversmalling langs beide zijden. Pas uw snelheid aan en anticipeer op tegenliggers."
+    },
+    "ruleRef": "Art. 66.4 — Panneau A7a"
+  },
+  {
+    "id": "sgn_003",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A14"
+    },
+    "question": {
+      "fr": "À l'approche de ce signal A14, que devez-vous anticiper ?",
+      "nl": "Wat moet u verwachten bij het naderen van dit bord A14?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un dispositif surélevé (ralentisseur / coussin berlinois) limité à 30 km/h",
+        "nl": "Een verhoogde inrichting (verkeersdrempel) beperkt tot 30 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "Une chaussée en mauvais état avec cassis",
+        "nl": "Een oneffen rijbaan met kuilen"
+      },
+      {
+        "id": "c",
+        "fr": "Une descente dangereuse",
+        "nl": "Een gevaarlijke daling"
+      },
+      {
+        "id": "d",
+        "fr": "Un passage à niveau sans barrières",
+        "nl": "Een overweg zonder slagbomen"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le panneau A14 annonce un dispositif surélevé (aussi signalé à sa hauteur par F87). Sur un dispositif surélevé, la vitesse maximale est de 30 km/h et le dépassement par la gauche y est interdit.",
+      "nl": "Het bord A14 kondigt een verhoogde inrichting aan (ter plaatse aangeduid met F87). Op een verhoogde inrichting geldt maximaal 30 km/u en is links inhalen verboden."
+    },
+    "ruleRef": "Art. 22ter & Art. 66.4 — A14"
+  },
+  {
+    "id": "sgn_004",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A21"
+    },
+    "question": {
+      "fr": "Quelle est la différence entre ce panneau A21 et le panneau bleu carré F49 ?",
+      "nl": "Wat is het verschil tussen dit bord A21 en het vierkante blauwe bord F49?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "A21 interdit l'accès aux piétons ; F49 l'autorise",
+        "nl": "A21 verbiedt voetgangers de toegang; F49 laat ze toe"
+      },
+      {
+        "id": "b",
+        "fr": "A21 annonce à distance un passage pour piétons ; F49 indique l'emplacement exact du passage",
+        "nl": "A21 kondigt op afstand een oversteekplaats voor voetgangers aan; F49 duidt de exacte plaats aan"
+      },
+      {
+        "id": "c",
+        "fr": "A21 signifie zone piétonne ; F49 signifie chemin scolaire",
+        "nl": "A21 betekent voetgangerszone; F49 betekent schoolroute"
+      },
+      {
+        "id": "d",
+        "fr": "Il n'y a aucune différence juridique",
+        "nl": "Er is geen enkel juridisch verschil"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "A21 est un signal de danger placé en amont (environ 150 m) pour prévenir de l'approche d'un passage pour piétons, tandis que F49 est placé à hauteur du passage lui-même.",
+      "nl": "A21 is een gevaarsbord dat op afstand (ca. 150 m) waarschuwt voor een oversteekplaats voor voetgangers, terwijl F49 ter hoogte van het zebrapad zelf staat."
+    },
+    "ruleRef": "Art. 66.4 (A21) & Art. 71.2 (F49)"
+  },
+  {
+    "id": "sgn_005",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A23"
+    },
+    "question": {
+      "fr": "Vous rencontrez ce panneau A23. Quelle attitude devez-vous adopter ?",
+      "nl": "U ziet dit verkeersbord A23. Welke houding moet u aannemen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "S'arrêter obligatoirement devant le panneau",
+        "nl": "Verplicht stoppen voor het verkeersbord"
+      },
+      {
+        "id": "b",
+        "fr": "Klaxonner systématiquement pour prévenir les enfants",
+        "nl": "Systematisch claxonneren om kinderen te waarschuwen"
+      },
+      {
+        "id": "c",
+        "fr": "Redoubler de prudence et modérer votre vitesse : endroit particulièrement fréquenté par des enfants",
+        "nl": "Extra opletten en uw snelheid matigen: plaats waar veel kinderen komen"
+      },
+      {
+        "id": "d",
+        "fr": "Le panneau impose automatiquement une zone 20 km/h",
+        "nl": "Het bord legt automatisch een zone 20 km/u op"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le signal A23 indique un endroit spécialement fréquenté par des enfants (école, plaine de jeux). Il ne fixe pas à lui seul une limite chiffrée mais impose une prudence accrue.",
+      "nl": "Het bord A23 waarschuwt voor een plaats waar veel kinderen komen (school, speelplein). Het legt op zich geen cijferlimiet op, maar verplicht tot verhoogde voorzichtigheid."
+    },
+    "ruleRef": "Art. 66.4 — Panneau A23"
+  },
+  {
+    "id": "sgn_006",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A25"
+    },
+    "question": {
+      "fr": "Que vous signale ce panneau A25 ?",
+      "nl": "Waarvoor waarschuwt dit verkeersbord A25?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une piste cyclable obligatoire",
+        "nl": "Een verplicht fietspad"
+      },
+      {
+        "id": "b",
+        "fr": "Une interdiction de circuler à vélo",
+        "nl": "Een verbod voor fietsers"
+      },
+      {
+        "id": "c",
+        "fr": "Le début d'une zone cyclable limitée à 30 km/h",
+        "nl": "Het begin van een fietszone beperkt tot 30 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "Un endroit où des cyclistes et conducteurs de cyclomoteurs à deux roues débouchent ou traversent",
+        "nl": "Een plaats waar fietsers en bestuurders van tweewielige bromfietsen op de rijbaan komen of oversteken"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le signal de danger A25 annonce un débouché de cyclistes et de cyclomoteurs à deux roues (piste cyclable traversant ou rejoignant la chaussée).",
+      "nl": "Het gevaarsbord A25 kondigt aan dat fietsers en bestuurders van tweewielige bromfietsen de rijbaan oprijden of oversteken."
+    },
+    "ruleRef": "Art. 66.4 — Panneau A25"
+  },
+  {
+    "id": "sgn_007",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A31"
+    },
+    "question": {
+      "fr": "Que signifie ce panneau triangulaire A31 ?",
+      "nl": "Wat betekent dit driehoekige bord A31?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Travaux sur la voie publique",
+        "nl": "Werken op de openbare weg"
+      },
+      {
+        "id": "b",
+        "fr": "Risque de chute de pierres",
+        "nl": "Gevaar voor vallende stenen"
+      },
+      {
+        "id": "c",
+        "fr": "Zone réservée aux engins agricoles",
+        "nl": "Zone voorbehouden aan landbouwvoertuigen"
+      },
+      {
+        "id": "d",
+        "fr": "Route barrée à tous les conducteurs",
+        "nl": "Weg afgesloten voor alle bestuurders"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le panneau A31 signale des travaux sur ou le long de la chaussée. Restez attentif aux limitations temporaires, rétrécissements et ouvriers.",
+      "nl": "Het bord A31 kondigt wegenwerken aan. Let extra op tijdelijke snelheidsbeperkingen, versmallingen en wegwerkers."
+    },
+    "ruleRef": "Art. 66.4 — Panneau A31"
+  },
+  {
+    "id": "sgn_008",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "A45"
+    },
+    "question": {
+      "fr": "Vous approchez d'un passage à niveau avec barrières annoncé par ce signal A45. Si les barrières commencent à se fermer et les feux rouges clignotent, quelle est la gravité de franchir le passage ?",
+      "nl": "U nadert een overweg met slagbomen, aangekondigd door dit bord A45. Hoe zwaar is de overtreding als u toch oversteekt terwijl de slagbomen sluiten en de rode lichten knipperen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 1er degré",
+        "nl": "Overtreding van de 1e graad"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 4e degré (faute très grave)",
+        "nl": "Overtreding van de 4e graad (zeer zware fout)"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad"
+      },
+      {
+        "id": "d",
+        "fr": "Toléré si la demi-barrière laisse un passage",
+        "nl": "Toegelaten als de halve slagboom nog ruimte laat"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le panneau A45 annonce un passage à niveau avec barrières. S'y engager lorsque les barrières sont en mouvement ou que les feux rouges clignotent constitue une infraction du 4e degré (-5 points à l'examen).",
+      "nl": "Het bord A45 kondigt een overweg met slagbomen aan. De overweg oprijden terwijl de slagbomen in beweging zijn of de rode lichten knipperen is een overtreding van de 4e graad (-5 punten op het examen)."
+    },
+    "ruleRef": "Art. 20.2 & Art. 66.4 (A45 — 4e degré)"
+  },
+  {
+    "id": "sgn_009",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A47"
+    },
+    "question": {
+      "fr": "Vous apercevez ce panneau A47. Quel danger vous attend ?",
+      "nl": "U ziet dit verkeersbord A47. Welk gevaar wacht er verderop?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Une gare réservée aux bus",
+        "nl": "Een busstation"
+      },
+      {
+        "id": "b",
+        "fr": "Un passage à niveau avec barrières automatiques",
+        "nl": "Een overweg met automatische slagbomen"
+      },
+      {
+        "id": "c",
+        "fr": "Un passage à niveau sans barrières",
+        "nl": "Een overweg zonder slagbomen"
+      },
+      {
+        "id": "d",
+        "fr": "Une voie réservée aux tramways en site propre",
+        "nl": "Een bijzondere overrijdbare bedding voor trams"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le panneau A47 annonce un passage à niveau non muni de barrières. Ralentissez fortement et vérifiez attentivement les feux lunaires/rouges et l'arrivée éventuelle d'un train.",
+      "nl": "Het bord A47 waarschuwt voor een overweg zonder slagbomen. Vertraag sterk en controleer zorgvuldig de lichten en naderende treinen."
+    },
+    "ruleRef": "Art. 66.4 — Panneau A47"
+  },
+  {
+    "id": "sgn_010",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A51"
+    },
+    "question": {
+      "fr": "Que signifie ce panneau A51 (point d'exclamation) ?",
+      "nl": "Wat betekent dit bord A51 (uitroepteken)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Priorité de droite obligatoire au prochain carrefour",
+        "nl": "Verplichte voorrang van rechts aan het volgende kruispunt"
+      },
+      {
+        "id": "b",
+        "fr": "Fin de toutes les interdictions locales",
+        "nl": "Einde van alle plaatselijke verbodsbepalingen"
+      },
+      {
+        "id": "c",
+        "fr": "Route prioritaire sur 500 mètres",
+        "nl": "Voorrangsweg over 500 meter"
+      },
+      {
+        "id": "d",
+        "fr": "Danger non désigné par un symbole spécial (souvent précisé par un panneau additionnel)",
+        "nl": "Gevaar dat niet door een speciaal symbool wordt aangeduid (vaak verduidelijkt met een onderbord)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le signal A51 signale un danger particulier pour lequel aucun symbole spécifique n'existe ; la nature du danger est généralement précisée sur un panneau additionnel en dessous.",
+      "nl": "Het bord A51 waarschuwt voor een bijzonder gevaar waarvoor geen specifiek symbool bestaat; de aard van het gevaar staat meestal op een onderbord."
+    },
+    "ruleRef": "Art. 66.4 — Panneau A51"
+  },
+  {
+    "id": "sgn_011",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "C1"
+    },
+    "question": {
+      "fr": "Vous vous engagez en voiture dans une rue malgré ce panneau C1 (sans panneau additionnel). Quelle est la gravité de cette infraction ?",
+      "nl": "U rijdt met de auto een straat in ondanks dit bord C1 (zonder onderbord). Hoe zwaar is deze overtreding?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 3e degré (faute grave — sens interdit)",
+        "nl": "Overtreding van de 3e graad (zware fout — verboden richting)"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 1er degré",
+        "nl": "Overtreding van de 1e graad"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad"
+      },
+      {
+        "id": "d",
+        "fr": "Toléré si la rue est courte et dégagée",
+        "nl": "Toegelaten als de straat kort en leeg is"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Franchir un signal C1 (sens interdit pour tout conducteur) constitue une infraction du 3e degré, mettant directement en danger la sécurité des usagers venant en sens inverse.",
+      "nl": "Het negeren van een bord C1 (verboden richting voor iedere bestuurder) is een overtreding van de 3e graad, omdat het tegenliggers rechtstreeks in gevaar brengt."
+    },
+    "ruleRef": "Art. 68.3 (C1) & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sgn_012",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign_group",
+      "refs": [
+        "C1",
+        "M2"
+      ]
+    },
+    "question": {
+      "fr": "Que signifie cette combinaison de signaux C1 + M2 ?",
+      "nl": "Wat betekent deze combinatie van verkeersborden C1 + M2?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Accès interdit uniquement aux cyclistes",
+        "nl": "Verboden toegang enkel voor fietsers"
+      },
+      {
+        "id": "b",
+        "fr": "Sens interdit pour tous les conducteurs, sauf les cyclistes",
+        "nl": "Verboden richting voor alle bestuurders, uitgezonderd fietsers"
+      },
+      {
+        "id": "c",
+        "fr": "Sens interdit sauf pour les cyclistes et les cyclomoteurs classe B",
+        "nl": "Verboden richting behalve voor fietsers en bromfietsen klasse B"
+      },
+      {
+        "id": "d",
+        "fr": "Rue réservée exclusivement aux vélos",
+        "nl": "Straat uitsluitend voorbehouden aan fietsers"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le panneau additionnel M2 exempte les cyclistes (et les conducteurs de speed pedelecs uniquement si M11/M12 le prévoit) du sens interdit C1. En voiture, l'entrée reste strictement interdite.",
+      "nl": "Het onderbord M2 stelt fietsers vrij van het bord C1. Voor auto's en bromfietsen blijft het inrijden strikt verboden."
+    },
+    "ruleRef": "Art. 68.3 — C1 + M2"
+  },
+  {
+    "id": "sgn_013",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign_group",
+      "refs": [
+        "C1",
+        "M3"
+      ]
+    },
+    "question": {
+      "fr": "Qui est autorisé à emprunter cette rue en sens inverse malgré le panneau C1 muni de ce panneau additionnel M3 ?",
+      "nl": "Wie mag deze straat in tegengestelde richting inrijden ondanks het bord C1 met dit onderbord M3?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Uniquement les cyclistes",
+        "nl": "Enkel fietsers"
+      },
+      {
+        "id": "b",
+        "fr": "Tous les deux-roues motorisés, y compris les motos",
+        "nl": "Alle gemotoriseerde tweewielers, inclusief motorfietsen"
+      },
+      {
+        "id": "c",
+        "fr": "Les cyclistes et les cyclomoteurs à deux roues de classe A",
+        "nl": "Fietsers en tweewielige bromfietsen klasse A"
+      },
+      {
+        "id": "d",
+        "fr": "Les cyclistes et les riverains en voiture",
+        "nl": "Fietsers en plaatselijk verkeer met de auto"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le panneau additionnel M3 autorise les cyclistes et les conducteurs de cyclomoteurs à deux roues de classe A (max 25 km/h) à circuler dans les deux sens.",
+      "nl": "Het onderbord M3 laat fietsers en bestuurders van tweewielige bromfietsen klasse A (max. 25 km/u) toe om in beide richtingen te rijden."
+    },
+    "ruleRef": "Art. 68.3 — C1 + M3"
+  },
+  {
+    "id": "sgn_014",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C3"
+    },
+    "question": {
+      "fr": "Que signifie ce panneau rond blanc bordé de rouge (C3) sans panneau additionnel ?",
+      "nl": "Wat betekent dit witte ronde bord met rode rand (C3) zonder onderbord?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Sens unique autorisé dans votre direction",
+        "nl": "Eenrichtingsverkeer toegelaten in uw rijrichting"
+      },
+      {
+        "id": "b",
+        "fr": "Zone de stationnement payant",
+        "nl": "Zone voor betalend parkeren"
+      },
+      {
+        "id": "c",
+        "fr": "Fin de toutes les limitations de vitesse",
+        "nl": "Einde van alle snelheidsbeperkingen"
+      },
+      {
+        "id": "d",
+        "fr": "Accès interdit dans les deux sens à tout conducteur (sauf piétons)",
+        "nl": "Verboden toegang in beide richtingen voor iedere bestuurder (behalve voetgangers)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le signal C3 interdit l'accès dans les deux sens à tout conducteur (voitures, motos, cyclistes en selle). Un piéton (ou cycliste mettant pied à terre) peut toutefois y circuler.",
+      "nl": "Het bord C3 verbiedt de toegang in beide richtingen voor iedere bestuurder (auto's, motoren, fietsende fietsers). Voetgangers (of fietsers te voet met de fiets aan de hand) mogen er wel in."
+    },
+    "ruleRef": "Art. 68.3 — Panneau C3"
+  },
+  {
+    "id": "sgn_015",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C5"
+    },
+    "question": {
+      "fr": "Pouvez-vous emprunter une voie munie de ce signal C5 avec une voiture particulière (catégorie B) ?",
+      "nl": "Mag u met een personenwagen (categorie B) een weg inrijden waarop dit bord C5 staat?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, l'accès est interdit à tous les véhicules à moteur à plus de deux roues et aux motos avec side-car",
+        "nl": "Nee, de toegang is verboden voor alle motorvoertuigen op meer dan twee wielen en motorfietsen met zijspan"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, il n'interdit que les motos",
+        "nl": "Ja, het verbiedt enkel motorfietsen"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, si votre véhicule est 100 % électrique",
+        "nl": "Ja, als uw voertuig 100% elektrisch is"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, uniquement pour déposer un passager",
+        "nl": "Ja, enkel om een passagier af te zetten"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le panneau C5 interdit l'accès aux conducteurs de véhicules à moteur à plus de deux roues (voitures, camionnettes, camions) et aux motocyclettes avec side-car.",
+      "nl": "Het bord C5 verbiedt de toegang voor bestuurders van motorvoertuigen op meer dan twee wielen en motorfietsen met zijspan."
+    },
+    "ruleRef": "Art. 68.3 — Panneau C5"
+  },
+  {
+    "id": "sgn_016",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C11"
+    },
+    "question": {
+      "fr": "À quels usagers ce panneau C11 interdit-il l'accès ?",
+      "nl": "Voor welke weggebruikers verbiedt dit bord C11 de toegang?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Aux motocyclettes uniquement",
+        "nl": "Enkel voor motorfietsen"
+      },
+      {
+        "id": "b",
+        "fr": "Aux cyclistes (y compris les vélos à assistance électrique jusqu'à 25 km/h)",
+        "nl": "Voor fietsers (inclusief elektrische fietsen tot 25 km/u)"
+      },
+      {
+        "id": "c",
+        "fr": "Aux voitures particulières",
+        "nl": "Voor personenwagens"
+      },
+      {
+        "id": "d",
+        "fr": "Aux piétons et trottinettes uniquement",
+        "nl": "Enkel voor voetgangers en steps"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le panneau C11 interdit l'accès aux conducteurs de cycles (vélos classiques et vélos à assistance électrique assimilés).",
+      "nl": "Het bord C11 verbiedt de toegang voor bestuurders van fietsen (klassieke fietsen en gelijkgestelde elektrische fietsen)."
+    },
+    "ruleRef": "Art. 68.3 — Panneau C11"
+  },
+  {
+    "id": "sgn_017",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C31a"
+    },
+    "question": {
+      "fr": "Vous arrivez à un carrefour muni de ce panneau C31a. Que vous est-il interdit de faire ?",
+      "nl": "U nadert een kruispunt met dit verkeersbord C31a. Wat is u verboden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Tourner à droite au prochain carrefour",
+        "nl": "Rechts afslaan aan het volgende kruispunt"
+      },
+      {
+        "id": "b",
+        "fr": "Continuer tout droit",
+        "nl": "Rechtdoor rijden"
+      },
+      {
+        "id": "c",
+        "fr": "Tourner à gauche au prochain carrefour",
+        "nl": "Links afslaan aan het volgende kruispunt"
+      },
+      {
+        "id": "d",
+        "fr": "Dépasser par la gauche avant le carrefour",
+        "nl": "Links inhalen vóór het kruispunt"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le signal C31a interdit de tourner à gauche au prochain carrefour (y compris pour les cyclistes, sauf panneau additionnel M2).",
+      "nl": "Het bord C31a verbiedt links af te slaan aan het volgende kruispunt (ook voor fietsers, tenzij een onderbord M2 hen vrijstelt)."
+    },
+    "ruleRef": "Art. 68.3 — Panneau C31a"
+  },
+  {
+    "id": "sgn_018",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C31b"
+    },
+    "question": {
+      "fr": "Que vous interdit ce signal C31b au prochain carrefour ?",
+      "nl": "Wat verbiedt dit bord C31b aan het volgende kruispunt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "De tourner à gauche",
+        "nl": "Links afslaan"
+      },
+      {
+        "id": "b",
+        "fr": "De faire demi-tour uniquement",
+        "nl": "Enkel rechtsomkeer maken"
+      },
+      {
+        "id": "c",
+        "fr": "De dépasser par la droite",
+        "nl": "Rechts inhalen"
+      },
+      {
+        "id": "d",
+        "fr": "De tourner à droite",
+        "nl": "Rechts afslaan"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le signal C31b interdit de tourner à droite au prochain carrefour.",
+      "nl": "Het bord C31b verbiedt rechts af te slaan aan het volgende kruispunt."
+    },
+    "ruleRef": "Art. 68.3 — Panneau C31b"
+  },
+  {
+    "id": "sgn_019",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C33"
+    },
+    "question": {
+      "fr": "Jusqu'où s'applique l'interdiction de faire demi-tour imposée par ce signal C33 ?",
+      "nl": "Tot waar geldt het keerverbod dat wordt opgelegd door dit bord C33?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "À partir du signal jusqu'au prochain carrefour inclus",
+        "nl": "Vanaf het bord tot en met het volgende kruispunt"
+      },
+      {
+        "id": "b",
+        "fr": "Uniquement sur les 50 mètres qui suivent le panneau",
+        "nl": "Enkel over de eerste 50 meter na het bord"
+      },
+      {
+        "id": "c",
+        "fr": "Sur toute la longueur de la commune",
+        "nl": "Over het volledige grondgebied van de gemeente"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement entre 7 h et 20 h",
+        "nl": "Enkel tussen 7 en 20 uur"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le panneau C33 interdit de faire demi-tour à partir du signal jusqu'au prochain carrefour inclus.",
+      "nl": "Het bord C33 verbiedt rechtsomkeer te maken vanaf het bord tot en met het eerstvolgende kruispunt."
+    },
+    "ruleRef": "Art. 68.3 — Panneau C33"
+  },
+  {
+    "id": "sgn_020",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "C35"
+    },
+    "question": {
+      "fr": "Après ce panneau C35, quel véhicule pouvez-vous encore dépasser par la gauche avec votre voiture ?",
+      "nl": "Welk voertuig mag u na dit bord C35 met uw auto nog links inhalen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un tracteur agricole à 4 roues",
+        "nl": "Een landbouwtractor op 4 wielen"
+      },
+      {
+        "id": "b",
+        "fr": "Un cycliste ou une motocyclette à deux roues sans side-car",
+        "nl": "Een fietser of een tweewielige motorfiets zonder zijspan"
+      },
+      {
+        "id": "c",
+        "fr": "Une voiture lente circulant à 40 km/h",
+        "nl": "Een trage personenwagen die 40 km/u rijdt"
+      },
+      {
+        "id": "d",
+        "fr": "Aucun véhicule, même pas un vélo",
+        "nl": "Geen enkel voertuig, zelfs geen fiets"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "C35 interdit jusqu'au prochain carrefour de dépasser par la gauche un véhicule attelé ou un véhicule à plus de deux roues. Vous pouvez donc encore dépasser un deux-roues (vélo, cyclomoteur, moto sans side-car). Enfreindre C35 est une infraction du 3e degré.",
+      "nl": "C35 verbiedt tot het volgende kruispunt om links een gespan of een voertuig met meer dan twee wielen in te halen. Tweewielers (fiets, bromfiets, motor zonder zijspan) mag u wel inhalen. C35 negeren is een overtreding van de 3e graad."
+    },
+    "ruleRef": "Art. 68.3 (C35) & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sgn_021",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C45"
+    },
+    "question": {
+      "fr": "Que signifie ce panneau C45 ?",
+      "nl": "Wat betekent dit verkeersbord C45?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Fin de toutes les interdictions locales",
+        "nl": "Einde van alle plaatselijke verbodsbepalingen"
+      },
+      {
+        "id": "b",
+        "fr": "Fin de l'interdiction de dépasser",
+        "nl": "Einde van het inhaalverbod"
+      },
+      {
+        "id": "c",
+        "fr": "Fin de la limitation de vitesse imposée par le panneau C43 précédent",
+        "nl": "Einde van de snelheidsbeperking opgelegd door het vorige bord C43"
+      },
+      {
+        "id": "d",
+        "fr": "Vitesse minimale conseillée",
+        "nl": "Aanbevolen minimumsnelheid"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le signal C45 met fin uniquement à la limitation de vitesse indiquée sur le panneau, et rétablit la vitesse maximale générale applicable sur cette voirie.",
+      "nl": "Het bord C45 heft enkel de op het bord aangeduide snelheidsbeperking op, waarna de algemene snelheidslimiet van de weg opnieuw geldt."
+    },
+    "ruleRef": "Art. 68.3 — Panneau C45"
+  },
+  {
+    "id": "sgn_022",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "C46"
+    },
+    "question": {
+      "fr": "À quoi met fin ce panneau blanc barré en noir (C46) ?",
+      "nl": "Aan welke verbodsbepalingen maakt dit wit bord met zwarte schuine streep (C46) een einde?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Également aux interdictions de stationnement (E1/E3)",
+        "nl": "Ook aan de parkeer- en stilstaanverboden (E1/E3)"
+      },
+      {
+        "id": "b",
+        "fr": "Aux règles de priorité de droite",
+        "nl": "Aan de voorrang van rechts"
+      },
+      {
+        "id": "c",
+        "fr": "À une zone 30 signalée par F4a",
+        "nl": "Aan een zone 30 aangeduid door F4a"
+      },
+      {
+        "id": "d",
+        "fr": "À toutes les interdictions locales imposées aux véhicules en mouvement (limitation C43, interdiction de dépasser C35)",
+        "nl": "Aan alle plaatselijke verbodsbepalingen opgelegd aan voertuigen in beweging (snelheid C43, inhaalverbod C35)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "C46 lève toutes les interdictions locales imposées aux véhicules en mouvement (vitesse, dépassement), mais ne met pas fin aux règles zonales (F4a/F4b) ni aux interdictions d'arrêt/stationnement.",
+      "nl": "C46 heft alle plaatselijke verboden voor rijdende voertuigen op (snelheid, inhalen), maar beëindigt geen zonale borden (F4a/F4b) noch parkeerverboden."
+    },
+    "ruleRef": "Art. 68.3 — Panneau C46"
+  },
+  {
+    "id": "sgn_023",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "D1"
+    },
+    "question": {
+      "fr": "À l'approche d'un carrefour muni de ce panneau bleu rond D1 (flèche vers le haut), que devez-vous faire ?",
+      "nl": "U nadert een kruispunt met dit ronde blauwe bord D1 (pijl rechtdoor). Wat bent u verplicht te doen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Suivre obligatoirement la direction tout droit",
+        "nl": "Verplicht de richting rechtdoor volgen"
+      },
+      {
+        "id": "b",
+        "fr": "Rouler sur une route à sens unique tout en pouvant tourner à droite",
+        "nl": "Op een eenrichtingsweg rijden maar wel rechts mogen afslaan"
+      },
+      {
+        "id": "c",
+        "fr": "Emprunter la bande de gauche uniquement",
+        "nl": "Enkel de linkerrijstrook gebruiken"
+      },
+      {
+        "id": "d",
+        "fr": "Suivre la direction conseillée sans obligation",
+        "nl": "De aanbevolen richting volgen zonder verplichting"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Les panneaux ronds bleus de la série D imposent une obligation. D1 (flèche verticale) oblige à continuer tout droit (à ne pas confondre avec F19, rectangulaire, qui signale un sens unique).",
+      "nl": "Ronde blauwe borden uit de D-reeks leggen een verplichting op. D1 (verticale pijl) verplicht rechtdoor te rijden (niet te verwarren met het rechthoekige bord F19 voor eenrichtingsverkeer)."
+    },
+    "ruleRef": "Art. 69.3 — Panneau D1"
+  },
+  {
+    "id": "sgn_024",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "D7"
+    },
+    "question": {
+      "fr": "Vous conduisez une voiture le long d'une voie séparée munie de ce panneau D7. Que signifie-t-il ?",
+      "nl": "U rijdt met de auto langs een afgescheiden weggedeelte met dit bord D7. Wat betekent het?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Zone cyclable partagée avec les voitures",
+        "nl": "Fietszone gedeeld met auto's"
+      },
+      {
+        "id": "b",
+        "fr": "Piste cyclable obligatoire pour les cyclistes et cyclomoteurs classe A — interdite aux voitures",
+        "nl": "Verplicht fietspad voor fietsers en bromfietsen klasse A — verboden voor auto's"
+      },
+      {
+        "id": "c",
+        "fr": "Bande de stationnement réservée aux vélos",
+        "nl": "Parkeerstrook voorbehouden aan fietsen"
+      },
+      {
+        "id": "d",
+        "fr": "Chemin conseillé mais facultatif pour les cyclistes",
+        "nl": "Aanbevolen maar facultatief pad voor fietsers"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Le signal D7 désigne une piste cyclable obligatoire pour les cyclistes et cyclomoteurs classe A (et classe B si panneau additionnel). Les voitures ne peuvent y circuler ni s'y garer.",
+      "nl": "Het bord D7 duidt een verplicht fietspad aan voor fietsers en bromfietsen klasse A (en klasse B met onderbord). Auto's mogen er niet op rijden of parkeren."
+    },
+    "ruleRef": "Art. 69.3 — Panneau D7"
+  },
+  {
+    "id": "sgn_025",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "D9"
+    },
+    "question": {
+      "fr": "Que désigne ce panneau rond bleu D9 divisé verticalement ?",
+      "nl": "Wat duidt dit verticaal verdeelde ronde blauwe bord D9 aan?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Zone résidentielle limitée à 20 km/h",
+        "nl": "Woonerf beperkt tot 20 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "Passage pour piétons et cyclistes traversant la chaussée",
+        "nl": "Oversteekplaats voor voetgangers en fietsers"
+      },
+      {
+        "id": "c",
+        "fr": "Partie de la voie publique réservée aux piétons et aux cyclistes/cyclomoteurs classe A sur deux couloirs séparés",
+        "nl": "Deel van de openbare weg voorbehouden aan voetgangers en fietsers/bromfietsen klasse A met gescheiden stroken"
+      },
+      {
+        "id": "d",
+        "fr": "Rue scolaire temporaire",
+        "nl": "Tijdelijke schoolstraat"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "D9 indique un chemin obligatoire où piétons et cyclistes/cyclomoteurs classe A disposent chacun de leur côté dédié tel qu'illustré sur le panneau.",
+      "nl": "D9 duidt een verplicht pad aan waar voetgangers en fietsers/bromfietsen klasse A elk hun eigen zijde gebruiken zoals afgebeeld op het bord."
+    },
+    "ruleRef": "Art. 69.3 — Panneau D9"
+  },
+  {
+    "id": "sgn_026",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F17"
+    },
+    "question": {
+      "fr": "En voiture particulière, pouvez-vous rouler dans la bande signalée par ce panneau F17 pour dépasser un embouteillage ?",
+      "nl": "Mag u met een personenwagen over de rijstrook aangeduid met dit bord F17 rijden om een file in te halen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, si vous transportez au moins 3 passagers",
+        "nl": "Ja, als u minstens 3 passagiers vervoert"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, en dehors des heures de pointe",
+        "nl": "Ja, buiten de spitsuren"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, à condition de rouler à moins de 30 km/h",
+        "nl": "Ja, op voorwaarde dat u trager dan 30 km/u rijdt"
+      },
+      {
+        "id": "d",
+        "fr": "Non, c'est une bande réservée aux véhicules des services réguliers de transport en commun (sauf pour tourner au carrefour immédiat)",
+        "nl": "Nee, dit is een rijstrook voorbehouden aan voertuigen van geregelde diensten voor gemeenschappelijk vervoer (behalve om aan het onmiddellijk volgende kruispunt af te slaan)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "La bande bus (F17) est réservée aux transports en commun (et aux catégories éventuellement mentionnées sur le panneau). Les autres véhicules ne peuvent l'emprunter qu'à l'approche immédiate d'un carrefour pour changer de direction.",
+      "nl": "De busstrook (F17) is voorbehouden aan het openbaar vervoer (en eventueel vermelde categorieën). Andere bestuurders mogen er enkel op rijden vlak bij een kruispunt om van richting te veranderen."
+    },
+    "ruleRef": "Art. 72.5 & Art. 71.2 — F17"
+  },
+  {
+    "id": "sgn_027",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "flanders",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F117"
+    },
+    "question": {
+      "fr": "En Flandre (notamment à Anvers et à Gand), que vous annonce ce signal F117 ?",
+      "nl": "Wat kondigt dit bord F117 aan in Vlaanderen (onder meer in Antwerpen en Gent)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le début d'une zone de basses émissions (LEZ) réservée aux véhicules répondant aux normes environnementales",
+        "nl": "Het begin van een lage-emissiezone (LEZ) voorbehouden aan voertuigen die aan de milieunormen voldoen"
+      },
+      {
+        "id": "b",
+        "fr": "Une zone de stationnement gratuit pour voitures électriques",
+        "nl": "Een gratis parkeerzone voor elektrische auto's"
+      },
+      {
+        "id": "c",
+        "fr": "La fin d'une zone 30",
+        "nl": "Het einde van een zone 30"
+      },
+      {
+        "id": "d",
+        "fr": "Une zone réservée aux véhicules de plus de 3,5 tonnes",
+        "nl": "Een zone voorbehouden aan voertuigen boven 3,5 ton"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En Flandre, Anvers et Gand appliquent une LEZ permanente signalée par F117 (fin : F118). Les véhicules non conformes doivent disposer d'un pass temporaire payant ou s'exposer à une amende administrative.",
+      "nl": "In Vlaanderen hanteren Antwerpen en Gent een permanente LEZ aangeduid met F117 (einde: F118). Niet-toegelaten voertuigen moeten een dagpas kopen of riskeren een administratieve boete."
+    },
+    "ruleRef": "Décret flamand LEZ & Art. 71.2 (F117)"
+  },
+  {
+    "id": "sgn_028",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "road_signs",
+    "region": "brussels",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F4b"
+    },
+    "question": {
+      "fr": "À Bruxelles, en agglomération, vous franchissez ce panneau de fin de zone 30 (F4b) sans aucun autre panneau de vitesse après. Quelle est désormais votre vitesse maximale ?",
+      "nl": "In Brussel rijdt u binnen de bebouwde kom dit bord einde zone 30 (F4b) voorbij, zonder enig ander snelheidsbord erna. Wat is nu uw maximumsnelheid?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "50 km/h automatiquement",
+        "nl": "Automatisch 50 km/u"
+      },
+      {
+        "id": "b",
+        "fr": "30 km/h, car la règle générale d'agglomération à Bruxelles est 30 km/h",
+        "nl": "30 km/u, want de algemene regel binnen de bebouwde kom in Brussel is 30 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "70 km/h automatiquement",
+        "nl": "Automatisch 70 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "20 km/h",
+        "nl": "20 km/u"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Un panneau F4b met fin à la zone 30, mais laisse s'appliquer la règle générale de la voirie : en agglomération bruxelloise, celle-ci est de 30 km/h, sauf présence d'un signal C43 (50 ou 70).",
+      "nl": "Het bord F4b beëindigt de zone 30, maar daarna geldt de algemene regel van de weg: binnen de Brusselse bebouwde kom blijft dat 30 km/u, tenzij een bord C43 (50 of 70) aanwezig is."
+    },
+    "ruleRef": "Art. 11.1 (Bruxelles) & Art. 71.2 (F4b)"
+  }
+]

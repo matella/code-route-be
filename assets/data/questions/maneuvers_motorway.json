@@ -1,0 +1,842 @@
+[
+  {
+    "id": "man_001",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "zipper_merge"
+    },
+    "question": {
+      "fr": "Dans cette circulation fortement ralentie, la bande de droite se rétrécit devant un chantier. Comment doit s'appliquer le principe de la tirette ?",
+      "nl": "In dit sterk vertraagde verkeer valt de rechterrijstrook weg door werken. Hoe moet het ritsprincipe worden toegepast?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La voiture rouge roule jusqu'au rétrécissement, puis les conducteurs de la bande libre cèdent alternativement le passage à un véhicule",
+        "nl": "De rode auto rijdt door tot aan de versmalling, waarna bestuurders op de vrije rijstrook beurtelings één voertuig laten invoegen"
+      },
+      {
+        "id": "b",
+        "fr": "La voiture rouge s'insère dès qu'elle voit le panneau 500 m avant la fin de bande",
+        "nl": "De rode auto voegt al 500 m vóór het einde van de rijstrook in"
+      },
+      {
+        "id": "c",
+        "fr": "Les voitures de la bande libre ont toujours priorité absolue",
+        "nl": "De auto's op de doorlopende rijstrook hebben altijd absolute voorrang"
+      },
+      {
+        "id": "d",
+        "fr": "Deux voitures de la bande qui disparaît passent avant chaque voiture de la bande libre",
+        "nl": "Telkens twee auto's van de wegvallende strook mogen vóór elke auto van de vrije strook"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le principe de la tirette (Art. 12bis) est obligatoire en cas de circulation fortement ralentie lorsqu'une bande disparaît : les conducteurs roulent jusqu'au rétrécissement et s'intercalent un par un en alternance.",
+      "nl": "Ritsen (Art. 12bis) is verplicht bij sterk vertraagd verkeer wanneer een rijstrook wegvalt: bestuurders rijden door tot vlak voor de versmalling en voegen om beurten één voor één in."
+    },
+    "ruleRef": "Art. 12bis (Tirette / Ritsen)"
+  },
+  {
+    "id": "man_002",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "emergency_corridor"
+    },
+    "question": {
+      "fr": "À quel moment les conducteurs doivent-ils former un couloir de secours (reddingsstrook) sur une chaussée comptant au moins deux bandes dans le même sens ?",
+      "nl": "Op welk moment moeten bestuurders een reddingsstrook vormen op een rijbaan met minstens twee rijstroken in dezelfde richting?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Uniquement dès qu'ils entendent une sirène d'ambulance",
+        "nl": "Enkel zodra zij een sirene van een ziekenwagen horen"
+      },
+      {
+        "id": "b",
+        "fr": "Dès qu'un embouteillage se forme, même si aucun véhicule de secours n'est encore visible",
+        "nl": "Zodra zich een file vormt, ook als er nog geen hulpdienst zichtbaar is"
+      },
+      {
+        "id": "c",
+        "fr": "Uniquement sur ordre d'un agent de police",
+        "nl": "Enkel op bevel van een politieagent"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement sur autoroute en dehors des agglomérations",
+        "nl": "Enkel op de autosnelweg buiten de bebouwde kom"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Depuis le 1er octobre 2020 (Art. 9.8), le couloir de secours est obligatoire dès la formation d'un embouteillage sur toute voirie à au moins 2 bandes par sens, de manière préventive, avant même l'arrivée des secours.",
+      "nl": "Sinds 1 oktober 2020 (Art. 9.8) is een reddingsstrook verplicht zodra een file ontstaat op elke weg met minstens 2 rijstroken per richting, preventief nog vóór de hulpdiensten naderen."
+    },
+    "ruleRef": "Art. 9.8 (Couloir de secours)"
+  },
+  {
+    "id": "man_003",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "emergency_corridor"
+    },
+    "question": {
+      "fr": "Sur une autoroute à 3 bandes dans le même sens en cas d'embouteillage, où doit être formé le couloir de secours ?",
+      "nl": "Waar moet op een autosnelweg met 3 rijstroken in dezelfde richting de reddingsstrook worden gevormd bij file?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Entre la bande du milieu et la bande de droite",
+        "nl": "Tussen de middenrijstrook en de rechterrijstrook"
+      },
+      {
+        "id": "b",
+        "fr": "Uniquement sur la bande d'arrêt d'urgence",
+        "nl": "Enkel op de pechstrook"
+      },
+      {
+        "id": "c",
+        "fr": "Entre la bande de gauche et la bande du milieu (la bande de gauche serre à gauche ; celles du milieu et de droite serrent à droite)",
+        "nl": "Tussen de linkerrijstrook en de middenrijstrook (links wijkt uit naar links; midden en rechts wijken uit naar rechts)"
+      },
+      {
+        "id": "d",
+        "fr": "Au choix des véhicules de secours",
+        "nl": "Naar keuze van de hulpdiensten"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Qu'il y ait 2, 3 ou 4 bandes dans le même sens, les conducteurs de la bande la plus à gauche serrent à gauche et tous les conducteurs des autres bandes serrent à droite, créant le couloir entre la bande de gauche et la bande adjacente.",
+      "nl": "Of er nu 2, 3 of 4 rijstroken zijn: bestuurders op de uiterst linkse strook wijken uit naar links en bestuurders op alle andere stroken naar rechts, zodat de reddingsstrook altijd tussen de linkse en de daarnaast liggende strook ontstaat."
+    },
+    "ruleRef": "Art. 9.8 (Couloir de secours)"
+  },
+  {
+    "id": "man_004",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "overtake_solid_line"
+    },
+    "question": {
+      "fr": "La voiture rouge souhaite dépasser le camion bleu en franchissant cette ligne longitudinale blanche continue. Est-ce autorisé ?",
+      "nl": "De rode auto wil de blauwe vrachtwagen inhalen door over deze doorlopende witte overlangse streep te rijden. Is dat toegelaten?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, si aucun véhicule n'arrive en sens inverse",
+        "nl": "Ja, als er geen tegenligger aankomt"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, si le camion roule en dessous de 50 km/h",
+        "nl": "Ja, als de vrachtwagen trager dan 50 km/u rijdt"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, en actionnant brièvement les phares",
+        "nl": "Ja, na kort knipperen met de lichten"
+      },
+      {
+        "id": "d",
+        "fr": "Non, franchir une ligne blanche continue pour dépasser est strictement interdit (infraction du 3e degré)",
+        "nl": "Nee, een doorlopende witte streep overschrijden om in te halen is strikt verboden (overtreding van de 3e graad)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Il est strictement interdit à tout conducteur de franchir une ligne blanche continue (Art. 72.2). Dépasser en franchissant une ligne continue constitue une infraction du 3e degré.",
+      "nl": "Elke bestuurder is strikt verboden een doorlopende witte streep te overschrijden (Art. 72.2). Inhalen over een doorlopende streep is een overtreding van de 3e graad."
+    },
+    "ruleRef": "Art. 72.2 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "man_005",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "A1a"
+    },
+    "question": {
+      "fr": "Sur une route ordinaire à double sens, dépasser par la gauche au sommet d'une côte ou dans un virage sans visibilité (A1a) constitue une infraction de quel degré ?",
+      "nl": "Op een gewone tweerichtingsweg links inhalen nabij de top van een helling of in een onoverzichtelijke bocht (A1a) is een overtreding van welke graad?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "4e degré (faute très grave — danger mortel)",
+        "nl": "4e graad (zeer zware fout — levensgevaarlijk)"
+      },
+      {
+        "id": "b",
+        "fr": "1er degré",
+        "nl": "1e graad"
+      },
+      {
+        "id": "c",
+        "fr": "2e degré",
+        "nl": "2e graad"
+      },
+      {
+        "id": "d",
+        "fr": "Autorisé si vous klaxonnez avant de dépasser",
+        "nl": "Toegelaten als u vooraf claxonneert"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le dépassement par la gauche à l'approche du sommet d'une côte ou dans un virage lorsque la visibilité est insuffisante (en quittant sa partie de chaussée) est une infraction du 4e degré (Art. 17.2, 2° a).",
+      "nl": "Links inhalen bij het naderen van de top van een helling of in een bocht bij onvoldoende zichtbaarheid (waarbij u de tegenliggerstrook gebruikt) is een overtreding van de 4e graad (Art. 17.2, 2° a)."
+    },
+    "ruleRef": "Art. 17.2, 2° a & AR 30/09/2005 (4e degré)"
+  },
+  {
+    "id": "man_006",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Vous venez de manquer votre sortie d'autoroute (F5) de 50 mètres. Quelle est la gravité de faire marche arrière sur la bande d'arrêt d'urgence pour la reprendre ?",
+      "nl": "U bent uw afrit op de autosnelweg (F5) net 50 meter voorbijgereden. Hoe zwaar is de overtreding als u achteruitrijdt op de pechstrook om ze toch te nemen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 1er degré",
+        "nl": "Overtreding van de 1e graad"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 4e degré (faute très grave)",
+        "nl": "Overtreding van de 4e graad (zeer zware fout)"
+      },
+      {
+        "id": "c",
+        "fr": "Autorisé avec feux de détresse s'il n'y a personne derrière",
+        "nl": "Toegelaten met waarschuwingslichten als er niemand achter u rijdt"
+      },
+      {
+        "id": "d",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Sur autoroute et route pour automobiles, faire demi-tour, faire marche arrière ou rouler en sens inverse constitue une infraction du 4e degré (Art. 21.4, 4°). Continuez toujours jusqu'à la sortie suivante.",
+      "nl": "Op autosnelwegen en autowegen is rechtsomkeer maken, achteruitrijden of spookrijden een overtreding van de 4e graad (Art. 21.4, 4°). Rijd altijd door tot de volgende afrit."
+    },
+    "ruleRef": "Art. 21.4, 4° & AR 30/09/2005 (4e degré)"
+  },
+  {
+    "id": "man_007",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Sur autoroute (F5), emprunter un raccordement transversal aménagé dans la berme centrale pour faire demi-tour est :",
+      "nl": "Op een autosnelweg (F5) een dwarsverbinding in de middenberm gebruiken om te keren is:"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Autorisé en cas d'embouteillage de plus de 30 minutes",
+        "nl": "Toegelaten bij een file van meer dan 30 minuten"
+      },
+      {
+        "id": "b",
+        "fr": "Autorisé uniquement de nuit",
+        "nl": "Enkel 's nachts toegelaten"
+      },
+      {
+        "id": "c",
+        "fr": "Strictement interdit (infraction du 4e degré) : réservé uniquement aux services de police et de secours",
+        "nl": "Strikt verboden (overtreding van de 4e graad): enkel voorbehouden aan politie en hulpdiensten"
+      },
+      {
+        "id": "d",
+        "fr": "Une simple infraction du 1er degré",
+        "nl": "Een gewone overtreding van de 1e graad"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Franchir les raccordements transversaux ou faire demi-tour sur autoroute est formellement interdit (Art. 21.4, 1° et 4°) et sanctionné comme une infraction du 4e degré.",
+      "nl": "Dwarsverbindingen gebruiken of rechtsomkeer maken op een autosnelweg is strikt verboden (Art. 21.4, 1° en 4°) en wordt bestraft als een overtreding van de 4e graad."
+    },
+    "ruleRef": "Art. 21.4, 1° & 4° (4e degré)"
+  },
+  {
+    "id": "man_008",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Dans un bouchon sur autoroute, la sortie se trouve à 300 mètres. Pouvez-vous rouler sur la bande d'arrêt d'urgence pour gagner du temps ?",
+      "nl": "In een file op de autosnelweg ligt uw afrit op 300 meter. Mag u over de pechstrook rijden om tijd te winnen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, si vous roulez à moins de 30 km/h",
+        "nl": "Ja, als u trager dan 30 km/u rijdt"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, dans les 500 derniers mètres avant une sortie",
+        "nl": "Ja, in de laatste 500 meter vóór een afrit"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, uniquement pour les voitures électriques",
+        "nl": "Ja, enkel voor elektrische auto's"
+      },
+      {
+        "id": "d",
+        "fr": "Non, circuler sur la bande d'arrêt d'urgence est interdit (infraction du 3e degré)",
+        "nl": "Nee, rijden op de pechstrook is verboden (overtreding van de 3e graad)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "La bande d'arrêt d'urgence ne fait pas partie de la chaussée destinée à la circulation normale : y rouler pour contourner une file constitue une infraction du 3e degré et gêne l'accès des secours.",
+      "nl": "De pechstrook maakt geen deel uit van de normale rijbaan: erover rijden om een file voorbij te steken is een overtreding van de 3e graad en hindert de hulpdiensten."
+    },
+    "ruleRef": "Art. 9.1 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "man_009",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "B17"
+    },
+    "question": {
+      "fr": "Vous abordez un carrefour où la priorité de droite s'applique (B17). Pouvez-vous dépasser par la gauche une voiture lente dans ce carrefour ?",
+      "nl": "U nadert een kruispunt waar voorrang van rechts geldt (B17). Mag u op dat kruispunt links een trage personenwagen inhalen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, dépasser par la gauche un véhicule à plus de deux roues dans un carrefour à priorité de droite est interdit (3e degré)",
+        "nl": "Nee, links een voertuig op meer dan twee wielen inhalen op een kruispunt met voorrang van rechts is verboden (3e graad)"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, si aucune voiture n'arrive de droite",
+        "nl": "Ja, als er geen auto van rechts komt"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, en klaxonnant préalablement",
+        "nl": "Ja, na voorafgaand geluidssignaal"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, en dehors des agglomérations uniquement",
+        "nl": "Ja, enkel buiten de bebouwde kom"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "L'article 17.2, 2° b interdit le dépassement par la gauche d'un véhicule attelé ou d'un véhicule à plus de deux roues dans les carrefours où la priorité de droite est applicable (infraction du 3e degré).",
+      "nl": "Artikel 17.2, 2° b verbiedt het links inhalen van een gespan of een voertuig met meer dan twee wielen op kruispunten waar voorrang van rechts geldt (overtreding van de 3e graad)."
+    },
+    "ruleRef": "Art. 17.2, 2° b & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "man_010",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "A47"
+    },
+    "question": {
+      "fr": "Pouvez-vous dépasser une voiture par la gauche sur un passage à niveau sans barrières ni feux lumineux (A47) ?",
+      "nl": "Mag u een auto links inhalen op een overweg zonder slagbomen of verkeerslichten (A47)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, si le feu blanc lunaire clignote",
+        "nl": "Ja, als het maanwit licht knippert"
+      },
+      {
+        "id": "b",
+        "fr": "Non, c'est interdit sur tout passage à niveau sans barrières ni feux de circulation (infraction du 3e degré)",
+        "nl": "Nee, dit is verboden op elke overweg zonder slagbomen of verkeerslichten (overtreding van de 3e graad)"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, si la visibilité dépasse 200 mètres",
+        "nl": "Ja, als het zicht meer dan 200 meter bedraagt"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement pour dépasser un tracteur",
+        "nl": "Enkel om een tractor in te halen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "L'article 17.2, 1° interdit le dépassement par la gauche d'un véhicule attelé ou à plus de deux roues sur les passages à niveau signalés par A45 ou A47, sauf s'ils sont munis de barrières ou de feux lumineux de circulation (3e degré).",
+      "nl": "Artikel 17.2, 1° verbiedt links inhalen van een gespan of voertuig op meer dan twee wielen op overwegen aangeduid met A45 of A47, behalve als ze voorzien zijn van slagbomen of verkeerslichten (3e graad)."
+    },
+    "ruleRef": "Art. 17.2, 1° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "man_011",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "C35"
+    },
+    "question": {
+      "fr": "Un conducteur dépasse une camionnette par la gauche alors qu'il vient de franchir ce panneau C35. Quelle est la gravité de cette infraction ?",
+      "nl": "Een bestuurder haalt een bestelwagen links in net nadat hij dit bord C35 voorbijgereden is. Hoe zwaar is deze overtreding?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Infraction du 1er degré",
+        "nl": "Overtreding van de 1e graad"
+      },
+      {
+        "id": "b",
+        "fr": "Infraction du 2e degré",
+        "nl": "Overtreding van de 2e graad"
+      },
+      {
+        "id": "c",
+        "fr": "Infraction du 3e degré (faute grave)",
+        "nl": "Overtreding van de 3e graad (zware fout)"
+      },
+      {
+        "id": "d",
+        "fr": "Aucune infraction si la camionnette roulait lentement",
+        "nl": "Geen overtreding als de bestelwagen traag reed"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Dépasser par la gauche un véhicule à plus de deux roues malgré le signal d'interdiction C35 constitue une infraction du 3e degré.",
+      "nl": "Links een voertuig op meer dan twee wielen inhalen ondanks het verbodsbord C35 is een overtreding van de 3e graad."
+    },
+    "ruleRef": "Art. 68.3 (C35) & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "man_012",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A14"
+    },
+    "question": {
+      "fr": "Sur un dispositif surélevé (annoncé par A14), pouvez-vous dépasser par la gauche un cycliste ?",
+      "nl": "Mag u op een verhoogde inrichting (aangekondigd door A14) een fietser links inhalen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, l'interdiction ne vise que les voitures",
+        "nl": "Ja, het verbod geldt enkel voor auto's"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, si vous roulez à moins de 30 km/h",
+        "nl": "Ja, als u trager dan 30 km/u rijdt"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, si vous laissez 1 mètre de distance",
+        "nl": "Ja, als u 1 meter zijdelingse afstand laat"
+      },
+      {
+        "id": "d",
+        "fr": "Non, sur un dispositif surélevé tout dépassement par la gauche est interdit, même celui d'un cycliste",
+        "nl": "Nee, op een verhoogde inrichting is elk links inhalen verboden, ook dat van een fietser"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Sur les dispositifs surélevés (Art. 22ter & Art. 17.2, 6°), la vitesse est limitée à 30 km/h et TOUT dépassement par la gauche est interdit (y compris des deux-roues et cyclistes).",
+      "nl": "Op verhoogde inrichtingen (Art. 22ter & Art. 17.2, 6°) is de snelheid beperkt tot 30 km/u en is ELK links inhalen verboden (ook van fietsers en tweewielers)."
+    },
+    "ruleRef": "Art. 17.2, 6° & Art. 22ter"
+  },
+  {
+    "id": "man_013",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Dans quel cas le dépassement par la DROITE est-il obligatoire (lorsque l'espace le permet) ?",
+      "nl": "In welk geval is RECHTS inhalen verplicht (wanneer er voldoende ruimte is)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Lorsque le conducteur à dépasser a indiqué son intention de tourner à gauche (ou de ranger son véhicule à gauche) et s'est porté vers la gauche",
+        "nl": "Wanneer de in te halen bestuurder zijn voornemen te kennen gaf links af te slaan (of zich links op te stellen) en zich naar links begeven heeft"
+      },
+      {
+        "id": "b",
+        "fr": "Lorsque le conducteur devant vous roule trop lentement sur la bande du milieu",
+        "nl": "Wanneer de bestuurder voor u te traag rijdt op de middenrijstrook"
+      },
+      {
+        "id": "c",
+        "fr": "Lorsqu'un camion circule sur une autoroute à 3 bandes",
+        "nl": "Wanneer een vrachtwagen op een driebaans-autosnelweg rijdt"
+      },
+      {
+        "id": "d",
+        "fr": "Jamais : le dépassement par la droite est interdit sans aucune exception",
+        "nl": "Nooit: rechts inhalen is zonder enige uitzondering verboden"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "En principe, le dépassement se fait par la gauche. Toutefois, l'article 16.3 impose de dépasser par la droite lorsque le conducteur à dépasser a manifesté son intention de tourner à gauche (ou se garer à gauche) et s'est déporté à gauche.",
+      "nl": "In principe gebeurt inhalen links. Artikel 16.3 verplicht echter rechts in te halen wanneer de voorligger duidelijk heeft aangegeven links te willen afslaan (of zich links op te stellen) en zich naar links verplaatst heeft."
+    },
+    "ruleRef": "Art. 16.3"
+  },
+  {
+    "id": "man_014",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quelle distance latérale minimale devez-vous respecter lorsque vous dépassez un cycliste en agglomération et hors agglomération ?",
+      "nl": "Welke minimale zijdelingse afstand moet u respecteren bij het inhalen van een fietser binnen en buiten de bebouwde kom?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "0,5 m en agglomération et 1 m hors agglomération",
+        "nl": "0,5 m binnen de bebouwde kom en 1 m erbuiten"
+      },
+      {
+        "id": "b",
+        "fr": "1 m en agglomération et 1,5 m hors agglomération",
+        "nl": "1 m binnen de bebouwde kom en 1,5 m buiten de bebouwde kom"
+      },
+      {
+        "id": "c",
+        "fr": "1,5 m en agglomération et 2 m hors agglomération",
+        "nl": "1,5 m binnen de bebouwde kom en 2 m erbuiten"
+      },
+      {
+        "id": "d",
+        "fr": "1 m partout en Belgique",
+        "nl": "1 m overal in België"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Selon l'article 40ter, tout conducteur doit laisser une distance latérale d'au moins 1 mètre en agglomération et d'au moins 1,5 mètre hors agglomération entre son véhicule et un cycliste ou conducteur de cyclomoteur à deux roues.",
+      "nl": "Volgens artikel 40ter moet elke bestuurder minstens 1 meter zijdelingse afstand laten binnen de bebouwde kom en minstens 1,5 meter buiten de bebouwde kom bij het voorbijrijden van een fietser of tweewielige bromfietser."
+    },
+    "ruleRef": "Art. 40ter"
+  },
+  {
+    "id": "man_015",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Sur une autoroute (F5) à 3 bandes avec une circulation fluide, la bande de droite est libre sur plusieurs centaines de mètres. Où devez-vous rouler ?",
+      "nl": "Op een autosnelweg (F5) met 3 rijstroken en vlot verkeer is de rechterrijstrook over honderden meters vrij. Waar moet u rijden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Sur la bande du milieu pour éviter les camions",
+        "nl": "Op de middenrijstrook om vrachtwagens te vermijden"
+      },
+      {
+        "id": "b",
+        "fr": "Sur la bande de votre choix si vous roulez à 120 km/h",
+        "nl": "Op de rijstrook naar keuze als u 120 km/u rijdt"
+      },
+      {
+        "id": "c",
+        "fr": "Sur la bande de droite : rouler inutilement sur la bande du milieu est interdit",
+        "nl": "Op de rechterrijstrook: onnodig op de middenrijstrook blijven rijden is verboden"
+      },
+      {
+        "id": "d",
+        "fr": "Sur la bande de gauche si la bande du milieu est vide",
+        "nl": "Op de linkerrijstrook als de middenrijstrook leeg is"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Tout conducteur doit se tenir le plus près possible du bord droit de la chaussée (Art. 9.3.1). Rester sur la bande du milieu alors que la bande de droite est libre (« conducteur du milieu » / middenvakrijder) est une infraction du 2e degré.",
+      "nl": "Elke bestuurder moet zo dicht mogelijk bij de rechterrand van de rijbaan rijden (Art. 9.3.1). Onnodig op de middenrijstrook blijven rijden (middenvakrijden) is een overtreding van de 2e graad."
+    },
+    "ruleRef": "Art. 9.3.1"
+  },
+  {
+    "id": "man_016",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Quel véhicule est autorisé à accéder à une autoroute (F5) ?",
+      "nl": "Welk voertuig mag een autosnelweg (F5) oprijden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un cyclomoteur classe B (45 km/h)",
+        "nl": "Een bromfiets klasse B (45 km/u)"
+      },
+      {
+        "id": "b",
+        "fr": "Un véhicule agricole limité à 40 km/h",
+        "nl": "Een landbouwvoertuig beperkt tot 40 km/u"
+      },
+      {
+        "id": "c",
+        "fr": "Un speed pedelec (45 km/h)",
+        "nl": "Een speedpedelec (45 km/u)"
+      },
+      {
+        "id": "d",
+        "fr": "Une voiture ou motocyclette capable d'atteindre au moins 70 km/h en palier",
+        "nl": "Een auto of motorfiets die op een horizontale weg minstens 70 km/u kan halen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "L'accès aux autoroutes (Art. 21.1) est réservé aux véhicules à moteur et leurs remorques capables d'atteindre au moins 70 km/h en palier (à l'exclusion des cyclomoteurs, speed pedelecs, véhicules agricoles et trains de véhicules forains).",
+      "nl": "De toegang tot autosnelwegen (Art. 21.1) is voorbehouden aan motorvoertuigen en hun aanhangwagens die op een horizontale weg minstens 70 km/u kunnen bereiken (geen bromfietsen, speedpedelecs of landbouwvoertuigen)."
+    },
+    "ruleRef": "Art. 21.1"
+  },
+  {
+    "id": "man_017",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F9"
+    },
+    "question": {
+      "fr": "Quelle est une différence clé entre une autoroute (F5) et une route pour automobiles (F9) ?",
+      "nl": "Wat is een belangrijk verschil tussen een autosnelweg (F5) en een autoweg (F9)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Sur une route pour automobiles (F9), il n'y a pas de vitesse minimale obligatoire de 70 km/h et elle peut comporter des carrefours à niveau ou des feux",
+        "nl": "Op een autoweg (F9) geldt geen verplichte minimumsnelheid van 70 km/u en kunnen gelijkgrondse kruispunten of verkeerslichten voorkomen"
+      },
+      {
+        "id": "b",
+        "fr": "Les cyclistes sont autorisés sur une route pour automobiles (F9)",
+        "nl": "Fietsers zijn toegelaten op een autoweg (F9)"
+      },
+      {
+        "id": "c",
+        "fr": "Le demi-tour est autorisé sur une route pour automobiles (F9)",
+        "nl": "Rechtsomkeer maken is toegelaten op een autoweg (F9)"
+      },
+      {
+        "id": "d",
+        "fr": "La limite est toujours de 120 km/h sur F9, même avec une seule bande par sens",
+        "nl": "Op F9 is de limiet altijd 120 km/u, zelfs met één rijstrook per richting"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Contrairement à l'autoroute (F5), une route pour automobiles (F9) n'impose pas de vitesse minimale de 70 km/h, peut présenter des carrefours/feux et suit la limite régionale (70 ou 90 km/h) si elle ne dispose pas de 2×2 bandes séparées par une berme centrale.",
+      "nl": "In tegenstelling tot een autosnelweg (F5) heeft een autoweg (F9) geen minimumsnelheid van 70 km/u, kan ze kruispunten/lichten hebben en geldt de gewestelijke limiet (70 of 90 km/u) zonder fysiek gescheiden 2×2 rijstroken."
+    },
+    "ruleRef": "Art. 21 & Art. 22"
+  },
+  {
+    "id": "man_018",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous empruntez une bretelle d'accès (bande d'accélération) pour rejoindre une autoroute très fréquentée. Qui a la priorité ?",
+      "nl": "U rijdt via een oprit (invoegstrook) een drukke autosnelweg op. Wie heeft voorrang?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous avez priorité de droite sur la bande de droite",
+        "nl": "U hebt voorrang van rechts op de rechterrijstrook"
+      },
+      {
+        "id": "b",
+        "fr": "Les conducteurs circulant déjà sur l'autoroute ont priorité : vous effectuez une manœuvre d'insertion",
+        "nl": "Bestuurders die al op de autosnelweg rijden hebben voorrang: u voert een invoegmanoeuvre uit"
+      },
+      {
+        "id": "c",
+        "fr": "Le principe de la tirette s'applique automatiquement",
+        "nl": "Het ritsprincipe geldt automatisch"
+      },
+      {
+        "id": "d",
+        "fr": "Vous devez vous arrêter au début de la bande d'accélération",
+        "nl": "U moet aan het begin van de invoegstrook stoppen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "S'insérer sur une autoroute depuis une bande d'accélération constitue une manœuvre (et est généralement signalé par B1) : vous devez céder le passage aux usagers déjà sur l'autoroute. Le principe de la tirette ne s'applique pas aux bretelles d'accès.",
+      "nl": "Invoegen vanaf een oprit is een manoeuvre (en meestal met B1 aangeduid): u moet voorrang verlenen aan het verkeer op de autosnelweg. Ritsen is niet van toepassing op opritten."
+    },
+    "ruleRef": "Art. 12.4 & Art. 12bis"
+  },
+  {
+    "id": "man_019",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Au centre de la chaussée figurent côte à côte une ligne blanche continue et une ligne blanche discontinue. La ligne DISCONTINUE est de votre côté. Pouvez-vous la franchir pour dépasser ?",
+      "nl": "In het midden van de rijbaan lopen een doorlopende en een onderbroken witte streep naast elkaar. De ONDERBROKEN streep ligt aan uw kant. Mag u ze overschrijden om in te halen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, la présence d'une ligne continue à côté interdit toujours le dépassement",
+        "nl": "Nee, de aanwezigheid van een doorlopende streep ernaast verbiedt altijd inhalen"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, mais vous ne pourrez plus franchir la ligne pour vous rabattre",
+        "nl": "Ja, maar u mag de streep daarna niet meer overschrijden om terug naar rechts te gaan"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, vous ne tenez compte que de la ligne la plus proche de votre côté (et pouvez ensuite vous rabattre à droite)",
+        "nl": "Ja, u houdt enkel rekening met de streep die het dichtst bij u ligt (en mag daarna terug naar rechts invoegen)"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement pour dépasser un cycliste",
+        "nl": "Enkel om een fietser in te halen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Lorsqu'une ligne continue et une ligne discontinue sont juxtaposées, le conducteur ne tient compte que de celle qui se trouve de son côté (Art. 72.2). Si la ligne discontinue est de son côté, il peut la franchir pour dépasser puis revenir sur sa bande.",
+      "nl": "Wanneer een doorlopende en onderbroken streep naast elkaar liggen, moet u enkel rekening houden met de streep aan uw kant (Art. 72.2). Ligt de onderbroken streep aan uw kant, dan mag u ze overschrijden om in te halen en nadien terug naar rechts invoegen."
+    },
+    "ruleRef": "Art. 72.2"
+  },
+  {
+    "id": "man_020",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "maneuvers_motorway",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Sur une autoroute embouteillée à 3 bandes dans le même sens, votre file de droite avance à 35 km/h tandis que la file du milieu avance à 20 km/h. Commettez-vous un dépassement interdit par la droite ?",
+      "nl": "Op een verzadigde autosnelweg met 3 rijstroken in dezelfde richting rijdt uw rechterrijstrook 35 km/u terwijl de middenrijstrook 20 km/u rijdt. Haalt u verboden rechts in?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, vous devez ralentir à 20 km/h pour ne jamais devancer la file du milieu",
+        "nl": "Ja, u moet vertragen tot 20 km/u om de middenrijstrook nooit voorbij te rijden"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, sauf si vous actionnez vos feux de détresse",
+        "nl": "Ja, behalve als u uw waarschuwingsknipperlichten aanzet"
+      },
+      {
+        "id": "c",
+        "fr": "Oui, infraction du 3e degré",
+        "nl": "Ja, overtreding van de 3e graad"
+      },
+      {
+        "id": "d",
+        "fr": "Non, lorsque la densité de la circulation entraîne la formation de files, le fait qu'une file avance plus vite n'est pas considéré comme un dépassement",
+        "nl": "Nee, bij druk verkeer in files wordt sneller rijden op een rijstrook niet als inhalen beschouwd"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Selon l'article 16.2 (et 9.4), lorsque les véhicules circulent en files parallèles en raison de la densité du trafic (ou en agglomération/sur bandes à flèches de sélection), avancer plus vite dans une file de droite n'est pas un dépassement.",
+      "nl": "Volgens artikel 16.2 (en 9.4) wordt het sneller rijden op een rechterrijstrook bij fileverkeer in parallelle rijen (of binnen de bebouwde kom / voorsorteringsstroken) niet als inhalen beschouwd."
+    },
+    "ruleRef": "Art. 16.2 & Art. 9.4"
+  }
+]

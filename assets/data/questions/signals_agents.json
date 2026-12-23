@@ -1,0 +1,756 @@
+[
+  {
+    "id": "sig_001",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_stop_all"
+    },
+    "question": {
+      "fr": "Au carrefour, un agent qualifié lève un bras verticalement. Que doivent faire les conducteurs ?",
+      "nl": "Op het kruispunt steekt een bevoegd persoon één arm verticaal omhoog. Wat moeten de bestuurders doen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Seule la voiture rouge doit s'arrêter",
+        "nl": "Enkel de rode auto moet stoppen"
+      },
+      {
+        "id": "b",
+        "fr": "Tous les usagers peuvent avancer au ralenti",
+        "nl": "Alle weggebruikers mogen stapvoets doorrijden"
+      },
+      {
+        "id": "c",
+        "fr": "Tous les usagers doivent s'arrêter (ceux déjà engagés dans le carrefour doivent le dégager)",
+        "nl": "Alle weggebruikers moeten stoppen (wie zich al op het kruispunt bevindt, moet het ontruimen)"
+      },
+      {
+        "id": "d",
+        "fr": "Les véhicules venant de droite ont priorité",
+        "nl": "De voertuigen van rechts hebben voorrang"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Un bras levé verticalement signifie arrêt pour tous les usagers, sauf ceux déjà dans le carrefour qui doivent l'évacuer. Ignorer l'injonction d'un agent qualifié est une infraction du 4e degré.",
+      "nl": "Een verticaal opgeheven arm betekent stoppen voor alle weggebruikers, behalve wie zich al op het kruispunt bevindt en dit moet ontruimen. Een bevel van een bevoegd persoon negeren is een overtreding van de 4e graad."
+    },
+    "ruleRef": "Art. 4.2, 1° & AR 30/09/2005 (4e degré)"
+  },
+  {
+    "id": "sig_002",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_stop_front"
+    },
+    "question": {
+      "fr": "Vous conduisez la voiture rouge et faites face à l'agent qualifié qui tend les deux bras horizontalement. Que devez-vous faire ?",
+      "nl": "U bestuurt de rode auto en rijdt recht op de bevoegde persoon af die beide armen horizontaal uitstrekt. Wat moet u doen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Passer tout droit en contournant l'agent",
+        "nl": "Rechtdoor rijden en om de agent heen rijden"
+      },
+      {
+        "id": "b",
+        "fr": "Tourner uniquement à droite",
+        "nl": "Enkel rechts afslaan"
+      },
+      {
+        "id": "c",
+        "fr": "Klaxonner puis traverser prudemment",
+        "nl": "Claxonneren en voorzichtig oversteken"
+      },
+      {
+        "id": "d",
+        "fr": "Vous arrêter avant le carrefour : l'arrêt s'impose aux usagers venant de face et de dos",
+        "nl": "Stoppen vóór het kruispunt: het stopbevel geldt voor weggebruikers die van voren of van achteren naderen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Les bras tendus horizontalement imposent l'arrêt aux usagers venant de directions qui coupent celle des bras (face et dos de l'agent). Ne pas s'arrêter est une infraction du 4e degré.",
+      "nl": "Horizontaal uitgestrekte armen verplichten weggebruikers die dwars op de armen naderen (voor- en achterzijde van de agent) om te stoppen. Niet stoppen is een overtreding van de 4e graad."
+    },
+    "ruleRef": "Art. 4.2, 2° & AR 30/09/2005 (4e degré)"
+  },
+  {
+    "id": "sig_003",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_proceed"
+    },
+    "question": {
+      "fr": "Vous conduisez la voiture rouge. L'agent se tient de profil par rapport à vous, bras tendus parallèlement à votre trajectoire. Qui peut avancer ?",
+      "nl": "U bestuurt de rode auto. De agent staat zijdelings ten opzichte van u met de armen evenwijdig aan uw rijrichting. Wie mag doorrijden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "La voiture rouge peut avancer ; la voiture bleue doit s'arrêter",
+        "nl": "De rode auto mag doorrijden; de blauwe auto moet stoppen"
+      },
+      {
+        "id": "b",
+        "fr": "La voiture bleue peut avancer ; la voiture rouge doit s'arrêter",
+        "nl": "De blauwe auto mag doorrijden; de rode auto moet stoppen"
+      },
+      {
+        "id": "c",
+        "fr": "Les deux voitures doivent s'arrêter",
+        "nl": "Beide auto's moeten stoppen"
+      },
+      {
+        "id": "d",
+        "fr": "Les deux voitures peuvent avancer en appliquant la priorité de droite",
+        "nl": "Beide auto's mogen doorrijden met voorrang van rechts"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Les usagers qui circulent dans le sens parallèle aux bras tendus de l'agent (voiture rouge) sont autorisés à passer, tandis que ceux qui font face ou dos à l'agent (voiture bleue) doivent s'arrêter.",
+      "nl": "Weggebruikers die evenwijdig aan de uitgestrekte armen rijden (rode auto) mogen doorrijden, terwijl bestuurders die recht op de voor- of achterkant van de agent afrijden (blauwe auto) moeten stoppen."
+    },
+    "ruleRef": "Art. 4.2, 2°"
+  },
+  {
+    "id": "sig_004",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "agent_stop_front"
+    },
+    "question": {
+      "fr": "Le feu tricolore devant vous est VERT et vous roulez sur une route prioritaire (B9), mais un policier vous impose l'arrêt. Que devez-vous respecter ?",
+      "nl": "Het verkeerslicht voor u staat op GROEN en u rijdt op een voorrangsweg (B9), maar een politieagent geeft u een stopteken. Wat moet u opvolgen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Le feu vert, car les feux priment sur les agents",
+        "nl": "Het groene licht, want verkeerslichten hebben voorrang op agenten"
+      },
+      {
+        "id": "b",
+        "fr": "L'injonction du policier : vous devez vous arrêter immédiatement",
+        "nl": "Het bevel van de politieagent: u moet onmiddellijk stoppen"
+      },
+      {
+        "id": "c",
+        "fr": "Le panneau B9, car vous êtes sur une voie prioritaire",
+        "nl": "Het bord B9, want u rijdt op een voorrangsweg"
+      },
+      {
+        "id": "d",
+        "fr": "Vous avancez prudemment en lui faisant signe",
+        "nl": "U rijdt voorzichtig door terwijl u teken doet"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Dans la hiérarchie du Code de la route, les injonctions des agents qualifiés prévalent toujours sur les feux lumineux, les panneaux et les règles générales. Ne pas obéir est une infraction du 4e degré.",
+      "nl": "In de hiërarchie van de wegcode gaan bevelen van bevoegde personen altijd boven verkeerslichten, verkeersborden en algemene verkeersregels. Niet gehoorzamen is een overtreding van de 4e graad."
+    },
+    "ruleRef": "Art. 4.4 & Art. 6.1 (4e degré)"
+  },
+  {
+    "id": "sig_005",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Quel est l'ordre exact de la hiérarchie des règles de circulation en Belgique, de la plus forte à la plus faible ?",
+      "nl": "Wat is de juiste volgorde van de hiërarchie van de verkeersregels in België, van hoog naar laag?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Feux lumineux > Agents qualifiés > Signaux routiers > Règles générales",
+        "nl": "Verkeerslichten > Bevoegde personen > Verkeersborden > Verkeersregels"
+      },
+      {
+        "id": "b",
+        "fr": "Signaux routiers > Feux lumineux > Agents qualifiés > Règles générales",
+        "nl": "Verkeersborden > Verkeerslichten > Bevoegde personen > Verkeersregels"
+      },
+      {
+        "id": "c",
+        "fr": "Agents qualifiés > Feux lumineux > Signaux routiers > Règles générales",
+        "nl": "Bevoegde personen > Verkeerslichten > Verkeersborden > Verkeersregels"
+      },
+      {
+        "id": "d",
+        "fr": "Agents qualifiés > Signaux routiers > Feux lumineux > Règles générales",
+        "nl": "Bevoegde personen > Verkeersborden > Verkeerslichten > Verkeersregels"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En Belgique, les injonctions des agents qualifiés priment sur la signalisation lumineuse, qui prime sur les signaux routiers de priorité, qui priment eux-mêmes sur les règles générales de circulation.",
+      "nl": "In België gaan bevelen van bevoegde personen boven verkeerslichten, die op hun beurt boven verkeersborden gaan, die boven de algemene verkeersregels staan."
+    },
+    "ruleRef": "Art. 6.1, 6.2 & 6.3"
+  },
+  {
+    "id": "sig_006",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Un policier placé sur la chaussée balance son bras de haut en bas (mouvement vertical) de votre côté. Que vous ordonne-t-il ?",
+      "nl": "Een politieagent op de rijbaan beweegt zijn arm aan uw zijde op en neer. Wat beveelt hij u?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "D'accélérer pour dégager le carrefour",
+        "nl": "Te versnellen om het kruispunt vrij te maken"
+      },
+      {
+        "id": "b",
+        "fr": "De faire demi-tour immédiatement",
+        "nl": "Onmiddellijk rechtsomkeer te maken"
+      },
+      {
+        "id": "c",
+        "fr": "De vous ranger définitivement sur le trottoir",
+        "nl": "Definitief op het trottoir te parkeren"
+      },
+      {
+        "id": "d",
+        "fr": "De ralentir",
+        "nl": "Te vertragen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le balancement transversal d'un feu rouge signifie arrêt, tandis que le mouvement de haut en bas du bras tendu ordonne de ralentir aux conducteurs approchant du côté de ce bras.",
+      "nl": "Het dwars zwaaien met een rood licht betekent stoppen, terwijl het op- en neerbewegen van de arm de bestuurders aan die zijde beveelt te vertragen."
+    },
+    "ruleRef": "Art. 4.2, 3°"
+  },
+  {
+    "id": "sig_007",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "De nuit, un agent qualifié balance transversalement un feu rouge devant vous. Que signifie cette injonction ?",
+      "nl": "'s Nachts zwaait een bevoegd persoon dwars met een rood licht voor u. Wat betekent dit teken?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Arrêt obligatoire pour les conducteurs vers lesquels le feu est dirigé",
+        "nl": "Verplicht stoppen voor de bestuurders naar wie het licht is gericht"
+      },
+      {
+        "id": "b",
+        "fr": "Ralentir sans s'arrêter",
+        "nl": "Vertragen zonder te stoppen"
+      },
+      {
+        "id": "c",
+        "fr": "Contourner l'agent par la gauche",
+        "nl": "Links om de agent heen rijden"
+      },
+      {
+        "id": "d",
+        "fr": "Allumer vos feux de route",
+        "nl": "Uw grootlichten aanzetten"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Le balancement transversal d'un feu rouge par un agent qualifié impose l'arrêt aux conducteurs vers lesquels il est dirigé.",
+      "nl": "Het dwars zwaaien met een rood licht door een bevoegd persoon betekent stoppen voor de bestuurders naar wie het gericht is."
+    },
+    "ruleRef": "Art. 4.2, 3°"
+  },
+  {
+    "id": "sig_008",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "diagram",
+      "ref": "traffic_light_green_arrow"
+    },
+    "question": {
+      "fr": "Vous conduisez la voiture rouge face à un feu rouge plein accompagné d'une flèche verte d'évacuation vers la droite. Pouvez-vous tourner à droite ?",
+      "nl": "U bestuurt de rode auto voor een vol rood licht met een verlichte groene pijl naar rechts. Mag u rechts afslaan?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, avec priorité absolue sur tous les usagers",
+        "nl": "Ja, met absolute voorrang op alle weggebruikers"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, uniquement après avoir cédé le passage aux conducteurs venant d'autres directions et aux piétons",
+        "nl": "Ja, maar enkel nadat u voorrang hebt verleend aan bestuurders uit andere richtingen en aan voetgangers"
+      },
+      {
+        "id": "c",
+        "fr": "Non, le feu rouge interdit toujours de tourner à droite",
+        "nl": "Nee, het rode licht verbiedt altijd rechts af te slaan"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, et vous pouvez aussi continuer tout droit prudemment",
+        "nl": "Ja, en u mag ook voorzichtig rechtdoor rijden"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Lorsqu'une ou plusieurs flèches vertes s'allument en même temps qu'un feu rouge plein, vous ne pouvez avancer que dans le sens de la flèche ET à condition de céder le passage aux conducteurs venant d'autres directions et aux piétons. Franchir le feu rouge tout droit est une infraction du 3e degré.",
+      "nl": "Wanneer een groene pijl samen met een vol rood licht brandt, mag u enkel in de richting van de pijl rijden OP VOORWAARDE dat u voorrang verleent aan bestuurders uit andere richtingen en voetgangers. Toch rechtdoor rijden door rood is een overtreding van de 3e graad."
+    },
+    "ruleRef": "Art. 61.1, 5° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_009",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "question": {
+      "fr": "Franchir un feu rouge fixe à un carrefour constitue en Belgique une infraction de quel degré ?",
+      "nl": "Door een vast rood verkeerslicht rijden op een kruispunt is in België een overtreding van welke graad?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "1er degré",
+        "nl": "1e graad"
+      },
+      {
+        "id": "b",
+        "fr": "2e degré",
+        "nl": "2e graad"
+      },
+      {
+        "id": "c",
+        "fr": "3e degré (infraction grave, -5 points à l'examen)",
+        "nl": "3e graad (zware overtreding, -5 punten op het examen)"
+      },
+      {
+        "id": "d",
+        "fr": "Simple avertissement s'il n'y a pas d'autre véhicule",
+        "nl": "Gewone waarschuwing als er geen ander voertuig is"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le non-respect d'un feu rouge fixe est une infraction du 3e degré (amende lourde / retrait possible et -5 points à l'examen théorique). L'arrêt doit se faire avant la ligne d'arrêt ou avant le feu.",
+      "nl": "Een vast rood licht negeren is een overtreding van de 3e graad (zware boete / mogelijk rijverbod en -5 punten op het theorie-examen). U moet stoppen vóór de stopstreep of vóór het licht."
+    },
+    "ruleRef": "Art. 61.1, 1° & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_010",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "En approchant d'un carrefour, le feu passe au jaune-orange fixe. Quelle est la règle exacte ?",
+      "nl": "Bij het naderen van een kruispunt springt het licht op vast oranjegeel. Wat is de juiste regel?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous devez accélérer pour passer avant le rouge",
+        "nl": "U moet versnellen om nog voor rood over te steken"
+      },
+      {
+        "id": "b",
+        "fr": "Vous pouvez toujours passer librement tant que le feu n'est pas rouge",
+        "nl": "U mag altijd vrij doorrijden zolang het licht niet rood is"
+      },
+      {
+        "id": "c",
+        "fr": "Vous devez freiner brusquement quelle que soit la distance du véhicule derrière vous",
+        "nl": "U moet bruusk remmen ongeacht de afstand tot de achterligger"
+      },
+      {
+        "id": "d",
+        "fr": "Il est interdit de franchir la ligne d'arrêt, sauf si vous êtes si proche que vous ne pouvez plus vous arrêter en sécurité",
+        "nl": "Het is verboden de stopstreep voorbij te rijden, tenzij u al zo dichtbij bent dat u niet meer veilig kunt stoppen"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Le feu jaune-orange fixe interdit de franchir la ligne d'arrêt (ou le signal), à moins que vous en soyez déjà si proche que l'arrêt dans des conditions de sécurité suffisantes soit impossible ; dans ce cas, dégagez le carrefour sans mettre autrui en danger.",
+      "nl": "Het vast oranjegele licht verbiedt de stopstreep (of het licht) voorbij te rijden, tenzij u zo dichtbij bent dat veilig stoppen niet meer mogelijk is; dan mag u doorrijden zonder anderen in gevaar te brengen."
+    },
+    "ruleRef": "Art. 61.1, 2°"
+  },
+  {
+    "id": "sig_011",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B1"
+    },
+    "question": {
+      "fr": "À un carrefour, les feux clignotent au jaune-orange et un panneau B1 (cédez le passage) est fixé sous votre feu. Quelle règle s'applique ?",
+      "nl": "Op een kruispunt knipperen de lichten oranjegeel en onder uw licht staat een bord B1 (voorrang verlenen). Welke regel geldt?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Redoubler de prudence et respecter le panneau B1 (céder le passage)",
+        "nl": "Dubbel voorzichtig zijn en het bord B1 (voorrang verlenen) naleven"
+      },
+      {
+        "id": "b",
+        "fr": "Appliquer uniquement la priorité de droite en ignorant B1",
+        "nl": "Enkel voorrang van rechts toepassen en B1 negeren"
+      },
+      {
+        "id": "c",
+        "fr": "S'arrêter obligatoirement 3 secondes comme à un STOP",
+        "nl": "Verplicht 3 seconden stoppen zoals bij een STOP-bord"
+      },
+      {
+        "id": "d",
+        "fr": "Vous avez priorité car le feu clignote",
+        "nl": "U hebt voorrang omdat het licht knippert"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Un feu jaune-orange clignotant impose une double prudence sans modifier les règles de priorité : les panneaux de priorité (ici B1) reprennent donc tout leur effet.",
+      "nl": "Een knipperend oranjegeel licht verplicht tot dubbele voorzichtigheid zonder de voorrangsregels te wijzigen: de voorrangsborden (hier B1) gelden dus opnieuw."
+    },
+    "ruleRef": "Art. 6.3 & Art. 64.1"
+  },
+  {
+    "id": "sig_012",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "A47"
+    },
+    "question": {
+      "fr": "À un passage à niveau sans barrières (A47), les deux feux rouges clignotent en alternance et le signal sonore retentit, mais aucun train n'est encore visible. Que faites-vous ?",
+      "nl": "Aan een overweg zonder slagbomen (A47) knipperen de twee rode lichten afwisselend en klinkt het belsignaal, maar u ziet nog geen trein. Wat doet u?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Traverser rapidement tant qu'aucun train n'est en vue",
+        "nl": "Snel oversteken zolang er geen trein te zien is"
+      },
+      {
+        "id": "b",
+        "fr": "Vous arrêter immédiatement avant le signal : passer maintenant est une infraction du 4e degré",
+        "nl": "Onmiddellijk stoppen vóór het licht: nu doorrijden is een overtreding van de 4e graad"
+      },
+      {
+        "id": "c",
+        "fr": "Avancer jusqu'aux rails puis vérifier",
+        "nl": "Tot op de sporen rijden en dan kijken"
+      },
+      {
+        "id": "d",
+        "fr": "Uniquement ralentir à 20 km/h",
+        "nl": "Enkel vertragen tot 20 km/u"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Deux feux rouges clignotants alternatifs ou un signal sonore à un passage à niveau imposent l'arrêt absolu. S'y engager constitue une infraction du 4e degré (danger mortel).",
+      "nl": "Twee afwisselend knipperende rode lichten of een geluidsignaal aan een overweg verplichten absoluut tot stoppen. Toch doorrijden is een overtreding van de 4e graad (levensgevaarlijk)."
+    },
+    "ruleRef": "Art. 20.2 & Art. 64.2 (4e degré)"
+  },
+  {
+    "id": "sig_013",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "A45"
+    },
+    "question": {
+      "fr": "À un passage à niveau, un feu blanc lunaire clignote. Que vous indique ce feu ?",
+      "nl": "Aan een overweg knippert een maanwit licht. Wat geeft dit licht aan?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Un train arrive dans moins de 30 secondes",
+        "nl": "Er nadert binnen 30 seconden een trein"
+      },
+      {
+        "id": "b",
+        "fr": "Le passage à niveau est en panne, arrêt obligatoire",
+        "nl": "De overweg is defect, verplicht stoppen"
+      },
+      {
+        "id": "c",
+        "fr": "La signalisation fonctionne et vous pouvez franchir le passage à niveau avec prudence",
+        "nl": "De beveiliging werkt en u mag de overweg voorzichtig oversteken"
+      },
+      {
+        "id": "d",
+        "fr": "Priorité réservée aux transports en commun",
+        "nl": "Voorrang voorbehouden aan het openbaar vervoer"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Le feu blanc lunaire clignotant indique que l'installation fonctionne normalement et que vous pouvez traverser le passage à niveau, tout en restant vigilant.",
+      "nl": "Het maanwit knipperlicht duidt aan dat de installatie normaal werkt en dat u de overweg mag oversteken, maar u moet steeds waakzaam blijven."
+    },
+    "ruleRef": "Art. 64.2, 2°"
+  },
+  {
+    "id": "sig_014",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F5"
+    },
+    "question": {
+      "fr": "Au-dessus de votre bande de circulation sur autoroute, un panneau lumineux affiche une flèche oblique jaune-orange vers la droite. Que devez-vous faire ?",
+      "nl": "Boven uw rijstrook op de autosnelweg toont een lichtbord een schuine oranjegele pijl naar rechts. Wat moet u doen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Emprunter obligatoirement la prochaine sortie d'autoroute",
+        "nl": "Verplicht de volgende afrit van de autosnelweg nemen"
+      },
+      {
+        "id": "b",
+        "fr": "Continuer sur la même bande jusqu'au feu rouge",
+        "nl": "Op dezelfde rijstrook blijven rijden tot aan een rood licht"
+      },
+      {
+        "id": "c",
+        "fr": "Réduire votre vitesse à 30 km/h sur place",
+        "nl": "Ter plaatse vertragen tot 30 km/u"
+      },
+      {
+        "id": "d",
+        "fr": "Quitter votre bande vers la droite dès que possible, car la bande va être fermée (croix rouge plus loin)",
+        "nl": "Uw rijstrook zo snel mogelijk naar rechts verlaten, want de strook wordt verderop afgesloten (rood kruis)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Une flèche oblique jaune-orange au-dessus d'une bande annonce la fermeture prochaine de cette bande et oblige à la quitter dans la direction indiquée (la croix rouge interdit ensuite totalement d'y rouler).",
+      "nl": "Een schuine oranjegele pijl boven een rijstrook kondigt de afsluiting van die strook aan en verplicht u om in de aangeduide richting van rijstrook te veranderen."
+    },
+    "ruleRef": "Art. 62bis"
+  },
+  {
+    "id": "sig_015",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B9"
+    },
+    "question": {
+      "fr": "À un carrefour muni de feux tricolores en fonctionnement normal ET de panneaux B9/B1, quel est le rôle des panneaux de priorité ?",
+      "nl": "Op een kruispunt met normaal werkende verkeerslichten én voorrangsborden B9/B1: welke rol spelen de voorrangsborden?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Ils ne s'appliquent pas tant que les feux fonctionnent normalement (ils ne servent qu'en cas de panne ou feu jaune clignotant)",
+        "nl": "Ze gelden niet zolang de verkeerslichten normaal werken (ze gelden pas bij defect of knipperend geel licht)"
+      },
+      {
+        "id": "b",
+        "fr": "Ils priment toujours sur les feux tricolores",
+        "nl": "Ze gaan altijd boven de verkeerslichten"
+      },
+      {
+        "id": "c",
+        "fr": "Ils s'appliquent uniquement aux camions",
+        "nl": "Ze gelden enkel voor vrachtwagens"
+      },
+      {
+        "id": "d",
+        "fr": "Ils doublent la durée du feu vert",
+        "nl": "Ze verdubbelen de duur van het groene licht"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Selon l'article 6.3, les signaux lumineux de circulation prévalent sur les signaux routiers réglant la priorité. Les panneaux B1, B5, B9 ou B17 ne s'appliquent que lorsque les feux sont éteints ou clignotent au jaune-orange.",
+      "nl": "Volgens artikel 6.3 gaan verkeerslichten boven voorrangsborden. De borden B1, B5, B9 of B17 gelden pas wanneer de lichten gedoofd zijn of oranjegeel knipperen."
+    },
+    "ruleRef": "Art. 6.3"
+  },
+  {
+    "id": "sig_016",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": true,
+    "visual": {
+      "type": "sign",
+      "ref": "C3"
+    },
+    "question": {
+      "fr": "Devant une école, un surveillant habilité (portant brassard réglementaire) lève un disque représentant le signal C3 pour faire traverser des enfants. Devez-vous vous arrêter ?",
+      "nl": "Voor een school steekt een gemachtigd opzichter (met reglementaire armband) een bordje C3 omhoog om kinderen te laten oversteken. Moet u stoppen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Non, seuls les policiers peuvent vous arrêter",
+        "nl": "Nee, enkel politieagenten mogen u doen stoppen"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, obligatoirement : ne pas respecter ses indications constitue une infraction du 3e degré",
+        "nl": "Ja, verplicht: zijn aanwijzingen negeren is een overtreding van de 3e graad"
+      },
+      {
+        "id": "c",
+        "fr": "Seulement si un feu rouge est allumé en même temps",
+        "nl": "Enkel als tegelijk een rood verkeerslicht brandt"
+      },
+      {
+        "id": "d",
+        "fr": "Seulement si vous roulez à plus de 30 km/h",
+        "nl": "Enkel als u sneller dan 30 km/u rijdt"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Les surveillants habilités (écoles, groupes de cyclistes, signaleurs) peuvent arrêter la circulation à l'aide du disque C3. Ne pas respecter leurs indications est une infraction du 3e degré.",
+      "nl": "Gemachtigde opzichters (scholen, groepen) en wegkapiteins mogen het verkeer stilleggen met het bordje C3. Hun aanwijzingen negeren is een overtreding van de 3e graad."
+    },
+    "ruleRef": "Art. 41.3.2 & AR 30/09/2005 (3e degré)"
+  },
+  {
+    "id": "sig_017",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "B5"
+    },
+    "question": {
+      "fr": "À un carrefour, le feu tricolore devant vous est VERT, mais un panneau STOP (B5) se trouve sur le même poteau. Devez-vous marquer l'arrêt ?",
+      "nl": "Op een kruispunt staat het verkeerslicht op GROEN, maar op dezelfde paal hangt een STOP-bord (B5). Moet u stoppen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Oui, il faut toujours marquer l'arrêt devant un B5",
+        "nl": "Ja, u moet altijd stoppen bij een bord B5"
+      },
+      {
+        "id": "b",
+        "fr": "Oui, sauf si aucun véhicule n'approche",
+        "nl": "Ja, behalve als er geen enkel voertuig nadert"
+      },
+      {
+        "id": "c",
+        "fr": "Non, le feu vert en fonctionnement prévaut sur le panneau B5",
+        "nl": "Nee, het werkende groene licht gaat boven het bord B5"
+      },
+      {
+        "id": "d",
+        "fr": "Oui, uniquement en dehors des agglomérations",
+        "nl": "Ja, enkel buiten de bebouwde kom"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "Lorsque les feux lumineux fonctionnent normalement, ils neutralisent les panneaux de priorité (B1, B5, B9, B15, B17). Le B5 ne redevient actif que si les feux sont éteints ou au jaune clignotant.",
+      "nl": "Wanneer de verkeerslichten normaal werken, heffen zij de voorrangsborden (B1, B5, B9, B15, B17) op. Het bord B5 geldt pas opnieuw bij gedoofde of knipperende lichten."
+    },
+    "ruleRef": "Art. 6.3"
+  },
+  {
+    "id": "sig_018",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "signals_agents",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "sign",
+      "ref": "F49"
+    },
+    "question": {
+      "fr": "Vous avez un feu vert plein et tournez à droite. Des piétons traversent au vert sur le passage pour piétons (F49) de la rue dans laquelle vous entrez. Que faites-vous ?",
+      "nl": "U hebt vol groen licht en slaat rechtsaf. Voetgangers steken bij groen licht over op het zebrapad (F49) van de straat die u inrijdt. Wat doet u?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "Vous avez priorité car votre feu est vert",
+        "nl": "U hebt voorrang omdat uw licht groen is"
+      },
+      {
+        "id": "b",
+        "fr": "Vous klaxonnez pour passer avant eux",
+        "nl": "U claxonneert om vóór hen door te rijden"
+      },
+      {
+        "id": "c",
+        "fr": "Vous passez uniquement s'il s'agit d'un seul piéton",
+        "nl": "U rijdt door als er slechts één voetganger is"
+      },
+      {
+        "id": "d",
+        "fr": "Vous devez céder le passage aux piétons qui traversent cette chaussée",
+        "nl": "U moet voorrang verlenen aan de voetgangers die die rijbaan oversteken"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "Tout conducteur qui change de direction doit céder le passage aux piétons (et cyclistes) qui traversent la chaussée dans laquelle il s'engage, même avec un feu vert plein.",
+      "nl": "Elke bestuurder die van richting verandert, moet voorrang verlenen aan voetgangers (en fietsers) die de rijbaan oversteken die hij oprijdt, ook bij vol groen licht."
+    },
+    "ruleRef": "Art. 19.4"
+  }
+]
