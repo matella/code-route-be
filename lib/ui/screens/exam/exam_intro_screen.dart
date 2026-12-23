@@ -1,0 +1,302 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import '../../../data/models/question.dart';
+import '../../../domain/exam_generator.dart';
+import '../../../state/app_state.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/region_badge.dart';
+import 'exam_play_screen.dart';
+
+/// Official Belgian Category B 50-question mock exam introduction screen
+/// presenting real exam conditions, regional coverage, last score, and 1-tap start.
+class ExamIntroScreen extends StatelessWidget {
+  const ExamIntroScreen({super.key, required this.appState, this.random});
+
+  final AppState appState;
+  final Random? random;
+
+  /// Generates a balanced 50-question Category B exam and opens [ExamPlayScreen].
+  static void launchExam(
+    BuildContext context, {
+    required AppState appState,
+    Random? random,
+    bool replace = false,
+  }) {
+    if (appState.questions.length < ExamGenerator.examLength) {
+      return;
+    }
+    final examQuestions = ExamGenerator(random: random)
+        .generate(appState.questions);
+    final route = MaterialPageRoute<void>(
+      builder: (_) =>
+          ExamPlayScreen(questions: examQuestions, appState: appState),
+    );
+    final navigator = Navigator.of(context);
+    if (replace) {
+      navigator.pushReplacement(route);
+    } else {
+      navigator.push(route);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: appState,
+      builder: (context, _) {
+        final strings = appState.strings;
+        final history = appState.progress.examHistory;
+        final lastExam = history.isNotEmpty ? history.first : null;
+        final canStart = appState.questions.length >= ExamGenerator.examLength;
+
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+          children: <Widget>[
+            // Hero Exam Header & Start CTA Card
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Container(
+                          width: 46,
+                          height: 46,
+                          decoration: BoxDecoration(
+                            color: AppTheme.dangerRedSoft,
+                            borderRadius: BorderRadius.circular(13),
+                            border: Border.all(color: const Color(0xFFFECACA)),
+                          ),
+                          child: const Icon(
+                            Icons.fact_check_rounded,
+                            color: AppTheme.dangerRed,
+                            size: 25,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                strings.examIntroTitle,
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(fontSize: 17),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                strings.examIntroSubtitle,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: <Widget>[
+                        RegionBadge(
+                          region: RegionCode.brussels,
+                          strings: strings,
+                        ),
+                        RegionBadge(
+                          region: RegionCode.wallonia,
+                          strings: strings,
+                        ),
+                        RegionBadge(
+                          region: RegionCode.flanders,
+                          strings: strings,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    if (lastExam != null)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: lastExam.passed
+                              ? AppTheme.safeGreenSoft
+                              : AppTheme.dangerRedSoft,
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(
+                            color: lastExam.passed
+                                ? const Color(0xFFBBF7D0)
+                                : const Color(0xFFFECACA),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Icon(
+                              lastExam.passed
+                                  ? Icons.check_circle_rounded
+                                  : Icons.warning_amber_rounded,
+                              size: 15,
+                              color: lastExam.passed
+                                  ? AppTheme.safeGreen
+                                  : AppTheme.dangerRed,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                strings.lastExamSummary(
+                                  lastExam.score,
+                                  lastExam.passed,
+                                ),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: lastExam.passed
+                                      ? const Color(0xFF15803D)
+                                      : AppTheme.dangerRed,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    else
+                      Text(
+                        strings.noExamYet,
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(fontStyle: FontStyle.italic),
+                      ),
+                    const SizedBox(height: 16),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: canStart
+                            ? () => launchExam(
+                                context,
+                                appState: appState,
+                                random: random,
+                              )
+                            : null,
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppTheme.inkDark,
+                          foregroundColor: Colors.white,
+                        ),
+                        icon: const Icon(Icons.play_arrow_rounded, size: 21),
+                        label: Text(strings.startExamButton),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            // Official Belgian Category B Rules Card
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      strings.examRulesCardTitle,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 14),
+                    _ExamRuleRow(
+                      icon: Icons.quiz_outlined,
+                      iconColor: AppTheme.belgianBlue,
+                      iconBg: AppTheme.belgianBlueSoft,
+                      text: strings.examRule50Questions,
+                    ),
+                    const SizedBox(height: 12),
+                    _ExamRuleRow(
+                      icon: Icons.timer_outlined,
+                      iconColor: const Color(0xFFB45309),
+                      iconBg: AppTheme.signalAmberSoft,
+                      text: strings.examRule15Seconds,
+                    ),
+                    const SizedBox(height: 12),
+                    _ExamRuleRow(
+                      icon: Icons.gavel_rounded,
+                      iconColor: AppTheme.dangerRed,
+                      iconBg: AppTheme.dangerRedSoft,
+                      text: strings.examRulePenalties,
+                    ),
+                    const SizedBox(height: 12),
+                    _ExamRuleRow(
+                      icon: Icons.verified_outlined,
+                      iconColor: AppTheme.safeGreen,
+                      iconBg: AppTheme.safeGreenSoft,
+                      text: strings.examRulePassMark,
+                    ),
+                    const SizedBox(height: 12),
+                    _ExamRuleRow(
+                      icon: Icons.visibility_off_outlined,
+                      iconColor: AppTheme.inkMuted,
+                      iconBg: AppTheme.surfaceBg,
+                      text: strings.examRuleNoMidExamReveal,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ExamRuleRow extends StatelessWidget {
+  const _ExamRuleRow({
+    required this.icon,
+    required this.iconColor,
+    required this.iconBg,
+    required this.text,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final Color iconBg;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: iconBg,
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Icon(icon, size: 18, color: iconColor),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              text,
+              style: const TextStyle(
+                fontSize: 13.5,
+                height: 1.38,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.inkDark,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

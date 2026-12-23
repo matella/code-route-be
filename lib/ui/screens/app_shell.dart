@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../data/models/question.dart';
+import '../../domain/exam_generator.dart';
 import '../../state/app_state.dart';
 import '../theme/app_theme.dart';
+import 'exam/exam_intro_screen.dart';
 import 'flashcards/flashcard_hub_screen.dart';
 import 'home_screen.dart';
 import 'progress_screen.dart';
@@ -64,7 +66,11 @@ class AppShellState extends State<AppShell> {
       widget.onStartExamTap!();
       return;
     }
-    selectTab(2);
+    if (widget.appState.questions.length >= ExamGenerator.examLength) {
+      ExamIntroScreen.launchExam(context, appState: widget.appState);
+    } else {
+      selectTab(2);
+    }
   }
 
   @override
@@ -88,12 +94,7 @@ class AppShellState extends State<AppShell> {
                 FlashcardHubScreen(appState: widget.appState),
           2 =>
             widget.examTabBuilder?.call(context) ??
-                _PlaceholderModeTab(
-                  icon: Icons.fact_check_rounded,
-                  accentColor: AppTheme.dangerRed,
-                  title: strings.examIntroTitle,
-                  subtitle: strings.examIntroSubtitle,
-                ),
+                ExamIntroScreen(appState: widget.appState),
           _ => ProgressScreen(appState: widget.appState),
         };
 
@@ -284,52 +285,6 @@ class _LocalePillOption extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _PlaceholderModeTab extends StatelessWidget {
-  const _PlaceholderModeTab({
-    required this.icon,
-    required this.accentColor,
-    required this.title,
-    required this.subtitle,
-  });
-
-  final IconData icon;
-  final Color accentColor;
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: <Widget>[
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: <Widget>[
-                Icon(icon, size: 42, color: accentColor),
-                const SizedBox(height: 12),
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  subtitle,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium
-                      ?.copyWith(color: AppTheme.inkMuted),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

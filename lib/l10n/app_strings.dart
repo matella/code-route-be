@@ -400,6 +400,22 @@ class AppStrings {
 
   String get newExamButton => _isNl ? 'Nieuw examen' : 'Nouvel examen';
 
+  String get backButton => _isNl ? 'Terug' : 'Retour';
+
+  String get examRulesCardTitle => _isNl
+      ? 'Officiële examenregels (Categorie B)'
+      : 'Règles officielles (Catégorie B)';
+
+  String get reviewMajorPenaltyChip =>
+      _isNl ? 'Zware overtreding -5' : 'Faute grave -5';
+
+  String get reviewStandardPenaltyChip => '-1';
+
+  String get reviewCorrectChip => _isNl ? 'Juist' : 'Correct';
+
+  String get noMatchingReviewItems =>
+      _isNl ? 'Geen vragen in dit filter.' : 'Aucune question dans ce filtre.';
+
   // --- Progress, History, Reset & About/Support ---
 
   String get progressScreenTitle =>
