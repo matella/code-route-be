@@ -341,9 +341,9 @@
       "ref": "traffic_light_green_arrow"
     },
     "question": {
-      "fr": "Vous conduisez la voiture rouge face à un feu rouge plein accompagné d'une flèche verte d'évacuation vers la droite. Pouvez-vous tourner à droite ?",
-      "nl": "U bestuurt de rode auto voor een vol rood licht met een verlichte groene pijl naar rechts. Mag u rechts afslaan?",
-      "de": "Sie fahren das rote Auto vor einem vollen roten Licht zusammen mit einem grünen Räumpfeil nach rechts. Dürfen Sie rechts abbiegen?"
+      "fr": "Vous conduisez la voiture rouge face à un feu rouge plein accompagné d'une flèche verte supplémentaire vers la droite. Pouvez-vous tourner à droite ?",
+      "nl": "U bestuurt de rode auto voor een vol rood licht met een aanvullende groene pijl naar rechts. Mag u rechts afslaan?",
+      "de": "Sie fahren das rote Auto vor einem vollen roten Licht zusammen mit einem zusätzlichen grünen Pfeil nach rechts. Dürfen Sie rechts abbiegen?"
     },
     "choices": [
       {
@@ -1145,9 +1145,9 @@
     ],
     "correctChoiceId": "b",
     "explanation": {
-      "fr": "La flèche verte d'évacuation allumée avec un feu rouge plein n'autorise à avancer QUE dans la direction indiquée par la flèche. Aller tout droit constitue le franchissement d'un feu rouge (infraction du 3e degré).",
-      "nl": "Een groene ontruimingspijl samen met een vol rood licht laat u ENKEL toe in de richting van de pijl te rijden. Rechtdoor rijden is door het rode licht rijden (overtreding van de 3e graad).",
-      "de": "Der grüne Räumpfeil neben einem vollen roten Licht erlaubt die Weiterfahrt NUR in Pfeilrichtung. Geradeaus weiterzufahren gilt als Überfahren einer roten Ampel (Verstoß 3. Grades)."
+      "fr": "La flèche verte supplémentaire allumée avec un feu rouge plein (Art. 61.1, 5°) n'autorise à avancer QUE dans la direction indiquée par la flèche. Aller tout droit constitue le franchissement d'un feu rouge (infraction du 3e degré).",
+      "nl": "Een aanvullende groene pijl samen met een vol rood licht (Art. 61.1, 5°) laat u ENKEL toe in de richting van de pijl te rijden. Rechtdoor rijden is door het rode licht rijden (overtreding van de 3e graad).",
+      "de": "Der zusätzliche grüne Pfeil neben einem vollen roten Licht (Art. 61.1, 5°) erlaubt die Weiterfahrt NUR in Pfeilrichtung. Geradeaus weiterzufahren gilt als Überfahren einer roten Ampel (Verstoß 3. Grades)."
     },
     "ruleRef": "Art. 61.1, 1° & 5° & AR 30/09/2005 (3e degré)"
   },
@@ -1157,10 +1157,14 @@
     "topic": "signals_agents",
     "region": "all",
     "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "traffic_light_arrow_vs_circle"
+    },
     "question": {
-      "fr": "Quelle est la différence principale entre tourner à gauche avec une flèche VERTE (seule) et tourner à gauche avec un cercle VERT plein ?",
-      "nl": "Wat is het belangrijkste verschil tussen links afslaan bij een GROENE pijl (alleen) en links afslaan bij een vol GROEN licht?",
-      "de": "Was ist der wichtigste Unterschied zwischen dem Linksabbiegen bei einem GRÜNEN Pfeil (allein) und bei einem vollen GRÜNEN Licht?"
+      "fr": "Quelle est la différence principale entre tourner à gauche avec un feu tricolore à flèche VERTE vers la gauche (allumée seule, sans feu rouge) et tourner à gauche avec un feu à cercle VERT plein ?",
+      "nl": "Wat is het belangrijkste verschil tussen links afslaan bij een verkeerslicht met een GROENE pijl naar links (alleen brandend, zonder rood licht) en links afslaan bij een vol GROEN licht?",
+      "de": "Was ist der wichtigste Unterschied zwischen dem Linksabbiegen bei einer Ampel mit einem GRÜNEN Pfeil nach links (allein leuchtend, ohne Rotlicht) und bei einem vollen GRÜNEN Licht?"
     },
     "choices": [
       {
@@ -1190,11 +1194,11 @@
     ],
     "correctChoiceId": "a",
     "explanation": {
-      "fr": "Une flèche verte seule indique qu'un itinéraire protégé vous est ouvert (les flux conflictuels ont le rouge). Un cercle vert plein autorise toutes les directions, mais en tournant vous devez céder le passage aux usagers venant en face et aux piétons/cyclistes qui traversent la chaussée dans laquelle vous entrez.",
-      "nl": "Een groene pijl alleen geeft een conflictvrije fase aan (tegenverkeer heeft rood). Vol groen laat alle richtingen toe, maar bij het afslaan moet u voorrang verlenen aan tegenliggers en overstekende voetgangers/fietsers.",
-      "de": "Ein grüner Pfeil allein zeigt eine konfliktfreie Phase an (Gegenverkehr hat Rot). Volles Grün erlaubt alle Richtungen, doch beim Abbiegen müssen Sie Gegenverkehr sowie querenden Fußgängern und Radfahrern Vorrang gewähren."
+      "fr": "Un feu tricolore à flèches (Art. 61.1, 4°) dont la flèche verte vers la gauche est allumée seule indique une phase protégée : les flux conflictuels ont le rouge. Un cercle vert plein (Art. 61.1, 3°) autorise toutes les directions, mais en tournant vous devez céder le passage aux usagers venant en face (Art. 19.3, 3°) et aux piétons/cyclistes qui traversent (Art. 19.4). À ne pas confondre avec la flèche verte supplémentaire allumée en même temps qu'un feu rouge (Art. 61.1, 5°), qui oblige à céder le passage.",
+      "nl": "Een verkeerslicht met pijlen (Art. 61.1, 4°) waarvan enkel de groene pijl naar links brandt, geeft een conflictvrije fase aan: het tegenverkeer heeft rood. Een vol groen licht (Art. 61.1, 3°) laat alle richtingen toe, maar bij het afslaan moet u voorrang verlenen aan tegenliggers (Art. 19.3, 3°) en overstekende voetgangers/fietsers (Art. 19.4). Niet te verwarren met de aanvullende groene pijl naast een rood licht (Art. 61.1, 5°), waarbij u altijd voorrang moet verlenen.",
+      "de": "Eine Pfeilampel (Art. 61.1, 4°), bei der nur der grüne Pfeil nach links leuchtet, zeigt eine konfliktfreie Phase an: Der Gegenverkehr hat Rot. Ein volles grünes Licht (Art. 61.1, 3°) erlaubt alle Richtungen, doch beim Abbiegen müssen Sie Gegenverkehr (Art. 19.3, 3°) sowie querenden Fußgängern und Radfahrern (Art. 19.4) Vorrang gewähren. Nicht zu verwechseln mit dem zusätzlichen grünen Pfeil neben Rot (Art. 61.1, 5°), bei dem stets Vorrang gewährt werden muss."
     },
-    "ruleRef": "Art. 61.1, 3° & Art. 19.3-19.4"
+    "ruleRef": "Art. 61.1, 3° & 4° & Art. 19.3-19.4"
   },
   {
     "id": "sig_026",

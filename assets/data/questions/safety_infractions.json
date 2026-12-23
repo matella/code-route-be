@@ -2119,5 +2119,189 @@
       "de": "Seit dem 1. Oktober 2020 (Art. 9.8) ist die Bildung einer Rettungsgasse Pflicht, sobald sich auf IRGENDEINER Fahrbahn mit mindestens 2 Fahrstreifen in derselben Richtung (nicht nur Autobahnen) ein Stau bildet: Der linke Fahrstreifen hält sich links, alle anderen Fahrstreifen halten sich rechts."
     },
     "ruleRef": "Art. 9.8 (1er degré)"
+  },
+  {
+    "id": "saf_047",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "visual": {
+      "type": "diagram",
+      "ref": "motorway_breakdown_100m"
+    },
+    "question": {
+      "fr": "Vous venez d'être impliqué dans un accident ou une panne sur la bande d'arrêt d'urgence d'une autoroute. Quel est le bon ordre chronologique des gestes de sécurité ?",
+      "nl": "U bent net betrokken bij een ongeval of krijgt pech op de pechstrook van een autosnelweg. Wat is de juiste volgorde van de veiligheidsstappen?",
+      "de": "Sie hatten gerade einen Unfall oder eine Panne auf dem Pannenstreifen einer Autobahn. Was ist die richtige zeitliche Reihenfolge der Sicherheitsmaßnahmen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "1. Placer le triangle à 100 m → 2. Allumer les 4 feux → 3. Enfiler le gilet → 4. Faire sortir les passagers",
+        "nl": "1. Gevarendriehoek op 100 m plaatsen → 2. 4 waarschuwingslichten aanzetten → 3. Fluovest aantrekken → 4. Passagiers laten uitstappen",
+        "de": "1. Warndreieck in 100 m Entfernung aufstellen → 2. Warnblinkanlage einschalten → 3. Warnweste anziehen → 4. Mitfahrer aussteigen lassen"
+      },
+      {
+        "id": "b",
+        "fr": "1. Allumer les 4 feux de détresse → 2. Enfiler le gilet avant de sortir → 3. Faire sortir tout le monde par la droite derrière la glissière → 4. Placer le triangle à min. 100 m (et appeler le 112)",
+        "nl": "1. 4 waarschuwingslichten aanzetten → 2. Fluovest aantrekken vóór het uitstappen → 3. Iedereen rechts laten uitstappen achter de vangrail → 4. Gevarendriehoek op min. 100 m plaatsen (en 112 bellen)",
+        "de": "1. Warnblinkanlage einschalten → 2. Warnweste vor dem Aussteigen anziehen → 3. Alle rechts hinter die Leitplanke bringen → 4. Warndreieck mind. 100 m entfernt aufstellen (und 112 rufen)"
+      },
+      {
+        "id": "c",
+        "fr": "1. Faire sortir tous les passagers par la gauche → 2. Enfiler le gilet → 3. Placer le triangle à 30 m → 4. Allumer les 4 feux",
+        "nl": "1. Alle passagiers links laten uitstappen → 2. Fluovest aantrekken → 3. Gevarendriehoek op 30 m plaatsen → 4. 4 waarschuwingslichten aanzetten",
+        "de": "1. Alle Mitfahrer links aussteigen lassen → 2. Warnweste anziehen → 3. Warndreieck in 30 m Entfernung aufstellen → 4. Warnblinkanlage einschalten"
+      },
+      {
+        "id": "d",
+        "fr": "1. Allumer les feux de route → 2. Appeler le 112 en restant assis à bord → 3. Sortir sans gilet pour placer le triangle à 100 m → 4. Faire sortir les passagers",
+        "nl": "1. Grootlichten aanzetten → 2. 112 bellen terwijl iedereen in de auto blijft → 3. Zonder fluovest de gevarendriehoek op 100 m zetten → 4. Passagiers laten uitstappen",
+        "de": "1. Fernlicht einschalten → 2. Im Fahrzeug sitzend 112 anrufen → 3. Ohne Warnweste das Warndreieck in 100 m aufstellen → 4. Mitfahrer aussteigen lassen"
+      }
+    ],
+    "correctChoiceId": "b",
+    "explanation": {
+      "fr": "Sur autoroute, signalez d'abord le danger immédiat (4 feux de détresse), enfilez votre gilet rétro-réfléchissant AVANT de sortir, mettez immédiatement tous les occupants en sécurité par la droite derrière la glissière, puis placez le triangle à au moins 100 m (en vous protégeant derrière la glissière) et appelez le 112.",
+      "nl": "Op de autosnelweg waarschuwt u eerst met de 4 waarschuwingslichten, trekt u het fluovest aan VÓÓR u uitstapt, brengt u alle inzittenden via de rechterkant achter de vangrail in veiligheid, en plaatst u daarna de gevarendriehoek op minstens 100 m (en belt u 112).",
+      "de": "Auf der Autobahn schalten Sie zuerst die Warnblinkanlage ein, ziehen die Warnweste VOR dem Aussteigen an, bringen alle Insassen über die rechte Seite hinter die Leitplanke in Sicherheit und stellen erst dann das Warndreieck in mind. 100 m Entfernung auf (und wählen 112)."
+    },
+    "ruleRef": "Art. 51 & Art. 51.4 (gilet & triangle 100 m)"
+  },
+  {
+    "id": "saf_048",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous arrivez le premier sur les lieux d'un accident avec des blessés. Quel est l'ordre exact de la règle P.A.S. (Protéger, Alerter, Secourir) ?",
+      "nl": "U komt als eerste aan bij een verkeersongeval met gewonden. Wat is de juiste volgorde van de veiligheidsregel (Beveiligen, Alarmeren, Eerste hulp)?",
+      "de": "Sie treffen als Erster an einem Verkehrsunfall mit Verletzten ein. Wie lautet die richtige Reihenfolge der Maßnahmen (Absichern, Alarmieren, Helfen)?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "1. Secourir et retirer immédiatement le casque du motard → 2. Alerter le 112 → 3. Protéger les lieux",
+        "nl": "1. Eerste hulp bieden en meteen de helm van de motorrijder afnemen → 2. 112 bellen → 3. De plaats beveiligen",
+        "de": "1. Erste Hilfe leisten und dem Motorradfahrer sofort den Helm abnehmen → 2. 112 rufen → 3. Unfallstelle absichern"
+      },
+      {
+        "id": "b",
+        "fr": "1. Remplir le constat amiable → 2. Alerter le 112 → 3. Protéger les lieux avec le triangle",
+        "nl": "1. Het aanrijdingsformulier invullen → 2. 112 bellen → 3. De plaats met de gevarendriehoek beveiligen",
+        "de": "1. Unfallbericht ausfüllen → 2. 112 rufen → 3. Unfallstelle mit dem Warndreieck absichern"
+      },
+      {
+        "id": "c",
+        "fr": "1. Protéger les lieux (4 feux, gilet, triangle, couper le contact) → 2. Alerter les secours (112) avec le lieu exact → 3. Secourir les blessés (ne pas retirer le casque d'un motard sauf urgence vitale)",
+        "nl": "1. De plaats beveiligen (4 lichten, fluovest, driehoek, contact uit) → 2. Hulpdiensten bellen (112) met exacte locatie → 3. Eerste hulp bieden (helm van motorrijder niet afnemen behalve bij levensgevaar)",
+        "de": "1. Unfallstelle absichern (Warnblinker, Weste, Dreieck, Zündung aus) → 2. Notruf (112) mit genauem Ort absetzen → 3. Verletzte versorgen (Motorradhelm nur bei Lebensgefahr abnehmen)"
+      },
+      {
+        "id": "d",
+        "fr": "1. Alerter le 112 → 2. Déplacer tous les blessés sur le trottoir → 3. Placer le triangle et enfiler le gilet",
+        "nl": "1. 112 bellen → 2. Alle gewonden naar het trottoir verplaatsen → 3. De driehoek zetten en het fluovest aantrekken",
+        "de": "1. 112 rufen → 2. Alle Verletzten auf den Gehweg tragen → 3. Warndreieck aufstellen und Weste anziehen"
+      }
+    ],
+    "correctChoiceId": "c",
+    "explanation": {
+      "fr": "En cas d'accident avec blessés, appliquez toujours P.A.S. dans l'ordre : 1) Protéger pour éviter un suraccident (4 feux, gilet, triangle, contact coupé), 2) Alerter le 112 avec la localisation précise et le nombre de blessés, 3) Secourir sans déplacer inutilement un blessé ni retirer le casque d'un motard (sauf urgence vitale).",
+      "nl": "Bij een ongeval met gewonden volgt u steeds deze volgorde: 1) Beveiligen om een bijkomend ongeval te vermijden (4 lichten, fluovest, driehoek, contact uit), 2) Alarmeren via 112 met exacte plaats en aantal gewonden, 3) Eerste hulp verlenen zonder een gewonde onnodig te verplaatsen of een motorhelm af te nemen (behalve bij levensgevaar).",
+      "de": "Bei einem Unfall mit Verletzten gilt stets die Reihenfolge: 1) Absichern gegen Folgeunfälle (Warnblinker, Weste, Dreieck, Zündung aus), 2) Alarmieren über 112 mit genauem Ort und Verletztenzahl, 3) Erste Hilfe leisten, ohne Verletzte unnötig zu bewegen oder einen Motorradhelm abzunehmen (außer bei Lebensgefahr)."
+    },
+    "ruleRef": "Art. 52.1 — Accidents avec blessés (P.A.S.)"
+  },
+  {
+    "id": "saf_049",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Votre voiture tombe en panne (ou prend feu) dans un tunnel autoroutier. Quel est le bon ordre des actions à effectuer ?",
+      "nl": "Uw auto valt in panne (of vat vuur) in een autosnelwegtunnel. Wat is de juiste volgorde van handelen?",
+      "de": "Ihr Auto hat eine Panne (oder brennt) in einem Autobahntunnel. Was ist die richtige Reihenfolge der Maßnahmen?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "1. Allumer les 4 feux et se ranger sur une aire d'urgence → 2. Couper le moteur et laisser la clé sur le contact (portes déverrouillées) → 3. Rejoindre à pied l'issue de secours → 4. Alerter depuis le poste d'appel / 112",
+        "nl": "1. 4 lichten aanzetten en naar een pechnis rijden → 2. Motor afzetten en sleutel op het contact laten (deuren ontgrendeld) → 3. Te voet naar de nooduitgang gaan → 4. Alarmeren via de praatpaal / 112",
+        "de": "1. Warnblinker einschalten und in eine Pannenbucht fahren → 2. Motor abstellen und Schlüssel stecken lassen (Türen unverschlossen) → 3. Zu Fuß zum Notausgang gehen → 4. Über Notrufsäule / 112 alarmieren"
+      },
+      {
+        "id": "b",
+        "fr": "1. Couper le moteur et verrouiller les portes en emportant la clé → 2. Rester à bord vitres fermées → 3. Allumer les 4 feux → 4. Attendre la dépanneuse",
+        "nl": "1. Motor afzetten en deuren vergrendelen met de sleutel mee → 2. In de auto blijven met gesloten ramen → 3. 4 lichten aanzetten → 4. Wachten op de takelwagen",
+        "de": "1. Motor abstellen, Türen abschließen und Schlüssel mitnehmen → 2. Mit geschlossenen Fenstern im Auto bleiben → 3. Warnblinker einschalten → 4. Auf den Abschleppdienst warten"
+      },
+      {
+        "id": "c",
+        "fr": "1. Faire marche arrière vers l'entrée du tunnel → 2. Allumer les 4 feux → 3. Appeler le 112 → 4. Verrouiller le véhicule",
+        "nl": "1. Achteruitrijden naar de tunnelingang → 2. 4 lichten aanzetten → 3. 112 bellen → 4. Voertuig vergrendelen",
+        "de": "1. Rückwärts zum Tunneleingang fahren → 2. Warnblinker einschalten → 3. 112 rufen → 4. Fahrzeug abschließen"
+      },
+      {
+        "id": "d",
+        "fr": "1. Rejoindre l'issue de secours → 2. Revenir chercher ses bagages dans le coffre → 3. Allumer les 4 feux → 4. Prendre une photo du moteur",
+        "nl": "1. Naar de nooduitgang gaan → 2. Terugkeren om bagage uit de koffer te halen → 3. 4 lichten aanzetten → 4. Foto nemen van de motor",
+        "de": "1. Zum Notausgang gehen → 2. Zurückkehren, um Gepäck aus dem Kofferraum zu holen → 3. Warnblinker einschalten → 4. Ein Foto vom Motor machen"
+      }
+    ],
+    "correctChoiceId": "a",
+    "explanation": {
+      "fr": "Dans un tunnel : signalez votre arrêt avec les 4 feux et serrez dans une aire d'urgence si possible, coupez le moteur mais laissez la clé sur le contact (portes non verrouillées pour les secours), évacuez immédiatement à pied vers l'issue de secours la plus proche et appelez depuis un poste d'urgence ou le 112.",
+      "nl": "In een tunnel: zet uw 4 waarschuwingslichten aan en rijd indien mogelijk een pechnis in, zet de motor af maar laat de sleutel op het contact (deuren niet op slot voor de hulpdiensten), begeef u meteen te voet naar de dichtstbijzijnde nooduitgang en alarmeer via een praatpaal of 112.",
+      "de": "Im Tunnel: Warnblinker einschalten und möglichst in eine Pannenbucht fahren, Motor abstellen, aber Schlüssel stecken lassen (Türen für Rettungskräfte unverschlossen), sofort zu Fuß zum nächsten Notausgang gehen und über eine Notrufsäule oder 112 alarmieren."
+    },
+    "ruleRef": "Art. 51 & Sécurité en tunnel (Code de la route BE)"
+  },
+  {
+    "id": "saf_050",
+    "rulesetVersion": "be-1975-2026",
+    "topic": "safety_infractions",
+    "region": "all",
+    "isMajorInfraction": false,
+    "question": {
+      "fr": "Vous avez un accrochage à dégâts matériels UNIQUEMENT (aucun blessé) et les véhicules peuvent encore rouler. Dans quel ordre devez-vous agir selon l'Art. 52.2 ?",
+      "nl": "U hebt een aanrijding met ENKEL stoffelijke schade (geen gewonden) en de voertuigen kunnen nog rijden. In welke volgorde moet u handelen volgens Art. 52.2?",
+      "de": "Sie haben einen Unfall mit NUR Sachschaden (keine Verletzten) und die Fahrzeuge sind noch fahrbereit. In welcher Reihenfolge müssen Sie nach Art. 52.2 handeln?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "fr": "1. Laisser les véhicules au milieu de la chaussée jusqu'à la fin du constat → 2. Prendre des photos → 3. Appeler la police pour tout dégât léger",
+        "nl": "1. De voertuigen midden op de rijbaan laten staan tot het formulier klaar is → 2. Foto's nemen → 3. De politie bellen voor elke lichte schade",
+        "de": "1. Die Fahrzeuge mitten auf der Fahrbahn lassen, bis der Bericht fertig ist → 2. Fotos machen → 3. Bei jedem kleinen Schaden die Polizei rufen"
+      },
+      {
+        "id": "b",
+        "fr": "1. Quitter les lieux immédiatement → 2. Envoyer ses coordonnées par courrier le lendemain → 3. Dégager la chaussée",
+        "nl": "1. Meteen wegrijden → 2. De volgende dag uw gegevens per brief opsturen → 3. De rijbaan vrijmaken",
+        "de": "1. Den Unfallort sofort verlassen → 2. Die Daten am nächsten Tag per Post schicken → 3. Die Fahrbahn räumen"
+      },
+      {
+        "id": "c",
+        "fr": "1. Appeler immédiatement le 112 (ambulance) → 2. Attendre la dépanneuse sur la chaussée → 3. Remplir le constat amiable",
+        "nl": "1. Meteen 112 (ziekenwagen) bellen → 2. Op de rijbaan op de takelwagen wachten → 3. Het aanrijdingsformulier invullen",
+        "de": "1. Sofort 112 (Rettungswagen) rufen → 2. Auf der Fahrbahn auf den Abschleppdienst warten → 3. Den Unfallbericht ausfüllen"
+      },
+      {
+        "id": "d",
+        "fr": "1. Sécuriser si nécessaire (feux de détresse, gilet) → 2. Dégager la chaussée dès que possible (photo/marquage rapide si utile) → 3. Remplir le constat amiable (ou appeler la police en cas de désaccord)",
+        "nl": "1. Zo nodig beveiligen (4 lichten, fluovest) → 2. Zo snel mogelijk de rijbaan vrijmaken (eventueel snelle foto/markering) → 3. Het aanrijdingsformulier invullen (of politie bellen bij onenigheid)",
+        "de": "1. Falls nötig absichern (Warnblinker, Weste) → 2. Fahrbahn schnellstmöglich räumen (ggf. kurzes Foto/Markierung) → 3. Unfallbericht ausfüllen (oder bei Uneinigkeit die Polizei rufen)"
+      }
+    ],
+    "correctChoiceId": "d",
+    "explanation": {
+      "fr": "En cas de dégâts matériels uniquement (Art. 52.2), vous devez sécuriser brièvement, puis dégager la chaussée dès que possible si les véhicules peuvent circuler afin d'éviter un suraccident ou un bouchon. Remplissez ensuite le constat amiable en sécurité (appelez la police en cas de désaccord ou de refus de fournir son identité).",
+      "nl": "Bij enkel stoffelijke schade (Art. 52.2) beveiligt u kort en maakt u daarna de rijbaan zo snel mogelijk vrij als de voertuigen kunnen rijden om file of bijkomende ongevallen te vermijden. Vul daarna veilig het aanrijdingsformulier in (bel de politie bij onenigheid of weigering van gegevens).",
+      "de": "Bei reinem Sachschaden (Art. 52.2) sichern Sie kurz ab und räumen dann schnellstmöglich die Fahrbahn, wenn die Fahrzeuge fahrbereit sind, um Folgeunfälle oder Staus zu vermeiden. Füllen Sie anschließend in Sicherheit den Unfallbericht aus (bei Uneinigkeit oder Verweigerung der Daten die Polizei rufen)."
+    },
+    "ruleRef": "Art. 52.2 — Accidents à dégâts matériels uniquement"
   }
 ]

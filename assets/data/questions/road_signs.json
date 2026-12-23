@@ -2539,9 +2539,9 @@
       "ref": "E5"
     },
     "question": {
-      "fr": "Nous sommes le 10 du mois. Pouvez-vous stationner du côté de ce panneau E5 (une barre blanche I) ?",
-      "nl": "Het is de 10e van de maand. Mag u parkeren aan de kant van dit bord E5 (één witte streep I)?",
-      "de": "Heute ist der 10. des Monats. Dürfen Sie auf der Seite dieses Schildes E5 (ein weißer Balken I) parken?"
+      "fr": "Nous sommes le 10 du mois. Pouvez-vous stationner du côté de ce panneau E5 ?",
+      "nl": "Het is de 10e van de maand. Mag u parkeren aan de kant van dit bord E5?",
+      "de": "Heute ist der 10. des Monats. Dürfen Sie auf der Seite dieses Schildes E5 parken?"
     },
     "choices": [
       {
@@ -2571,9 +2571,9 @@
     ],
     "correctChoiceId": "d",
     "explanation": {
-      "fr": "Astuce mnémotechnique : I (une barre = E5) = 1re quinzaine (du 1er au 15). L'arrêt reste autorisé, seul le stationnement est interdit. Le changement de côté a lieu le dernier jour de chaque période entre 19 h 30 et 20 h.",
-      "nl": "Ezelsbruggetje: I (één streep = E5) = 1e helft (van 1 tot 15). Stilstaan blijft toegelaten, enkel parkeren is verboden. De kantwissel gebeurt op de laatste dag van elke periode tussen 19.30 en 20 uur.",
-      "de": "Eselsbrücke: I (ein Balken = E5) = 1. Monatshälfte (vom 1. bis 15.). Das Halten bleibt erlaubt, nur das Parken ist verboten. Der Seitenwechsel erfolgt jeweils am letzten Tag der Periode zwischen 19.30 und 20 Uhr."
+      "fr": "En Belgique, le panneau E5 porte les chiffres 1 – 15 : il interdit le stationnement du 1er au 15 du mois (1re quinzaine). L'arrêt reste autorisé, seul le stationnement est interdit. Le changement de côté a lieu le dernier jour de chaque période entre 19 h 30 et 20 h.",
+      "nl": "In België draagt bord E5 de cijfers 1 – 15: het verbiedt parkeren van de 1e tot de 15e van de maand (1e helft). Stilstaan blijft toegelaten, enkel parkeren is verboden. De kantwissel gebeurt op de laatste dag van elke periode tussen 19.30 en 20 uur.",
+      "de": "In Belgien zeigt das Schild E5 die Zahlen 1 – 15: Es verbietet das Parken vom 1. bis zum 15. des Monats (1. Monatshälfte). Das Halten bleibt erlaubt, nur das Parken ist verboten. Der Seitenwechsel erfolgt jeweils am letzten Tag der Periode zwischen 19.30 und 20 Uhr."
     },
     "ruleRef": "Art. 70.2.1° — Panneau E5"
   },
@@ -2588,9 +2588,9 @@
       "ref": "E7"
     },
     "question": {
-      "fr": "Nous sommes le 20 mai à 14 h. Que vous impose ce panneau E7 (deux barres blanches II) ?",
-      "nl": "Het is 20 mei om 14 uur. Wat legt dit bord E7 (twee witte strepen II) u op?",
-      "de": "Es ist der 20. Mai um 14 Uhr. Was schreibt Ihnen dieses Schild E7 (zwei weiße Balken II) vor?"
+      "fr": "Nous sommes le 20 mai à 14 h. Que vous impose ce panneau E7 ?",
+      "nl": "Het is 20 mei om 14 uur. Wat legt dit bord E7 u op?",
+      "de": "Es ist der 20. Mai um 14 Uhr. Was schreibt Ihnen dieses Schild E7 vor?"
     },
     "choices": [
       {
@@ -2620,9 +2620,9 @@
     ],
     "correctChoiceId": "b",
     "explanation": {
-      "fr": "Le panneau E7 (II) interdit le stationnement du 16 jusqu'à la fin du mois (2e quinzaine). Le 20 mai, vous ne pouvez donc pas y stationner, mais l'arrêt bref reste permis.",
-      "nl": "Het bord E7 (II) verbiedt parkeren van de 16e tot het einde van de maand (2e helft). Op 20 mei mag u er dus niet parkeren, maar kort stilstaan mag wel.",
-      "de": "Das Schild E7 (II) verbietet das Parken vom 16. bis zum Monatsende (2. Hälfte). Am 20. Mai dürfen Sie dort also nicht parken, kurzes Halten bleibt jedoch erlaubt."
+      "fr": "En Belgique, le panneau E7 porte les chiffres 16 – 31 : il interdit le stationnement du 16 jusqu'à la fin du mois (2e quinzaine). Le 20 mai, vous ne pouvez donc pas y stationner, mais l'arrêt bref reste permis.",
+      "nl": "In België draagt bord E7 de cijfers 16 – 31: het verbiedt parkeren van de 16e tot het einde van de maand (2e helft). Op 20 mei mag u er dus niet parkeren, maar kort stilstaan mag wel.",
+      "de": "In Belgien zeigt das Schild E7 die Zahlen 16 – 31: Es verbietet das Parken vom 16. bis zum Monatsende (2. Hälfte). Am 20. Mai dürfen Sie dort also nicht parken, kurzes Halten bleibt jedoch erlaubt."
     },
     "ruleRef": "Art. 70.2.1° — Panneau E7"
   },

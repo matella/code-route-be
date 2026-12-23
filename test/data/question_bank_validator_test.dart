@@ -374,7 +374,7 @@ void main() {
       }
     });
 
-    test('all visual refs exist on disk, all 28 diagrams are used, and >= 3 sign_group visuals exist', () {
+    test('all visual refs exist on disk, all 29 diagrams are used, and >= 3 sign_group visuals exist', () {
       final visualQuestions = questions.where((q) => q.visual != null).toList();
       expect(visualQuestions.length, greaterThanOrEqualTo(85));
 
@@ -411,7 +411,7 @@ void main() {
           .map((f) => f.uri.pathSegments.last.replaceAll('.svg', ''))
           .toSet();
 
-      expect(diagramFiles, hasLength(28));
+      expect(diagramFiles, hasLength(29));
       for (final diagram in diagramFiles) {
         expect(
           referencedDiagrams.contains(diagram),
