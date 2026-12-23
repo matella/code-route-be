@@ -305,7 +305,7 @@ void main() {
     );
 
     testWidgets(
-      'renders traffic diagram (prio_right_equal) via SvgPicture without error',
+      'renders traffic diagram (prio_right_equal and agent_proceed) via SvgPicture without error',
       (tester) async {
         await tester.pumpWidget(
           wrap(
@@ -315,6 +315,23 @@ void main() {
                 refs: <String>['prio_right_equal'],
               ),
               locale: AppLocale.nl,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(SvgPicture), findsOneWidget);
+        expect(find.byType(FittedBox), findsOneWidget);
+
+        await tester.pumpWidget(
+          wrap(
+            const RoadSignView(
+              visual: VisualRef(
+                type: VisualType.diagram,
+                refs: <String>['agent_proceed'],
+              ),
+              locale: AppLocale.fr,
             ),
           ),
         );
