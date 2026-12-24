@@ -38,23 +38,24 @@ class TimerBar extends StatelessWidget {
     final isUrgent = displaySeconds >= 1 && displaySeconds <= 3;
 
     final badge = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: activeColor.withValues(alpha: isDark ? 0.22 : 0.12),
-        borderRadius: BorderRadius.circular(999),
+        color: activeColor.withValues(alpha: isDark ? 0.18 : 0.09),
+        borderRadius: BorderRadius.circular(7),
         border: Border.all(
-          color: activeColor.withValues(alpha: isDark ? 0.55 : 0.35),
+          color: activeColor.withValues(alpha: isDark ? 0.45 : 0.28),
+          width: 1,
         ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Icon(Icons.timer_outlined, size: 15, color: activeColor),
+          Icon(Icons.timer_outlined, size: 13.5, color: activeColor),
           const SizedBox(width: 4),
           Text(
             '${displaySeconds}s',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12.5,
               fontWeight: FontWeight.w800,
               color: activeColor,
               fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
@@ -67,7 +68,7 @@ class TimerBar extends StatelessWidget {
     final animatedBadge = isUrgent
         ? TweenAnimationBuilder<double>(
             key: ValueKey<int>(displaySeconds),
-            tween: Tween<double>(begin: 1.12, end: 1.0),
+            tween: Tween<double>(begin: 1.08, end: 1.0),
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic,
             builder: (context, scale, child) =>
@@ -83,10 +84,10 @@ class TimerBar extends StatelessWidget {
             borderRadius: BorderRadius.circular(999),
             child: LinearProgressIndicator(
               value: fraction,
-              minHeight: 10,
+              minHeight: 6,
               color: activeColor,
               backgroundColor: activeColor.withValues(
-                alpha: isDark ? 0.24 : 0.16,
+                alpha: isDark ? 0.22 : 0.14,
               ),
             ),
           ),

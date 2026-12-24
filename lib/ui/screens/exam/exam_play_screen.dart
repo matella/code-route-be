@@ -571,111 +571,95 @@ class _ExamPlayScreenState extends State<ExamPlayScreen> {
     required double totalSeconds,
     required bool isWide,
   }) {
-    final macroFraction = widget.questions.isEmpty
-        ? 0.0
-        : ((_currentIndex + 1) / widget.questions.length).clamp(0.0, 1.0);
-
+    // Single-bar HUD: eliminates duplicate stacked progress bars during the
+    // timed exam, keeping the 15s TimerBar as the sole dynamic horizontal cue.
     return Container(
       margin: isWide ? const EdgeInsets.fromLTRB(16, 14, 16, 0) : EdgeInsets.zero,
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: isWide ? BorderRadius.circular(16) : BorderRadius.zero,
+        borderRadius: isWide ? BorderRadius.circular(14) : BorderRadius.zero,
         border: isWide
             ? Border.all(color: colors.border, width: 1)
             : Border(
                 bottom: BorderSide(color: colors.border, width: 1),
               ),
       ),
-      clipBehavior: isWide ? Clip.antiAlias : Clip.none,
+      padding: const EdgeInsets.fromLTRB(8, 8, 12, 11),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          LinearProgressIndicator(
-            value: macroFraction,
-            minHeight: 3.5,
-            color: colors.primaryAccent,
-            backgroundColor: colors.progressTrack,
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 12, 12),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      constraints: const BoxConstraints(
-                        minWidth: 38,
-                        minHeight: 38,
-                      ),
-                      padding: EdgeInsets.zero,
-                      tooltip: strings.confirmExitExamButton,
-                      onPressed: _requestExit,
-                      icon: Icon(
-                        PlatformAdaptive.closeIcon(context),
-                        color: colors.ink,
-                        size: 22,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        strings.examQuestionCounter(
-                          _currentIndex + 1,
-                          widget.questions.length,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w800,
-                          color: colors.ink,
-                          fontFeatures: const <FontFeature>[
-                            FontFeature.tabularFigures(),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      constraints: const BoxConstraints(
-                        minWidth: 34,
-                        minHeight: 34,
-                      ),
-                      padding: EdgeInsets.zero,
-                      tooltip: widget.appState.examVoiceEnabled
-                          ? strings.voiceOnTooltip
-                          : strings.voiceOffTooltip,
-                      onPressed: _toggleExamVoice,
-                      icon: Icon(
-                        widget.appState.examVoiceEnabled
-                            ? Icons.record_voice_over_rounded
-                            : Icons.voice_over_off_rounded,
-                        size: 20,
-                        color: widget.appState.examVoiceEnabled
-                            ? colors.primaryAccent
-                            : colors.inkMuted,
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    LocaleSegmentedPill(
-                      currentLocale: widget.appState.locale,
-                      onSelect: widget.appState.setLocale,
-                      compact: true,
-                    ),
-                  ],
+          Row(
+            children: <Widget>[
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(
+                  minWidth: 36,
+                  minHeight: 36,
                 ),
-                const SizedBox(height: 8),
-                Padding(
-                  padding: const EdgeInsets.only(left: 6),
-                  child: TimerBar(
-                    remainingSeconds: remainingSeconds,
-                    totalSeconds: totalSeconds,
+                padding: EdgeInsets.zero,
+                tooltip: strings.confirmExitExamButton,
+                onPressed: _requestExit,
+                icon: Icon(
+                  PlatformAdaptive.closeIcon(context),
+                  color: colors.ink,
+                  size: 21,
+                ),
+              ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  strings.examQuestionCounter(
+                    _currentIndex + 1,
+                    widget.questions.length,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: colors.ink,
+                    fontFeatures: const <FontFeature>[
+                      FontFeature.tabularFigures(),
+                    ],
                   ),
                 ),
-              ],
+              ),
+              const SizedBox(width: 6),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(
+                  minWidth: 34,
+                  minHeight: 34,
+                ),
+                padding: EdgeInsets.zero,
+                tooltip: widget.appState.examVoiceEnabled
+                    ? strings.voiceOnTooltip
+                    : strings.voiceOffTooltip,
+                onPressed: _toggleExamVoice,
+                icon: Icon(
+                  widget.appState.examVoiceEnabled
+                      ? Icons.record_voice_over_rounded
+                      : Icons.voice_over_off_rounded,
+                  size: 19,
+                  color: widget.appState.examVoiceEnabled
+                      ? colors.primaryAccent
+                      : colors.inkMuted,
+                ),
+              ),
+              const SizedBox(width: 4),
+              LocaleSegmentedPill(
+                currentLocale: widget.appState.locale,
+                onSelect: widget.appState.setLocale,
+                compact: true,
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.only(left: 6),
+            child: TimerBar(
+              remainingSeconds: remainingSeconds,
+              totalSeconds: totalSeconds,
             ),
           ),
         ],
@@ -729,6 +713,7 @@ class _ExamQuestionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -737,12 +722,29 @@ class _ExamQuestionCard extends StatelessWidget {
           children: <Widget>[
             RegionBadge(region: question.region, strings: strings),
             if (question.visual != null) ...<Widget>[
-              const SizedBox(height: 14),
-              Center(
-                child: RoadSignView(
-                  visual: question.visual!,
-                  locale: locale,
-                  height: 132,
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 16,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.cardElevated.withValues(
+                    alpha: isDark ? 0.55 : 0.65,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: colors.border.withValues(alpha: 0.75),
+                    width: 1.0,
+                  ),
+                ),
+                child: Center(
+                  child: RoadSignView(
+                    visual: question.visual!,
+                    locale: locale,
+                    height: 136,
+                  ),
                 ),
               ),
             ],
@@ -750,10 +752,10 @@ class _ExamQuestionCard extends StatelessWidget {
             Text(
               question.prompt.of(locale),
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 16.5,
                 fontWeight: FontWeight.w600,
-                height: 1.44,
-                letterSpacing: -0.15,
+                height: 1.45,
+                letterSpacing: -0.2,
                 color: colors.ink,
               ),
             ),

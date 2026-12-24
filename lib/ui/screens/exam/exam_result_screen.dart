@@ -562,78 +562,108 @@ class _HeroResultBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final passed = result.passed;
-    final bgColor = passed ? colors.greenSoft : colors.redSoft;
-    final borderColor = passed ? colors.green : colors.red;
+    final topBarColor = passed ? colors.green : colors.red;
+    final statusBg = passed ? colors.greenSoft : colors.redSoft;
+    final statusBorder = passed ? colors.greenBorder : colors.redBorder;
     final accentColor = passed ? colors.greenText : colors.redText;
 
     return Container(
-      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: borderColor, width: 2),
+        color: colors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
+      clipBehavior: Clip.antiAlias,
       child: Column(
         children: <Widget>[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Icon(
-                passed ? Icons.verified_rounded : Icons.cancel_rounded,
-                color: accentColor,
-                size: 26,
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  passed ? strings.examPassedHero : strings.examFailedHero,
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0.6,
-                    color: accentColor,
+          Container(height: 3.5, color: topBarColor),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+            child: Column(
+              children: <Widget>[
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: statusBg,
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: statusBorder, width: 1.0),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Icon(
+                        passed ? Icons.verified_rounded : Icons.cancel_rounded,
+                        color: accentColor,
+                        size: 16,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          passed
+                              ? strings.examPassedHero
+                              : strings.examFailedHero,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.5,
+                            color: accentColor,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '${result.score} / ${ExamScorer.maxScore}',
-            style: TextStyle(
-              fontSize: 40,
-              fontWeight: FontWeight.w900,
-              letterSpacing: -1.0,
-              height: 1.05,
-              color: colors.ink,
-              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            strings.examPassThresholdLabel,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: colors.inkMuted,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-            decoration: BoxDecoration(
-              color: passed ? AppTheme.safeGreen : AppTheme.belgianBlue,
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(
-              '+$earnedXp XP',
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
-              ),
+                const SizedBox(height: 10),
+                Text(
+                  '${result.score} / ${ExamScorer.maxScore}',
+                  style: TextStyle(
+                    fontSize: 42,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -1.2,
+                    height: 1.05,
+                    color: colors.ink,
+                    fontFeatures: const <FontFeature>[
+                      FontFeature.tabularFigures(),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  strings.examPassThresholdLabel,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w500,
+                    color: colors.inkMuted,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.cardElevated,
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: colors.border),
+                  ),
+                  child: Text(
+                    '+$earnedXp XP',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: colors.primaryText,
+                      fontFeatures: const <FontFeature>[
+                        FontFeature.tabularFigures(),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -660,25 +690,21 @@ class _PenaltyBreakdownGrid extends StatelessWidget {
       label: strings.correctCountLabel,
       value: '${result.correctCount}',
       accentColor: colors.greenText,
-      bgColor: colors.greenSoft,
     );
     final standardTile = _StatTile(
       label: strings.standardMistakesLabel,
       value: '${result.standardMistakeCount}',
       accentColor: colors.amberText,
-      bgColor: colors.amberSoft,
     );
     final majorTile = _StatTile(
       label: strings.majorInfractionsLabel,
       value: '${result.majorInfractionCount}',
       accentColor: colors.redText,
-      bgColor: colors.redSoft,
     );
     final timeoutTile = _StatTile(
       label: strings.timeoutsCountLabel,
       value: '${result.timeoutCount}',
       accentColor: colors.inkMuted,
-      bgColor: colors.card,
     );
 
     if (isWide) {
@@ -725,23 +751,21 @@ class _StatTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.accentColor,
-    required this.bgColor,
   });
 
   final String label;
   final String value;
   final Color accentColor;
-  final Color bgColor;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
       decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border, width: 1.5),
+        color: colors.card,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -749,8 +773,8 @@ class _StatTile extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: 21,
-              fontWeight: FontWeight.w900,
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
               color: accentColor,
               height: 1.1,
               fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
@@ -763,8 +787,8 @@ class _StatTile extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: colors.ink,
+              fontWeight: FontWeight.w500,
+              color: colors.inkMuted,
               height: 1.25,
             ),
           ),
@@ -980,45 +1004,45 @@ class _ReviewFilterPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Material(
-      color: selected ? accentColor : colors.card,
+      color: selected ? colors.ink : colors.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(8),
         side: BorderSide(
-          color: selected ? accentColor : colors.border,
-          width: 1.5,
+          color: selected ? colors.ink : colors.border,
+          width: 1.0,
         ),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: selected ? Colors.white : colors.ink,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: selected ? colors.canvas : colors.ink,
                 ),
               ),
               const SizedBox(width: 6),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
                 decoration: BoxDecoration(
                   color: selected
-                      ? Colors.white.withValues(alpha: 0.22)
-                      : colors.canvas,
-                  borderRadius: BorderRadius.circular(999),
+                      ? colors.canvas.withValues(alpha: 0.16)
+                      : colors.cardElevated,
+                  borderRadius: BorderRadius.circular(5),
                 ),
                 child: Text(
                   '$count',
                   style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    color: selected ? Colors.white : colors.inkMuted,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: selected ? colors.canvas : colors.inkMuted,
                     fontFeatures: const <FontFeature>[
                       FontFeature.tabularFigures(),
                     ],
@@ -1082,181 +1106,213 @@ class _ExamReviewQuestionCard extends StatelessWidget {
     );
 
     final ruleRef = question.ruleRef?.trim();
-    final borderColor = isCorrect
-        ? colors.greenBorder
-        : (question.isMajorInfraction ? colors.red : colors.redBorder);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final leftAccent = isCorrect ? colors.green : colors.red;
 
     return Container(
-      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: borderColor,
-          width: (!isCorrect && question.isMajorInfraction) ? 2.0 : 1.5,
-        ),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Expanded(
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+      clipBehavior: Clip.antiAlias,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Container(width: 3.5, color: leftAccent),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(15),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.canvas,
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: colors.border),
-                      ),
-                      child: Text(
-                        '#$questionNumber',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: colors.ink,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Expanded(
+                          child: Wrap(
+                            spacing: 7,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: <Widget>[
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 7,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: colors.cardElevated,
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(color: colors.border),
+                                ),
+                                child: Text(
+                                  '#$questionNumber',
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: colors.ink,
+                                    fontFeatures: const <FontFeature>[
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              RegionBadge(
+                                region: question.region,
+                                strings: strings,
+                              ),
+                              if (!isCorrect && question.isMajorInfraction)
+                                _SeverityChip(
+                                  label: strings.reviewMajorPenaltyChip,
+                                  background: AppTheme.dangerRed,
+                                  foreground: Colors.white,
+                                ),
+                              if (isCorrect && question.isMajorInfraction)
+                                _SeverityChip(
+                                  label: strings.reviewMajorInfoChip,
+                                  background: colors.amberSoft,
+                                  foreground: colors.amberText,
+                                  borderColor: colors.amberBorder,
+                                ),
+                              if (!isCorrect && !question.isMajorInfraction)
+                                _SeverityChip(
+                                  label: strings.reviewStandardPenaltyChip,
+                                  background: colors.redSoft,
+                                  foreground: colors.redText,
+                                  borderColor: colors.redBorder,
+                                ),
+                              if (isCorrect)
+                                _SeverityChip(
+                                  label: strings.reviewCorrectChip,
+                                  background: colors.greenSoft,
+                                  foreground: colors.greenText,
+                                  borderColor: colors.greenBorder,
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          constraints: const BoxConstraints(
+                            minWidth: 34,
+                            minHeight: 34,
+                          ),
+                          padding: EdgeInsets.zero,
+                          tooltip: isBookmarked
+                              ? strings.bookmarkedTooltip
+                              : strings.bookmarkTooltip,
+                          onPressed: onToggleBookmark,
+                          icon: Icon(
+                            isBookmarked
+                                ? Icons.bookmark_rounded
+                                : Icons.bookmark_outline_rounded,
+                            size: 19,
+                            color: isBookmarked
+                                ? colors.amberText
+                                : colors.inkMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (question.visual != null) ...<Widget>[
+                      const SizedBox(height: 12),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.cardElevated.withValues(
+                            alpha: isDark ? 0.55 : 0.65,
+                          ),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: colors.border.withValues(alpha: 0.75),
+                          ),
+                        ),
+                        child: Center(
+                          child: RoadSignView(
+                            visual: question.visual!,
+                            locale: locale,
+                            height: 96,
+                          ),
                         ),
                       ),
+                    ],
+                    const SizedBox(height: 12),
+                    Text(
+                      question.prompt.of(locale),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        height: 1.42,
+                        letterSpacing: -0.1,
+                        color: colors.ink,
+                      ),
                     ),
-                    RegionBadge(region: question.region, strings: strings),
-                    if (!isCorrect && question.isMajorInfraction)
-                      _SeverityChip(
-                        label: strings.reviewMajorPenaltyChip,
-                        background: AppTheme.dangerRed,
-                        foreground: Colors.white,
-                      ),
-                    if (isCorrect && question.isMajorInfraction)
-                      _SeverityChip(
-                        label: strings.reviewMajorInfoChip,
-                        background: colors.amberSoft,
-                        foreground: colors.amberText,
-                        borderColor: colors.amberBorder,
-                      ),
-                    if (!isCorrect && !question.isMajorInfraction)
-                      _SeverityChip(
-                        label: strings.reviewStandardPenaltyChip,
-                        background: colors.redSoft,
-                        foreground: colors.redText,
-                        borderColor: colors.redBorder,
-                      ),
-                    if (isCorrect)
-                      _SeverityChip(
-                        label: strings.reviewCorrectChip,
-                        background: colors.greenSoft,
-                        foreground: colors.greenText,
+                    const SizedBox(height: 12),
+
+                    // User's chosen answer (or timeout)
+                    _AnswerComparisonRow(
+                      icon: isCorrect
+                          ? Icons.check_circle_rounded
+                          : Icons.cancel_rounded,
+                      iconColor: isCorrect ? colors.green : colors.red,
+                      bgColor: isCorrect ? colors.greenSoft : colors.redSoft,
+                      borderColor: isCorrect
+                          ? colors.greenBorder
+                          : colors.redBorder,
+                      label: isCorrect
+                          ? '${strings.yourAnswerLabel} • ${strings.correctAnswerLabel}'
+                          : strings.yourAnswerLabel,
+                      value: selectedChoice != null
+                          ? selectedChoice.text.of(locale)
+                          : strings.unansweredTimeoutLabel,
+                    ),
+
+                    // Official correct answer (always shown when user missed or timed out)
+                    if (!isCorrect) ...<Widget>[
+                      const SizedBox(height: 8),
+                      _AnswerComparisonRow(
+                        icon: Icons.check_circle_rounded,
+                        iconColor: colors.green,
+                        bgColor: colors.greenSoft,
                         borderColor: colors.greenBorder,
+                        label: strings.correctAnswerLabel,
+                        value: correctChoice.text.of(locale),
                       ),
+                    ],
+
+                    const SizedBox(height: 11),
+                    Text(
+                      question.explanation.of(locale),
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        height: 1.5,
+                        fontWeight: FontWeight.w400,
+                        color: colors.ink,
+                      ),
+                    ),
+                    if (ruleRef != null && ruleRef.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 8),
+                      Text(
+                        strings.ruleReferenceLabel(ruleRef),
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: colors.inkMuted,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
-              const SizedBox(width: 4),
-              IconButton(
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                padding: EdgeInsets.zero,
-                tooltip: isBookmarked
-                    ? strings.bookmarkedTooltip
-                    : strings.bookmarkTooltip,
-                onPressed: onToggleBookmark,
-                icon: Icon(
-                  isBookmarked
-                      ? Icons.bookmark_rounded
-                      : Icons.bookmark_outline_rounded,
-                  size: 20,
-                  color: isBookmarked ? colors.amber : colors.inkMuted,
-                ),
-              ),
-            ],
-          ),
-          if (question.visual != null) ...<Widget>[
-            const SizedBox(height: 12),
-            Center(
-              child: RoadSignView(
-                visual: question.visual!,
-                locale: locale,
-                height: 96,
-              ),
             ),
           ],
-          const SizedBox(height: 12),
-          Text(
-            question.prompt.of(locale),
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              height: 1.42,
-              letterSpacing: -0.1,
-              color: colors.ink,
-            ),
-          ),
-          const SizedBox(height: 12),
-
-          // User's chosen answer (or timeout)
-          _AnswerComparisonRow(
-            icon: isCorrect ? Icons.check_circle_rounded : Icons.cancel_rounded,
-            iconColor: isCorrect ? colors.green : colors.red,
-            bgColor: isCorrect ? colors.greenSoft : colors.redSoft,
-            borderColor: isCorrect ? colors.greenBorder : colors.redBorder,
-            label: isCorrect
-                ? '${strings.yourAnswerLabel} • ${strings.correctAnswerLabel}'
-                : strings.yourAnswerLabel,
-            value: selectedChoice != null
-                ? selectedChoice.text.of(locale)
-                : strings.unansweredTimeoutLabel,
-          ),
-
-          // Official correct answer (always shown when user missed or timed out)
-          if (!isCorrect) ...<Widget>[
-            const SizedBox(height: 8),
-            _AnswerComparisonRow(
-              icon: Icons.check_circle_rounded,
-              iconColor: colors.green,
-              bgColor: colors.greenSoft,
-              borderColor: colors.greenBorder,
-              label: strings.correctAnswerLabel,
-              value: correctChoice.text.of(locale),
-            ),
-          ],
-
-          const SizedBox(height: 12),
-          Text(
-            question.explanation.of(locale),
-            style: TextStyle(
-              fontSize: 13.5,
-              height: 1.48,
-              fontWeight: FontWeight.w400,
-              color: colors.ink,
-            ),
-          ),
-          if (ruleRef != null && ruleRef.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: colors.canvas,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: colors.border),
-              ),
-              child: Text(
-                strings.ruleReferenceLabel(ruleRef),
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: colors.inkMuted,
-                ),
-              ),
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }
@@ -1278,17 +1334,17 @@ class _SeverityChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(6),
         border: borderColor != null ? Border.all(color: borderColor!) : null,
       ),
       child: Text(
         label,
         style: TextStyle(
-          fontSize: 11.5,
-          fontWeight: FontWeight.w800,
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
           color: foreground,
         ),
       ),

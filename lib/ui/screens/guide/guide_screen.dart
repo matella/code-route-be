@@ -402,15 +402,15 @@ class _GuideScreenState extends State<GuideScreen> {
               vertical: 12,
             ),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: colors.border),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: colors.border),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: colors.primaryAccent, width: 1.5),
             ),
           ),
@@ -935,42 +935,57 @@ class _GuideTabBar extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: colors.card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border, width: 1.25),
+        color: colors.cardElevated,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
       child: Row(
         children: <Widget>[
           for (var i = 0; i < _GuideTab.values.length; i++) ...<Widget>[
-            if (i > 0) const SizedBox(width: 4),
+            if (i > 0) const SizedBox(width: 3),
             Expanded(
-              child: Material(
-                color: activeTab == _GuideTab.values[i]
-                    ? colors.primaryAccent
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(10),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(10),
-                  onTap: () => onChanged(_GuideTab.values[i]),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 10,
-                    ),
-                    child: Center(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          _labelFor(_GuideTab.values[i]),
-                          maxLines: 1,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: activeTab == _GuideTab.values[i]
-                                ? Colors.white
-                                : colors.inkMuted,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 140),
+                decoration: BoxDecoration(
+                  color: activeTab == _GuideTab.values[i]
+                      ? colors.card
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(7),
+                  border: Border.all(
+                    color: activeTab == _GuideTab.values[i]
+                        ? colors.border
+                        : Colors.transparent,
+                    width: 1.0,
+                  ),
+                ),
+                child: Material(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(7),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(7),
+                    onTap: () => onChanged(_GuideTab.values[i]),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 8.5,
+                      ),
+                      child: Center(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            _labelFor(_GuideTab.values[i]),
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: activeTab == _GuideTab.values[i]
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: activeTab == _GuideTab.values[i]
+                                  ? colors.ink
+                                  : colors.inkMuted,
+                            ),
                           ),
                         ),
                       ),
@@ -1003,17 +1018,17 @@ class _CategoryFilterChip extends StatelessWidget {
     return Material(
       color: selected ? colors.primarySoft : colors.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(8),
         side: BorderSide(
           color: selected ? colors.primaryAccent : colors.border,
-          width: selected ? 1.4 : 1.0,
+          width: 1.0,
         ),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(8),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6.5),
           child: Text(
             label,
             style: TextStyle(
@@ -1058,14 +1073,10 @@ class _SignGridCardState extends State<_SignGridCard> {
       child: Material(
         color: colors.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           side: BorderSide(
-            color: _isHovered
-                ? colors.primaryBorder
-                : (widget.entry.isMajorRisk
-                      ? colors.redBorder
-                      : colors.border),
-            width: 1.15,
+            color: _isHovered ? colors.primaryBorder : colors.border,
+            width: 1.0,
           ),
         ),
         clipBehavior: Clip.antiAlias,
@@ -1073,7 +1084,7 @@ class _SignGridCardState extends State<_SignGridCard> {
           splashFactory: isCupertino ? NoSplash.splashFactory : null,
           onTap: widget.onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
+            padding: const EdgeInsets.fromLTRB(10, 11, 10, 12),
             child: Column(
               mainAxisSize: MainAxisSize.max,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1090,7 +1101,7 @@ class _SignGridCardState extends State<_SignGridCard> {
                         ),
                         decoration: BoxDecoration(
                           color: colors.redSoft,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(6),
                           border: Border.all(color: colors.redBorder),
                         ),
                         child: Text(
@@ -1284,10 +1295,8 @@ class _SpeedRuleMobileCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: differs ? colors.primaryBorder : colors.border,
-        ),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1370,7 +1379,7 @@ class _SpeedBadgeCell extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: highlight ? colors.amberSoft : colors.cardElevated,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(6),
           border: Border.all(
             color: highlight ? colors.amberBorder : colors.border,
           ),
@@ -1457,7 +1466,7 @@ class _DistanceRuleCard extends StatelessWidget {
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.border),
       ),
       child: Column(
@@ -1574,8 +1583,8 @@ class _InfractionCard extends StatelessWidget {
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: borderColor, width: 1.25),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: borderColor, width: 1.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1583,10 +1592,10 @@ class _InfractionCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
                 decoration: BoxDecoration(
                   color: badgeBg,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   '${entry.degree} (${entry.penalty})',

@@ -490,33 +490,19 @@ class _QuickMixHeroCard extends StatelessWidget {
     return Material(
       color: isDark ? const Color(0xFF1D4ED8) : AppTheme.belgianBlue,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
         side: BorderSide(
           color: isDark ? const Color(0xFF3B82F6) : AppTheme.belgianBlueDeep,
-          width: 1.5,
+          width: 1.0,
         ),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(16),
           child: Row(
             children: <Widget>[
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(13),
-                ),
-                child: const Icon(
-                  Icons.flash_on_rounded,
-                  color: Colors.white,
-                  size: 26,
-                ),
-              ),
-              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -524,36 +510,37 @@ class _QuickMixHeroCard extends StatelessWidget {
                     Text(
                       strings.quickMixDeckTitle,
                       style: const TextStyle(
-                        fontSize: 16.5,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.25,
                         color: Colors.white,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 3),
                     Text(
                       strings.quickMixDeckSubtitle,
                       style: TextStyle(
                         fontSize: 12.5,
-                        height: 1.35,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.white.withValues(alpha: 0.9),
+                        height: 1.38,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.white.withValues(alpha: 0.88),
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 12),
               Container(
-                width: 34,
-                height: 34,
+                width: 32,
+                height: 32,
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.2),
-                  shape: BoxShape.circle,
+                  color: Colors.white.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.play_arrow_rounded,
                   color: Colors.white,
-                  size: 22,
+                  size: 20,
                 ),
               ),
             ],
@@ -579,76 +566,79 @@ class _MissedCardsDrillCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final hasMissed = missedCount > 0;
+    final accent = hasMissed ? colors.amber : colors.green;
 
-    return Material(
-      color: hasMissed ? colors.amberSoft : colors.greenSoft,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(
-          color: hasMissed ? colors.amber : colors.greenBorder,
-          width: hasMissed ? 2.0 : 1.5,
-        ),
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: <Widget>[
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: (hasMissed ? colors.amber : colors.green).withValues(
-                    alpha: 0.2,
-                  ),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  hasMissed ? Icons.replay_rounded : Icons.check_circle_rounded,
-                  color: hasMissed ? colors.amberText : colors.green,
-                  size: 23,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      hasMissed
-                          ? strings.missedDeckTitle(missedCount)
-                          : strings.missedDeckEmpty,
-                      style: TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
-                        color: hasMissed ? colors.amberText : colors.greenText,
-                      ),
-                    ),
-                    if (hasMissed) ...<Widget>[
-                      const SizedBox(height: 3),
-                      Text(
-                        strings.reviewMissedBannerSubtitle,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: colors.amberText.withValues(alpha: 0.9),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: IntrinsicHeight(
+            child: Row(
+              children: <Widget>[
+                Container(width: 3, color: accent),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(13, 14, 14, 14),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          hasMissed
+                              ? Icons.replay_rounded
+                              : Icons.check_circle_outline_rounded,
+                          color: hasMissed
+                              ? colors.amberText
+                              : colors.greenText,
+                          size: 20,
                         ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              if (hasMissed) ...<Widget>[
-                const SizedBox(width: 8),
-                Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  size: 16,
-                  color: colors.amberText,
+                        const SizedBox(width: 11),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Text(
+                                hasMissed
+                                    ? strings.missedDeckTitle(missedCount)
+                                    : strings.missedDeckEmpty,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: hasMissed
+                                      ? colors.ink
+                                      : colors.greenText,
+                                ),
+                              ),
+                              if (hasMissed) ...<Widget>[
+                                const SizedBox(height: 2),
+                                Text(
+                                  strings.reviewMissedBannerSubtitle,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                        if (hasMissed) ...<Widget>[
+                          const SizedBox(width: 8),
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            size: 19,
+                            color: colors.inkMuted,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
                 ),
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -672,62 +662,65 @@ class _BookmarkedCardsCard extends StatelessWidget {
     final colors = AppColors.of(context);
     final hasSaved = savedCount > 0;
 
-    return Material(
-      color: colors.card,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(
-          color: hasSaved ? colors.amberBorder : colors.border,
-          width: 1.5,
-        ),
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-          child: Row(
-            children: <Widget>[
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: hasSaved ? colors.amberSoft : colors.canvas,
-                  borderRadius: BorderRadius.circular(11),
-                  border: Border.all(
-                    color: hasSaved ? colors.amberBorder : colors.border,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: IntrinsicHeight(
+            child: Row(
+              children: <Widget>[
+                if (hasSaved) Container(width: 3, color: colors.amber),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          hasSaved
+                              ? Icons.bookmark_rounded
+                              : Icons.bookmark_outline_rounded,
+                          color: hasSaved ? colors.amberText : colors.inkMuted,
+                          size: 19,
+                        ),
+                        const SizedBox(width: 11),
+                        Expanded(
+                          child: Text(
+                            hasSaved
+                                ? strings.savedCardsTitle(savedCount)
+                                : strings.savedCardsEmpty,
+                            style: TextStyle(
+                              fontSize: hasSaved ? 13.5 : 13,
+                              fontWeight: hasSaved
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: hasSaved ? colors.ink : colors.inkMuted,
+                            ),
+                          ),
+                        ),
+                        if (hasSaved) ...<Widget>[
+                          const SizedBox(width: 8),
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            size: 19,
+                            color: colors.inkMuted,
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
-                ),
-                child: Icon(
-                  hasSaved
-                      ? Icons.bookmark_rounded
-                      : Icons.bookmark_outline_rounded,
-                  color: hasSaved ? colors.amber : colors.inkMuted,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  hasSaved
-                      ? strings.savedCardsTitle(savedCount)
-                      : strings.savedCardsEmpty,
-                  style: TextStyle(
-                    fontSize: hasSaved ? 14 : 13,
-                    fontWeight: hasSaved ? FontWeight.w800 : FontWeight.w500,
-                    color: hasSaved ? colors.ink : colors.inkMuted,
-                  ),
-                ),
-              ),
-              if (hasSaved) ...<Widget>[
-                const SizedBox(width: 8),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  size: 20,
-                  color: colors.inkMuted,
                 ),
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -749,65 +742,68 @@ class _DueReviewBannerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    return Material(
-      color: colors.primarySoft,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: colors.primaryBorder, width: 1.75),
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-          child: Row(
-            children: <Widget>[
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: colors.primaryAccent.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: Icon(
-                  Icons.event_repeat_rounded,
-                  color: colors.primaryText,
-                  size: 21,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Text(
-                      strings.dueReviewBannerTitle(dueCount),
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        color: colors.primaryText,
-                      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: IntrinsicHeight(
+            child: Row(
+              children: <Widget>[
+                Container(width: 3, color: colors.primaryAccent),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      strings.dueReviewBannerSubtitle,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: colors.primaryText.withValues(alpha: 0.88),
-                      ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          Icons.event_repeat_rounded,
+                          color: colors.primaryText,
+                          size: 19,
+                        ),
+                        const SizedBox(width: 11),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Text(
+                                strings.dueReviewBannerTitle(dueCount),
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: colors.ink,
+                                ),
+                              ),
+                              const SizedBox(height: 1),
+                              Text(
+                                strings.dueReviewBannerSubtitle,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: 19,
+                          color: colors.inkMuted,
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 16,
-                color: colors.primaryText,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -876,11 +872,11 @@ class _DeckModeSelectorPill extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: colors.card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border, width: 1.5),
+        color: colors.cardElevated,
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
       child: Row(
         children: <Widget>[
@@ -892,7 +888,7 @@ class _DeckModeSelectorPill extends StatelessWidget {
               onTap: () => onChanged(true),
             ),
           ),
-          const SizedBox(width: 4),
+          const SizedBox(width: 3),
           Expanded(
             child: _ModeOptionButton(
               icon: Icons.layers_rounded,
@@ -923,36 +919,47 @@ class _ModeOptionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    return Material(
-      color: selected ? colors.primaryAccent : Colors.transparent,
-      borderRadius: BorderRadius.circular(10),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(
-                icon,
-                size: 16,
-                color: selected ? Colors.white : colors.inkMuted,
-              ),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: selected ? Colors.white : colors.inkMuted,
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 140),
+      decoration: BoxDecoration(
+        color: selected ? colors.card : Colors.transparent,
+        borderRadius: BorderRadius.circular(7),
+        border: Border.all(
+          color: selected ? colors.border : Colors.transparent,
+          width: 1.0,
+        ),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(7),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(7),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7.5),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Icon(
+                  icon,
+                  size: 15,
+                  color: selected ? colors.primaryText : colors.inkMuted,
+                ),
+                const SizedBox(width: 5),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                      color: selected ? colors.ink : colors.inkMuted,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -1004,12 +1011,12 @@ class _TopicDeckCardState extends State<_TopicDeckCard> {
       child: Material(
         color: colors.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
           side: BorderSide(
             color: (_isHovered && widget.total > 0)
                 ? colors.primaryBorder
                 : colors.border,
-            width: 1.15,
+            width: 1.0,
           ),
         ),
         clipBehavior: Clip.antiAlias,
@@ -1017,26 +1024,25 @@ class _TopicDeckCardState extends State<_TopicDeckCard> {
           splashFactory: isCupertino ? NoSplash.splashFactory : null,
           onTap: widget.total > 0 ? widget.onTap : null,
           child: Padding(
-            padding: const EdgeInsets.all(15),
+            padding: const EdgeInsets.all(14),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Container(
-                  width: 42,
-                  height: 42,
+                  width: 34,
+                  height: 34,
                   decoration: BoxDecoration(
-                    color: isComplete ? colors.greenSoft : colors.primarySoft,
-                    borderRadius: BorderRadius.circular(12),
+                    color: isComplete ? colors.greenSoft : colors.cardElevated,
+                    borderRadius: BorderRadius.circular(9),
                     border: Border.all(
-                      color: isComplete
-                          ? colors.greenBorder
-                          : colors.primaryBorder,
+                      color: isComplete ? colors.greenBorder : colors.border,
+                      width: 1,
                     ),
                   ),
                   child: Icon(
                     widget.icon,
-                    size: 22,
-                    color: isComplete ? colors.green : colors.primaryText,
+                    size: 18,
+                    color: isComplete ? colors.greenText : colors.inkMuted,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -1052,7 +1058,7 @@ class _TopicDeckCardState extends State<_TopicDeckCard> {
                               style: TextStyle(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w700,
-                                letterSpacing: -0.15,
+                                letterSpacing: -0.2,
                                 color: colors.ink,
                               ),
                             ),
@@ -1060,7 +1066,7 @@ class _TopicDeckCardState extends State<_TopicDeckCard> {
                           const SizedBox(width: 6),
                           Icon(
                             Icons.chevron_right_rounded,
-                            size: 20,
+                            size: 18,
                             color: colors.inkMuted,
                           ),
                         ],
@@ -1071,7 +1077,7 @@ class _TopicDeckCardState extends State<_TopicDeckCard> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          height: 1.42,
+                          height: 1.4,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -1082,7 +1088,7 @@ class _TopicDeckCardState extends State<_TopicDeckCard> {
                               borderRadius: BorderRadius.circular(999),
                               child: LinearProgressIndicator(
                                 value: fraction,
-                                minHeight: 7,
+                                minHeight: 5,
                                 color: isComplete
                                     ? colors.green
                                     : colors.primaryAccent,
@@ -1091,23 +1097,14 @@ class _TopicDeckCardState extends State<_TopicDeckCard> {
                             ),
                           ),
                           const SizedBox(width: 10),
-                          if (widget.isSprintMode)
-                            Padding(
-                              padding: const EdgeInsets.only(right: 4),
-                              child: Icon(
-                                Icons.bolt_rounded,
-                                size: 15,
-                                color: colors.primaryText,
-                              ),
-                            )
-                          else
+                          if (!widget.isSprintMode)
                             Padding(
                               padding: const EdgeInsets.only(right: 6),
                               child: Text(
                                 widget.strings.fullDeckButton(widget.total),
                                 style: TextStyle(
                                   fontSize: 11.5,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   color: colors.primaryText,
                                 ),
                               ),
@@ -1115,8 +1112,8 @@ class _TopicDeckCardState extends State<_TopicDeckCard> {
                           Text(
                             '${widget.mastered} / ${widget.total}',
                             style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
                               color: isComplete
                                   ? colors.greenText
                                   : colors.inkMuted,

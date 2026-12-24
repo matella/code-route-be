@@ -181,12 +181,6 @@ class ProgressScreen extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  Icons.emoji_events_rounded,
-                  color: colors.amber,
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     strings.rankLadderTitle,
@@ -195,9 +189,9 @@ class ProgressScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             for (var i = 0; i < FlashcardEngine.ranks.length; i++) ...<Widget>[
-              if (i > 0) const SizedBox(height: 8),
+              if (i > 0) Divider(height: 1, color: colors.border),
               _RankLadderRow(
                 rankLevel: FlashcardEngine.ranks[i].level,
                 title: FlashcardEngine.ranks[i].title.of(strings.locale),
@@ -220,12 +214,6 @@ class ProgressScreen extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  Icons.bar_chart_rounded,
-                  color: colors.primaryText,
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     strings.topicMasteryTitle,
@@ -257,12 +245,6 @@ class ProgressScreen extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  Icons.history_edu_rounded,
-                  color: colors.primaryText,
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     strings.examHistoryTitle,
@@ -743,12 +725,6 @@ class _ExamReadinessCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  Icons.verified_user_outlined,
-                  color: colors.primaryText,
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     strings.readinessTitle,
@@ -758,12 +734,12 @@ class _ExamReadinessCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
+                    horizontal: 7,
+                    vertical: 2.5,
                   ),
                   decoration: BoxDecoration(
                     color: badgeBg,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: badgeBorder),
                   ),
                   child: Text(
@@ -771,8 +747,8 @@ class _ExamReadinessCard extends StatelessWidget {
                         ? strings.readinessReadyBadge
                         : strings.readinessInProgressBadge,
                     style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
                       color: badgeFg,
                     ),
                   ),
@@ -985,12 +961,6 @@ class _DailyGoalSelectorCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  reached ? Icons.task_alt_rounded : Icons.flag_rounded,
-                  color: reached ? colors.green : colors.primaryText,
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     strings.dailyGoalTitle,
@@ -1000,19 +970,19 @@ class _DailyGoalSelectorCard extends StatelessWidget {
                 if (reached)
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
+                      horizontal: 7,
+                      vertical: 2.5,
                     ),
                     decoration: BoxDecoration(
                       color: colors.greenSoft,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(6),
                       border: Border.all(color: colors.greenBorder),
                     ),
                     child: Text(
                       strings.dailyGoalReached,
                       style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
                         color: colors.greenText,
                       ),
                     ),
@@ -1044,16 +1014,16 @@ class _DailyGoalSelectorCard extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Container(
-              padding: const EdgeInsets.all(4),
+              padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
-                color: colors.canvas,
-                borderRadius: BorderRadius.circular(14),
+                color: colors.cardElevated,
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: colors.border),
               ),
               child: Row(
                 children: <Widget>[
                   for (var i = 0; i < _targets.length; i++) ...<Widget>[
-                    if (i > 0) const SizedBox(width: 4),
+                    if (i > 0) const SizedBox(width: 3),
                     Expanded(
                       child: _GoalTargetButton(
                         value: _targets[i],
@@ -1086,22 +1056,35 @@ class _GoalTargetButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    return Material(
-      color: selected ? colors.primaryAccent : Colors.transparent,
-      borderRadius: BorderRadius.circular(10),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-          child: Center(
-            child: Text(
-              '$value',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
-                color: selected ? Colors.white : colors.inkMuted,
-                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 140),
+      decoration: BoxDecoration(
+        color: selected ? colors.card : Colors.transparent,
+        borderRadius: BorderRadius.circular(7),
+        border: Border.all(
+          color: selected ? colors.border : Colors.transparent,
+          width: 1.0,
+        ),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(7),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(7),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7.5),
+            child: Center(
+              child: Text(
+                '$value',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: selected ? colors.ink : colors.inkMuted,
+                  fontFeatures: const <FontFeature>[
+                    FontFeature.tabularFigures(),
+                  ],
+                ),
               ),
             ),
           ),
@@ -1133,12 +1116,6 @@ class _AppearanceSelectorCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  Icons.palette_outlined,
-                  color: colors.primaryText,
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     strings.appearanceSectionTitle,
@@ -1229,10 +1206,10 @@ class _AppearanceSelectorCard extends StatelessWidget {
               )
             else
               Container(
-                padding: const EdgeInsets.all(4),
+                padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: colors.canvas,
-                  borderRadius: BorderRadius.circular(14),
+                  color: colors.cardElevated,
+                  borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: colors.border),
                 ),
                 child: Row(
@@ -1245,7 +1222,7 @@ class _AppearanceSelectorCard extends StatelessWidget {
                         onTap: () => onSelect(ThemeMode.system),
                       ),
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 3),
                     Expanded(
                       child: _ThemeOptionButton(
                         icon: Icons.light_mode_rounded,
@@ -1254,7 +1231,7 @@ class _AppearanceSelectorCard extends StatelessWidget {
                         onTap: () => onSelect(ThemeMode.light),
                       ),
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 3),
                     Expanded(
                       child: _ThemeOptionButton(
                         icon: Icons.dark_mode_rounded,
@@ -1289,36 +1266,47 @@ class _ThemeOptionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    return Material(
-      color: selected ? colors.primaryAccent : Colors.transparent,
-      borderRadius: BorderRadius.circular(10),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(
-                icon,
-                size: 16,
-                color: selected ? Colors.white : colors.inkMuted,
-              ),
-              const SizedBox(width: 5),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w800,
-                    color: selected ? Colors.white : colors.inkMuted,
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 140),
+      decoration: BoxDecoration(
+        color: selected ? colors.card : Colors.transparent,
+        borderRadius: BorderRadius.circular(7),
+        border: Border.all(
+          color: selected ? colors.border : Colors.transparent,
+          width: 1.0,
+        ),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(7),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(7),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 7.5),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Icon(
+                  icon,
+                  size: 15,
+                  color: selected ? colors.primaryText : colors.inkMuted,
+                ),
+                const SizedBox(width: 5),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                      color: selected ? colors.ink : colors.inkMuted,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -1346,19 +1334,12 @@ class _RankLadderRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    final bgColor = isCurrent
-        ? colors.primarySoft
-        : (isUnlocked ? colors.greenSoft : colors.canvas);
-    final borderColor = isCurrent
-        ? colors.primaryAccent
-        : (isUnlocked ? colors.greenBorder : colors.border);
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: borderColor, width: isCurrent ? 1.75 : 1.0),
+        color: isCurrent ? colors.primarySoft : Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         children: <Widget>[
@@ -1368,10 +1349,10 @@ class _RankLadderRow extends StatelessWidget {
                 : (isUnlocked
                       ? Icons.check_circle_rounded
                       : Icons.lock_outline_rounded),
-            size: 20,
+            size: 18,
             color: isCurrent
                 ? colors.primaryText
-                : (isUnlocked ? colors.green : colors.inkMuted),
+                : (isUnlocked ? colors.greenText : colors.inkMuted),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -1387,7 +1368,7 @@ class _RankLadderRow extends StatelessWidget {
                       strings.levelBadge(rankLevel),
                       style: TextStyle(
                         fontSize: 11,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: isCurrent ? colors.primaryText : colors.inkMuted,
                       ),
                     ),
@@ -1396,8 +1377,8 @@ class _RankLadderRow extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: isCurrent
-                            ? FontWeight.w800
-                            : FontWeight.w600,
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                         color: isUnlocked ? colors.ink : colors.inkMuted,
                       ),
                     ),
@@ -1408,7 +1389,7 @@ class _RankLadderRow extends StatelessWidget {
                     strings.currentRankBadge,
                     style: TextStyle(
                       fontSize: 11,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: colors.primaryText,
                     ),
                   ),
@@ -1420,7 +1401,7 @@ class _RankLadderRow extends StatelessWidget {
             strings.xpAmount(minXp),
             style: TextStyle(
               fontSize: 12,
-              fontWeight: FontWeight.w700,
+              fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
               color: isCurrent ? colors.primaryText : colors.inkMuted,
               fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
@@ -1482,7 +1463,7 @@ class _TopicMasteryRow extends StatelessWidget {
           borderRadius: BorderRadius.circular(999),
           child: LinearProgressIndicator(
             value: fraction,
-            minHeight: 8,
+            minHeight: 6,
             color: fraction >= 1.0 && total > 0
                 ? colors.green
                 : colors.primaryAccent,

@@ -6,8 +6,8 @@ import '../theme/platform_adaptive.dart';
 
 enum ChoiceTileState { idle, selected, correct, wrong, dimmed }
 
-/// Accessible ≥56dp answer tile with tactile press-scale micro-interaction
-/// (`21st.dev` feel) and calm `w500` reading typography (`typeui.sh`).
+/// Accessible ≥56dp answer tile with crisp `28×28` rounded-square keycap,
+/// flat 1px slate hairlines (no idle shadow), and calm `w500` reading text.
 class ChoiceTile extends StatefulWidget {
   const ChoiceTile({
     super.key,
@@ -53,7 +53,7 @@ class _ChoiceTileState extends State<ChoiceTile> {
     final showHover =
         widget.state == ChoiceTileState.idle && isInteractive && _isHovered;
     final background = showHover
-        ? Color.lerp(colors.card, colors.primarySoft, 0.35)!
+        ? Color.lerp(colors.card, colors.cardElevated, 0.55)!
         : palette.background;
     final borderColor = showHover ? colors.primaryBorder : palette.border;
     final stateSuffix = switch (widget.state) {
@@ -79,38 +79,27 @@ class _ChoiceTileState extends State<ChoiceTile> {
         onEnter: isInteractive ? (_) => _setHovered(true) : null,
         onExit: isInteractive ? (_) => _setHovered(false) : null,
         child: AnimatedScale(
-          scale: (isInteractive && _isPressed) ? 0.985 : 1.0,
+          scale: (isInteractive && _isPressed) ? 0.99 : 1.0,
           duration: const Duration(milliseconds: 90),
           curve: Curves.easeOutCubic,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 56.0),
             child: Material(
               color: Colors.transparent,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(11),
               child: AnimatedContainer(
-                duration: const Duration(milliseconds: 160),
+                duration: const Duration(milliseconds: 140),
                 curve: Curves.easeOutCubic,
                 decoration: BoxDecoration(
                   color: background,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(11),
                   border: Border.all(
                     color: borderColor,
                     width: palette.borderWidth,
                   ),
-                  boxShadow:
-                      widget.state == ChoiceTileState.idle &&
-                          Theme.of(context).brightness == Brightness.light
-                      ? <BoxShadow>[
-                          BoxShadow(
-                            color: colors.shadowColor,
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ]
-                      : null,
                 ),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(11),
                   splashFactory: isCupertino ? NoSplash.splashFactory : null,
                   onTap: widget.onTap,
                   onTapDown: isInteractive ? (_) => _setPressed(true) : null,
@@ -118,30 +107,33 @@ class _ChoiceTileState extends State<ChoiceTile> {
                   onTapCancel: isInteractive ? () => _setPressed(false) : null,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 12,
+                      horizontal: 13,
+                      vertical: 11,
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: <Widget>[
                         Container(
-                          width: 32,
-                          height: 32,
+                          width: 28,
+                          height: 28,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: palette.badgeFill,
-                            shape: BoxShape.circle,
+                            borderRadius: BorderRadius.circular(7),
                             border: Border.all(
                               color: palette.badgeBorder,
-                              width: 1.25,
+                              width: 1.0,
                             ),
                           ),
                           child: Text(
                             widget.letter,
                             style: TextStyle(
-                              fontSize: 13.5,
+                              fontSize: 12.5,
                               fontWeight: FontWeight.w700,
                               color: palette.badgeText,
+                              fontFeatures: const <FontFeature>[
+                                FontFeature.tabularFigures(),
+                              ],
                             ),
                           ),
                         ),
@@ -163,7 +155,7 @@ class _ChoiceTileState extends State<ChoiceTile> {
                           Icon(
                             palette.trailingIcon,
                             color: palette.trailingIconColor,
-                            size: 22,
+                            size: 20,
                           ),
                         ],
                       ],
@@ -183,7 +175,7 @@ class _ChoiceTileState extends State<ChoiceTile> {
       ChoiceTileState.idle => _ChoicePalette(
         background: colors.card,
         border: colors.border,
-        borderWidth: 1.15,
+        borderWidth: 1.0,
         badgeFill: colors.cardElevated,
         badgeBorder: colors.border,
         badgeText: colors.ink,
@@ -193,7 +185,7 @@ class _ChoiceTileState extends State<ChoiceTile> {
       ChoiceTileState.selected => _ChoicePalette(
         background: colors.primarySoft,
         border: colors.primaryAccent,
-        borderWidth: 1.75,
+        borderWidth: 1.5,
         badgeFill: colors.primaryAccent,
         badgeBorder: colors.primaryAccent,
         badgeText: Colors.white,
@@ -203,7 +195,7 @@ class _ChoiceTileState extends State<ChoiceTile> {
       ChoiceTileState.correct => _ChoicePalette(
         background: colors.greenSoft,
         border: colors.green,
-        borderWidth: 1.75,
+        borderWidth: 1.5,
         badgeFill: colors.green,
         badgeBorder: colors.green,
         badgeText: Colors.white,
@@ -215,7 +207,7 @@ class _ChoiceTileState extends State<ChoiceTile> {
       ChoiceTileState.wrong => _ChoicePalette(
         background: colors.redSoft,
         border: colors.red,
-        borderWidth: 1.75,
+        borderWidth: 1.5,
         badgeFill: colors.red,
         badgeBorder: colors.red,
         badgeText: Colors.white,
@@ -226,12 +218,12 @@ class _ChoiceTileState extends State<ChoiceTile> {
       ),
       ChoiceTileState.dimmed => _ChoicePalette(
         background: colors.canvas,
-        border: colors.border.withValues(alpha: 0.7),
+        border: colors.border.withValues(alpha: 0.72),
         borderWidth: 1.0,
-        badgeFill: colors.cardElevated.withValues(alpha: 0.6),
-        badgeBorder: colors.border.withValues(alpha: 0.7),
+        badgeFill: colors.cardElevated.withValues(alpha: 0.65),
+        badgeBorder: colors.border.withValues(alpha: 0.72),
         badgeText: colors.inkMuted.withValues(alpha: 0.6),
-        textColor: colors.inkMuted.withValues(alpha: 0.75),
+        textColor: colors.inkMuted.withValues(alpha: 0.72),
         textWeight: FontWeight.w400,
       ),
     };

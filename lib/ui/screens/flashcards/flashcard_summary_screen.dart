@@ -147,19 +147,17 @@ class FlashcardSummaryScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: <Widget>[
-                            // Deck title header pill
+                            // Deck title header tag
                             Center(
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 6,
+                                  horizontal: 10,
+                                  vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: colors.primarySoft,
-                                  borderRadius: BorderRadius.circular(999),
-                                  border: Border.all(
-                                    color: colors.primaryBorder,
-                                  ),
+                                  color: colors.cardElevated,
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(color: colors.border),
                                 ),
                                 child: Text(
                                   deckTitle,
@@ -167,9 +165,9 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w800,
-                                    color: colors.primaryText,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: colors.inkMuted,
                                   ),
                                 ),
                               ),
@@ -193,17 +191,17 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                 child: Column(
                                   children: <Widget>[
                                     SizedBox(
-                                      width: 112,
-                                      height: 112,
+                                      width: 108,
+                                      height: 108,
                                       child: Stack(
                                         alignment: Alignment.center,
                                         children: <Widget>[
                                           SizedBox(
-                                            width: 112,
-                                            height: 112,
+                                            width: 108,
+                                            height: 108,
                                             child: CircularProgressIndicator(
                                               value: accuracyFraction,
-                                              strokeWidth: 10,
+                                              strokeWidth: 7,
                                               strokeCap: StrokeCap.round,
                                               backgroundColor:
                                                   colors.progressTrack,
@@ -293,48 +291,64 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                     ],
                                     const SizedBox(height: 16),
 
-                                    // Total XP & Max Combo stat tiles
-                                    Row(
-                                      children: <Widget>[
-                                        Expanded(
-                                          child: _SummaryStatTile(
-                                            icon: Icons.bolt_rounded,
-                                            iconColor: colors.green,
-                                            backgroundColor: colors.greenSoft,
-                                            borderColor: colors.greenBorder,
-                                            label: strings.xpEarnedLabel,
-                                            value: '+$totalXpEarned XP',
-                                          ),
+                                    // Total XP & Max Combo hairline-divided strip
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 12,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: colors.cardElevated,
+                                        borderRadius: BorderRadius.circular(10),
+                                        border: Border.all(
+                                          color: colors.border,
                                         ),
-                                        const SizedBox(width: 10),
-                                        Expanded(
-                                          child: _SummaryStatTile(
-                                            icon: Icons
-                                                .local_fire_department_rounded,
-                                            iconColor: colors.amber,
-                                            backgroundColor: colors.amberSoft,
-                                            borderColor: colors.amberBorder,
-                                            label: strings.maxComboLabel,
-                                            value:
-                                                '$maxCombo (${strings.comboMultiplierBadge(FlashcardEngine.multiplierForStreak(maxCombo))})',
+                                      ),
+                                      child: Row(
+                                        children: <Widget>[
+                                          Expanded(
+                                            child: _SummaryStatCell(
+                                              icon: Icons.bolt_rounded,
+                                              iconColor: colors.greenText,
+                                              label: strings.xpEarnedLabel,
+                                              value: '+$totalXpEarned XP',
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                          Container(
+                                            width: 1,
+                                            height: 36,
+                                            margin: const EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                            ),
+                                            color: colors.border,
+                                          ),
+                                          Expanded(
+                                            child: _SummaryStatCell(
+                                              icon: Icons
+                                                  .local_fire_department_rounded,
+                                              iconColor: colors.amberText,
+                                              label: strings.maxComboLabel,
+                                              value:
+                                                  '$maxCombo (${strings.comboMultiplierBadge(FlashcardEngine.multiplierForStreak(maxCombo))})',
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    const SizedBox(height: 12),
+                                    const SizedBox(height: 10),
 
                                     // Round Completion Bonus Badge
                                     Container(
                                       width: double.infinity,
                                       padding: const EdgeInsets.symmetric(
                                         horizontal: 12,
-                                        vertical: 10,
+                                        vertical: 9,
                                       ),
                                       decoration: BoxDecoration(
                                         color: isPerfect
                                             ? colors.greenSoft
                                             : colors.primarySoft,
-                                        borderRadius: BorderRadius.circular(12),
+                                        borderRadius: BorderRadius.circular(10),
                                         border: Border.all(
                                           color: isPerfect
                                               ? colors.greenBorder
@@ -349,12 +363,12 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                             isPerfect
                                                 ? Icons.stars_rounded
                                                 : Icons.verified_rounded,
-                                            size: 18,
+                                            size: 16,
                                             color: isPerfect
-                                                ? colors.green
+                                                ? colors.greenText
                                                 : colors.primaryText,
                                           ),
-                                          const SizedBox(width: 8),
+                                          const SizedBox(width: 7),
                                           Flexible(
                                             child: Text(
                                               strings.roundCompletionBonusLabel(
@@ -362,8 +376,8 @@ class FlashcardSummaryScreen extends StatelessWidget {
                                               ),
                                               textAlign: TextAlign.center,
                                               style: TextStyle(
-                                                fontSize: 13.5,
-                                                fontWeight: FontWeight.w800,
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w700,
                                                 color: isPerfect
                                                     ? colors.greenText
                                                     : colors.primaryText,
@@ -528,128 +542,120 @@ class _RankUpBanner extends StatelessWidget {
     final nextTitle = newRank.title.of(strings.locale);
 
     return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0.92, end: 1.0),
-      duration: const Duration(milliseconds: 280),
-      curve: Curves.easeOutBack,
+      tween: Tween<double>(begin: 0.96, end: 1.0),
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
       builder: (context, scale, child) =>
           Transform.scale(scale: scale, child: child),
       child: Container(
-        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: colors.amberSoft,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: colors.amber, width: 2.0),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: colors.amberBorder, width: 1.0),
         ),
-        child: Row(
-          children: <Widget>[
-            Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(
-                color: colors.amber.withValues(alpha: 0.22),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.emoji_events_rounded,
-                color: colors.amberText,
-                size: 26,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    strings.rankUpCelebration(nextTitle),
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      color: colors.amberText,
-                    ),
+        clipBehavior: Clip.antiAlias,
+        child: IntrinsicHeight(
+          child: Row(
+            children: <Widget>[
+              Container(width: 3.5, color: colors.amber),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: <Widget>[
+                      Icon(
+                        Icons.emoji_events_rounded,
+                        color: colors.amberText,
+                        size: 22,
+                      ),
+                      const SizedBox(width: 11),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              strings.rankUpCelebration(nextTitle),
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: colors.amberText,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '${strings.levelBadge(previousRank.level)} $prevTitle → '
+                              '${strings.levelBadge(newRank.level)} $nextTitle',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: colors.amberText.withValues(alpha: 0.88),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 3),
-                  Text(
-                    '${strings.levelBadge(previousRank.level)} $prevTitle → '
-                    '${strings.levelBadge(newRank.level)} $nextTitle',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: colors.amberText.withValues(alpha: 0.9),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _SummaryStatTile extends StatelessWidget {
-  const _SummaryStatTile({
+class _SummaryStatCell extends StatelessWidget {
+  const _SummaryStatCell({
     required this.icon,
     required this.iconColor,
-    required this.backgroundColor,
-    required this.borderColor,
     required this.label,
     required this.value,
   });
 
   final IconData icon;
   final Color iconColor;
-  final Color backgroundColor;
-  final Color borderColor;
   final String label;
   final String value;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: borderColor),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Icon(icon, size: 17, color: iconColor),
-              const SizedBox(width: 5),
-              Expanded(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: colors.inkMuted,
-                  ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Icon(icon, size: 14, color: iconColor),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: colors.inkMuted,
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w900,
-              color: colors.ink,
-              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w800,
+            color: colors.ink,
+            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

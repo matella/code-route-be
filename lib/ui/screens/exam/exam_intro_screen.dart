@@ -82,21 +82,6 @@ class ExamIntroScreen extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Container(
-                          width: 46,
-                          height: 46,
-                          decoration: BoxDecoration(
-                            color: colors.redSoft,
-                            borderRadius: BorderRadius.circular(13),
-                            border: Border.all(color: colors.redBorder),
-                          ),
-                          child: Icon(
-                            Icons.fact_check_rounded,
-                            color: colors.redText,
-                            size: 25,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,9 +89,13 @@ class ExamIntroScreen extends StatelessWidget {
                               Text(
                                 strings.examIntroTitle,
                                 style: Theme.of(context).textTheme.titleMedium
-                                    ?.copyWith(fontSize: 17),
+                                    ?.copyWith(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: -0.35,
+                                    ),
                               ),
-                              const SizedBox(height: 4),
+                              const SizedBox(height: 5),
                               Text(
                                 strings.examIntroSubtitle,
                                 style: Theme.of(context).textTheme.bodySmall,
@@ -139,14 +128,14 @@ class ExamIntroScreen extends StatelessWidget {
                     if (lastExam != null)
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
+                          horizontal: 8,
+                          vertical: 4,
                         ),
                         decoration: BoxDecoration(
                           color: lastExam.passed
                               ? colors.greenSoft
                               : colors.redSoft,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(6),
                           border: Border.all(
                             color: lastExam.passed
                                 ? colors.greenBorder
@@ -160,12 +149,12 @@ class ExamIntroScreen extends StatelessWidget {
                               lastExam.passed
                                   ? Icons.check_circle_rounded
                                   : Icons.warning_amber_rounded,
-                              size: 15,
+                              size: 14,
                               color: lastExam.passed
-                                  ? colors.green
-                                  : colors.red,
+                                  ? colors.greenText
+                                  : colors.redText,
                             ),
-                            const SizedBox(width: 6),
+                            const SizedBox(width: 5),
                             Flexible(
                               child: Text(
                                 strings.lastExamSummary(
@@ -279,36 +268,38 @@ class ExamIntroScreen extends StatelessWidget {
                     const SizedBox(height: 14),
                     _ExamRuleRow(
                       icon: Icons.quiz_outlined,
-                      iconColor: colors.primaryText,
-                      iconBg: colors.primarySoft,
                       text: strings.examRule50Questions,
                     ),
-                    const SizedBox(height: 12),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 11),
+                      child: Divider(height: 1),
+                    ),
                     _ExamRuleRow(
                       icon: Icons.timer_outlined,
-                      iconColor: colors.amberText,
-                      iconBg: colors.amberSoft,
                       text: strings.examRule15Seconds,
                     ),
-                    const SizedBox(height: 12),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 11),
+                      child: Divider(height: 1),
+                    ),
                     _ExamRuleRow(
                       icon: Icons.gavel_rounded,
-                      iconColor: colors.redText,
-                      iconBg: colors.redSoft,
                       text: strings.examRulePenalties,
                     ),
-                    const SizedBox(height: 12),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 11),
+                      child: Divider(height: 1),
+                    ),
                     _ExamRuleRow(
                       icon: Icons.verified_outlined,
-                      iconColor: colors.greenText,
-                      iconBg: colors.greenSoft,
                       text: strings.examRulePassMark,
                     ),
-                    const SizedBox(height: 12),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 11),
+                      child: Divider(height: 1),
+                    ),
                     _ExamRuleRow(
                       icon: Icons.visibility_off_outlined,
-                      iconColor: colors.inkMuted,
-                      iconBg: colors.canvas,
                       text: strings.examRuleNoMidExamReveal,
                     ),
                   ],
@@ -344,16 +335,9 @@ class ExamIntroScreen extends StatelessWidget {
 }
 
 class _ExamRuleRow extends StatelessWidget {
-  const _ExamRuleRow({
-    required this.icon,
-    required this.iconColor,
-    required this.iconBg,
-    required this.text,
-  });
+  const _ExamRuleRow({required this.icon, required this.text});
 
   final IconData icon;
-  final Color iconColor;
-  final Color iconBg;
   final String text;
 
   @override
@@ -362,27 +346,19 @@ class _ExamRuleRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-            color: iconBg,
-            borderRadius: BorderRadius.circular(9),
-          ),
-          child: Icon(icon, size: 18, color: iconColor),
+        Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: Icon(icon, size: 18, color: colors.inkMuted),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: 13.5,
-                height: 1.44,
-                fontWeight: FontWeight.w500,
-                color: colors.ink,
-              ),
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 13.5,
+              height: 1.44,
+              fontWeight: FontWeight.w500,
+              color: colors.ink,
             ),
           ),
         ),

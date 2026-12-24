@@ -1,4 +1,4 @@
-# CodeRoute BE — Store Listings & Release Checklist (`v1.0.1`)
+# CodeRoute BE — Store Listings & Release Checklist (`v1.0.2`)
 
 Ready-to-paste trilingual (**FR / NL / DE**) storefront metadata for **Google Play Store** and **Apple App Store**, plus compliance answers and step-by-step release checklists.
 
@@ -10,7 +10,7 @@ Ready-to-paste trilingual (**FR / NL / DE**) storefront metadata for **Google Pl
 | --- | --- |
 | **App Name (Play Store, localized)** | FR: `Code de la route - Belgique` · NL: `Belgische Wegcode - Rijbewijs` · DE: `Führerschein B - Belgien` |
 | **App Brand / Short Name** | `CodeRoute BE` |
-| **Version** | `1.0.1+2` (`pubspec.yaml`) |
+| **Version** | `1.0.2+3` (`pubspec.yaml`) |
 | **Android Package Name** | `be.coderoute.quiz` |
 | **iOS Bundle Identifier** | `be.coderoute.codeRouteBe` |
 | **Category** | `Education` (Optional App Store secondary: `Reference`) |
@@ -91,14 +91,14 @@ Les textes publiés par les autorités belges compétentes font toujours foi :
 • SPW Mobilité (Wallonie) : https://mobilite.wallonie.be/
 ```
 
-### What's New (`v1.0.1` — `FR`)
+### What's New (`v1.0.2` — `FR`)
 
 ```text
-Mise à jour v1.0.1 de Code de la route - Belgique !
-• Banque enrichie : 436 questions multi-variantes, 68 panneaux vectoriels et 84 schémas de circulation
-• Ajout des liens directs vers les 5 sources gouvernementales officielles belges et mention explicite d'indépendance dans l'application
-• Couverture des 3 régions : Bruxelles (30/70), Flandre (50/70), Wallonie (50/90)
-• 100 % hors-ligne, sans compte, sans pub et zéro donnée collectée
+Mise à jour v1.0.2 de Code de la route - Belgique !
+• Refonte visuelle complète (« Belgian Precision ») : interface plus claire, plus lisible et mieux hiérarchisée en modes clair et sombre
+• Cadre visuel dédié pour chaque panneau et schéma de circulation, touches A/B/C/D affinées et chronomètre d’examen épuré
+• Navigation desktop, Android et iOS harmonisée (FR / NL / DE) sans troncature
+• 436 questions, 68 panneaux vectoriels, 84 schémas, 5 sources officielles belges et 100 % hors-ligne
 ```
 
 ---
@@ -170,14 +170,14 @@ De teksten gepubliceerd door de bevoegde Belgische overheden zijn steeds leidend
 • SPW Mobilité (Wallonië): https://mobilite.wallonie.be/
 ```
 
-### What's New (`v1.0.1` — `NL`)
+### What's New (`v1.0.2` — `NL`)
 
 ```text
-Update v1.0.1 van Belgische Wegcode - Rijbewijs!
-• Uitgebreide vragenbank: 436 vragen met varianten, 68 vectoriële verkeersborden en 84 verkeersschema's
-• Directe links naar de 5 officiële Belgische overheidsbronnen en duidelijke onafhankelijkheidsverklaring in de app
-• Alle 3 gewesten: Brussel (30/70), Vlaanderen (50/70), Wallonië (50/90)
-• 100% offline, geen account, geen reclame en geen gegevens verzameld
+Update v1.0.2 van Belgische Wegcode - Rijbewijs!
+• Volledig vernieuwd ontwerp (« Belgian Precision »): rustigere, scherpere en overzichtelijkere interface in licht en donker thema
+• Afgebakend kijkkader voor elk verkeersbord en -schema, strakke A/B/C/D-toetsen en vereenvoudigde examentimer
+• Geharmoniseerde navigatie voor web, Android en iOS (NL / FR / DE) zonder afgeknotte teksten
+• 436 vragen, 68 vectoriële verkeersborden, 84 schema's, 5 officiële Belgische bronnen en 100% offline
 ```
 
 ---
@@ -249,14 +249,14 @@ Maßgeblich sind stets die von den zuständigen belgischen Behörden veröffentl
 • SPW Mobilité (Wallonien): https://mobilite.wallonie.be/
 ```
 
-### What's New (`v1.0.1` — `DE`)
+### What's New (`v1.0.2` — `DE`)
 
 ```text
-Update v1.0.1 von Führerschein B - Belgien!
-• Erweiterter Fragenkatalog: 436 Multi-Varianten-Fragen, 68 Vektor-Verkehrszeichen und 84 Verkehrsskizzen
-• Direkte Links zu den 5 offiziellen belgischen Behördenquellen sowie klarer Unabhängigkeitshinweis in der App
-• Alle 3 Regionen: Brüssel (30/70), Flandern (50/70), Wallonie (50/90)
-• 100 % offline, kein Konto, keine Werbung und keine Datenerhebung
+Update v1.0.2 von Führerschein B - Belgien!
+• Komplett überarbeitetes Design (« Belgian Precision »): klarere, ruhigere und präzisere Oberfläche im Hell- und Dunkelmodus
+• Eigener Bildrahmen für jedes Verkehrszeichen und jede Skizze, präzise A/B/C/D-Tasten und entschlackter Prüfungstimer
+• Abgestimmte Navigation für Web, Android und iOS (DE / FR / NL) ohne abgeschnittene Texte
+• 436 Fragen, 68 Vektor-Verkehrszeichen, 84 Skizzen, 5 offizielle belgische Quellen und 100 % offline
 ```
 
 ---
@@ -290,7 +290,7 @@ Update v1.0.1 von Führerschein B - Belgien!
 ### 1. Google Play Store Release Checklist
 
 - [ ] Confirm `web/privacy/index.html` is live at `https://matella.github.io/code-route-be/privacy/` (deployed automatically via `.github/workflows/deploy-pages.yml`).
-- [ ] Verify `pubspec.yaml` version (`version: 1.0.1+2`) — increment `+BUILD` for every new upload.
+- [ ] Verify `pubspec.yaml` version (`version: 1.0.2+3`) — increment `+BUILD` for every new upload.
 - [ ] Generate upload keystore once (`android/app/upload-keystore.jks`) and keep an offline backup.
 - [ ] Configure GitHub Actions secrets under **Settings → Secrets and variables → Actions**:
   - `ANDROID_KEYSTORE_BASE64`
@@ -315,7 +315,7 @@ Update v1.0.1 von Führerschein B - Belgien!
   - Feature graphic (`1024×500` PNG)
   - Phone screenshots (min. 2, recommended 4–6 per language: Home, Flashcards, Exam 50Q, Visual Guide, Progress)
 - [ ] Paste trilingual (`FR`, `NL`, `DE`) titles, short descriptions, and full descriptions from above.
-- [ ] Tag release (`git tag v1.0.1 && git push origin v1.0.1`) to trigger `.github/workflows/release-android.yml` → Internal track draft → test on device → promote to Closed/Production.
+- [ ] Tag release (`git tag v1.0.2 && git push origin v1.0.2`) to trigger `.github/workflows/release-android.yml` → Internal track draft → test on device → promote to Closed/Production.
 
 ### 2. Apple App Store & TestFlight Release Checklist
 
@@ -332,7 +332,7 @@ Update v1.0.1 von Führerschein B - Belgien!
   - `APP_STORE_CONNECT_ISSUER_ID` (UUID from App Store Connect)
   - `APP_STORE_CONNECT_API_KEY_BASE64` (base64 of `AuthKey_<KEY_ID>.p8`)
 - [ ] Run a dry-run unsigned iOS build check via **Actions → Release iOS (Build & TestFlight) → Run workflow** with `upload_testflight: false` (runs `flutter build ios --release --no-codesign --dart-define=STORE_RELEASE=true`).
-- [ ] Run a signed TestFlight upload by pushing a tag (`git tag v1.0.1 && git push origin v1.0.1`) or running `workflow_dispatch` with `upload_testflight: true`.
+- [ ] Run a signed TestFlight upload by pushing a tag (`git tag v1.0.2 && git push origin v1.0.2`) or running `workflow_dispatch` with `upload_testflight: true`.
 - [ ] Complete App Store Connect declarations:
   - App Privacy: **Data Not Collected**
   - Age Rating: **4+**

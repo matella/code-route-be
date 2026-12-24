@@ -348,7 +348,7 @@ class AppShellState extends State<AppShell> {
       body: Row(
         children: <Widget>[
           Container(
-            width: 248,
+            width: 240,
             decoration: BoxDecoration(
               color: colors.card,
               border: Border(
@@ -360,13 +360,12 @@ class AppShellState extends State<AppShell> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  const BelgianTricolorBar(height: 3),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 15),
                     child: Row(
                       children: <Widget>[
-                        const AppBrandIcon(size: 36, borderRadius: 10),
-                        const SizedBox(width: 11),
+                        const AppBrandIcon(size: 32, borderRadius: 8),
+                        const SizedBox(width: 10),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -377,22 +376,30 @@ class AppShellState extends State<AppShell> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 16.5,
+                                  fontSize: 15.5,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: -0.35,
                                   color: colors.ink,
                                 ),
                               ),
-                              const SizedBox(height: 1),
-                              Text(
-                                strings.sidebarTagline,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w500,
-                                  color: colors.inkMuted,
-                                ),
+                              const SizedBox(height: 2),
+                              Row(
+                                children: <Widget>[
+                                  const BelgianTricolorMark(),
+                                  const SizedBox(width: 6),
+                                  Expanded(
+                                    child: Text(
+                                      strings.sidebarTagline,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w500,
+                                        color: colors.inkMuted,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -587,7 +594,7 @@ class AppShellState extends State<AppShell> {
       body: Row(
         children: <Widget>[
           Container(
-            width: 88,
+            width: 84,
             decoration: BoxDecoration(
               color: colors.card,
               border: Border(
@@ -977,8 +984,10 @@ class _WebSidebarNavItemState extends State<_WebSidebarNavItem> {
     final colors = AppColors.of(context);
     final selected = widget.selected;
     final bgColor = selected
-        ? colors.primarySoft
-        : (_isHovered ? colors.cardElevated.withValues(alpha: 0.72) : Colors.transparent);
+        ? colors.cardElevated
+        : (_isHovered
+              ? colors.cardElevated.withValues(alpha: 0.55)
+              : Colors.transparent);
     final fgColor = selected ? colors.primaryText : colors.inkMuted;
 
     return MouseRegion(
@@ -987,25 +996,25 @@ class _WebSidebarNavItemState extends State<_WebSidebarNavItem> {
       onExit: (_) => setState(() => _isHovered = false),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(9),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
           curve: Curves.easeOutCubic,
           decoration: BoxDecoration(
             color: bgColor,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(9),
           ),
           child: InkWell(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(9),
             onTap: widget.onTap,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
               child: Row(
                 children: <Widget>[
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 140),
-                    width: 3,
-                    height: 20,
+                    width: 2.5,
+                    height: 18,
                     decoration: BoxDecoration(
                       color: selected
                           ? colors.primaryAccent
@@ -1016,19 +1025,21 @@ class _WebSidebarNavItemState extends State<_WebSidebarNavItem> {
                   const SizedBox(width: 9),
                   Icon(
                     selected ? widget.spec.selectedIcon : widget.spec.icon,
-                    size: 21,
+                    size: 19,
                     color: fgColor,
                   ),
-                  const SizedBox(width: 11),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       widget.spec.label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                        color: selected ? colors.primaryText : colors.ink,
+                        fontSize: 13.5,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: selected ? colors.ink : colors.inkMuted,
                       ),
                     ),
                   ),
@@ -1036,12 +1047,12 @@ class _WebSidebarNavItemState extends State<_WebSidebarNavItem> {
                     const SizedBox(width: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
+                        horizontal: 6,
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
                         color: colors.amberSoft,
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: BorderRadius.circular(6),
                         border: Border.all(color: colors.amberBorder),
                       ),
                       child: Text(
@@ -1049,7 +1060,7 @@ class _WebSidebarNavItemState extends State<_WebSidebarNavItem> {
                             ? '99+'
                             : '${widget.spec.badgeCount}',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 10.5,
                           fontWeight: FontWeight.w800,
                           color: colors.amberText,
                           fontFeatures: const <FontFeature>[

@@ -484,42 +484,55 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
         ? CupertinoIcons.volume_up
         : Icons.volume_up_rounded;
 
-    final Widget comboBadge = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      decoration: BoxDecoration(
-        color: isHotCombo ? colors.amberSoft : colors.card,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(
-          color: isHotCombo ? colors.amber : colors.border,
-          width: isHotCombo ? 1.75 : 1.25,
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Icon(
-            Icons.local_fire_department_rounded,
-            size: 15,
-            color: isHotCombo ? colors.amber : colors.inkMuted,
-          ),
-          const SizedBox(width: 3),
-          Text(
-            strings.comboMultiplierBadge(multiplier),
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w900,
-              color: isHotCombo ? colors.amberText : colors.inkMuted,
+    final Widget comboBadge = isHotCombo
+        ? Container(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+            decoration: BoxDecoration(
+              color: colors.amberSoft,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: colors.amberBorder, width: 1.0),
             ),
-          ),
-        ],
-      ),
-    );
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(
+                  Icons.local_fire_department_rounded,
+                  size: 13,
+                  color: colors.amberText,
+                ),
+                const SizedBox(width: 2.5),
+                Text(
+                  strings.comboMultiplierBadge(multiplier),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: colors.amberText,
+                    fontFeatures: const <FontFeature>[
+                      FontFeature.tabularFigures(),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          )
+        : Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+            child: Text(
+              strings.comboMultiplierBadge(multiplier),
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: colors.inkMuted,
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+              ),
+            ),
+          );
 
     final Widget animatedCombo = isHotCombo
         ? TweenAnimationBuilder<double>(
             key: ValueKey<int>(_comboStreak),
-            tween: Tween<double>(begin: 0.84, end: 1.0),
-            duration: const Duration(milliseconds: 260),
+            tween: Tween<double>(begin: 0.88, end: 1.0),
+            duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutBack,
             builder: (context, scale, child) =>
                 Transform.scale(scale: scale, child: child),
@@ -527,12 +540,43 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
           )
         : comboBadge;
 
+    final Widget sessionXpBadge = _sessionXp > 0
+        ? Container(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+            decoration: BoxDecoration(
+              color: colors.greenSoft,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: colors.greenBorder, width: 1.0),
+            ),
+            child: Text(
+              '+$_sessionXp XP',
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+                color: colors.greenText,
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+              ),
+            ),
+          )
+        : Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+            child: Text(
+              '+$_sessionXp XP',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: colors.inkMuted,
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+              ),
+            ),
+          );
+
     return Container(
       margin: isWide ? const EdgeInsets.fromLTRB(16, 14, 16, 0) : EdgeInsets.zero,
       decoration: BoxDecoration(
         color: colors.card,
         borderRadius: isWide
-            ? const BorderRadius.vertical(top: Radius.circular(16))
+            ? const BorderRadius.vertical(top: Radius.circular(14))
             : BorderRadius.zero,
         border: isWide
             ? Border(
@@ -540,24 +584,24 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                 left: BorderSide(color: colors.border),
                 right: BorderSide(color: colors.border),
               )
-            : null,
+            : Border(bottom: BorderSide(color: colors.border)),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
       child: Row(
         children: <Widget>[
           IconButton(
             visualDensity: VisualDensity.compact,
-            constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
             padding: EdgeInsets.zero,
             tooltip: strings.closeFlashcardsTooltip,
             onPressed: _requestExit,
             icon: Icon(
               PlatformAdaptive.closeIcon(context),
               color: colors.ink,
-              size: 22,
+              size: 21,
             ),
           ),
-          const SizedBox(width: 4),
+          const SizedBox(width: 2),
           Text(
             strings.cardCounter(_currentIndex + 1, widget.deck.length),
             style: TextStyle(
@@ -578,34 +622,13 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                   children: <Widget>[
                     animatedCombo,
                     const SizedBox(width: 6),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.greenSoft,
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: colors.greenBorder),
-                      ),
-                      child: Text(
-                        '+$_sessionXp XP',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: colors.greenText,
-                          fontFeatures: const <FontFeature>[
-                            FontFeature.tabularFigures(),
-                          ],
-                        ),
-                      ),
-                    ),
+                    sessionXpBadge,
                     const SizedBox(width: 6),
                     IconButton(
                       visualDensity: VisualDensity.compact,
                       constraints: const BoxConstraints(
-                        minWidth: 34,
-                        minHeight: 34,
+                        minWidth: 32,
+                        minHeight: 32,
                       ),
                       padding: EdgeInsets.zero,
                       tooltip: strings.listenQuestionTooltip,
@@ -617,15 +640,15 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                       ),
                       icon: Icon(
                         listenIcon,
-                        size: 20,
-                        color: colors.primaryText,
+                        size: 19,
+                        color: colors.inkMuted,
                       ),
                     ),
                     IconButton(
                       visualDensity: VisualDensity.compact,
                       constraints: const BoxConstraints(
-                        minWidth: 34,
-                        minHeight: 34,
+                        minWidth: 32,
+                        minHeight: 32,
                       ),
                       padding: EdgeInsets.zero,
                       tooltip: isBookmarked
@@ -637,8 +660,8 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
                         isBookmarked
                             ? Icons.bookmark_rounded
                             : Icons.bookmark_outline_rounded,
-                        size: 20,
-                        color: isBookmarked ? colors.amber : colors.inkMuted,
+                        size: 19,
+                        color: isBookmarked ? colors.amberText : colors.inkMuted,
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -695,27 +718,20 @@ class _FlashcardPlayScreenState extends State<FlashcardPlayScreen> {
     return Container(
       width: double.infinity,
       margin: isWide ? const EdgeInsets.fromLTRB(16, 0, 16, 14) : EdgeInsets.zero,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+      padding: const EdgeInsets.fromLTRB(16, 11, 16, 13),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: isWide ? BorderRadius.circular(16) : BorderRadius.zero,
+        borderRadius: isWide ? BorderRadius.circular(14) : BorderRadius.zero,
         border: isWide
             ? Border.all(color: colors.border, width: 1)
             : Border(top: BorderSide(color: colors.border, width: 1)),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: colors.shadowColor,
-            blurRadius: 12,
-            offset: const Offset(0, -4),
-          ),
-        ],
       ),
       child: FilledButton.icon(
         onPressed: _isCompletingRound ? null : _handleNext,
         iconAlignment: IconAlignment.end,
         icon: Icon(
           isLastCard ? Icons.emoji_events_rounded : Icons.arrow_forward_rounded,
-          size: 19,
+          size: 18,
         ),
         label: Text(label),
       ),
@@ -738,49 +754,56 @@ class _QuestionPromptCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              crossAxisAlignment: WrapCrossAlignment.center,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                Container(
-                  constraints: const BoxConstraints(maxWidth: 250),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.canvas,
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: colors.border),
-                  ),
+                Expanded(
                   child: Text(
                     strings.topicTitle(question.topic),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: colors.inkMuted,
                     ),
                   ),
                 ),
+                const SizedBox(width: 8),
                 RegionBadge(region: question.region, strings: strings),
               ],
             ),
             if (question.visual != null) ...<Widget>[
-              const SizedBox(height: 14),
-              Center(
-                child: RoadSignView(
-                  visual: question.visual!,
-                  locale: locale,
-                  height: 132,
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 16,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.cardElevated.withValues(
+                    alpha: isDark ? 0.55 : 0.65,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: colors.border.withValues(alpha: 0.75),
+                    width: 1.0,
+                  ),
+                ),
+                child: Center(
+                  child: RoadSignView(
+                    visual: question.visual!,
+                    locale: locale,
+                    height: 136,
+                  ),
                 ),
               ),
             ],
@@ -788,10 +811,10 @@ class _QuestionPromptCard extends StatelessWidget {
             Text(
               question.prompt.of(locale),
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 16.5,
                 fontWeight: FontWeight.w600,
-                height: 1.44,
-                letterSpacing: -0.15,
+                height: 1.45,
+                letterSpacing: -0.2,
                 color: colors.ink,
               ),
             ),
@@ -824,198 +847,202 @@ class _RuleExplanationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    final accentColor = isCorrect ? colors.green : colors.red;
     final bgColor = isCorrect ? colors.greenSoft : colors.redSoft;
-    final borderColor = isCorrect ? colors.green : colors.red;
+    final borderColor = isCorrect ? colors.greenBorder : colors.redBorder;
     final headingColor = isCorrect ? colors.greenText : colors.redText;
     final ruleRef = question.ruleRef?.trim();
 
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0.0, end: 1.0),
-      duration: const Duration(milliseconds: 200),
+      duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) => Opacity(
         opacity: value,
         child: Transform.translate(
-          offset: Offset(0, (1.0 - value) * 10),
+          offset: Offset(0, (1.0 - value) * 8),
           child: child,
         ),
       ),
       child: Container(
-        padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
           color: bgColor,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: borderColor, width: 1.75),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: borderColor, width: 1.0),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: <Widget>[
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Icon(
-                      isCorrect
-                          ? Icons.check_circle_rounded
-                          : Icons.cancel_rounded,
-                      size: 19,
-                      color: headingColor,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      isCorrect
-                          ? strings.correctAnswerHeading
-                          : strings.wrongAnswerHeading,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: headingColor,
+        clipBehavior: Clip.antiAlias,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Container(width: 3.5, color: accentColor),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Wrap(
+                        spacing: 7,
+                        runSpacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: <Widget>[
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Icon(
+                                isCorrect
+                                    ? Icons.check_circle_rounded
+                                    : Icons.cancel_rounded,
+                                size: 17,
+                                color: headingColor,
+                              ),
+                              const SizedBox(width: 5),
+                              Text(
+                                isCorrect
+                                    ? strings.correctAnswerHeading
+                                    : strings.wrongAnswerHeading,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: headingColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                          if (isCorrect)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.green,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                '+$awardedXp XP',
+                                style: const TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                  fontFeatures: <FontFeature>[
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            )
+                          else
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.card,
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(color: colors.redBorder),
+                              ),
+                              child: Text(
+                                strings.addedToMissedNote,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: colors.redText,
+                                ),
+                              ),
+                            ),
+                          if (didGraduateFromMissed)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.card,
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(color: colors.greenBorder),
+                              ),
+                              child: Text(
+                                strings.missedCardGraduatedNote,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: colors.greenText,
+                                ),
+                              ),
+                            )
+                          else if (isCorrect && missedConsecutiveCount != null)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.amberSoft,
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(color: colors.amberBorder),
+                              ),
+                              child: Text(
+                                strings.missedCardProgressNote(
+                                  missedConsecutiveCount!,
+                                  FlashcardEngine.missedGraduationTarget,
+                                ),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: colors.amberText,
+                                ),
+                              ),
+                            ),
+                          if (question.isMajorInfraction)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppTheme.dangerRed,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                strings.majorInfractionBadge,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
-                    ),
-                  ],
-                ),
-                if (isCorrect)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppTheme.safeGreen,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      '+$awardedXp XP',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
+                      const SizedBox(height: 9),
+                      Text(
+                        question.explanation.of(locale),
+                        style: TextStyle(
+                          fontSize: 14,
+                          height: 1.52,
+                          fontWeight: FontWeight.w400,
+                          color: colors.ink,
+                        ),
                       ),
-                    ),
-                  )
-                else
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.card,
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: colors.redBorder),
-                    ),
-                    child: Text(
-                      strings.addedToMissedNote,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                        color: colors.redText,
-                      ),
-                    ),
-                  ),
-                if (didGraduateFromMissed)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.card,
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: colors.greenBorder),
-                    ),
-                    child: Text(
-                      strings.missedCardGraduatedNote,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                        color: colors.greenText,
-                      ),
-                    ),
-                  )
-                else if (isCorrect && missedConsecutiveCount != null)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.amberSoft,
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: colors.amberBorder),
-                    ),
-                    child: Text(
-                      strings.missedCardProgressNote(
-                        missedConsecutiveCount!,
-                        FlashcardEngine.missedGraduationTarget,
-                      ),
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                        color: colors.amberText,
-                      ),
-                    ),
-                  ),
-                if (question.isMajorInfraction)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppTheme.dangerRed,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      strings.majorInfractionBadge,
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Text(
-              question.explanation.of(locale),
-              style: TextStyle(
-                fontSize: 14,
-                height: 1.5,
-                fontWeight: FontWeight.w400,
-                color: colors.ink,
-              ),
-            ),
-            if (ruleRef != null && ruleRef.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
-                ),
-                decoration: BoxDecoration(
-                  color: colors.card.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                    color: isCorrect ? colors.greenBorder : colors.redBorder,
-                  ),
-                ),
-                child: Text(
-                  strings.ruleReferenceLabel(ruleRef),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: colors.inkMuted,
+                      if (ruleRef != null && ruleRef.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 9),
+                        Text(
+                          strings.ruleReferenceLabel(ruleRef),
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: colors.inkMuted,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ),
             ],
-          ],
+          ),
         ),
       ),
     );

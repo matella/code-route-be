@@ -5,8 +5,8 @@ import '../../data/models/question.dart';
 import '../theme/app_theme.dart';
 import '../theme/platform_adaptive.dart';
 
-/// Shared theme-aware `FR | NL | DE` segmented toggle used across the app shell,
-/// flashcards gameplay/summary, and exam gameplay/review headers.
+/// Shared taut architectural `FR | NL | DE` segmented toggle used across the
+/// app shell, flashcards gameplay/summary, and exam gameplay/review headers.
 class LocaleSegmentedPill extends StatelessWidget {
   const LocaleSegmentedPill({
     super.key,
@@ -27,7 +27,7 @@ class LocaleSegmentedPill extends StatelessWidget {
         groupValue: currentLocale,
         backgroundColor: colors.cardElevated,
         thumbColor: colors.card,
-        padding: EdgeInsets.all(compact ? 2 : 2.5),
+        padding: const EdgeInsets.all(2.5),
         onValueChanged: (value) {
           if (value != null && value != currentLocale) {
             onSelect(value);
@@ -42,11 +42,11 @@ class LocaleSegmentedPill extends StatelessWidget {
     }
 
     return Container(
-      padding: EdgeInsets.all(compact ? 2.5 : 3),
+      padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
         color: colors.cardElevated,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: colors.border),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: colors.border, width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -120,14 +120,18 @@ class _LocaleSegmentOption extends StatelessWidget {
         duration: const Duration(milliseconds: 140),
         curve: Curves.easeOutCubic,
         decoration: BoxDecoration(
-          color: isSelected ? colors.primaryAccent : Colors.transparent,
-          borderRadius: BorderRadius.circular(999),
+          color: isSelected ? colors.card : Colors.transparent,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(
+            color: isSelected ? colors.border : Colors.transparent,
+            width: 1,
+          ),
         ),
         child: Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(6),
           child: InkWell(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(6),
             onTap: onTap,
             child: Padding(
               padding: EdgeInsets.symmetric(
@@ -138,9 +142,9 @@ class _LocaleSegmentOption extends StatelessWidget {
                 code,
                 style: TextStyle(
                   fontSize: compact ? 10.5 : 11.5,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                   letterSpacing: 0.2,
-                  color: isSelected ? Colors.white : colors.inkMuted,
+                  color: isSelected ? colors.ink : colors.inkMuted,
                 ),
               ),
             ),
@@ -151,28 +155,55 @@ class _LocaleSegmentOption extends StatelessWidget {
   }
 }
 
-/// Crisp 3px Belgian tricolor accent bar (black / yellow / red) used as a
-/// subtle brand divider underneath the top bar.
+/// Razor-sharp 1px structural hairline divider beneath app bars, replacing the
+/// loud full-width flag stripe. Subtle Belgian identity lives in
+/// [BelgianTricolorMark].
 class BelgianTricolorBar extends StatelessWidget implements PreferredSizeWidget {
-  const BelgianTricolorBar({super.key, this.height = 3.0});
+  const BelgianTricolorBar({super.key, this.height = 1.0});
 
   final double height;
 
   @override
-  Size get preferredSize => Size.fromHeight(height);
+  Size get preferredSize => const Size.fromHeight(1.0);
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return SizedBox(
-      height: height,
+      height: 1.0,
       width: double.infinity,
-      child: const Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Expanded(child: ColoredBox(color: Color(0xFF14151A))),
-          Expanded(child: ColoredBox(color: Color(0xFFFACC15))),
-          Expanded(child: ColoredBox(color: Color(0xFFD92B2B))),
-        ],
+      child: ColoredBox(color: colors.border),
+    );
+  }
+}
+
+/// Restrained `18×4px` Belgian tricolor micro-emblem used sparingly next to
+/// brand headings instead of full-width rainbow bars.
+class BelgianTricolorMark extends StatelessWidget {
+  const BelgianTricolorMark({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        _segment(isDark ? const Color(0xFF475569) : const Color(0xFF0F172A)),
+        const SizedBox(width: 1.5),
+        _segment(const Color(0xFFEAB308)),
+        const SizedBox(width: 1.5),
+        _segment(const Color(0xFFDC2626)),
+      ],
+    );
+  }
+
+  Widget _segment(Color color) {
+    return Container(
+      width: 5,
+      height: 4,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(1.5),
       ),
     );
   }

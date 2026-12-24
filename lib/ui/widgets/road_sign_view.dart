@@ -56,8 +56,8 @@ class RoadSignView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: colors.signPlateBg,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: colors.signPlateBorder, width: 1.25),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: colors.signPlateBorder, width: 1.0),
         ),
         child: visualContent,
       );

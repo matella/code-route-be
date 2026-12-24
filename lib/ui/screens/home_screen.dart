@@ -9,11 +9,12 @@ import '../theme/app_theme.dart';
 import '../theme/platform_adaptive.dart';
 import '../widgets/rank_progress_card.dart';
 
-/// Main Bento hub featuring a single-surface Belgian Cobalt rank hero
-/// (horizontal on desktop), a conditional amber missed-drill banner, an
-/// energetic Flashcards play card, and a distinct Exam Ticket card.
-/// On wide desktop viewports (`>= 720px` content width), the Flashcards and
-/// Exam cards sit side-by-side in an equal-height 2-column Bento row.
+/// Restrained Belgian Precision study dashboard:
+/// 1. Architectural Driver Dossier header ([RankProgressCard])
+/// 2. Conditional amber missed-card & cobalt due-review action banners
+/// 3. Primary Study Split (Flashcards Studio + Official Mock Exam Dossier)
+///    placed immediately above the fold on both mobile and desktop
+/// 4. Analytical Telemetry Row (Readiness + Daily Goal & Weakest Topic)
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
@@ -58,7 +59,6 @@ class HomeScreen extends StatelessWidget {
   Widget _buildContent(BuildContext context) {
     final strings = appState.strings;
     final colors = AppColors.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final isCupertino = PlatformAdaptive.isCupertino(context);
     final progress = appState.progress;
     final readiness = appState.readiness;
@@ -72,30 +72,11 @@ class HomeScreen extends StatelessWidget {
         final cardWidth = isWide
             ? (constraints.maxWidth - hPad * 2 - 16) / 2
             : constraints.maxWidth - hPad * 2;
-        final stackFlashcardButtons = cardWidth < 360;
-
-        final readinessCard = _ReadinessBentoCard(
-          readiness: readiness,
-          strings: strings,
-          colors: colors,
-          isDark: isDark,
-          equalHeight: isWide,
-        );
-
-        final dailyGoalCard = _DailyGoalBentoCard(
-          readiness: readiness,
-          weakestTopic: readiness.weakestTopic,
-          strings: strings,
-          colors: colors,
-          isDark: isDark,
-          equalHeight: isWide,
-          onDrillWeakestTopicTap: onDrillWeakestTopicTap,
-        );
+        final stackFlashcardButtons = cardWidth < 340;
 
         final flashcardsCard = _FlashcardsPlayCard(
           strings: strings,
           colors: colors,
-          isDark: isDark,
           stackButtons: stackFlashcardButtons,
           equalHeight: isWide,
           totalQuestions: appState.questions.length,
@@ -106,42 +87,63 @@ class HomeScreen extends StatelessWidget {
         final examCard = _ExamTicketCard(
           strings: strings,
           colors: colors,
-          isDark: isDark,
           lastExam: lastExam,
           equalHeight: isWide,
           onStartExamTap: onStartExamTap,
+        );
+
+        final readinessCard = _ReadinessBentoCard(
+          readiness: readiness,
+          strings: strings,
+          colors: colors,
+          equalHeight: isWide,
+        );
+
+        final dailyGoalCard = _DailyGoalBentoCard(
+          readiness: readiness,
+          weakestTopic: readiness.weakestTopic,
+          strings: strings,
+          colors: colors,
+          equalHeight: isWide,
+          onDrillWeakestTopicTap: onDrillWeakestTopicTap,
         );
 
         return ListView(
           physics: PlatformAdaptive.scrollPhysics(context),
           padding: EdgeInsets.fromLTRB(hPad, isWide ? 24 : 16, hPad, 28),
           children: <Widget>[
-            // 1. Single-surface Rank & Mastery Hero Banner
+            // 1. Clean Driver Dossier Header
             RankProgressCard(
               progress: progress,
               strings: strings,
               totalQuestions: appState.questions.length,
             ),
 
-            // 2. Conditional Missed Cards Alert Banner (left amber stripe)
+            // 2. Conditional Missed & Due-Review Action Banners
             if (missedCount > 0) ...<Widget>[
-              const SizedBox(height: 14),
-              _MissedAlertBanner(
-                missedCount: missedCount,
-                strings: strings,
-                colors: colors,
+              const SizedBox(height: 12),
+              _ActionBanner(
+                icon: Icons.replay_rounded,
+                title: strings.reviewMissedBannerTitle(missedCount),
+                subtitle: strings.reviewMissedBannerSubtitle,
+                accentColor: colors.amber,
+                surfaceColor: colors.amberSoft,
+                borderColor: colors.amberBorder,
+                textColor: colors.amberText,
                 isCupertino: isCupertino,
                 onTap: onReviewMissedTap,
               ),
             ],
-
-            // 3. Conditional Spaced-Repetition Due Review Banner
             if (readiness.dueReviewCount > 0) ...<Widget>[
-              const SizedBox(height: 12),
-              _DueReviewBanner(
-                dueCount: readiness.dueReviewCount,
-                strings: strings,
-                colors: colors,
+              const SizedBox(height: 10),
+              _ActionBanner(
+                icon: Icons.event_repeat_rounded,
+                title: strings.dueReviewBannerTitle(readiness.dueReviewCount),
+                subtitle: strings.dueReviewBannerSubtitle,
+                accentColor: colors.primaryAccent,
+                surfaceColor: colors.primarySoft,
+                borderColor: colors.primaryBorder,
+                textColor: colors.primaryText,
                 isCupertino: isCupertino,
                 onTap: onReviewDueTap,
               ),
@@ -149,7 +151,27 @@ class HomeScreen extends StatelessWidget {
 
             SizedBox(height: isWide ? 18 : 14),
 
-            // 4. Readiness + Daily Goal + Weakest Topic Bento Strip
+            // 3. Primary Study Split — immediately above the fold
+            if (isWide)
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Expanded(child: flashcardsCard),
+                    const SizedBox(width: 16),
+                    Expanded(child: examCard),
+                  ],
+                ),
+              )
+            else ...<Widget>[
+              flashcardsCard,
+              const SizedBox(height: 12),
+              examCard,
+            ],
+
+            SizedBox(height: isWide ? 16 : 12),
+
+            // 4. Analytical Telemetry Row (Readiness + Daily Goal)
             if (isWide)
               IntrinsicHeight(
                 child: Row(
@@ -166,26 +188,6 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 12),
               dailyGoalCard,
             ],
-
-            SizedBox(height: isWide ? 20 : 16),
-
-            // 5 & 6. Side-by-side 2-column Bento row on desktop, stacked on mobile
-            if (isWide)
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Expanded(child: flashcardsCard),
-                    const SizedBox(width: 16),
-                    Expanded(child: examCard),
-                  ],
-                ),
-              )
-            else ...<Widget>[
-              flashcardsCard,
-              const SizedBox(height: 14),
-              examCard,
-            ],
           ],
         );
       },
@@ -193,31 +195,38 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _MissedAlertBanner extends StatefulWidget {
-  const _MissedAlertBanner({
-    required this.missedCount,
-    required this.strings,
-    required this.colors,
+class _ActionBanner extends StatefulWidget {
+  const _ActionBanner({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.accentColor,
+    required this.surfaceColor,
+    required this.borderColor,
+    required this.textColor,
     required this.isCupertino,
     required this.onTap,
   });
 
-  final int missedCount;
-  final AppStrings strings;
-  final AppColors colors;
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Color accentColor;
+  final Color surfaceColor;
+  final Color borderColor;
+  final Color textColor;
   final bool isCupertino;
   final VoidCallback? onTap;
 
   @override
-  State<_MissedAlertBanner> createState() => _MissedAlertBannerState();
+  State<_ActionBanner> createState() => _ActionBannerState();
 }
 
-class _MissedAlertBannerState extends State<_MissedAlertBanner> {
+class _ActionBannerState extends State<_ActionBanner> {
   bool _isHovered = false;
 
   @override
   Widget build(BuildContext context) {
-    final colors = widget.colors;
     return MouseRegion(
       cursor: widget.onTap != null
           ? SystemMouseCursors.click
@@ -227,11 +236,11 @@ class _MissedAlertBannerState extends State<_MissedAlertBanner> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 140),
         decoration: BoxDecoration(
-          color: colors.amberSoft,
-          borderRadius: BorderRadius.circular(16),
+          color: widget.surfaceColor,
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: _isHovered ? colors.amber : colors.amberBorder,
-            width: 1.25,
+            color: _isHovered ? widget.accentColor : widget.borderColor,
+            width: 1.0,
           ),
         ),
         clipBehavior: Clip.antiAlias,
@@ -243,40 +252,34 @@ class _MissedAlertBannerState extends State<_MissedAlertBanner> {
             child: IntrinsicHeight(
               child: Row(
                 children: <Widget>[
-                  Container(width: 5, color: colors.amber),
+                  Container(width: 3, color: widget.accentColor),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(13, 13, 14, 13),
+                      padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
                       child: Row(
                         children: <Widget>[
-                          Icon(
-                            Icons.replay_rounded,
-                            color: colors.amberText,
-                            size: 22,
-                          ),
-                          const SizedBox(width: 11),
+                          Icon(widget.icon, color: widget.textColor, size: 19),
+                          const SizedBox(width: 10),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
                                 Text(
-                                  widget.strings.reviewMissedBannerTitle(
-                                    widget.missedCount,
-                                  ),
+                                  widget.title,
                                   style: Theme.of(context)
                                       .textTheme
                                       .titleSmall
-                                      ?.copyWith(color: colors.amberText),
+                                      ?.copyWith(color: widget.textColor),
                                 ),
-                                const SizedBox(height: 2),
+                                const SizedBox(height: 1),
                                 Text(
-                                  widget.strings.reviewMissedBannerSubtitle,
+                                  widget.subtitle,
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall
                                       ?.copyWith(
-                                        color: colors.amberText.withValues(
-                                          alpha: 0.88,
+                                        color: widget.textColor.withValues(
+                                          alpha: 0.86,
                                         ),
                                       ),
                                 ),
@@ -285,9 +288,9 @@ class _MissedAlertBannerState extends State<_MissedAlertBanner> {
                           ),
                           const SizedBox(width: 8),
                           Icon(
-                            Icons.arrow_forward_ios_rounded,
-                            size: 15,
-                            color: colors.amberText,
+                            Icons.chevron_right_rounded,
+                            size: 18,
+                            color: widget.textColor,
                           ),
                         ],
                       ),
@@ -307,7 +310,6 @@ class _FlashcardsPlayCard extends StatefulWidget {
   const _FlashcardsPlayCard({
     required this.strings,
     required this.colors,
-    required this.isDark,
     required this.stackButtons,
     required this.equalHeight,
     required this.totalQuestions,
@@ -317,7 +319,6 @@ class _FlashcardsPlayCard extends StatefulWidget {
 
   final AppStrings strings;
   final AppColors colors;
-  final bool isDark;
   final bool stackButtons;
   final bool equalHeight;
   final int totalQuestions;
@@ -336,22 +337,14 @@ class _FlashcardsPlayCardState extends State<_FlashcardsPlayCard> {
     final colors = widget.colors;
     final quickMixBtn = FilledButton.icon(
       onPressed: widget.onQuickMixTap,
-      icon: const Icon(Icons.flash_on_rounded, size: 18),
+      icon: const Icon(Icons.flash_on_rounded, size: 17),
       label: Text(widget.strings.playQuickMixButton),
     );
     final pickTopicBtn = OutlinedButton.icon(
       onPressed: widget.onPickTopicTap,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: colors.primaryText,
-        side: BorderSide(color: colors.primaryBorder, width: 1.25),
-      ),
-      icon: const Icon(Icons.grid_view_rounded, size: 17),
+      icon: const Icon(Icons.grid_view_rounded, size: 16),
       label: Text(widget.strings.pickTopicButton),
     );
-
-    final baseBorder = widget.isDark
-        ? const Color(0xFF253961)
-        : colors.primaryBorder;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
@@ -359,23 +352,14 @@ class _FlashcardsPlayCardState extends State<_FlashcardsPlayCard> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 140),
         decoration: BoxDecoration(
-          color: widget.isDark ? const Color(0xFF141D2E) : colors.card,
-          borderRadius: BorderRadius.circular(20),
+          color: colors.card,
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: _isHovered ? colors.primaryAccent : baseBorder,
-            width: 1.25,
+            color: _isHovered ? colors.primaryBorder : colors.border,
+            width: 1.0,
           ),
-          boxShadow: widget.isDark
-              ? null
-              : <BoxShadow>[
-                  BoxShadow(
-                    color: colors.shadowColor,
-                    blurRadius: _isHovered ? 18 : 14,
-                    offset: Offset(0, _isHovered ? 6 : 4),
-                  ),
-                ],
         ),
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: widget.equalHeight
@@ -384,60 +368,35 @@ class _FlashcardsPlayCardState extends State<_FlashcardsPlayCard> {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: colors.primarySoft,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    Icons.style_rounded,
-                    color: colors.primaryText,
-                    size: 23,
+                Expanded(
+                  child: Text(
+                    widget.strings.homeFlashcardsTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        widget.strings.homeFlashcardsTitle,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        widget.strings.homeFlashcardsSubtitle,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
+                const SizedBox(width: 8),
+                Icon(
+                  Icons.style_outlined,
+                  color: colors.primaryText,
+                  size: 20,
                 ),
               ],
             ),
-            const SizedBox(height: 14),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: <Widget>[
-                _ExamSpecChip(
-                  icon: Icons.quiz_outlined,
-                  label: '${widget.totalQuestions} Q',
-                ),
-                _ExamSpecChip(
-                  icon: Icons.grid_view_rounded,
-                  label: widget.strings.flashcardsTopicsChip,
-                ),
-                const _ExamSpecChip(
-                  icon: Icons.bolt_rounded,
-                  label: 'XP ×3',
-                ),
-                const _ExamSpecChip(
-                  icon: Icons.public_rounded,
-                  label: 'FR / NL / DE',
-                ),
-              ],
+            const SizedBox(height: 6),
+            Text(
+              widget.strings.homeFlashcardsSubtitle,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              '${widget.totalQuestions} Q  ·  '
+              '${widget.strings.flashcardsTopicsChip}  ·  XP ×3',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: colors.inkMuted,
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+              ),
             ),
             if (widget.equalHeight) const Spacer(),
             const SizedBox(height: 18),
@@ -446,7 +405,7 @@ class _FlashcardsPlayCardState extends State<_FlashcardsPlayCard> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   quickMixBtn,
-                  const SizedBox(height: 9),
+                  const SizedBox(height: 8),
                   pickTopicBtn,
                 ],
               )
@@ -469,7 +428,6 @@ class _ExamTicketCard extends StatefulWidget {
   const _ExamTicketCard({
     required this.strings,
     required this.colors,
-    required this.isDark,
     required this.lastExam,
     required this.equalHeight,
     required this.onStartExamTap,
@@ -477,7 +435,6 @@ class _ExamTicketCard extends StatefulWidget {
 
   final AppStrings strings;
   final AppColors colors;
-  final bool isDark;
   final ExamSummary? lastExam;
   final bool equalHeight;
   final VoidCallback? onStartExamTap;
@@ -494,134 +451,6 @@ class _ExamTicketCardState extends State<_ExamTicketCard> {
     final colors = widget.colors;
     final lastExam = widget.lastExam;
 
-    final content = Padding(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: widget.equalHeight
-            ? MainAxisSize.max
-            : MainAxisSize.min,
-        children: <Widget>[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: colors.redSoft,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  Icons.fact_check_rounded,
-                  color: colors.redText,
-                  size: 23,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  widget.strings.homeExamTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: const <Widget>[
-              _ExamSpecChip(
-                icon: Icons.quiz_outlined,
-                label: '50 Q',
-              ),
-              _ExamSpecChip(
-                icon: Icons.timer_outlined,
-                label: '15 s / Q',
-              ),
-              _ExamSpecChip(
-                icon: Icons.check_circle_outline_rounded,
-                label: '≥ 41 / 50',
-              ),
-              _ExamSpecChip(
-                icon: Icons.gavel_rounded,
-                label: 'FG −5',
-                isAlert: true,
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (lastExam != null)
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 5,
-              ),
-              decoration: BoxDecoration(
-                color: lastExam.passed ? colors.greenSoft : colors.redSoft,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: lastExam.passed
-                      ? colors.greenBorder
-                      : colors.redBorder,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Icon(
-                    lastExam.passed
-                        ? Icons.check_circle_rounded
-                        : Icons.warning_amber_rounded,
-                    size: 14,
-                    color: lastExam.passed ? colors.green : colors.red,
-                  ),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      widget.strings.lastExamSummary(
-                        lastExam.score,
-                        lastExam.passed,
-                      ),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: lastExam.passed
-                            ? colors.greenText
-                            : colors.redText,
-                        fontFeatures: const <FontFeature>[
-                          FontFeature.tabularFigures(),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            )
-          else
-            Text(
-              widget.strings.noExamYet,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          if (widget.equalHeight) const Spacer(),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: widget.onStartExamTap,
-              style: FilledButton.styleFrom(
-                backgroundColor: colors.examCtaBg,
-                foregroundColor: colors.examCtaFg,
-              ),
-              icon: const Icon(Icons.play_arrow_rounded, size: 20),
-              label: Text(widget.strings.startExamButton),
-            ),
-          ),
-        ],
-      ),
-    );
-
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
@@ -629,142 +458,146 @@ class _ExamTicketCardState extends State<_ExamTicketCard> {
         duration: const Duration(milliseconds: 140),
         decoration: BoxDecoration(
           color: colors.card,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: _isHovered ? colors.redBorder : colors.border,
-            width: 1.15,
+            color: _isHovered ? colors.primaryBorder : colors.border,
+            width: 1.0,
           ),
-          boxShadow: widget.isDark
-              ? null
-              : <BoxShadow>[
-                  BoxShadow(
-                    color: colors.shadowColor,
-                    blurRadius: _isHovered ? 16 : 12,
-                    offset: Offset(0, _isHovered ? 5 : 3),
-                  ),
-                ],
         ),
-        clipBehavior: Clip.antiAlias,
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: widget.equalHeight
               ? MainAxisSize.max
               : MainAxisSize.min,
           children: <Widget>[
-            Container(height: 3, color: colors.red),
-            if (widget.equalHeight) Expanded(child: content) else content,
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _DueReviewBanner extends StatefulWidget {
-  const _DueReviewBanner({
-    required this.dueCount,
-    required this.strings,
-    required this.colors,
-    required this.isCupertino,
-    required this.onTap,
-  });
-
-  final int dueCount;
-  final AppStrings strings;
-  final AppColors colors;
-  final bool isCupertino;
-  final VoidCallback? onTap;
-
-  @override
-  State<_DueReviewBanner> createState() => _DueReviewBannerState();
-}
-
-class _DueReviewBannerState extends State<_DueReviewBanner> {
-  bool _isHovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = widget.colors;
-    return MouseRegion(
-      cursor: widget.onTap != null
-          ? SystemMouseCursors.click
-          : SystemMouseCursors.basic,
-      onEnter: (_) => setState(() => _isHovered = true),
-      onExit: (_) => setState(() => _isHovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 140),
-        decoration: BoxDecoration(
-          color: colors.primarySoft,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: _isHovered ? colors.primaryAccent : colors.primaryBorder,
-            width: 1.25,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            splashFactory: widget.isCupertino ? NoSplash.splashFactory : null,
-            onTap: widget.onTap,
-            child: IntrinsicHeight(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    widget.strings.homeExamTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Icon(
+                  Icons.fact_check_outlined,
+                  color: colors.inkMuted,
+                  size: 20,
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            if (lastExam != null)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                decoration: BoxDecoration(
+                  color: lastExam.passed ? colors.greenSoft : colors.redSoft,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(
+                    color: lastExam.passed
+                        ? colors.greenBorder
+                        : colors.redBorder,
+                    width: 1,
+                  ),
+                ),
+                child: Text(
+                  widget.strings.lastExamSummary(
+                    lastExam.score,
+                    lastExam.passed,
+                  ),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: lastExam.passed ? colors.greenText : colors.redText,
+                    fontFeatures: const <FontFeature>[
+                      FontFeature.tabularFigures(),
+                    ],
+                  ),
+                ),
+              )
+            else
+              Text(
+                widget.strings.noExamYet,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
+              decoration: BoxDecoration(
+                color: colors.cardElevated,
+                borderRadius: BorderRadius.circular(9),
+                border: Border.all(color: colors.border, width: 1),
+              ),
               child: Row(
                 children: <Widget>[
-                  Container(width: 5, color: colors.primaryAccent),
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(13, 12, 14, 12),
-                      child: Row(
-                        children: <Widget>[
-                          Icon(
-                            Icons.event_repeat_rounded,
-                            color: colors.primaryText,
-                            size: 21,
-                          ),
-                          const SizedBox(width: 11),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Text(
-                                  widget.strings.dueReviewBannerTitle(
-                                    widget.dueCount,
-                                  ),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleSmall
-                                      ?.copyWith(color: colors.primaryText),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  widget.strings.dueReviewBannerSubtitle,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
-                                      ?.copyWith(
-                                        color: colors.primaryText.withValues(
-                                          alpha: 0.86,
-                                        ),
-                                      ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Icon(
-                            Icons.arrow_forward_ios_rounded,
-                            size: 14,
-                            color: colors.primaryText,
-                          ),
-                        ],
-                      ),
+                    child: _SpecCell(value: '50 Q', color: colors.ink),
+                  ),
+                  _specDivider(colors),
+                  Expanded(
+                    child: _SpecCell(value: '15 s / Q', color: colors.ink),
+                  ),
+                  _specDivider(colors),
+                  Expanded(
+                    flex: 2,
+                    child: _SpecCell(
+                      value: '≥ 41/50 · FG −5',
+                      color: colors.inkMuted,
                     ),
                   ),
                 ],
               ),
             ),
-          ),
+            if (widget.equalHeight) const Spacer(),
+            const SizedBox(height: 18),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: widget.onStartExamTap,
+                style: FilledButton.styleFrom(
+                  backgroundColor: colors.examCtaBg,
+                  foregroundColor: colors.examCtaFg,
+                ),
+                icon: const Icon(Icons.play_arrow_rounded, size: 19),
+                label: Text(widget.strings.startExamButton),
+              ),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+
+  Widget _specDivider(AppColors colors) {
+    return Container(
+      width: 1,
+      height: 14,
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+      color: colors.border,
+    );
+  }
+}
+
+class _SpecCell extends StatelessWidget {
+  const _SpecCell({required this.value, required this.color});
+
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      value,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontSize: 11.5,
+        fontWeight: FontWeight.w700,
+        color: color,
+        fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
       ),
     );
   }
@@ -775,14 +608,12 @@ class _ReadinessBentoCard extends StatelessWidget {
     required this.readiness,
     required this.strings,
     required this.colors,
-    required this.isDark,
     required this.equalHeight,
   });
 
   final ExamReadiness readiness;
   final AppStrings strings;
   final AppColors colors;
-  final bool isDark;
   final bool equalHeight;
 
   @override
@@ -799,17 +630,8 @@ class _ReadinessBentoCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: colors.border, width: 1.15),
-        boxShadow: isDark
-            ? null
-            : <BoxShadow>[
-                BoxShadow(
-                  color: colors.shadowColor,
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
-                ),
-              ],
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -818,12 +640,6 @@ class _ReadinessBentoCard extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Icon(
-                Icons.verified_user_outlined,
-                size: 18,
-                color: colors.primaryText,
-              ),
-              const SizedBox(width: 7),
               Expanded(
                 child: Text(
                   strings.readinessTitle,
@@ -834,33 +650,33 @@ class _ReadinessBentoCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
                 decoration: BoxDecoration(
                   color: badgeBg,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: badgeBorder),
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: badgeBorder, width: 1),
                 ),
                 child: Text(
                   readiness.isReady
                       ? strings.readinessReadyBadge
                       : strings.readinessInProgressBadge,
                   style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
                     color: badgeFg,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: <Widget>[
               Text(
                 '$scorePct%',
                 style: TextStyle(
-                  fontSize: 28,
+                  fontSize: 26,
                   fontWeight: FontWeight.w800,
                   height: 1.0,
                   letterSpacing: -0.6,
@@ -878,7 +694,7 @@ class _ReadinessBentoCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                     child: LinearProgressIndicator(
                       value: readiness.score,
-                      minHeight: 8,
+                      minHeight: 6,
                       color: barColor,
                       backgroundColor: colors.progressTrack,
                     ),
@@ -909,7 +725,6 @@ class _DailyGoalBentoCard extends StatelessWidget {
     required this.weakestTopic,
     required this.strings,
     required this.colors,
-    required this.isDark,
     required this.equalHeight,
     required this.onDrillWeakestTopicTap,
   });
@@ -918,7 +733,6 @@ class _DailyGoalBentoCard extends StatelessWidget {
   final TopicId? weakestTopic;
   final AppStrings strings;
   final AppColors colors;
-  final bool isDark;
   final bool equalHeight;
   final VoidCallback? onDrillWeakestTopicTap;
 
@@ -934,17 +748,8 @@ class _DailyGoalBentoCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: colors.border, width: 1.15),
-        boxShadow: isDark
-            ? null
-            : <BoxShadow>[
-                BoxShadow(
-                  color: colors.shadowColor,
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
-                ),
-              ],
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border, width: 1.0),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -953,12 +758,6 @@ class _DailyGoalBentoCard extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Icon(
-                reached ? Icons.task_alt_rounded : Icons.flag_rounded,
-                size: 18,
-                color: reached ? colors.green : colors.primaryText,
-              ),
-              const SizedBox(width: 7),
               Expanded(
                 child: Text(
                   strings.dailyGoalTitle,
@@ -971,28 +770,28 @@ class _DailyGoalBentoCard extends StatelessWidget {
               if (reached)
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
+                    horizontal: 7,
+                    vertical: 2.5,
                   ),
                   decoration: BoxDecoration(
                     color: colors.greenSoft,
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: colors.greenBorder),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: colors.greenBorder, width: 1),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       Icon(
                         Icons.check_rounded,
-                        size: 12,
+                        size: 11,
                         color: colors.greenText,
                       ),
                       const SizedBox(width: 3),
                       Text(
                         strings.dailyGoalReached,
                         style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
                           color: colors.greenText,
                         ),
                       ),
@@ -1002,24 +801,38 @@ class _DailyGoalBentoCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Text(
-            strings.dailyGoalProgress(done, readiness.dailyGoalTarget),
-            style: TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w700,
-              color: reached ? colors.greenText : colors.ink,
-              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-            ),
-          ),
-          const SizedBox(height: 7),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: LinearProgressIndicator(
-              value: fraction,
-              minHeight: 8,
-              color: reached ? colors.green : colors.primaryAccent,
-              backgroundColor: colors.progressTrack,
-            ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Text(
+                strings.dailyGoalProgress(done, readiness.dailyGoalTarget),
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  height: 1.0,
+                  letterSpacing: -0.5,
+                  color: reached ? colors.greenText : colors.ink,
+                  fontFeatures: const <FontFeature>[
+                    FontFeature.tabularFigures(),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 5),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(999),
+                    child: LinearProgressIndicator(
+                      value: fraction,
+                      minHeight: 6,
+                      color: reached ? colors.green : colors.primaryAccent,
+                      backgroundColor: colors.progressTrack,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
           if (weakestTopic != null) ...<Widget>[
             if (equalHeight) const Spacer(),
@@ -1032,17 +845,21 @@ class _DailyGoalBentoCard extends StatelessWidget {
                   minimumSize: const Size(0, 38),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
-                    vertical: 8,
+                    vertical: 7,
                   ),
-                  foregroundColor: colors.primaryText,
-                  side: BorderSide(color: colors.primaryBorder, width: 1.15),
+                  foregroundColor: colors.ink,
+                  side: BorderSide(color: colors.border, width: 1.0),
                   textStyle: const TextStyle(
                     fontFamily: AppTheme.fontFamily,
                     fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                icon: const Icon(Icons.my_location_rounded, size: 15),
+                icon: Icon(
+                  Icons.my_location_rounded,
+                  size: 14,
+                  color: colors.primaryText,
+                ),
                 label: Text(
                   strings.drillWeakestTopicButton(
                     strings.topicTitle(weakestTopic!),
@@ -1053,51 +870,6 @@ class _DailyGoalBentoCard extends StatelessWidget {
               ),
             ),
           ],
-        ],
-      ),
-    );
-  }
-}
-
-class _ExamSpecChip extends StatelessWidget {
-  const _ExamSpecChip({
-    required this.icon,
-    required this.label,
-    this.isAlert = false,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool isAlert;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = AppColors.of(context);
-    final bg = isAlert ? colors.redSoft : colors.cardElevated;
-    final fg = isAlert ? colors.redText : colors.inkMuted;
-    final border = isAlert ? colors.redBorder : colors.border;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: border, width: 1),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Icon(icon, size: 13.5, color: fg),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: fg,
-              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-            ),
-          ),
         ],
       ),
     );

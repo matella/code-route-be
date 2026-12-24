@@ -4,9 +4,11 @@ import '../../data/models/user_progress.dart';
 import '../../domain/flashcard_engine.dart';
 import '../../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
+import 'locale_segmented_pill.dart';
 
-/// Single-surface Belgian Cobalt hero banner displaying player rank, tabular XP,
-/// clean progress bar, and an integrated 2-column Bento metric bar (no double-nested box).
+/// Clean architectural Driver Dossier header displaying level badge, rank title,
+/// thin cobalt progress bar, and a hairline-divided 3-stat telemetry strip
+/// (`XP | Streak | Mastery`). Zero heavy gradients or drop shadows.
 class RankProgressCard extends StatelessWidget {
   const RankProgressCard({
     super.key,
@@ -21,7 +23,7 @@ class RankProgressCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = AppColors.of(context);
     final currentRank = FlashcardEngine.rankForXp(progress.xp);
     final nextRank = FlashcardEngine.nextRankForXp(progress.xp);
 
@@ -46,47 +48,21 @@ class RankProgressCard extends StatelessWidget {
         : ((safeMastered * 100) / totalQuestions).round();
 
     final levelBadge = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: AppTheme.signalAmber,
-        borderRadius: BorderRadius.circular(8),
+        color: colors.primarySoft,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: colors.primaryBorder, width: 1),
       ),
       child: Text(
         strings.levelBadge(currentRank.level),
-        style: const TextStyle(
-          fontSize: 11.5,
+        style: TextStyle(
+          fontSize: 11,
           fontWeight: FontWeight.w800,
-          letterSpacing: 0.2,
-          color: AppTheme.inkDark,
+          letterSpacing: 0.25,
+          color: colors.primaryText,
+          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
         ),
-      ),
-    );
-
-    final xpPill = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          const Icon(
-            Icons.bolt_rounded,
-            size: 15,
-            color: AppTheme.signalAmber,
-          ),
-          const SizedBox(width: 3),
-          Text(
-            strings.xpAmount(progress.xp),
-            style: const TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-              fontFeatures: <FontFeature>[FontFeature.tabularFigures()],
-            ),
-          ),
-        ],
       ),
     );
 
@@ -94,38 +70,48 @@ class RankProgressCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(999),
       child: LinearProgressIndicator(
         value: rankFraction,
-        minHeight: 7,
-        color: AppTheme.signalAmber,
-        backgroundColor: Colors.white.withValues(alpha: 0.18),
+        minHeight: 5,
+        color: colors.primaryAccent,
+        backgroundColor: colors.progressTrack,
       ),
     );
 
-    final metricBar = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+    final telemetryStrip = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(12),
+        color: colors.cardElevated,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: colors.border, width: 1),
       ),
       child: Row(
         children: <Widget>[
           Expanded(
-            child: _BentoMetric(
-              icon: Icons.local_fire_department_rounded,
-              iconColor: const Color(0xFFFB923C),
-              label: strings.streakDays(progress.dailyStreak),
+            flex: 3,
+            child: _TelemetryMetric(
+              icon: Icons.bolt_rounded,
+              iconColor: colors.primaryText,
+              label: strings.xpAmount(progress.xp),
+              textColor: colors.ink,
             ),
           ),
-          Container(
-            width: 1,
-            height: 18,
-            margin: const EdgeInsets.symmetric(horizontal: 10),
-            color: Colors.white.withValues(alpha: 0.18),
-          ),
+          _verticalDivider(colors),
           Expanded(
-            child: _BentoMetric(
+            flex: 4,
+            child: _TelemetryMetric(
+              icon: Icons.local_fire_department_rounded,
+              iconColor: colors.amberText,
+              label: strings.streakDays(progress.dailyStreak),
+              textColor: colors.ink,
+            ),
+          ),
+          _verticalDivider(colors),
+          Expanded(
+            flex: 5,
+            child: _TelemetryMetric(
               icon: Icons.verified_rounded,
-              iconColor: const Color(0xFF4ADE80),
+              iconColor: colors.greenText,
               label: strings.masteryPercent(masteryPercent),
+              textColor: colors.ink,
             ),
           ),
         ],
@@ -134,179 +120,170 @@ class RankProgressCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDark
-              ? const <Color>[Color(0xFF1A3A73), Color(0xFF112244)]
-              : const <Color>[Color(0xFF0A5CC0), Color(0xFF003B82)],
-        ),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: isDark
-              ? const Color(0xFF2B5298)
-              : const Color(0xFF1E6CCF).withValues(alpha: 0.4),
-          width: 1,
-        ),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: (isDark ? Colors.black : AppTheme.belgianBlue).withValues(
-              alpha: isDark ? 0.42 : 0.20,
+        color: colors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border, width: 1),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Container(height: 3, color: colors.primaryAccent),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                if (constraints.maxWidth >= 640) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: <Widget>[
+                      Expanded(
+                        flex: 6,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Row(
+                              children: <Widget>[
+                                levelBadge,
+                                const SizedBox(width: 8),
+                                const BelgianTricolorMark(),
+                                const SizedBox(width: 10),
+                                Flexible(
+                                  child: Text(
+                                    nextRankCaption,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w500,
+                                      color: colors.inkMuted,
+                                      fontFeatures: const <FontFeature>[
+                                        FontFeature.tabularFigures(),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              currentRank.title.of(strings.locale),
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.55,
+                                color: colors.ink,
+                                height: 1.15,
+                              ),
+                            ),
+                            const SizedBox(height: 11),
+                            progressBar,
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 22),
+                      Expanded(
+                        flex: 5,
+                        child: telemetryStrip,
+                      ),
+                    ],
+                  );
+                }
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: <Widget>[
+                        levelBadge,
+                        const SizedBox(width: 8),
+                        const BelgianTricolorMark(),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      currentRank.title.of(strings.locale),
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.45,
+                        color: colors.ink,
+                        height: 1.15,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      nextRankCaption,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w500,
+                        color: colors.inkMuted,
+                        fontFeatures: const <FontFeature>[
+                          FontFeature.tabularFigures(),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    progressBar,
+                    const SizedBox(height: 12),
+                    telemetryStrip,
+                  ],
+                );
+              },
             ),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
           ),
         ],
       ),
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          if (constraints.maxWidth >= 640) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  Expanded(
-                    flex: 6,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Row(
-                          children: <Widget>[
-                            levelBadge,
-                            const SizedBox(width: 10),
-                            Flexible(
-                              child: Text(
-                                nextRankCaption,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white.withValues(alpha: 0.80),
-                                  fontFeatures: const <FontFeature>[
-                                    FontFeature.tabularFigures(),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          currentRank.title.of(strings.locale),
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.6,
-                            color: Colors.white,
-                            height: 1.15,
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-                        progressBar,
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 24),
-                  Expanded(
-                    flex: 4,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        xpPill,
-                        const SizedBox(height: 14),
-                        metricBar,
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }
+    );
+  }
 
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  levelBadge,
-                  const Spacer(),
-                  xpPill,
-                ],
-              ),
-              const SizedBox(height: 12),
-              Text(
-                currentRank.title.of(strings.locale),
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                  color: Colors.white,
-                  height: 1.15,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                nextRankCaption,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.white.withValues(alpha: 0.78),
-                  fontFeatures: const <FontFeature>[
-                    FontFeature.tabularFigures(),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 14),
-              progressBar,
-              const SizedBox(height: 14),
-              metricBar,
-            ],
-          );
-        },
-      ),
+  Widget _verticalDivider(AppColors colors) {
+    return Container(
+      width: 1,
+      height: 18,
+      margin: const EdgeInsets.symmetric(horizontal: 6),
+      color: colors.border,
     );
   }
 }
 
-class _BentoMetric extends StatelessWidget {
-  const _BentoMetric({
+class _TelemetryMetric extends StatelessWidget {
+  const _TelemetryMetric({
     required this.icon,
     required this.iconColor,
     required this.label,
+    required this.textColor,
   });
 
   final IconData icon;
   final Color iconColor;
   final String label;
+  final Color textColor;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Icon(icon, size: 15, color: iconColor),
-        const SizedBox(width: 6),
-        Flexible(
-          child: Text(
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(icon, size: 13.5, color: iconColor),
+          const SizedBox(width: 3.5),
+          Text(
             label,
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
-              fontFeatures: <FontFeature>[FontFeature.tabularFigures()],
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: textColor,
+              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
