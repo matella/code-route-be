@@ -125,7 +125,39 @@ jobs:
             exit 1
           fi
 
-      - name: Upload AAB to Google Play Internal Track
+      - name: Validate localized Play Store release notes (<= 500 chars)
+        run: |
+          python3 - <<'PY'
+          import pathlib
+
+          base = pathlib.Path("distribution/whatsnew")
+          expected = ["whatsnew-fr-FR", "whatsnew-nl-NL", "whatsnew-de-DE"]
+          for name in expected:
+              path = base / name
+              if not path.is_file():
+                  raise SystemExit(f"Missing release notes file: {path}")
+              text = path.read_text(encoding="utf-8").strip()
+              if not text:
+                  raise SystemExit(f"Empty release notes file: {path}")
+              if len(text) > 500:
+                  raise SystemExit(f"{path} exceeds Google Play 500-char limit ({len(text)} chars)")
+              print(f"{name}: {len(text)}/500 chars OK")
+          PY
+
+      - name: Upload AAB to Google Play Internal Track (auto-publish)
+        id: upload_completed
+        continue-on-error: true
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+          packageName: be.coderoute.quiz
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          tracks: internal
+          status: completed
+          whatsNewDirectory: distribution/whatsnew
+
+      - name: Fallback to Draft if Play Console rejects completed status
+        if: steps.upload_completed.outcome == 'failure'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
@@ -133,6 +165,12 @@ jobs:
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           tracks: internal
           status: draft
+          whatsNewDirectory: distribution/whatsnew
+
+      - name: Emit notice when draft fallback was used
+        if: steps.upload_completed.outcome == 'failure'
+        run: |
+          echo "::notice::Google Play rejected status=completed (for example while the app is still in initial draft state). The bundle and trilingual release notes were uploaded to Internal testing as status=draft."
 
       - name: Clean up temporary signing files
         if: always()

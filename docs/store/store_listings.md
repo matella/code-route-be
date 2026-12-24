@@ -10,7 +10,7 @@ Ready-to-paste trilingual (**FR / NL / DE**) storefront metadata for **Google Pl
 | --- | --- |
 | **App Name (Play Store, localized)** | FR: `Code de la route - Belgique` · NL: `Belgische Wegcode - Rijbewijs` · DE: `Führerschein B - Belgien` |
 | **App Brand / Short Name** | `CodeRoute BE` |
-| **Version** | `1.0.2+3` (`pubspec.yaml`) |
+| **Version** | `1.0.2+4` (`pubspec.yaml`) |
 | **Android Package Name** | `be.coderoute.quiz` |
 | **iOS Bundle Identifier** | `be.coderoute.codeRouteBe` |
 | **Category** | `Education` (Optional App Store secondary: `Reference`) |
@@ -290,7 +290,7 @@ Update v1.0.2 von Führerschein B - Belgien!
 ### 1. Google Play Store Release Checklist
 
 - [ ] Confirm `web/privacy/index.html` is live at `https://matella.github.io/code-route-be/privacy/` (deployed automatically via `.github/workflows/deploy-pages.yml`).
-- [ ] Verify `pubspec.yaml` version (`version: 1.0.2+3`) — increment `+BUILD` for every new upload.
+- [ ] Verify `pubspec.yaml` version (`version: 1.0.2+4`) — increment `+BUILD` for every new upload.
 - [ ] Generate upload keystore once (`android/app/upload-keystore.jks`) and keep an offline backup.
 - [ ] Configure GitHub Actions secrets under **Settings → Secrets and variables → Actions**:
   - `ANDROID_KEYSTORE_BASE64`
@@ -315,7 +315,8 @@ Update v1.0.2 von Führerschein B - Belgien!
   - Feature graphic (`1024×500` PNG)
   - Phone screenshots (min. 2, recommended 4–6 per language: Home, Flashcards, Exam 50Q, Visual Guide, Progress)
 - [ ] Paste trilingual (`FR`, `NL`, `DE`) titles, short descriptions, and full descriptions from above.
-- [ ] Tag release (`git tag v1.0.2 && git push origin v1.0.2`) to trigger `.github/workflows/release-android.yml` → Internal track draft → test on device → promote to Closed/Production.
+- [ ] Update localized release notes (`<= 500` chars each) in `distribution/whatsnew/whatsnew-{fr-FR,nl-NL,de-DE}` — uploaded automatically by `.github/workflows/release-android.yml`.
+- [ ] Tag release (`git tag v1.0.2 && git push origin v1.0.2`) or run `workflow_dispatch` on `.github/workflows/release-android.yml` → auto-publishes to Internal testing with `status: completed` (with automatic fallback to `status: draft` while the app is still in Play Console's initial draft state).
 
 ### 2. Apple App Store & TestFlight Release Checklist
 
