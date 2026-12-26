@@ -2,7 +2,7 @@ name: code_route_be
 description: "CodeRoute BE — Offline-first bilingual (FR/NL) Belgian Category B driving theory revision mini-game."
 publish_to: 'none'
 
-version: 1.0.2+4
+version: 1.0.3+5
 
 environment:
   sdk: ^3.13.5
