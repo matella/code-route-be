@@ -339,7 +339,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // French defaults
-        expect(find.text('CodeRoute BE'), findsOneWidget);
+        expect(find.text('Code de la Route Belgique'), findsOneWidget);
         expect(find.text('Apprenti Conducteur'), findsOneWidget);
         expect(find.text('Flashcards Mini-Jeu'), findsOneWidget);
         expect(find.text('Sprint Mix (10)'), findsOneWidget);
