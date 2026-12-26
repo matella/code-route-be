@@ -525,6 +525,22 @@ class AppShellState extends State<AppShell> {
                             ),
                           ],
                         ),
+                        const SizedBox(height: 4),
+                        Text(
+                          strings.appVersionBadgeLabel(
+                            AppStrings.appVersionLabel,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                            color: colors.inkMuted,
+                            fontFeatures: const <FontFeature>[
+                              FontFeature.tabularFigures(),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),

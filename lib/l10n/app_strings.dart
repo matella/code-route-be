@@ -28,6 +28,19 @@ class AppStrings {
       'https://mobilite.wallonie.be/';
   static const String activeRulesetVersion = Question.defaultRulesetVersion;
 
+  static const String appVersion = String.fromEnvironment(
+    'APP_VERSION',
+    defaultValue: '1.0.4',
+  );
+
+  static const String appBuildNumber = String.fromEnvironment(
+    'APP_BUILD',
+    defaultValue: '6',
+  );
+
+  static String get appVersionLabel =>
+      appBuildNumber.isEmpty ? 'v$appVersion' : 'v$appVersion ($appBuildNumber)';
+
   static const List<LocalizedText> bilingualRankTitles = <LocalizedText>[
     LocalizedText(
       fr: 'Piéton Curieux',
@@ -71,7 +84,7 @@ class AppStrings {
 
   // --- App & Navigation ---
 
-  String get appName => 'CodeRoute BE';
+  String get appName => 'Code de la Route Belgique';
 
   String get appTagline => _t(
     fr: 'Permis théorique B • Belgique',
@@ -756,10 +769,16 @@ class AppStrings {
     de: 'Aktive Straßenverkehrsordnung: $version',
   );
 
+  String appVersionBadgeLabel(String version) => _t(
+    fr: 'Version $version',
+    nl: 'Versie $version',
+    de: 'Version $version',
+  );
+
   String get legalBaselineNote => _t(
-    fr: 'CodeRoute BE est une application pédagogique indépendante et ne représente aucune entité gouvernementale. Contenu basé sur le Code de la route belge (AR 1 déc. 1975 consolidé 2023–2026) et les règles régionales actives à Bruxelles, en Wallonie et en Flandre.',
-    nl: 'CodeRoute BE is een onafhankelijke educatieve app en vertegenwoordigt geen enkele overheidsinstantie. Inhoud gebaseerd op de Belgische Wegcode (KB 1 dec. 1975 geconsolideerd 2023–2026) en de actieve gewestelijke regels in Brussel, Wallonië en Vlaanderen.',
-    de: 'CodeRoute BE ist eine unabhängige Lern-App und vertritt keine staatliche Stelle oder Behörde. Inhalte basierend auf der belgischen Straßenverkehrsordnung (KE 1. Dez. 1975, konsolidiert 2023–2026) und den regionalen Regeln in Brüssel, Wallonien und Flandern.',
+    fr: 'Code de la Route Belgique est une application pédagogique indépendante et ne représente aucune entité gouvernementale. Contenu basé sur le Code de la route belge (AR 1 déc. 1975 consolidé 2023–2026) et les règles régionales actives à Bruxelles, en Wallonie et en Flandre.',
+    nl: 'Code de la Route Belgique is een onafhankelijke educatieve app en vertegenwoordigt geen enkele overheidsinstantie. Inhoud gebaseerd op de Belgische Wegcode (KB 1 dec. 1975 geconsolideerd 2023–2026) en de actieve gewestelijke regels in Brussel, Wallonië en Vlaanderen.',
+    de: 'Code de la Route Belgique ist eine unabhängige Lern-App und vertritt keine staatliche Stelle oder Behörde. Inhalte basierend auf der belgischen Straßenverkehrsordnung (KE 1. Dez. 1975, konsolidiert 2023–2026) und den regionalen Regeln in Brüssel, Wallonien und Flandern.',
   );
 
   String get officialSourcesTitle => _t(
@@ -769,9 +788,9 @@ class AppStrings {
   );
 
   String get officialSourcesDisclaimer => _t(
-    fr: 'Consultez les textes officiels directement auprès des autorités belges compétentes. CodeRoute BE n’est affilié à aucun organisme public.',
-    nl: 'Raadpleeg de officiële teksten rechtstreeks bij de bevoegde Belgische overheden. CodeRoute BE is niet verbonden aan enige overheidsinstantie.',
-    de: 'Prüfen Sie die offiziellen Texte direkt bei den zuständigen belgischen Behörden. CodeRoute BE ist mit keiner Behörde verbunden.',
+    fr: 'Consultez les textes officiels directement auprès des autorités belges compétentes. Code de la Route Belgique n’est affilié à aucun organisme public.',
+    nl: 'Raadpleeg de officiële teksten rechtstreeks bij de bevoegde Belgische overheden. Code de la Route Belgique is niet verbonden aan enige overheidsinstantie.',
+    de: 'Prüfen Sie die offiziellen Texte direkt bei den zuständigen belgischen Behörden. Code de la Route Belgique ist mit keiner Behörde verbunden.',
   );
 
   String get officialSourceJustelTitle => _t(
@@ -808,9 +827,9 @@ class AppStrings {
       _t(fr: 'Soutenir le projet', nl: 'Steun het project', de: 'Projekt unterstützen');
 
   String get supportCardMessage => _t(
-    fr: 'CodeRoute BE est 100 % gratuit, hors-ligne et sans publicité. Si l’application vous aide à décrocher votre permis B, vous pouvez offrir un café au développeur !',
-    nl: 'CodeRoute BE is 100% gratis, offline en reclamevrij. Helpt deze app je slagen voor je rijbewijs B, dan kan je de ontwikkelaar trakteren op een koffie!',
-    de: 'CodeRoute BE ist 100 % kostenlos, offline und werbefrei. Wenn dir die App beim Führerschein B hilft, spendiere dem Entwickler gern einen Kaffee!',
+    fr: 'Code de la Route Belgique est 100 % gratuit, hors-ligne et sans publicité. Si l’application vous aide à décrocher votre permis B, vous pouvez offrir un café au développeur !',
+    nl: 'Code de la Route Belgique is 100% gratis, offline en reclamevrij. Helpt deze app je slagen voor je rijbewijs B, dan kan je de ontwikkelaar trakteren op een koffie!',
+    de: 'Code de la Route Belgique ist 100 % kostenlos, offline und werbefrei. Wenn dir die App beim Führerschein B hilft, spendiere dem Entwickler gern einen Kaffee!',
   );
 
   String get buyMeACoffeeButton =>
@@ -1085,9 +1104,15 @@ class AppStrings {
   );
 
   String get examVoiceSubtitle => _t(
-    fr: 'Comme au centre d’examen officiel (FR / NL / DE)',
-    nl: 'Zoals in het officieel examencentrum (FR / NL / DE)',
-    de: 'Wie im offiziellen Prüfungszentrum (FR / NL / DE)',
+    fr: 'Le chrono de 15 s démarre après la lecture (comme au centre d’examen)',
+    nl: 'De timer van 15 s start na het voorlezen (zoals in het examencentrum)',
+    de: 'Der 15-s-Timer startet nach dem Vorlesen (wie im Prüfungszentrum)',
+  );
+
+  String get examReadingQuestionBadge => _t(
+    fr: 'Lecture…',
+    nl: 'Voorlezen…',
+    de: 'Vorlesen…',
   );
 
   String get listenQuestionTooltip => _t(
@@ -1112,8 +1137,8 @@ class AppStrings {
   );
 
   String get storeOpenSourceNote => _t(
-    fr: 'CodeRoute BE est 100 % gratuit, hors-ligne et sans publicité.',
-    nl: 'CodeRoute BE is 100% gratis, offline en reclamevrij.',
-    de: 'CodeRoute BE ist 100 % kostenlos, offline und werbefrei.',
+    fr: 'Code de la Route Belgique est 100 % gratuit, hors-ligne et sans publicité.',
+    nl: 'Code de la Route Belgique is 100% gratis, offline en reclamevrij.',
+    de: 'Code de la Route Belgique ist 100 % kostenlos, offline und werbefrei.',
   );
 }

@@ -37,7 +37,14 @@ jobs:
         run: flutter test
 
       - name: Build release web bundle for GitHub Pages
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+        run: |
+          PUBSPEC_VER="$(grep -E '^version:' pubspec.yaml | head -n1 | awk '{print $2}')"
+          APP_VER="${PUBSPEC_VER%%+*}"
+          APP_BLD="${PUBSPEC_VER#*+}"
+          [ "${APP_BLD}" = "${PUBSPEC_VER}" ] && APP_BLD=""
+          flutter build web --release --base-href "/${{ github.event.repository.name }}/" \
+            --dart-define="APP_VERSION=${APP_VER}" \
+            --dart-define="APP_BUILD=${APP_BLD}"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
