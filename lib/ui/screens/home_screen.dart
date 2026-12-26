@@ -456,21 +456,32 @@ class _ExamTicketCardState extends State<_ExamTicketCard> {
       onExit: (_) => setState(() => _isHovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 140),
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: colors.card,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: _isHovered ? colors.primaryBorder : colors.border,
             width: 1.0,
           ),
         ),
-        padding: const EdgeInsets.all(18),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: widget.equalHeight
               ? MainAxisSize.max
               : MainAxisSize.min,
           children: <Widget>[
+            Container(height: 3.5, color: colors.examCtaBg),
+            Flexible(
+              fit: widget.equalHeight ? FlexFit.tight : FlexFit.loose,
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: widget.equalHeight
+                      ? MainAxisSize.max
+                      : MainAxisSize.min,
+                  children: <Widget>[
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
@@ -562,6 +573,10 @@ class _ExamTicketCardState extends State<_ExamTicketCard> {
                 ),
                 icon: const Icon(Icons.play_arrow_rounded, size: 19),
                 label: Text(widget.strings.startExamButton),
+              ),
+            ),
+                  ],
+                ),
               ),
             ),
           ],

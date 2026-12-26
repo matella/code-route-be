@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CodeRoute BE — Accueil</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-lowest": "#ffffff",
+        "background": "#f4f6f9",
+        "primary-container": "#0052b4",
+        "primary": "#003c87",
+        "primary-fixed": "#d8e2ff",
+        "on-primary": "#ffffff",
+        "on-surface": "#0f172a",
+        "on-background": "#0f172a",
+        "on-surface-variant": "#526075",
+        "surface-container-low": "#edf1f7",
+        "surface-container-high": "#e2e8f0",
+        "outline-variant": "#dce2ec",
+        "secondary": "#b45309",
+        "secondary-fixed": "#fef7e6",
+        "on-secondary-fixed": "#78350f",
+        "tertiary": "#15803d",
+        "tertiary-fixed": "#dcfce7"
+      },
+      fontFamily: {
+        "headline-sm": ["Plus Jakarta Sans"],
+        "headline-md": ["Plus Jakarta Sans"],
+        "display-lg-mobile": ["Plus Jakarta Sans"],
+        "title-md": ["Inter"],
+        "title-lg": ["Inter"],
+        "body-md": ["Inter"],
+        "label-sm": ["Inter"],
+        "label-md": ["Inter"]
+      }
+    }
+  }
+}
+</script>
+<style>.tabular-nums{font-variant-numeric:tabular-nums}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24}</style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+  <div class="flex justify-between items-center w-full px-4 h-14 max-w-md mx-auto">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary-container">directions_car</span>
+      <span class="text-[18px] font-headline-sm font-extrabold tracking-tight text-on-surface">CodeRoute BE</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-[11px] font-semibold text-on-surface-variant">Wallonie</span>
+      <div class="flex items-center bg-surface-container-low border border-outline-variant rounded-full p-0.5">
+        <button class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold" type="button">FR</button>
+        <button class="px-2.5 py-0.5 rounded-full text-on-surface-variant text-[11px] font-semibold" type="button">NL</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 pb-24 flex flex-col gap-4">
+  <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4">
+    <div class="flex items-start justify-between gap-2 mb-2">
+      <div>
+        <p class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">Dossier Conducteur</p>
+        <h1 class="font-headline-md text-[20px] font-bold text-on-surface mt-0.5">Apprenti Confirmé</h1>
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+        <span class="material-symbols-outlined text-primary-container text-[16px]">event_available</span>
+        <span class="text-[11px] font-semibold text-on-surface tabular-nums">7 jours</span>
+      </div>
+    </div>
+    <div class="mt-2">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-[13px] text-on-surface-variant tabular-nums">312 / 450 questions maîtrisées</span>
+        <span class="text-[13px] font-semibold text-primary-container tabular-nums">69%</span>
+      </div>
+      <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+        <div class="h-full bg-primary-container rounded-full" style="width:69%"></div>
+      </div>
+    </div>
+  </section>
+  <a class="flex items-center justify-between bg-secondary-fixed border border-secondary/30 rounded-xl px-4 py-3" href="#">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-secondary text-[20px]">warning</span>
+      <span class="text-[13.5px] font-semibold text-on-secondary-fixed tabular-nums">12 questions à revoir · Erreurs récentes</span>
+    </div>
+    <span class="material-symbols-outlined text-secondary text-[20px]">chevron_right</span>
+  </a>
+  <article class="bg-surface-container-lowest border border-outline-variant border-t-4 border-t-on-surface rounded-xl p-4">
+    <h2 class="font-headline-sm text-[17px] font-bold text-on-surface">Examen Blanc Officiel</h2>
+    <p class="text-[13px] text-on-surface-variant tabular-nums mt-1">50 questions · 15s / question · 41/50 requis</p>
+    <div class="flex items-center justify-between mt-3 mb-4">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-tertiary text-[12px] font-semibold tabular-nums">
+        <span class="material-symbols-outlined text-[15px]">check_circle</span>43/50 Réussi
+      </span>
+      <span class="text-[11px] font-semibold text-on-surface-variant">Catégorie B</span>
+    </div>
+    <button class="w-full bg-on-surface text-white text-[15px] font-semibold py-3 px-4 rounded-lg flex items-center justify-center gap-2" type="button">
+      <span>Lancer l'examen</span><span class="material-symbols-outlined text-[19px]">arrow_forward</span>
+    </button>
+  </article>
+  <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4">
+    <div class="flex items-center justify-between mb-1.5">
+      <h2 class="font-headline-sm text-[17px] font-bold text-on-surface">Entraînement Flashcards</h2>
+      <span class="material-symbols-outlined text-on-surface-variant text-[20px]">style</span>
+    </div>
+    <p class="text-[13px] text-on-surface-variant mb-4">Révisez la signalisation et les règles de priorité par sessions rapides.</p>
+    <div class="grid grid-cols-2 gap-2">
+      <button class="bg-primary-container text-white text-[13.5px] font-semibold py-2.5 px-3 rounded-lg flex items-center justify-center gap-1.5" type="button">
+        <span class="material-symbols-outlined text-[17px]">bolt</span>Mix Rapide
+      </button>
+      <button class="bg-white border border-outline-variant text-primary-container text-[13.5px] font-semibold py-2.5 px-3 rounded-lg flex items-center justify-center gap-1.5" type="button">
+        <span class="material-symbols-outlined text-[17px]">category</span>Par Thème
+      </button>
+    </div>
+  </article>
+  <section class="grid grid-cols-2 gap-2">
+    <div class="bg-white border border-outline-variant rounded-xl p-4">
+      <span class="text-[12px] font-medium text-on-surface-variant">Préparation</span>
+      <div class="flex items-baseline justify-between mt-2">
+        <span class="font-display-lg-mobile text-[26px] font-bold text-on-surface tabular-nums">74%</span>
+        <span class="material-symbols-outlined text-tertiary text-[20px]">trending_up</span>
+      </div>
+    </div>
+    <div class="bg-white border border-outline-variant rounded-xl p-4">
+      <span class="text-[12px] font-medium text-on-surface-variant">Point faible</span>
+      <div class="flex items-baseline justify-between mt-2">
+        <span class="font-headline-sm text-[17px] font-bold text-on-surface">Priorités</span>
+        <span class="material-symbols-outlined text-secondary text-[20px]">priority_high</span>
+      </div>
+    </div>
+  </section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white border-t border-outline-variant">
+  <div class="max-w-md mx-auto flex justify-around items-center px-2 py-2">
+    <a class="flex flex-col items-center bg-primary-fixed text-primary rounded-lg px-3 py-1" href="#"><span class="material-symbols-outlined text-[21px]">home</span><span class="text-[11px] font-semibold mt-0.5">Accueil</span></a>
+    <a class="flex flex-col items-center text-on-surface-variant px-3 py-1" href="#"><span class="material-symbols-outlined text-[21px]">style</span><span class="text-[11px] font-medium mt-0.5">Flashcards</span></a>
+    <a class="flex flex-col items-center text-on-surface-variant px-3 py-1" href="#"><span class="material-symbols-outlined text-[21px]">assignment</span><span class="text-[11px] font-medium mt-0.5">Examen</span></a>
+    <a class="flex flex-col items-center text-on-surface-variant px-3 py-1" href="#"><span class="material-symbols-outlined text-[21px]">bar_chart</span><span class="text-[11px] font-medium mt-0.5">Progrès</span></a>
+  </div>
+</nav>
+</body></html>

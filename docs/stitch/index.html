@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CodeRoute BE — Google Stitch Design Board (4 Screens)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F4F6F9; color: #0F172A; font-family: 'Inter', sans-serif; padding: 28px 20px 64px; }
+  header { max-width: 1480px; margin: 0 auto 28px; padding-bottom: 18px; border-bottom: 1px solid #DCE2EC; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .meta { font-size: 13px; color: #526075; margin-top: 4px; }
+  .pill { font-size: 11px; font-weight: 600; color: #0052B4; border: 1px solid #DCE2EC; background: #FFF; padding: 6px 12px; border-radius: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .grid { max-width: 1480px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #526075; }
+  .phone { width: 390px; height: 844px; border: 1px solid #CBD5E1; border-radius: 26px; overflow: hidden; background: #FFF; box-shadow: 0 6px 24px rgba(15,23,42,0.06); }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CodeRoute BE — Google Stitch Design Board</h1>
+      <p class="meta">Project <code>projects/5570365136183122500</code> · Design System <code>Belgian Slate &amp; Porcelain</code> · Zero AI Slop</p>
+    </div>
+    <span class="pill">4 Screens · Swiss Road-Signage Clarity</span>
+  </header>
+  <main class="grid">
+    <div class="col"><span class="label">01 · Home Dashboard</span><div class="phone"><iframe src="01-home.html"></iframe></div></div>
+    <div class="col"><span class="label">02 · Official Mock Exam</span><div class="phone"><iframe src="02-exam-play.html"></iframe></div></div>
+    <div class="col"><span class="label">03 · Flashcards Study</span><div class="phone"><iframe src="03-flashcards.html"></iframe></div></div>
+    <div class="col"><span class="label">04 · Progress &amp; Readiness</span><div class="phone"><iframe src="04-progress.html"></iframe></div></div>
+  </main>
+</body>
+</html>
